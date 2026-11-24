@@ -1,4 +1,4 @@
-"""M3 knowledge extraction models and corpus loading (no extractors in M3.1)."""
+"""M3 knowledge extraction: models, grounding, and extractors."""
 
 from supply_chain_kg.knowledge_extraction.models import (
     AffectsAttributes,

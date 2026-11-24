@@ -1,0 +1,328 @@
+"""Unit tests for extraction evaluation metrics and alignment."""
+
+from __future__ import annotations
+
+from datetime import date
+
+from supply_chain_kg.evaluation.document_corpus.annotations import (
+    AnnotationProvenance,
+    DocumentExtractionGold,
+)
+from supply_chain_kg.evaluation.extraction.alignment import align_events
+from supply_chain_kg.evaluation.extraction.metrics import (
+    Counts,
+    evaluate_document_extraction,
+    prf,
+)
+from supply_chain_kg.evaluation.extraction.oracle import OracleExtractor
+from supply_chain_kg.knowledge_extraction.corpus import partition_root
+from supply_chain_kg.knowledge_extraction.evidence import make_span
+from supply_chain_kg.knowledge_extraction.models import (
+    Assertion,
+    Document,
+    DocumentType,
+    EntityMention,
+    EvidenceSpan,
+    ExtractedIncident,
+    LocalEventReference,
+    MentionEntityType,
+    MentionReference,
+    Modality,
+    OperatesAttributes,
+    Polarity,
+    Predicate,
+    ProducesAttributes,
+    SourceStance,
+    TemporalScope,
+)
+
+
+def _gold(
+    *,
+    document_id: str = "EV01",
+    mentions: list[EntityMention] | None = None,
+    events: list[ExtractedIncident] | None = None,
+    assertions: list[Assertion] | None = None,
+) -> DocumentExtractionGold:
+    return DocumentExtractionGold(
+        document_id=document_id,
+        mentions=mentions or [],
+        events=events or [],
+        assertions=assertions or [],
+        provenance=AnnotationProvenance(
+            authoring_method="manual",
+            review_status="author_inspected",
+        ),
+    )
+
+
+def _mention(mid: str, etype: MentionEntityType, surface: str, text: str) -> EntityMention:
+    span = make_span(text, surface)
+    return EntityMention(
+        mention_id=mid,
+        entity_type=etype,
+        surface_form=surface,
+        evidence_spans=[span],
+    )
+
+
+def _operates_assertion(
+    aid: str,
+    doc_id: str,
+    sup_id: str,
+    fac_id: str,
+    text: str,
+    *,
+    modality: Modality = Modality.ASSERTED,
+) -> Assertion:
+    quote = text.strip()
+    span = make_span(text, quote) if quote in text else EvidenceSpan(quote=quote, start=0, end=len(quote))
+    return Assertion(
+        assertion_id=aid,
+        document_id=doc_id,
+        subject_reference=MentionReference(
+            entity_type=MentionEntityType.SUPPLIER, mention_id=sup_id
+        ),
+        predicate=Predicate.OPERATES,
+        object_reference=MentionReference(
+            entity_type=MentionEntityType.FACILITY, mention_id=fac_id
+        ),
+        polarity=Polarity.POSITIVE,
+        modality=modality,
+        temporal_scope=TemporalScope.CURRENT_AT_PUBLICATION,
+        source_stance=SourceStance.ENDORSED,
+        relationship_attributes=OperatesAttributes(),
+        evidence_spans=[span],
+    )
+
+
+def test_prf_helper_matches_counts() -> None:
+    c = prf(2, 1, 3)
+    assert c.tp == 2 and c.fp == 1 and c.fn == 3
+    assert c.f1 == 2 * 2 / (2 * 2 + 1 + 3)  # 4/8 = 0.5
+
+
+def test_oracle_fixture_doc_near_perfect() -> None:
+    docs = [
+        d
+        for d in __import__(
+            "supply_chain_kg.knowledge_extraction.corpus", fromlist=["load_partition_documents"]
+        ).load_partition_documents("fixture")
+        if d.document_id == "FXDOC01"
+    ]
+    assert docs
+    doc = docs[0]
+    extractor = OracleExtractor(
+        annotation_path=partition_root("fixture") / "annotations" / "FXDOC01.json"
+    )
+    result = extractor.extract(doc)
+    assert result.grounded is not None
+    from supply_chain_kg.evaluation.document_corpus.validation import load_annotation_bundle
+
+    gold = load_annotation_bundle(
+        partition_root("fixture") / "annotations" / "FXDOC01.json"
+    ).extraction
+    metrics = evaluate_document_extraction(
+        document_id=doc.document_id,
+        gold=gold,
+        predicted_mentions=result.grounded.mentions,
+        predicted_events=result.grounded.events,
+        predicted_assertions=result.grounded.assertions,
+        availability="available",
+        grounding=result.grounded,
+    )
+    assert (metrics.mention_relaxed.f1 or 0) >= 0.95
+    assert (metrics.relation.f1 or 0) >= 0.95
+    assert (metrics.qualified_assertion.f1 or 0) >= 0.95
+
+
+def test_reordering_predictions_unchanged_metrics() -> None:
+    text = "Alpha Co. operates Beta Plant."
+    gold = _gold(
+        mentions=[
+            _mention("GM1", MentionEntityType.SUPPLIER, "Alpha Co.", text),
+            _mention("GM2", MentionEntityType.FACILITY, "Beta Plant", text),
+        ],
+        assertions=[_operates_assertion("GA1", "EV01", "GM1", "GM2", text)],
+    )
+    preds = gold.mentions
+    metrics_a = evaluate_document_extraction(
+        document_id="EV01",
+        gold=gold,
+        predicted_mentions=list(reversed(preds)),
+        predicted_events=[],
+        predicted_assertions=gold.assertions,
+        availability="available",
+    )
+    metrics_b = evaluate_document_extraction(
+        document_id="EV01",
+        gold=gold,
+        predicted_mentions=preds,
+        predicted_events=[],
+        predicted_assertions=gold.assertions,
+        availability="available",
+    )
+    assert metrics_a.mention_relaxed == metrics_b.mention_relaxed
+    assert metrics_a.relation == metrics_b.relation
+
+
+def test_two_preds_one_gold_mention_max_one_tp() -> None:
+    text = "Shared name Acme appears twice: Acme site and Acme site duplicate."
+    gold = _gold(
+        mentions=[_mention("G1", MentionEntityType.FACILITY, "Acme site", text)],
+    )
+    p1 = EntityMention(
+        mention_id="P1",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Acme site",
+        evidence_spans=[make_span(text, "Acme site")],
+    )
+    p2 = EntityMention(
+        mention_id="P2",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Acme site duplicate",
+        evidence_spans=[make_span(text, "Acme site duplicate")],
+    )
+    metrics = evaluate_document_extraction(
+        document_id="EV01",
+        gold=gold,
+        predicted_mentions=[p1, p2],
+        predicted_events=[],
+        predicted_assertions=[],
+        availability="available",
+    )
+    assert metrics.mention_relaxed.tp == 1
+    assert metrics.mention_relaxed.fp == 1
+    assert metrics.mention_relaxed.fn == 0
+
+
+def test_duplicate_predictions_do_not_inflate_recall() -> None:
+    text = "Only one Harbor Depot is mentioned: Harbor Depot."
+    gold = _gold(
+        mentions=[_mention("G1", MentionEntityType.FACILITY, "Harbor Depot", text)],
+    )
+    dup = _mention("P1", MentionEntityType.FACILITY, "Harbor Depot", text)
+    dup2 = _mention("P2", MentionEntityType.FACILITY, "Harbor Depot", text)
+    metrics = evaluate_document_extraction(
+        document_id="EV01",
+        gold=gold,
+        predicted_mentions=[dup, dup2],
+        predicted_events=[],
+        predicted_assertions=[],
+        availability="available",
+    )
+    assert metrics.mention_relaxed.tp == 1
+    assert metrics.mention_relaxed.fp == 1
+    assert metrics.mention_relaxed.fn == 0
+    assert metrics.mention_relaxed.recall == 1.0
+
+
+def test_incorrect_modality_splits_qualified_not_relation() -> None:
+    text = "Gamma LLC operates Delta Works."
+    gold = _gold(
+        mentions=[
+            _mention("GM1", MentionEntityType.SUPPLIER, "Gamma LLC", text),
+            _mention("GM2", MentionEntityType.FACILITY, "Delta Works", text),
+        ],
+        assertions=[
+            _operates_assertion("GA1", "EV01", "GM1", "GM2", text, modality=Modality.ASSERTED)
+        ],
+    )
+    pred = _operates_assertion("PA1", "EV01", "PM1", "PM2", text, modality=Modality.POSSIBLE)
+    pred = pred.model_copy(
+        update={
+            "subject_reference": MentionReference(
+                entity_type=MentionEntityType.SUPPLIER, mention_id="PM1"
+            ),
+            "object_reference": MentionReference(
+                entity_type=MentionEntityType.FACILITY, mention_id="PM2"
+            ),
+        }
+    )
+    pred_mentions = [
+        _mention("PM1", MentionEntityType.SUPPLIER, "Gamma LLC", text),
+        _mention("PM2", MentionEntityType.FACILITY, "Delta Works", text),
+    ]
+    metrics = evaluate_document_extraction(
+        document_id="EV01",
+        gold=gold,
+        predicted_mentions=pred_mentions,
+        predicted_events=[],
+        predicted_assertions=[pred],
+        availability="available",
+    )
+    assert metrics.relation.tp == 1
+    assert metrics.qualified_assertion.tp == 0
+    assert metrics.qualified_assertion.fp == 1
+
+
+def test_two_incidents_same_facility_align_via_evidence() -> None:
+    text = (
+        "Incident A: flood at Northgate Plant on 1 January 2026. "
+        "Incident B: unrelated outage also mentioning Northgate Plant."
+    )
+    ev_span_a = make_span(text, "flood at Northgate Plant on 1 January 2026")
+    ev_span_b = make_span(text, "unrelated outage also mentioning Northgate Plant")
+    gold_events = [
+        ExtractedIncident(
+            local_event_id="GE1",
+            event_type="Flood",
+            event_description="flood at Northgate Plant",
+            evidence=[ev_span_a],
+        ),
+        ExtractedIncident(
+            local_event_id="GE2",
+            event_type="PowerOutage",
+            event_description="unrelated outage also mentioning Northgate Plant",
+            evidence=[ev_span_b],
+        ),
+    ]
+    pred_events = [
+        ExtractedIncident(
+            local_event_id="PE1",
+            event_type="Storm",
+            event_description="flood at Northgate Plant on 1 January 2026",
+            evidence=[ev_span_a],
+        ),
+        ExtractedIncident(
+            local_event_id="PE2",
+            event_type="Storm",
+            event_description="unrelated outage also mentioning Northgate Plant",
+            evidence=[ev_span_b],
+        ),
+    ]
+    align = align_events(pred_events, gold_events)
+    assert len(align.pairs) == 2
+    assert set(align.pred_to_gold.values()) == {"GE1", "GE2"}
+
+
+def test_operational_failure_counts_gold_as_fn() -> None:
+    gold = _gold(
+        mentions=[_mention("G1", MentionEntityType.ITEM, "Widget", "Widget only")],
+        assertions=[],
+    )
+    metrics = evaluate_document_extraction(
+        document_id="EV01",
+        gold=gold,
+        predicted_mentions=[],
+        predicted_events=[],
+        predicted_assertions=[],
+        availability="operational_failure",
+    )
+    assert metrics.mention_relaxed == Counts(fn=1)
+    assert metrics.relation.fn == 0
+
+
+def test_empty_document_consistent() -> None:
+    gold = _gold()
+    metrics = evaluate_document_extraction(
+        document_id="EV01",
+        gold=gold,
+        predicted_mentions=[],
+        predicted_events=[],
+        predicted_assertions=[],
+        availability="empty_success",
+    )
+    assert metrics.mention_relaxed == Counts()
+    assert metrics.relation == Counts()
+    assert metrics.qualified_assertion == Counts()

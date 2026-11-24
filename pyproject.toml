@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "neo4j>=5.27.0,<6",
+    "openai>=1.68.0,<3",
     "pydantic>=2.10.0,<3",
     "pydantic-settings>=2.7.0,<3",
     "rapidfuzz>=3.10.0,<4",
@@ -21,6 +22,7 @@ dev = [
 supply-chain-kg = "supply_chain_kg.cli:main"
 supply-chain-kg-benchmark = "supply_chain_kg.evaluation.benchmark:main"
 supply-chain-kg-corpus-build = "supply_chain_kg.evaluation.document_corpus.build:main"
+supply-chain-kg-extract = "supply_chain_kg.evaluation.extraction.benchmark:main"
 
 [build-system]
 requires = ["hatchling"]

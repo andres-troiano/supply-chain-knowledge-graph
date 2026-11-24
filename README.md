@@ -1,6 +1,6 @@
 # Supply Chain Knowledge Graph — Enterprise Dependency Intelligence
 
-Deterministic knowledge graph for multi-level supply-chain dependency analysis and disruption exposure, built with Neo4j and Cypher. Milestone 2 adds heterogeneous structured-source integration and entity resolution. Milestone 3.1 adds a document corpus and typed assertion model for future knowledge extraction (**no LLM extraction or document-derived graph writes yet**).
+Deterministic knowledge graph for multi-level supply-chain dependency analysis and disruption exposure, built with Neo4j and Cypher. Milestone 2 adds heterogeneous structured-source integration and entity resolution. Milestone 3.1 freezes the document corpus and assertion model. Milestone 3.2 adds rule/LLM/oracle knowledge extraction and document-local evaluation (**no document-derived graph writes yet**).
 
 ## Motivation
 
@@ -40,14 +40,22 @@ When a production facility is disrupted, which products, pending customer orders
 - Fixture, development, and held-out partitions with gold annotations
 - Base vs expected-final graphs; integrity hashes; **FREEZE.json** overwrite protection
 - Corpus validation, statistics, and inspection CLI
-- **Not implemented yet:** rule/LLM extractors, entity linking of mentions, promotion, Neo4j writes from documents, M3 benchmark metrics
+
+### M3.2 — Knowledge Extraction (implemented; live LLM pending authorization)
+
+- Raw → grounded extraction contracts with deterministic evidence alignment
+- X0 oracle (evaluation-only), X1 rule baseline, X2 OpenAI structured extraction
+- Versioned L1 zero-shot and L2 few-shot prompts; local cache + USD spend ledger
+- Document-local mention/event/assertion evaluation (raw vs grounded)
+- CLI: `supply-chain-kg-extract` (fixture/development only; held-out refused)
+- See [`docs/knowledge_extraction.md`](docs/knowledge_extraction.md)
 
 ### Not implemented (later milestones)
 
-- M3.2–M3.5 extraction pipeline and evaluation
+- M3.3 knowledge construction / promotion / Neo4j document ingestion
+- M3.4 held-out end-to-end evaluation; M3.5 audit closure
 - Full provenance (M4), GraphRAG / LLM retrieval (M5)
 - Formal RDF/OWL/SHACL/SPARQL (M7)
-- Embedding / supervised matchers, entity clustering, collective ER
 
 ## Architecture overview
 
@@ -60,7 +68,8 @@ Heterogeneous structured sources (ERP / Procurement / Risk)
     → Neo4j upsert (constraints + single write transaction)
     → Parameterized Cypher competency queries (Q1–Q7)
 
-M3.1 (foundation only): documents → typed assertions/annotations (no extractors yet)
+M3.2: documents → rule/LLM/oracle extraction → grounded assertions → extraction metrics
+       (no canonical linking / promotion / Neo4j document writes yet)
 Parallel: SQLite recursive CTE baseline for Q4 comparison
 M2 benchmark: generator → frozen configs → ER / graph / downstream metrics
 ```
@@ -77,6 +86,7 @@ Neo4j runs in Docker. The Python application runs locally via `uv`.
 | Driver | Official `neo4j` Python driver |
 | Validation | Pydantic v2 |
 | Fuzzy matching | RapidFuzz |
+| LLM extraction | Official OpenAI Python SDK (Responses API) |
 | Tests | Pytest |
 | Relational baseline | SQLite |
 
@@ -94,10 +104,13 @@ supply-chain-knowledge-graph/
 │   ├── document_corpus.md
 │   └── ...
 ├── src/supply_chain_kg/
-│   ├── knowledge_extraction/       # M3.1 document/assertion/evidence models
+│   ├── knowledge_extraction/       # M3 models, grounding, rules, LLM
 │   ├── integration/                # M2 source schemas, adapters, reconstruction
 │   ├── entity_resolution/          # M2 matching
-│   └── evaluation/document_corpus/ # M3.1 annotations, validation, build
+│   └── evaluation/
+│       ├── document_corpus/        # M3.1 annotations, validation, build
+│       └── extraction/             # M3.2 oracle, metrics, benchmark CLI
+├── extraction_output/              # gitignored run artifacts / cache / ledger
 └── tests/unit/ + tests/integration/
 ```
 
@@ -173,7 +186,26 @@ uv run --locked supply-chain-kg corpus verify-hashes
 uv run --locked supply-chain-kg-corpus-build --root /tmp/m3-corpus-rebuild --no-freeze
 ```
 
-Active corpus version: `m3.1-corpus-1.1.0`. Overwriting the frozen tree requires an explicit `--allow-replace-frozen` flag (backup written first). M3.1 does **not** call LLM APIs, does **not** write document-derived knowledge to Neo4j, and does **not** report extraction metrics yet.
+Active corpus version: `m3.1-corpus-1.1.0`. Overwriting the frozen tree requires an explicit `--allow-replace-frozen` flag (backup written first).
+
+## M3.2 usage
+
+```bash
+# Integrity + offline extractors (no paid API)
+uv run --locked supply-chain-kg-extract verify-integrity
+uv run --locked supply-chain-kg-extract run --extractor oracle --partition fixture --run-name oracle_fixture
+uv run --locked supply-chain-kg-extract run --extractor rules --partition development --run-name rules_development
+uv run --locked supply-chain-kg-extract inspect --extractor rules --partition fixture --document-id FXDOC09 --with-gold
+
+# Paid-run estimate only (still no API call)
+uv run --locked supply-chain-kg-extract estimate --prompt L1-zero-shot-v1 --partition development
+
+# Authorized paid LLM runs require OPENAI_API_KEY and --allow-paid-api
+# uv run --locked supply-chain-kg-extract run --extractor llm --prompt L1-zero-shot-v1 \
+#   --partition development --allow-paid-api --mode paid
+```
+
+Held-out extraction is refused by default. Details: [`docs/knowledge_extraction.md`](docs/knowledge_extraction.md).
 
 ### How Level-3 metrics are computed
 
@@ -225,6 +257,7 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 - M3 architecture: [`docs/m3_design.md`](docs/m3_design.md)
 - Assertion model: [`docs/assertion_model.md`](docs/assertion_model.md)
 - Document corpus: [`docs/document_corpus.md`](docs/document_corpus.md)
+- Knowledge extraction (M3.2): [`docs/knowledge_extraction.md`](docs/knowledge_extraction.md)
 
 ## Current limitations
 
