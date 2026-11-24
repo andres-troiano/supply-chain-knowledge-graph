@@ -1,0 +1,17 @@
+{
+  "phase_a_commit": "6584bf7",
+  "phase_b_commit": "4d7d5a3",
+  "test_defs_phase_a": 297,
+  "test_defs_phase_b": 296,
+  "unit_tests_now_passed": 248,
+  "removed_tests": [
+    "test_heldout_refused_before_authorization",
+    "test_paid_refused_by_default"
+  ],
+  "added_tests": [
+    "test_heldout_and_paid_gates_use_separate_authorization"
+  ],
+  "net_change": -1,
+  "explanation": "Phase B separate authorization merged two gate tests into one; explains 249\u2192248 unit passes.",
+  "integration_this_audit": "47 errors due to Neo4j test DB unavailable in sandbox (not executed successfully); historical parity artifacts present."
+}

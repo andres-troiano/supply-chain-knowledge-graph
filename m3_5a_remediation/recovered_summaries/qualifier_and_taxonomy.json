@@ -1,0 +1,101 @@
+{
+  "taxonomy_diag": {
+    "development": {
+      "path": "m3_benchmark_output/metrics/development/taxonomy_diag.json",
+      "keys": [
+        "partition",
+        "raw_predicted_type_distribution",
+        "normalized_type_distribution",
+        "accepted_normalization_mappings",
+        "abstentions",
+        "aligned_events_missing_normalized_type",
+        "facts_blocked_solely_by_type",
+        "concurrent_type_related_blockers",
+        "note"
+      ]
+    },
+    "heldout_test": {
+      "path": "m3_benchmark_output/metrics/heldout_test/taxonomy_diag.json",
+      "keys": [
+        "partition",
+        "raw_predicted_type_distribution",
+        "normalized_type_distribution",
+        "accepted_normalization_mappings",
+        "abstentions",
+        "aligned_events_missing_normalized_type",
+        "facts_blocked_solely_by_type",
+        "concurrent_type_related_blockers",
+        "note"
+      ]
+    },
+    "fixture": {
+      "path": "m3_benchmark_output/metrics/fixture/taxonomy_diag.json",
+      "keys": [
+        "partition",
+        "raw_predicted_type_distribution",
+        "normalized_type_distribution",
+        "accepted_normalization_mappings",
+        "abstentions",
+        "aligned_events_missing_normalized_type",
+        "facts_blocked_solely_by_type",
+        "concurrent_type_related_blockers",
+        "note"
+      ]
+    }
+  },
+  "note": "Full taxonomy payloads preserved on disk; see paths. Qualifier confusion counts searched below.",
+  "audit_extraction_metric_keys_hint": {
+    "audit_keys_with_qual": [
+      "/heldout_l2/aggregates/grounded/summary/qualified_tp",
+      "/heldout_l2/aggregates/grounded/summary/qualified_fp",
+      "/heldout_l2/aggregates/grounded/summary/qualified_fn",
+      "/heldout_l2/aggregates/grounded/summary/qualified_assertion_f1",
+      "/heldout_l2/aggregates/raw/summary/qualified_tp",
+      "/heldout_l2/aggregates/raw/summary/qualified_fp",
+      "/heldout_l2/aggregates/raw/summary/qualified_fn",
+      "/heldout_l2/aggregates/raw/summary/qualified_assertion_f1",
+      "/heldout_l2/match_archived/grounded/qualified_assertion_f1",
+      "/heldout_l2/match_archived/grounded/qualified_tp",
+      "/heldout_l2/match_archived/grounded/qualified_fp",
+      "/heldout_l2/match_archived/grounded/qualified_fn",
+      "/heldout_l2/match_archived/raw/qualified_assertion_f1",
+      "/heldout_l2/match_archived/raw/qualified_tp",
+      "/heldout_l2/match_archived/raw/qualified_fp",
+      "/heldout_l2/match_archived/raw/qualified_fn",
+      "/heldout_l2/qualifier_field_mismatches",
+      "/heldout_l2/qualifier_gap_docs_top",
+      "/heldout_l2/qualifier_gap_docs_top[0]/qualified",
+      "/heldout_l2/qualifier_gap_docs_top[0]/relation_not_qualified_pairs",
+      "/heldout_l2/qualifier_gap_docs_top[1]/qualified",
+      "/heldout_l2/qualifier_gap_docs_top[1]/relation_not_qualified_pairs",
+      "/heldout_l2/qualifier_gap_docs_top[2]/qualified",
+      "/heldout_l2/qualifier_gap_docs_top[2]/relation_not_qualified_pairs",
+      "/heldout_l2/n_docs_with_qualifier_gap",
+      "/heldout_l2/error_analysis/low_qualified_f1",
+      "/heldout_l2/error_analysis/low_qualified_f1[0]/qualified_assertion_f1",
+      "/heldout_l2/error_analysis/low_qualified_f1[0]/raw_qualified_f1",
+      "/heldout_l2/error_analysis/low_qualified_f1[1]/qualified_assertion_f1",
+      "/heldout_l2/error_analysis/low_qualified_f1[1]/raw_qualified_f1",
+      "/heldout_l2/error_analysis/low_qualified_f1[2]/qualified_assertion_f1",
+      "/heldout_l2/error_analysis/low_qualified_f1[2]/raw_qualified_f1",
+      "/development_l2/aggregates/grounded/summary/qualified_tp",
+      "/development_l2/aggregates/grounded/summary/qualified_fp",
+      "/development_l2/aggregates/grounded/summary/qualified_fn",
+      "/development_l2/aggregates/grounded/summary/qualified_assertion_f1",
+      "/development_l2/aggregates/raw/summary/qualified_tp",
+      "/development_l2/aggregates/raw/summary/qualified_fp",
+      "/development_l2/aggregates/raw/summary/qualified_fn",
+      "/development_l2/aggregates/raw/summary/qualified_assertion_f1",
+      "/development_l2/match_archived/grounded/qualified_assertion_f1",
+      "/development_l2/match_archived/grounded/qualified_tp",
+      "/development_l2/match_archived/grounded/qualified_fp",
+      "/development_l2/match_archived/grounded/qualified_fn",
+      "/development_l2/match_archived/raw/qualified_assertion_f1",
+      "/development_l2/match_archived/raw/qualified_tp",
+      "/development_l2/match_archived/raw/qualified_fp",
+      "/development_l2/match_archived/raw/qualified_fn",
+      "/development_l2/qualifier_field_mismatches",
+      "/development_l2/qualifier_gap_docs_top"
+    ]
+  }
+}

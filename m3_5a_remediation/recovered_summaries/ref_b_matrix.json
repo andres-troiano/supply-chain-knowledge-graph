@@ -1,0 +1,189 @@
+{
+  "source_note": "m3_benchmark_output/metrics/*/summary.json novel_fact_summary.*.ref_b",
+  "reference_counts": {
+    "heldout_test": {
+      "ref_a": 37,
+      "ref_b": 35,
+      "source": "m3_5a_audit/evidence/01_construction_facts.json"
+    },
+    "development": {
+      "ref_a": 18,
+      "ref_b": 17,
+      "source": "m3_5a_audit/evidence/01_construction_facts.json"
+    }
+  },
+  "partitions": {
+    "heldout_test": {
+      "B0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 35,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_promotion_fraction": null
+      },
+      "X0": {
+        "tp": 35,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_promotion_fraction": 0.0
+      },
+      "X1": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 35,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "false_promotion_fraction": null
+      },
+      "X2": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.45714285714285713,
+        "f1": 0.6274509803921569,
+        "false_promotion_fraction": 0.0
+      },
+      "X3": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9142857142857143,
+        "f1": 0.955223880597015,
+        "false_promotion_fraction": 0.0
+      },
+      "X4": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 16,
+        "precision": 1.0,
+        "recall": 0.5428571428571428,
+        "f1": 0.7037037037037037,
+        "false_promotion_fraction": 0.0
+      }
+    },
+    "development": {
+      "B0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_promotion_fraction": null
+      },
+      "X0": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_promotion_fraction": 0.0
+      },
+      "X1": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 17,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_promotion_fraction": 1.0
+      },
+      "X2": {
+        "tp": 7,
+        "fp": 1,
+        "fn": 10,
+        "precision": 0.875,
+        "recall": 0.4117647058823529,
+        "f1": 0.56,
+        "false_promotion_fraction": 0.125
+      },
+      "X3": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.8823529411764706,
+        "f1": 0.9375,
+        "false_promotion_fraction": 0.0
+      },
+      "X4": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 8,
+        "precision": 0.9,
+        "recall": 0.5294117647058824,
+        "f1": 0.6666666666666667,
+        "false_promotion_fraction": 0.1
+      }
+    },
+    "fixture": {
+      "B0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_promotion_fraction": null
+      },
+      "X0": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_promotion_fraction": 0.0
+      },
+      "X1": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.125,
+        "f1": 0.2222222222222222,
+        "false_promotion_fraction": 0.0
+      },
+      "X2": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "false_promotion_fraction": null
+      },
+      "X3": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "false_promotion_fraction": 0.0
+      },
+      "X4": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "false_promotion_fraction": null
+      }
+    }
+  },
+  "notes": [
+    "Held-out X1 ref_b F1 is null in frozen artifact (empty prediction); corrected convention reports F1=0 (see METRIC_CONVENTION_F1.md).",
+    "Reference B is policy-conditioned diagnostic; primary evaluation remains Reference A."
+  ]
+}

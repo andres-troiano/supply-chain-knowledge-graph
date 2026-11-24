@@ -1,0 +1,153 @@
+{
+  "linking": {
+    "by_type": {
+      "Facility": {
+        "tp": 68,
+        "fp": 10,
+        "fn": 10,
+        "precision": 0.8717948717948718,
+        "recall": 0.8717948717948718,
+        "f1": 0.8717948717948718
+      },
+      "Supplier": {
+        "tp": 9,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.8181818181818182,
+        "recall": 0.8181818181818182,
+        "f1": 0.8181818181818182
+      },
+      "Item": {
+        "tp": 22,
+        "fp": 5,
+        "fn": 9,
+        "precision": 0.8148148148148148,
+        "recall": 0.7096774193548387,
+        "f1": 0.7586206896551724
+      }
+    },
+    "no_match_false_acceptance_rate": 0.0,
+    "no_match_total": 6,
+    "ambiguity_false_acceptance_rate": 0.0,
+    "ambiguity_total": 3,
+    "gold_mention_coverage_denom": {
+      "Facility": 81,
+      "Supplier": 11,
+      "Item": 37
+    }
+  },
+  "promotion": {
+    "aligned_assertions": 85,
+    "disposition_accuracy": 0.5411764705882353,
+    "disposition_confusion": {
+      "eligible_novel_fact": {
+        "eligible_relationship_corroboration": 4,
+        "rejected_or_unendorsed": 6,
+        "eligible_novel_fact": 14,
+        "missing_required_attribute": 7,
+        "unresolved_entity": 3,
+        "__missing_prediction__": 3
+      },
+      "negative_assertion": {
+        "missing_required_attribute": 2,
+        "negative_assertion": 6,
+        "eligible_relationship_corroboration": 1,
+        "eligible_novel_fact": 2,
+        "__missing_prediction__": 1
+      },
+      "planned_or_conditional": {
+        "planned_or_conditional": 6
+      },
+      "possible_only": {
+        "possible_only": 4,
+        "rejected_or_unendorsed": 1
+      },
+      "missing_required_attribute": {
+        "rejected_or_unendorsed": 3,
+        "missing_required_attribute": 3
+      },
+      "unresolved_entity": {
+        "unresolved_entity": 3,
+        "rejected_or_unendorsed": 3
+      },
+      "eligible_relationship_corroboration": {
+        "eligible_relationship_corroboration": 6
+      },
+      "historical_not_current": {
+        "historical_not_current": 3
+      },
+      "conflicting_with_authoritative_source": {
+        "rejected_or_unendorsed": 3
+      },
+      "ambiguous_entity": {
+        "unresolved_entity": 3
+      },
+      "rejected_or_unendorsed": {
+        "__missing_prediction__": 1,
+        "rejected_or_unendorsed": 1
+      },
+      "eligible_attribute_corroboration": {
+        "attribute_conflict": 1
+      }
+    },
+    "predicted_disposition_counts": {
+      "eligible_relationship_corroboration": 12,
+      "missing_required_attribute": 16,
+      "negative_assertion": 9,
+      "rejected_or_unendorsed": 17,
+      "eligible_novel_fact": 16,
+      "planned_or_conditional": 7,
+      "possible_only": 4,
+      "unresolved_entity": 11,
+      "historical_not_current": 3,
+      "attribute_conflict": 1
+    },
+    "novel_edge": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 21,
+      "precision": 1.0,
+      "recall": 0.43243243243243246,
+      "f1": 0.6037735849056604
+    },
+    "novel_qualified": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 21,
+      "precision": 1.0,
+      "recall": 0.43243243243243246,
+      "f1": 0.6037735849056604
+    },
+    "false_promotion_rate": 0.0,
+    "eligible_fact_recall": 0.43243243243243246,
+    "false_promotion_rate_qualified": 0.0,
+    "eligible_fact_recall_qualified": 0.43243243243243246,
+    "gold_novel_facts": 37,
+    "pred_accepted_facts": 16,
+    "pred_affects": 6,
+    "pred_produces": 10,
+    "gold_affects": 21,
+    "gold_produces": 16
+  },
+  "attribution": {
+    "first_blocker": {
+      "other_promotion_blocker": 2,
+      "reported_not_endorsed": 6,
+      "constructed_successfully": 16,
+      "missing_incident_status": 4,
+      "unresolved_object": 3,
+      "missing_extraction": 3,
+      "missing_incident_type": 3
+    },
+    "concurrent_reasons": {
+      "ownership_corroboration": 2,
+      "missing_incident_type": 6,
+      "missing_incident_status": 11,
+      "reported_not_endorsed": 6,
+      "unresolved_object": 3,
+      "missing_extraction": 3,
+      "eligible_novel_produces": 2,
+      "missing_incident_date": 2
+    }
+  }
+}

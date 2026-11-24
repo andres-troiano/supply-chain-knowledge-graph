@@ -13,6 +13,8 @@ from typing import Any
 
 from supply_chain_kg.config import REPO_ROOT
 from supply_chain_kg.evaluation.e2e.protocol import (
+    FROZEN_PROTOCOL_SHA256,
+    assert_heldout_access,
     assert_paid_allowed,
     assert_partition_allowed,
     effective_authorization,
@@ -57,18 +59,17 @@ def cmd_estimate_heldout(_args: argparse.Namespace) -> int:
 
 def cmd_run_offline(args: argparse.Namespace) -> int:
     proto = load_protocol()
-    assert_partition_allowed(args.partition, proto)
-    if args.partition == "heldout_test":
-        # Double gate: authorization record + CLI flag
-        if not args.allow_heldout_eval:
-            raise SystemExit(
-                "Refusing held-out: pass --allow-heldout-eval only after owner authorization."
-            )
-        auth = effective_authorization(proto)
-        if not auth["heldout_execution_authorized"]:
-            raise SystemExit(
-                "Refusing held-out: Phase B authorization file is missing or inactive."
-            )
+    try:
+        assert_heldout_access(
+            args.partition,
+            allow_heldout_eval=args.allow_heldout_eval,
+            require_paid=False,
+            allow_paid_api=False,
+            protocol=proto,
+            expected_protocol_sha256=FROZEN_PROTOCOL_SHA256,
+        )
+    except PermissionError as exc:
+        raise SystemExit(str(exc)) from exc
 
     result = run_primary_benchmark(
         args.partition,

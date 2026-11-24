@@ -27,12 +27,8 @@ def _prf(pred: set, gold: set) -> dict[str, Any]:
     fn = len(gold - pred)
     precision = None if tp + fp == 0 else tp / (tp + fp)
     recall = None if tp + fn == 0 else tp / (tp + fn)
-    if precision is None or recall is None:
-        f1 = None
-    elif precision + recall == 0:
-        f1 = 0.0
-    else:
-        f1 = 2 * precision * recall / (precision + recall)
+    f1_denom = (2 * tp) + fp + fn
+    f1 = None if f1_denom == 0 else (2 * tp) / f1_denom
     return {"tp": tp, "fp": fp, "fn": fn, "precision": precision, "recall": recall, "f1": f1}
 
 
@@ -247,12 +243,8 @@ def evaluate_q4_q7(
 def _prf_counts(tp: int, fp: int, fn: int) -> dict[str, Any]:
     precision = None if tp + fp == 0 else tp / (tp + fp)
     recall = None if tp + fn == 0 else tp / (tp + fn)
-    if precision is None or recall is None:
-        f1 = None
-    elif precision + recall == 0:
-        f1 = 0.0
-    else:
-        f1 = 2 * precision * recall / (precision + recall)
+    f1_denom = (2 * tp) + fp + fn
+    f1 = None if f1_denom == 0 else (2 * tp) / f1_denom
     return {"tp": tp, "fp": fp, "fn": fn, "precision": precision, "recall": recall, "f1": f1}
 
 

@@ -37,6 +37,7 @@ from supply_chain_kg.knowledge_construction.local_grouping import (
 from supply_chain_kg.knowledge_construction.models import (
     BENCHMARK_AS_OF_DATE,
     CONSTRUCTION_POLICY_VERSION,
+    ITEM_LINKING_VERSION_1_0_0,
     ConstructionRunResult,
     ResolutionStatus,
 )
@@ -64,6 +65,8 @@ class ConstructionConfig:
     promotion_controls: PromotionControls = field(default_factory=lambda: FROZEN_PROMOTION_CONTROLS)
     # When True, skip M1 validation (analytical partial-knowledge graphs only).
     analytical_mode: bool = False
+    # Default preserves construction-config ≤1.1.0 historical item linking.
+    item_linking_version: str = ITEM_LINKING_VERSION_1_0_0
 
 
 def construct_partition(
@@ -133,6 +136,7 @@ def construct_partition(
             item_catalog=items,
             existing_incident_ids=incident_ids,
             oracle_identities=oracle_ids,
+            item_linking_version=config.item_linking_version,
         )
 
         all_groups.extend(groups)

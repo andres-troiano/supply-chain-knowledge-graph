@@ -1,0 +1,2397 @@
+{
+  "heldout_l2": {
+    "run_dir": "extraction_output/runs/l2_heldout_m34",
+    "partition": "heldout_test",
+    "n_docs": 72,
+    "n_grounded_archive": 72,
+    "aggregates": {
+      "grounded": {
+        "summary": {
+          "layer": "grounded",
+          "documents": 72,
+          "mention_tp": 129,
+          "mention_fp": 16,
+          "mention_fn": 0,
+          "mention_f1_strict": 0.8394160583941606,
+          "mention_f1_relaxed": 0.9416058394160584,
+          "event_tp": 33,
+          "event_fp": 10,
+          "event_fn": 0,
+          "event_f1": 0.868421052631579,
+          "relation_tp": 83,
+          "relation_fp": 13,
+          "relation_fn": 7,
+          "relation_f1": 0.89247311827957,
+          "qualified_tp": 49,
+          "qualified_fp": 47,
+          "qualified_fn": 41,
+          "qualified_assertion_f1": 0.5268817204301075,
+          "quote_validity": 1.0,
+          "doc_availability": 1.0,
+          "operational_failures": 0,
+          "event_type_original_acc": 0.12121212121212122,
+          "event_type_normalized_acc": 0.3333333333333333,
+          "event_type_aligned": 33
+        },
+        "attribute_aggregates": {
+          "polarity": {
+            "correct": 83,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 90,
+            "accuracy_on_aligned": 1.0
+          },
+          "modality": {
+            "correct": 80,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 90,
+            "accuracy_on_aligned": 0.963855421686747
+          },
+          "temporal_scope": {
+            "correct": 66,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 90,
+            "accuracy_on_aligned": 0.7951807228915663
+          },
+          "source_stance": {
+            "correct": 69,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 90,
+            "accuracy_on_aligned": 0.8313253012048193
+          },
+          "attribution": {
+            "correct": 67,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 0,
+            "accuracy_on_aligned": 0.8072289156626506
+          },
+          "lead_time": {
+            "correct": 37,
+            "aligned": 0,
+            "normalization_applicable": 0,
+            "gold_total": 0,
+            "accuracy_on_aligned": null
+          },
+          "event_event_type": {
+            "correct": 4,
+            "aligned": 33,
+            "normalization_applicable": 0,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.12121212121212122
+          },
+          "event_occurrence_date": {
+            "correct": 30,
+            "aligned": 33,
+            "normalization_applicable": 0,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.9090909090909091
+          },
+          "event_reported_status": {
+            "correct": 6,
+            "aligned": 33,
+            "normalization_applicable": 0,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.18181818181818182
+          },
+          "event_type_original": {
+            "correct": 4,
+            "aligned": 33,
+            "normalization_applicable": 0,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.12121212121212122
+          },
+          "event_type_normalized": {
+            "correct": 11,
+            "aligned": 33,
+            "normalization_applicable": 11,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.3333333333333333,
+            "accuracy_when_normalized": 1.0
+          }
+        }
+      },
+      "raw": {
+        "summary": {
+          "layer": "raw",
+          "documents": 72,
+          "mention_tp": 129,
+          "mention_fp": 16,
+          "mention_fn": 0,
+          "mention_f1_strict": 0.8394160583941606,
+          "mention_f1_relaxed": 0.9416058394160584,
+          "event_tp": 33,
+          "event_fp": 10,
+          "event_fn": 0,
+          "event_f1": 0.868421052631579,
+          "relation_tp": 83,
+          "relation_fp": 21,
+          "relation_fn": 7,
+          "relation_f1": 0.8556701030927835,
+          "qualified_tp": 49,
+          "qualified_fp": 55,
+          "qualified_fn": 41,
+          "qualified_assertion_f1": 0.5051546391752577,
+          "quote_validity": 1.0,
+          "doc_availability": 1.0,
+          "operational_failures": 0,
+          "event_type_original_acc": 0.12121212121212122,
+          "event_type_normalized_acc": 0.3333333333333333,
+          "event_type_aligned": 33
+        },
+        "attribute_aggregates": {
+          "polarity": {
+            "correct": 83,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 90,
+            "accuracy_on_aligned": 1.0
+          },
+          "modality": {
+            "correct": 80,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 90,
+            "accuracy_on_aligned": 0.963855421686747
+          },
+          "temporal_scope": {
+            "correct": 66,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 90,
+            "accuracy_on_aligned": 0.7951807228915663
+          },
+          "source_stance": {
+            "correct": 69,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 90,
+            "accuracy_on_aligned": 0.8313253012048193
+          },
+          "attribution": {
+            "correct": 67,
+            "aligned": 83,
+            "normalization_applicable": 0,
+            "gold_total": 0,
+            "accuracy_on_aligned": 0.8072289156626506
+          },
+          "lead_time": {
+            "correct": 37,
+            "aligned": 0,
+            "normalization_applicable": 0,
+            "gold_total": 0,
+            "accuracy_on_aligned": null
+          },
+          "event_event_type": {
+            "correct": 4,
+            "aligned": 33,
+            "normalization_applicable": 0,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.12121212121212122
+          },
+          "event_occurrence_date": {
+            "correct": 30,
+            "aligned": 33,
+            "normalization_applicable": 0,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.9090909090909091
+          },
+          "event_reported_status": {
+            "correct": 6,
+            "aligned": 33,
+            "normalization_applicable": 0,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.18181818181818182
+          },
+          "event_type_original": {
+            "correct": 4,
+            "aligned": 33,
+            "normalization_applicable": 0,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.12121212121212122
+          },
+          "event_type_normalized": {
+            "correct": 11,
+            "aligned": 33,
+            "normalization_applicable": 11,
+            "gold_total": 33,
+            "accuracy_on_aligned": 0.3333333333333333,
+            "accuracy_when_normalized": 1.0
+          }
+        }
+      }
+    },
+    "match_archived": {
+      "grounded": {
+        "mention_f1_relaxed": {
+          "recomputed": 0.9416058394160584,
+          "archived": 0.9416058394160584,
+          "match": true
+        },
+        "mention_f1_strict": {
+          "recomputed": 0.8394160583941606,
+          "archived": 0.8394160583941606,
+          "match": true
+        },
+        "event_f1": {
+          "recomputed": 0.868421052631579,
+          "archived": 0.868421052631579,
+          "match": true
+        },
+        "relation_f1": {
+          "recomputed": 0.89247311827957,
+          "archived": 0.89247311827957,
+          "match": true
+        },
+        "qualified_assertion_f1": {
+          "recomputed": 0.5268817204301075,
+          "archived": 0.5268817204301075,
+          "match": true
+        },
+        "event_type_normalized_acc": {
+          "recomputed": 0.3333333333333333,
+          "archived": 0.3333333333333333,
+          "match": true
+        },
+        "mention_tp": {
+          "recomputed": 129,
+          "archived": 129,
+          "match": true
+        },
+        "mention_fp": {
+          "recomputed": 16,
+          "archived": 16,
+          "match": true
+        },
+        "mention_fn": {
+          "recomputed": 0,
+          "archived": 0,
+          "match": true
+        },
+        "event_tp": {
+          "recomputed": 33,
+          "archived": 33,
+          "match": true
+        },
+        "event_fp": {
+          "recomputed": 10,
+          "archived": 10,
+          "match": true
+        },
+        "event_fn": {
+          "recomputed": 0,
+          "archived": 0,
+          "match": true
+        },
+        "relation_tp": {
+          "recomputed": 83,
+          "archived": 83,
+          "match": true
+        },
+        "relation_fp": {
+          "recomputed": 13,
+          "archived": 13,
+          "match": true
+        },
+        "relation_fn": {
+          "recomputed": 7,
+          "archived": 7,
+          "match": true
+        },
+        "qualified_tp": {
+          "recomputed": 49,
+          "archived": 49,
+          "match": true
+        },
+        "qualified_fp": {
+          "recomputed": 47,
+          "archived": 47,
+          "match": true
+        },
+        "qualified_fn": {
+          "recomputed": 41,
+          "archived": 41,
+          "match": true
+        },
+        "documents": {
+          "recomputed": 72,
+          "archived": 72,
+          "match": true
+        },
+        "operational_failures": {
+          "recomputed": 0,
+          "archived": 0,
+          "match": true
+        }
+      },
+      "raw": {
+        "mention_f1_relaxed": {
+          "recomputed": 0.9416058394160584,
+          "archived": 0.9416058394160584,
+          "match": true
+        },
+        "mention_f1_strict": {
+          "recomputed": 0.8394160583941606,
+          "archived": 0.8394160583941606,
+          "match": true
+        },
+        "event_f1": {
+          "recomputed": 0.868421052631579,
+          "archived": 0.868421052631579,
+          "match": true
+        },
+        "relation_f1": {
+          "recomputed": 0.8556701030927835,
+          "archived": 0.8556701030927835,
+          "match": true
+        },
+        "qualified_assertion_f1": {
+          "recomputed": 0.5051546391752577,
+          "archived": 0.5051546391752577,
+          "match": true
+        },
+        "event_type_normalized_acc": {
+          "recomputed": 0.3333333333333333,
+          "archived": 0.3333333333333333,
+          "match": true
+        },
+        "mention_tp": {
+          "recomputed": 129,
+          "archived": 129,
+          "match": true
+        },
+        "mention_fp": {
+          "recomputed": 16,
+          "archived": 16,
+          "match": true
+        },
+        "mention_fn": {
+          "recomputed": 0,
+          "archived": 0,
+          "match": true
+        },
+        "event_tp": {
+          "recomputed": 33,
+          "archived": 33,
+          "match": true
+        },
+        "event_fp": {
+          "recomputed": 10,
+          "archived": 10,
+          "match": true
+        },
+        "event_fn": {
+          "recomputed": 0,
+          "archived": 0,
+          "match": true
+        },
+        "relation_tp": {
+          "recomputed": 83,
+          "archived": 83,
+          "match": true
+        },
+        "relation_fp": {
+          "recomputed": 21,
+          "archived": 21,
+          "match": true
+        },
+        "relation_fn": {
+          "recomputed": 7,
+          "archived": 7,
+          "match": true
+        },
+        "qualified_tp": {
+          "recomputed": 49,
+          "archived": 49,
+          "match": true
+        },
+        "qualified_fp": {
+          "recomputed": 55,
+          "archived": 55,
+          "match": true
+        },
+        "qualified_fn": {
+          "recomputed": 41,
+          "archived": 41,
+          "match": true
+        },
+        "documents": {
+          "recomputed": 72,
+          "archived": 72,
+          "match": true
+        },
+        "operational_failures": {
+          "recomputed": 0,
+          "archived": 0,
+          "match": true
+        }
+      }
+    },
+    "qualifier_field_mismatches": {
+      "temporal_scope": 17,
+      "source_stance": 14,
+      "modality": 3
+    },
+    "qualifier_gap_docs_top": [
+      {
+        "document_id": "M3TDOC027",
+        "relation": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1": 0.4
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC009",
+        "relation": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ],
+          [
+            "A2",
+            "A2"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          },
+          {
+            "pred": "A2",
+            "gold": "A2",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC015",
+        "relation": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ],
+          [
+            "A2",
+            "A2"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {}
+          },
+          {
+            "pred": "A2",
+            "gold": "A2",
+            "diffs": {}
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC021",
+        "relation": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ],
+          [
+            "A2",
+            "A2"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          },
+          {
+            "pred": "A2",
+            "gold": "A2",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC035",
+        "relation": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ],
+          [
+            "A2",
+            "A2"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              },
+              "source_stance": {
+                "pred": "reported",
+                "gold": "endorsed"
+              }
+            }
+          },
+          {
+            "pred": "A2",
+            "gold": "A2",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC041",
+        "relation": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ],
+          [
+            "A2",
+            "A2"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {}
+          },
+          {
+            "pred": "A2",
+            "gold": "A2",
+            "diffs": {}
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC061",
+        "relation": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ],
+          [
+            "A2",
+            "A2"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          },
+          {
+            "pred": "A2",
+            "gold": "A2",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC008",
+        "relation": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC034",
+        "relation": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC067",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {}
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC002",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              },
+              "source_stance": {
+                "pred": "reported",
+                "gold": "endorsed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC005",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "unspecified",
+                "gold": "future"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC007",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "source_stance": {
+                "pred": "reported",
+                "gold": "endorsed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC017",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "source_stance": {
+                "pred": "reported",
+                "gold": "endorsed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC020",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "modality": {
+                "pred": "possible",
+                "gold": "asserted"
+              },
+              "source_stance": {
+                "pred": "reported",
+                "gold": "endorsed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC028",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "source_stance": {
+                "pred": "reported",
+                "gold": "endorsed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC031",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "future"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC033",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "source_stance": {
+                "pred": "reported",
+                "gold": "endorsed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC043",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "source_stance": {
+                "pred": "reported",
+                "gold": "endorsed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3TDOC046",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "source_stance": {
+                "pred": "reported",
+                "gold": "endorsed"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "n_docs_with_qualifier_gap": 28,
+    "status_diag": {
+      "event_reported_status:aligned": 33,
+      "event_reported_status:correct": 6
+    },
+    "error_analysis": {
+      "status": "auto_summary",
+      "operational_failures": [],
+      "low_qualified_f1": [
+        {
+          "document_id": "M3TDOC001",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 0.6666666666666666,
+          "relation_f1": 0.4,
+          "qualified_assertion_f1": 0.4,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.4,
+          "raw_qualified_f1": 0.4
+        },
+        {
+          "document_id": "M3TDOC002",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC005",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC007",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC008",
+          "availability": "available",
+          "mention_f1_strict": 0.6666666666666666,
+          "mention_f1_relaxed": 0.6666666666666666,
+          "event_f1": 0.6666666666666666,
+          "relation_f1": 0.6666666666666666,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.6666666666666666,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC009",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC015",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 0.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC017",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC020",
+          "availability": "available",
+          "mention_f1_strict": 0.5,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC021",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC023",
+          "availability": "partial",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 0.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": null,
+          "raw_relation_f1": 0.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC025",
+          "availability": "partial",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 0.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": null,
+          "raw_relation_f1": 0.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC027",
+          "availability": "partial",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 0.5,
+          "relation_f1": 0.4,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.3333333333333333,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC028",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC031",
+          "availability": "available",
+          "mention_f1_strict": 0.5,
+          "mention_f1_relaxed": 0.5,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC033",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC034",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 0.6666666666666666,
+          "relation_f1": 0.6666666666666666,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.6666666666666666,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC035",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC041",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC043",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC046",
+          "availability": "available",
+          "mention_f1_strict": 0.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC050",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC054",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC057",
+          "availability": "available",
+          "mention_f1_strict": 0.6666666666666666,
+          "mention_f1_relaxed": 0.6666666666666666,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC059",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC060",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC061",
+          "availability": "available",
+          "mention_f1_strict": 0.8,
+          "mention_f1_relaxed": 0.8,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC066",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC067",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 0.0,
+          "relation_f1": 0.6666666666666666,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.6666666666666666,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC069",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3TDOC072",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        }
+      ]
+    },
+    "note_raw": "Raw FP inflation approximated from raw-vs-grounded assertion count delta because archived grounded_extractions.jsonl omits rejected component lists."
+  },
+  "development_l2": {
+    "run_dir": "extraction_output/runs/l2_dev_m32_final_replay",
+    "partition": "development",
+    "n_docs": 36,
+    "n_grounded_archive": 36,
+    "aggregates": {
+      "grounded": {
+        "summary": {
+          "layer": "grounded",
+          "documents": 36,
+          "mention_tp": 63,
+          "mention_fp": 9,
+          "mention_fn": 1,
+          "mention_f1_strict": 0.8529411764705882,
+          "mention_f1_relaxed": 0.9264705882352942,
+          "event_tp": 16,
+          "event_fp": 7,
+          "event_fn": 2,
+          "event_f1": 0.7804878048780488,
+          "relation_tp": 38,
+          "relation_fp": 8,
+          "relation_fn": 6,
+          "relation_f1": 0.8444444444444444,
+          "qualified_tp": 33,
+          "qualified_fp": 13,
+          "qualified_fn": 11,
+          "qualified_assertion_f1": 0.7333333333333332,
+          "quote_validity": 1.0,
+          "doc_availability": 1.0,
+          "operational_failures": 0,
+          "event_type_original_acc": 0.1875,
+          "event_type_normalized_acc": 0.75,
+          "event_type_aligned": 16
+        },
+        "attribute_aggregates": {
+          "polarity": {
+            "correct": 37,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 44,
+            "accuracy_on_aligned": 0.9736842105263158
+          },
+          "modality": {
+            "correct": 37,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 44,
+            "accuracy_on_aligned": 0.9736842105263158
+          },
+          "temporal_scope": {
+            "correct": 36,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 44,
+            "accuracy_on_aligned": 0.9473684210526315
+          },
+          "source_stance": {
+            "correct": 36,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 44,
+            "accuracy_on_aligned": 0.9473684210526315
+          },
+          "attribution": {
+            "correct": 31,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 0,
+            "accuracy_on_aligned": 0.8157894736842105
+          },
+          "lead_time": {
+            "correct": 20,
+            "aligned": 0,
+            "normalization_applicable": 0,
+            "gold_total": 0,
+            "accuracy_on_aligned": null
+          },
+          "event_event_type": {
+            "correct": 3,
+            "aligned": 16,
+            "normalization_applicable": 0,
+            "gold_total": 18,
+            "accuracy_on_aligned": 0.1875
+          },
+          "event_occurrence_date": {
+            "correct": 16,
+            "aligned": 16,
+            "normalization_applicable": 0,
+            "gold_total": 18,
+            "accuracy_on_aligned": 1.0
+          },
+          "event_reported_status": {
+            "correct": 2,
+            "aligned": 16,
+            "normalization_applicable": 0,
+            "gold_total": 18,
+            "accuracy_on_aligned": 0.125
+          },
+          "event_type_original": {
+            "correct": 3,
+            "aligned": 16,
+            "normalization_applicable": 0,
+            "gold_total": 18,
+            "accuracy_on_aligned": 0.1875
+          },
+          "event_type_normalized": {
+            "correct": 12,
+            "aligned": 16,
+            "normalization_applicable": 12,
+            "gold_total": 18,
+            "accuracy_on_aligned": 0.75,
+            "accuracy_when_normalized": 1.0
+          }
+        }
+      },
+      "raw": {
+        "summary": {
+          "layer": "raw",
+          "documents": 36,
+          "mention_tp": 63,
+          "mention_fp": 9,
+          "mention_fn": 1,
+          "mention_f1_strict": 0.8529411764705882,
+          "mention_f1_relaxed": 0.9264705882352942,
+          "event_tp": 16,
+          "event_fp": 7,
+          "event_fn": 2,
+          "event_f1": 0.7804878048780488,
+          "relation_tp": 38,
+          "relation_fp": 12,
+          "relation_fn": 6,
+          "relation_f1": 0.8085106382978724,
+          "qualified_tp": 33,
+          "qualified_fp": 17,
+          "qualified_fn": 11,
+          "qualified_assertion_f1": 0.702127659574468,
+          "quote_validity": 1.0,
+          "doc_availability": 1.0,
+          "operational_failures": 0,
+          "event_type_original_acc": 0.1875,
+          "event_type_normalized_acc": 0.75,
+          "event_type_aligned": 16
+        },
+        "attribute_aggregates": {
+          "polarity": {
+            "correct": 37,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 44,
+            "accuracy_on_aligned": 0.9736842105263158
+          },
+          "modality": {
+            "correct": 37,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 44,
+            "accuracy_on_aligned": 0.9736842105263158
+          },
+          "temporal_scope": {
+            "correct": 36,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 44,
+            "accuracy_on_aligned": 0.9473684210526315
+          },
+          "source_stance": {
+            "correct": 36,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 44,
+            "accuracy_on_aligned": 0.9473684210526315
+          },
+          "attribution": {
+            "correct": 31,
+            "aligned": 38,
+            "normalization_applicable": 0,
+            "gold_total": 0,
+            "accuracy_on_aligned": 0.8157894736842105
+          },
+          "lead_time": {
+            "correct": 20,
+            "aligned": 0,
+            "normalization_applicable": 0,
+            "gold_total": 0,
+            "accuracy_on_aligned": null
+          },
+          "event_event_type": {
+            "correct": 3,
+            "aligned": 16,
+            "normalization_applicable": 0,
+            "gold_total": 18,
+            "accuracy_on_aligned": 0.1875
+          },
+          "event_occurrence_date": {
+            "correct": 16,
+            "aligned": 16,
+            "normalization_applicable": 0,
+            "gold_total": 18,
+            "accuracy_on_aligned": 1.0
+          },
+          "event_reported_status": {
+            "correct": 2,
+            "aligned": 16,
+            "normalization_applicable": 0,
+            "gold_total": 18,
+            "accuracy_on_aligned": 0.125
+          },
+          "event_type_original": {
+            "correct": 3,
+            "aligned": 16,
+            "normalization_applicable": 0,
+            "gold_total": 18,
+            "accuracy_on_aligned": 0.1875
+          },
+          "event_type_normalized": {
+            "correct": 12,
+            "aligned": 16,
+            "normalization_applicable": 12,
+            "gold_total": 18,
+            "accuracy_on_aligned": 0.75,
+            "accuracy_when_normalized": 1.0
+          }
+        }
+      }
+    },
+    "match_archived": {
+      "grounded": {
+        "mention_f1_relaxed": {
+          "recomputed": 0.9264705882352942,
+          "archived": 0.9264705882352942,
+          "match": true
+        },
+        "mention_f1_strict": {
+          "recomputed": 0.8529411764705882,
+          "archived": 0.8529411764705882,
+          "match": true
+        },
+        "event_f1": {
+          "recomputed": 0.7804878048780488,
+          "archived": 0.7804878048780488,
+          "match": true
+        },
+        "relation_f1": {
+          "recomputed": 0.8444444444444444,
+          "archived": 0.8444444444444444,
+          "match": true
+        },
+        "qualified_assertion_f1": {
+          "recomputed": 0.7333333333333332,
+          "archived": 0.7333333333333332,
+          "match": true
+        },
+        "event_type_normalized_acc": {
+          "recomputed": 0.75,
+          "archived": 0.75,
+          "match": true
+        },
+        "mention_tp": {
+          "recomputed": 63,
+          "archived": 63,
+          "match": true
+        },
+        "mention_fp": {
+          "recomputed": 9,
+          "archived": 9,
+          "match": true
+        },
+        "mention_fn": {
+          "recomputed": 1,
+          "archived": 1,
+          "match": true
+        },
+        "event_tp": {
+          "recomputed": 16,
+          "archived": 16,
+          "match": true
+        },
+        "event_fp": {
+          "recomputed": 7,
+          "archived": 7,
+          "match": true
+        },
+        "event_fn": {
+          "recomputed": 2,
+          "archived": 2,
+          "match": true
+        },
+        "relation_tp": {
+          "recomputed": 38,
+          "archived": 38,
+          "match": true
+        },
+        "relation_fp": {
+          "recomputed": 8,
+          "archived": 8,
+          "match": true
+        },
+        "relation_fn": {
+          "recomputed": 6,
+          "archived": 6,
+          "match": true
+        },
+        "qualified_tp": {
+          "recomputed": 33,
+          "archived": 33,
+          "match": true
+        },
+        "qualified_fp": {
+          "recomputed": 13,
+          "archived": 13,
+          "match": true
+        },
+        "qualified_fn": {
+          "recomputed": 11,
+          "archived": 11,
+          "match": true
+        },
+        "documents": {
+          "recomputed": 36,
+          "archived": 36,
+          "match": true
+        },
+        "operational_failures": {
+          "recomputed": 0,
+          "archived": 0,
+          "match": true
+        }
+      },
+      "raw": {
+        "mention_f1_relaxed": {
+          "recomputed": 0.9264705882352942,
+          "archived": 0.9264705882352942,
+          "match": true
+        },
+        "mention_f1_strict": {
+          "recomputed": 0.8529411764705882,
+          "archived": 0.8529411764705882,
+          "match": true
+        },
+        "event_f1": {
+          "recomputed": 0.7804878048780488,
+          "archived": 0.7804878048780488,
+          "match": true
+        },
+        "relation_f1": {
+          "recomputed": 0.8085106382978724,
+          "archived": 0.8085106382978724,
+          "match": true
+        },
+        "qualified_assertion_f1": {
+          "recomputed": 0.702127659574468,
+          "archived": 0.702127659574468,
+          "match": true
+        },
+        "event_type_normalized_acc": {
+          "recomputed": 0.75,
+          "archived": 0.75,
+          "match": true
+        },
+        "mention_tp": {
+          "recomputed": 63,
+          "archived": 63,
+          "match": true
+        },
+        "mention_fp": {
+          "recomputed": 9,
+          "archived": 9,
+          "match": true
+        },
+        "mention_fn": {
+          "recomputed": 1,
+          "archived": 1,
+          "match": true
+        },
+        "event_tp": {
+          "recomputed": 16,
+          "archived": 16,
+          "match": true
+        },
+        "event_fp": {
+          "recomputed": 7,
+          "archived": 7,
+          "match": true
+        },
+        "event_fn": {
+          "recomputed": 2,
+          "archived": 2,
+          "match": true
+        },
+        "relation_tp": {
+          "recomputed": 38,
+          "archived": 38,
+          "match": true
+        },
+        "relation_fp": {
+          "recomputed": 12,
+          "archived": 12,
+          "match": true
+        },
+        "relation_fn": {
+          "recomputed": 6,
+          "archived": 6,
+          "match": true
+        },
+        "qualified_tp": {
+          "recomputed": 33,
+          "archived": 33,
+          "match": true
+        },
+        "qualified_fp": {
+          "recomputed": 17,
+          "archived": 17,
+          "match": true
+        },
+        "qualified_fn": {
+          "recomputed": 11,
+          "archived": 11,
+          "match": true
+        },
+        "documents": {
+          "recomputed": 36,
+          "archived": 36,
+          "match": true
+        },
+        "operational_failures": {
+          "recomputed": 0,
+          "archived": 0,
+          "match": true
+        }
+      }
+    },
+    "qualifier_field_mismatches": {
+      "polarity": 1,
+      "modality": 1,
+      "temporal_scope": 2,
+      "source_stance": 2
+    },
+    "qualifier_gap_docs_top": [
+      {
+        "document_id": "M3DDOC013",
+        "relation": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ],
+          [
+            "A2",
+            "A2"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {}
+          },
+          {
+            "pred": "A2",
+            "gold": "A2",
+            "diffs": {}
+          }
+        ]
+      },
+      {
+        "document_id": "M3DDOC029",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "historical"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3DDOC014",
+        "relation": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A1",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A1",
+            "gold": "A1",
+            "diffs": {
+              "source_stance": {
+                "pred": "rejected",
+                "gold": "endorsed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3DDOC019",
+        "relation": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "qualified": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A2",
+            "A2"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A2",
+            "gold": "A2",
+            "diffs": {
+              "source_stance": {
+                "pred": "endorsed",
+                "gold": "reported"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "document_id": "M3DDOC012",
+        "relation": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "qualified": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "relation_not_qualified_pairs": [
+          [
+            "A2",
+            "A1"
+          ]
+        ],
+        "field_issues": [
+          {
+            "pred": "A2",
+            "gold": "A1",
+            "diffs": {
+              "polarity": {
+                "pred": "negative",
+                "gold": "positive"
+              },
+              "modality": {
+                "pred": "asserted",
+                "gold": "planned"
+              },
+              "temporal_scope": {
+                "pred": "current_at_publication",
+                "gold": "future"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "n_docs_with_qualifier_gap": 5,
+    "status_diag": {
+      "event_reported_status:aligned": 16,
+      "event_reported_status:correct": 2
+    },
+    "error_analysis": {
+      "status": "auto_summary",
+      "operational_failures": [],
+      "low_qualified_f1": [
+        {
+          "document_id": "M3DDOC002",
+          "availability": "available",
+          "mention_f1_strict": 0.6666666666666666,
+          "mention_f1_relaxed": 0.6666666666666666,
+          "event_f1": 0.0,
+          "relation_f1": 0.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3DDOC007",
+          "availability": "available",
+          "mention_f1_strict": 0.6666666666666666,
+          "mention_f1_relaxed": 0.6666666666666666,
+          "event_f1": 1.0,
+          "relation_f1": 0.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3DDOC013",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3DDOC014",
+          "availability": "available",
+          "mention_f1_strict": 1.0,
+          "mention_f1_relaxed": 1.0,
+          "event_f1": 1.0,
+          "relation_f1": 1.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 1.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3DDOC022",
+          "availability": "partial",
+          "mention_f1_strict": 0.6666666666666666,
+          "mention_f1_relaxed": 0.6666666666666666,
+          "event_f1": 1.0,
+          "relation_f1": 0.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": null,
+          "raw_relation_f1": 0.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3DDOC027",
+          "availability": "available",
+          "mention_f1_strict": 0.6666666666666666,
+          "mention_f1_relaxed": 0.6666666666666666,
+          "event_f1": 0.0,
+          "relation_f1": 0.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.0,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3DDOC029",
+          "availability": "partial",
+          "mention_f1_strict": 0.8,
+          "mention_f1_relaxed": 0.8,
+          "event_f1": 0.6666666666666666,
+          "relation_f1": 0.6666666666666666,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.5,
+          "raw_qualified_f1": 0.0
+        },
+        {
+          "document_id": "M3DDOC032",
+          "availability": "available",
+          "mention_f1_strict": 0.6666666666666666,
+          "mention_f1_relaxed": 0.6666666666666666,
+          "event_f1": 1.0,
+          "relation_f1": 0.0,
+          "qualified_assertion_f1": 0.0,
+          "quote_validity": 1.0,
+          "raw_relation_f1": 0.0,
+          "raw_qualified_f1": 0.0
+        }
+      ]
+    },
+    "note_raw": "Raw FP inflation approximated from raw-vs-grounded assertion count delta because archived grounded_extractions.jsonl omits rejected component lists."
+  },
+  "published_claims": {
+    "development": {
+      "relaxed_mention_f1": 0.926,
+      "event_f1": 0.78,
+      "relation_f1": 0.844,
+      "qualified_assertion_f1": 0.733,
+      "normalized_event_type_accuracy": 0.75
+    },
+    "heldout": {
+      "relaxed_mention_f1": 0.942,
+      "event_f1": 0.868,
+      "relation_f1": 0.892,
+      "qualified_assertion_f1": 0.527,
+      "normalized_event_type_accuracy": 0.333
+    }
+  }
+}

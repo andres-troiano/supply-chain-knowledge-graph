@@ -16,16 +16,16 @@ from supply_chain_kg.models import Dataset
 
 
 def _prf(tp: int, fp: int, fn: int) -> dict[str, Any]:
+    """Count-based PRF with consistent empty-prediction F1.
+
+    F1 = 2TP / (2TP + FP + FN). Undefined only when that denominator is zero.
+    Precision undefined when TP+FP=0; recall undefined when TP+FN=0;
+    false_promotion_fraction undefined when TP+FP=0.
+    """
     precision = None if (tp + fp) == 0 else tp / (tp + fp)
     recall = None if (tp + fn) == 0 else tp / (tp + fn)
-    if tp == fp == fn == 0:
-        f1 = 0.0
-    elif precision is None or recall is None:
-        f1 = None
-    elif precision + recall == 0:
-        f1 = 0.0
-    else:
-        f1 = 2 * precision * recall / (precision + recall)
+    f1_denom = (2 * tp) + fp + fn
+    f1 = None if f1_denom == 0 else (2 * tp) / f1_denom
     false_promotion_fraction = None if (tp + fp) == 0 else fp / (tp + fp)
     return {
         "tp": tp,
@@ -76,33 +76,19 @@ def novel_fact_metrics(
     }
 
 
-def _empty_pred_metrics(reference: set[tuple[str, str, str]]) -> dict[str, Any]:
-    n = len(reference)
-    return {
-        "tp": 0,
-        "fp": 0,
-        "fn": n,
-        "precision": None,
-        "recall": 0.0 if n > 0 else None,
-        "f1": 0.0 if n > 0 else None,
-        "false_promotion_fraction": None,
-        "tp_edges": [],
-        "fp_edges": [],
-        "fn_edges": sorted(reference),
-    }
-
-
 def b0_novel_metrics(reference: set[tuple[str, str, str]]) -> dict[str, Any]:
-    """B0 promotes nothing; recall is 0 when reference non-empty; precision undefined."""
+    """B0 promotes nothing; uses the same count-based F1 convention as other methods.
+
+    With TP=FP=0 and FN>0, F1=0, precision undefined, recall=0.
+    """
+    empty: set[tuple[str, str, str]] = set()
+    overall = novel_fact_metrics(empty, reference)
     return {
-        "overall": _empty_pred_metrics(reference),
-        "by_predicate": {
-            "AFFECTS": _empty_pred_metrics({e for e in reference if e[0] == "AFFECTS"}),
-            "PRODUCES": _empty_pred_metrics({e for e in reference if e[0] == "PRODUCES"}),
-        },
-        "reference_count": len(reference),
-        "predicted_count": 0,
-        "note": "B0 has no promoted novel facts; precision/false_promotion_fraction undefined",
+        **overall,
+        "note": (
+            "B0 has no promoted novel facts; precision/false_promotion_fraction undefined; "
+            "F1 uses 2TP/(2TP+FP+FN) (0 when FN>0)"
+        ),
     }
 
 

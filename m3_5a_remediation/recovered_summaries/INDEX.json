@@ -1,0 +1,33 @@
+{
+  "artifacts": [
+    "INDEX.json",
+    "ablations_v0_v5.json",
+    "domain_counterfactuals_d0_d3.json",
+    "downstream_b0_x4_ref_a_f1.json",
+    "qualifier_and_taxonomy.json",
+    "raw_rejection_and_usage.json",
+    "ref_b_matrix.json",
+    "semantic_qualifier_confusion.json",
+    "token_latency_ledgers.json"
+  ],
+  "enriched_from": [
+    "m3_benchmark_output/metrics|downstream|ablations|domain_counterfactuals",
+    "extraction_output/runs/l2_heldout_m34 and l2_dev_m32_final_replay",
+    "m3_5a_audit/evidence/02_extraction_metrics.json",
+    "m3_5a_audit/evidence/04_ablations_domain_x4_ledger.json"
+  ],
+  "available": [
+    "Full B0/X0\u2013X4 Reference B matrix",
+    "B0\u2013X4 downstream Ref A Q4\u2013Q7 F1 headlines",
+    "D0\u2013D3 fact metrics vs Ref A and variant oracles + additional edges",
+    "V0\u2013V5 fact metrics + exact added/removed edges vs V0",
+    "Raw rejection counts by kind/reason with document denominators",
+    "Qualifier field-mismatch tallies (not a full confusion matrix)",
+    "Token/latency usage metrics and audit ledger deltas"
+  ],
+  "limitations": [
+    "No full semantic-qualifier confusion matrix archived.",
+    "D0\u2013D3 and V0\u2013V5 Q4\u2013Q7 downstream micro-metrics not present (audit null).",
+    "Held-out X1 ref_b F1 remains null in frozen summary artifact."
+  ]
+}

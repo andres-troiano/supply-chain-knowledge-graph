@@ -1,0 +1,54 @@
+{
+  "milestone": "M3.5a",
+  "verdict": "PASS WITH DOCUMENTED LIMITATIONS",
+  "audited_commit": "4d7d5a3054c534fbab687ff2b6c10883547d1441",
+  "working_tree_clean_at_start": true,
+  "report_path": "m3_5a_audit/report/M3_5a_INDEPENDENT_AUDIT_REPORT.md",
+  "review_pack": [
+    "m3_5a_audit/review/heldout_semantic_review_pack.json",
+    "m3_5a_audit/review/heldout_semantic_review_pack.md"
+  ],
+  "integrity": {
+    "corpus_version": "m3.1-corpus-1.1.0",
+    "corpus_aggregate_sha256": "889e6832eca01516058bc3c916f757e7516f211f7068c9de361cd5e4bff407e0",
+    "protocol_sha256": "a7b9c87045c7db3f829b084a321ed5e83b122522071d1075b7222361ebbd914d",
+    "extraction_config_sha256": "83f7a6a9e7b806f273cb26b9bdd82810011771602e787bb9b221f1b886887314",
+    "construction_1_1_0_matches_alias": true,
+    "integrity_manifest_errors": []
+  },
+  "metric_verification": {
+    "heldout_novel_facts_ref_a_match": true,
+    "heldout_extraction_grounded_match": true,
+    "heldout_downstream_ref_a_match": true,
+    "x4_recovered_three_produces": true,
+    "v2_equals_only_in_a": true,
+    "b0_to_x2_no_new_incorrect_q4_q5_q6": true,
+    "api_ledger_72_match": true
+  },
+  "tests": {
+    "unit_passed": 248,
+    "phase_a_to_b_delta_explained": "merged two authorization gate tests into one"
+  },
+  "findings": [
+    {"id": "F1", "severity": "Medium", "title": "B0 vs X1 empty-prediction F1 asymmetry"},
+    {"id": "F2", "severity": "Medium", "title": "Protocol retry_allowance=2 vs held-out max-retries=1"},
+    {"id": "F3", "severity": "Medium", "title": "Known dual-reference/annotation diagnostic debts"},
+    {"id": "F4", "severity": "Low", "title": "Ledger sub-cent rounding"},
+    {"id": "F5", "severity": "Medium", "title": "Human semantic validation incomplete"},
+    {"id": "F6", "severity": "Low", "title": "Live Neo4j integration not re-run in this audit"},
+    {"id": "F7", "severity": "High", "title": "Item linker ignores product_code attribute key (X2 miss / X4 mask)"},
+    {"id": "F8", "severity": "Medium", "title": "Protocol missing construction sha256 pin; X4 alignment underspecified"},
+    {"id": "F9", "severity": "Medium", "title": "CLI held-out gates omit Phase B authorization file"},
+    {"id": "F10", "severity": "Medium", "title": "Lead-time mismatches labeled corroboration; attribute_conflict unused"},
+    {"id": "F11", "severity": "Low", "title": "Status gold_distribution.None vs aligned null_gold_count"}
+  ],
+  "parallel_agents_incorporated": [
+    "213232c3-d375-4870-94ed-18fbf7388683",
+    "58200a92-a14d-4f9f-9d82-5e13d575acba",
+    "22e75c04-44ff-4b70-9f9f-0eede02a8352"
+  ],
+  "primary_semantic_review": [
+    "m3_5a_audit/review/heldout_semantic_review.json",
+    "m3_5a_audit/review/heldout_semantic_review.md"
+  ]
+}

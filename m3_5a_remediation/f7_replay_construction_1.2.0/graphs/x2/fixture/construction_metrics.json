@@ -1,0 +1,119 @@
+{
+  "linking": {
+    "by_type": {
+      "Supplier": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Facility": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 31,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Item": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "no_match_false_acceptance_rate": null,
+    "no_match_total": 0,
+    "ambiguity_false_acceptance_rate": null,
+    "ambiguity_total": 0,
+    "gold_mention_coverage_denom": {
+      "Supplier": 9,
+      "Facility": 35,
+      "Item": 12
+    }
+  },
+  "promotion": {
+    "aligned_assertions": 0,
+    "disposition_accuracy": null,
+    "disposition_confusion": {
+      "eligible_corroboration": {
+        "__missing_prediction__": 3
+      },
+      "eligible_novel_fact": {
+        "__missing_prediction__": 5
+      },
+      "negative_assertion": {
+        "__missing_prediction__": 3
+      },
+      "outside_materialization_scope": {
+        "__missing_prediction__": 2
+      },
+      "planned_or_conditional": {
+        "__missing_prediction__": 3
+      },
+      "missing_required_attribute": {
+        "__missing_prediction__": 1
+      },
+      "unresolved_entity": {
+        "__missing_prediction__": 2
+      },
+      "eligible_attribute_corroboration": {
+        "__missing_prediction__": 4
+      },
+      "historical_not_current": {
+        "__missing_prediction__": 1
+      },
+      "eligible_relationship_corroboration": {
+        "__missing_prediction__": 1
+      },
+      "rejected_or_unendorsed": {
+        "__missing_prediction__": 1
+      },
+      "ambiguous_entity": {
+        "__missing_prediction__": 1
+      },
+      "possible_only": {
+        "__missing_prediction__": 1
+      }
+    },
+    "predicted_disposition_counts": {},
+    "novel_edge": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "novel_qualified": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "false_promotion_rate": null,
+    "eligible_fact_recall": 0.0,
+    "false_promotion_rate_qualified": null,
+    "eligible_fact_recall_qualified": 0.0,
+    "gold_novel_facts": 5,
+    "pred_accepted_facts": 0,
+    "pred_affects": 0,
+    "pred_produces": 0,
+    "gold_affects": 4,
+    "gold_produces": 1
+  },
+  "attribution": {
+    "first_blocker": {
+      "missing_extraction": 5
+    },
+    "concurrent_reasons": {
+      "missing_extraction": 5
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "label": "posthoc_defect_remediation_diagnostic",
+  "partitions": {
+    "fixture": {
+      "item_linking": {
+        "original": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "coverage_denom_item_gold_mentions": 12,
+          "coverage": 0.0
+        },
+        "corrected": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "coverage_denom_item_gold_mentions": 12,
+          "coverage": 0.0
+        }
+      },
+      "identity_changed": 0,
+      "newly_resolved": 0,
+      "newly_unresolved": 0,
+      "novel_ref_a_original_tp_fp_fn_f1": [
+        0,
+        0,
+        5,
+        0.0
+      ],
+      "novel_ref_a_corrected_tp_fp_fn_f1": [
+        0,
+        0,
+        5,
+        0.0
+      ],
+      "added_facts": [],
+      "removed_facts": [],
+      "x4_target_recovery": [
+        {
+          "document": "M3TDOC010",
+          "edge": [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-003"
+          ],
+          "in_original_x2": false,
+          "in_corrected_x2": false,
+          "recovered_by_corrected_runtime": false
+        },
+        {
+          "document": "M3TDOC036",
+          "edge": [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-005"
+          ],
+          "in_original_x2": false,
+          "in_corrected_x2": false,
+          "recovered_by_corrected_runtime": false
+        },
+        {
+          "document": "M3TDOC062",
+          "edge": [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-006"
+          ],
+          "in_original_x2": false,
+          "in_corrected_x2": false,
+          "recovered_by_corrected_runtime": false
+        }
+      ]
+    },
+    "development": {
+      "item_linking": {
+        "original": {
+          "tp": 12,
+          "fp": 3,
+          "fn": 5,
+          "precision": 0.8,
+          "recall": 0.7058823529411765,
+          "f1": 0.7500000000000001,
+          "coverage_denom_item_gold_mentions": 19,
+          "coverage": 0.7894736842105263
+        },
+        "corrected": {
+          "tp": 12,
+          "fp": 3,
+          "fn": 5,
+          "precision": 0.8,
+          "recall": 0.7058823529411765,
+          "f1": 0.7500000000000001,
+          "coverage_denom_item_gold_mentions": 19,
+          "coverage": 0.7894736842105263
+        }
+      },
+      "identity_changed": 0,
+      "newly_resolved": 0,
+      "newly_unresolved": 0,
+      "novel_ref_a_original_tp_fp_fn_f1": [
+        8,
+        0,
+        10,
+        0.6153846153846154
+      ],
+      "novel_ref_a_corrected_tp_fp_fn_f1": [
+        8,
+        0,
+        10,
+        0.6153846153846154
+      ],
+      "added_facts": [],
+      "removed_facts": [],
+      "x4_target_recovery": [
+        {
+          "document": "M3TDOC010",
+          "edge": [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-003"
+          ],
+          "in_original_x2": false,
+          "in_corrected_x2": false,
+          "recovered_by_corrected_runtime": false
+        },
+        {
+          "document": "M3TDOC036",
+          "edge": [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-005"
+          ],
+          "in_original_x2": false,
+          "in_corrected_x2": false,
+          "recovered_by_corrected_runtime": false
+        },
+        {
+          "document": "M3TDOC062",
+          "edge": [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-006"
+          ],
+          "in_original_x2": false,
+          "in_corrected_x2": false,
+          "recovered_by_corrected_runtime": false
+        }
+      ]
+    },
+    "heldout_test": {
+      "item_linking": {
+        "original": {
+          "tp": 22,
+          "fp": 5,
+          "fn": 9,
+          "precision": 0.8148148148148148,
+          "recall": 0.7096774193548387,
+          "f1": 0.7586206896551724,
+          "coverage_denom_item_gold_mentions": 37,
+          "coverage": 0.7297297297297297
+        },
+        "corrected": {
+          "tp": 25,
+          "fp": 5,
+          "fn": 6,
+          "precision": 0.8333333333333334,
+          "recall": 0.8064516129032258,
+          "f1": 0.819672131147541,
+          "coverage_denom_item_gold_mentions": 37,
+          "coverage": 0.8108108108108109
+        }
+      },
+      "identity_changed": 3,
+      "newly_resolved": 3,
+      "newly_unresolved": 0,
+      "novel_ref_a_original_tp_fp_fn_f1": [
+        16,
+        0,
+        21,
+        0.6037735849056604
+      ],
+      "novel_ref_a_corrected_tp_fp_fn_f1": [
+        19,
+        0,
+        18,
+        0.6785714285714286
+      ],
+      "added_facts": [
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-003"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-005"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-006"
+        ]
+      ],
+      "removed_facts": [],
+      "x4_target_recovery": [
+        {
+          "document": "M3TDOC010",
+          "edge": [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-003"
+          ],
+          "in_original_x2": false,
+          "in_corrected_x2": true,
+          "recovered_by_corrected_runtime": true
+        },
+        {
+          "document": "M3TDOC036",
+          "edge": [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-005"
+          ],
+          "in_original_x2": false,
+          "in_corrected_x2": true,
+          "recovered_by_corrected_runtime": true
+        },
+        {
+          "document": "M3TDOC062",
+          "edge": [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-006"
+          ],
+          "in_original_x2": false,
+          "in_corrected_x2": true,
+          "recovered_by_corrected_runtime": true
+        }
+      ]
+    }
+  }
+}

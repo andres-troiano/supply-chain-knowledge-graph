@@ -60,13 +60,29 @@ ALLOWED_PARTITIONS = ("fixture", "development")
 HELDOUT_PARTITION = "heldout_test"
 
 
-def _refuse_heldout(partition: str, *, allow_heldout_eval: bool) -> None:
-    if partition == HELDOUT_PARTITION and not allow_heldout_eval:
-        raise SystemExit(
-            "Refusing held-out extraction. Ordinary M3.2 benchmarks may use only "
-            "fixture/development. Pass --allow-heldout-eval only for authorized M3.4 "
-            "frozen evaluation."
+def _refuse_heldout(
+    partition: str,
+    *,
+    allow_heldout_eval: bool,
+    require_paid: bool = False,
+    allow_paid_api: bool = False,
+) -> None:
+    """Centralized held-out gate (CLI flag + Phase B authorization + protocol pin)."""
+    from supply_chain_kg.evaluation.e2e.protocol import (
+        FROZEN_PROTOCOL_SHA256,
+        assert_heldout_access,
+    )
+
+    try:
+        assert_heldout_access(
+            partition,
+            allow_heldout_eval=allow_heldout_eval,
+            require_paid=require_paid,
+            allow_paid_api=allow_paid_api,
+            expected_protocol_sha256=FROZEN_PROTOCOL_SHA256,
         )
+    except PermissionError as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 def _run_dir(name: str) -> Path:
@@ -103,7 +119,12 @@ def cmd_verify_integrity(args: argparse.Namespace) -> int:
 
 
 def cmd_estimate(args: argparse.Namespace) -> int:
-    _refuse_heldout(args.partition, allow_heldout_eval=args.allow_heldout_eval)
+    _refuse_heldout(
+        args.partition,
+        allow_heldout_eval=args.allow_heldout_eval,
+        require_paid=False,
+        allow_paid_api=False,
+    )
     docs = load_partition_documents(args.partition)
     if args.document_id:
         docs = [d for d in docs if d.document_id == args.document_id]
@@ -152,7 +173,15 @@ def cmd_estimate(args: argparse.Namespace) -> int:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    _refuse_heldout(args.partition, allow_heldout_eval=args.allow_heldout_eval)
+    paid = (getattr(args, "mode", None) == "paid") or bool(
+        getattr(args, "allow_paid_api", False)
+    )
+    _refuse_heldout(
+        args.partition,
+        allow_heldout_eval=args.allow_heldout_eval,
+        require_paid=paid and args.partition == HELDOUT_PARTITION,
+        allow_paid_api=bool(getattr(args, "allow_paid_api", False)),
+    )
     root = Path(args.root) if args.root else DOCUMENTS_ROOT
     docs = load_partition_documents(args.partition, root=root)
     if args.document_id:
@@ -422,7 +451,15 @@ def _build_extractor(args: argparse.Namespace, *, document_id: str, root: Path):
 
 
 def cmd_inspect(args: argparse.Namespace) -> int:
-    _refuse_heldout(args.partition, allow_heldout_eval=args.allow_heldout_eval)
+    paid = (getattr(args, "mode", None) == "paid") or bool(
+        getattr(args, "allow_paid_api", False)
+    )
+    _refuse_heldout(
+        args.partition,
+        allow_heldout_eval=args.allow_heldout_eval,
+        require_paid=paid and args.partition == HELDOUT_PARTITION,
+        allow_paid_api=bool(getattr(args, "allow_paid_api", False)),
+    )
     root = Path(args.root) if args.root else DOCUMENTS_ROOT
     docs = [
         d

@@ -47,11 +47,22 @@ ALLOWED = ("fixture", "development")
 
 
 def _refuse_heldout(partition: str, *, allow: bool) -> None:
-    if partition == HELDOUT and not allow:
-        raise SystemExit(
-            "Refusing held-out construction. Pass --allow-heldout-eval only for "
-            "authorized M3.4 frozen evaluation."
+    """Centralized held-out gate (CLI flag + Phase B authorization + protocol pin)."""
+    from supply_chain_kg.evaluation.e2e.protocol import (
+        FROZEN_PROTOCOL_SHA256,
+        assert_heldout_access,
+    )
+
+    try:
+        assert_heldout_access(
+            partition,
+            allow_heldout_eval=allow,
+            require_paid=False,
+            allow_paid_api=False,
+            expected_protocol_sha256=FROZEN_PROTOCOL_SHA256,
         )
+    except PermissionError as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 def _write_json(path: Path, payload: Any) -> None:

@@ -1,0 +1,459 @@
+{
+  "downstream_q4_q7_limitation": "No Q4\u2013Q7 micro metrics for V0\u2013V5 in ablations/**; audit ablations evidence has downstream_ref_a: null.",
+  "partitions": {
+    "heldout_test": {
+      "source": "m3_benchmark_output/ablations/heldout_test/summary.json",
+      "variants": {
+        "V0": {
+          "accepted_facts": 16,
+          "tp": 16,
+          "fp": 0,
+          "fn": 21,
+          "f1": 0.6037735849056604,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V1": {
+          "accepted_facts": 16,
+          "tp": 16,
+          "fp": 0,
+          "fn": 21,
+          "f1": 0.6037735849056604,
+          "controls": {
+            "enforce_modality": false,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V2": {
+          "accepted_facts": 18,
+          "tp": 18,
+          "fp": 0,
+          "fn": 19,
+          "f1": 0.6545454545454547,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": false,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V3": {
+          "accepted_facts": 16,
+          "tp": 16,
+          "fp": 0,
+          "fn": 21,
+          "f1": 0.6037735849056604,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": false,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V4": {
+          "accepted_facts": 16,
+          "tp": 16,
+          "fp": 0,
+          "fn": 21,
+          "f1": 0.6037735849056604,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": false,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V5": {
+          "accepted_facts": 18,
+          "tp": 16,
+          "fp": 2,
+          "fn": 21,
+          "f1": 0.5818181818181818,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": false,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        }
+      },
+      "deltas_vs_v0": {
+        "V1": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V2": {
+          "additional_accepted_facts": 2,
+          "added_edge_count": 2,
+          "removed_edge_count": 0,
+          "additional_edges": [
+            [
+              "PRODUCES",
+              "M3TFAC-0011",
+              "M3TITM-021"
+            ],
+            [
+              "PRODUCES",
+              "M3TFAC-0031",
+              "M3TITM-001"
+            ]
+          ],
+          "removed_edges": []
+        },
+        "V3": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V4": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V5": {
+          "additional_accepted_facts": 2,
+          "added_edge_count": 2,
+          "removed_edge_count": 0,
+          "additional_edges": [
+            [
+              "AFFECTS",
+              "DOCINC-M3TDOC003-EV1",
+              "M3TFAC-0091"
+            ],
+            [
+              "AFFECTS",
+              "DOCINC-M3TDOC029-EV1",
+              "M3TFAC-0071"
+            ]
+          ],
+          "removed_edges": []
+        }
+      }
+    },
+    "development": {
+      "source": "m3_benchmark_output/ablations/development/summary.json",
+      "variants": {
+        "V0": {
+          "accepted_facts": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 10,
+          "f1": 0.6153846153846153,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V1": {
+          "accepted_facts": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 10,
+          "f1": 0.6153846153846153,
+          "controls": {
+            "enforce_modality": false,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V2": {
+          "accepted_facts": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 10,
+          "f1": 0.6153846153846153,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": false,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V3": {
+          "accepted_facts": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 10,
+          "f1": 0.6153846153846153,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": false,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V4": {
+          "accepted_facts": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 10,
+          "f1": 0.6153846153846153,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": false,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V5": {
+          "accepted_facts": 8,
+          "tp": 8,
+          "fp": 0,
+          "fn": 10,
+          "f1": 0.6153846153846153,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": false,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        }
+      },
+      "deltas_vs_v0": {
+        "V1": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V2": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V3": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V4": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V5": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        }
+      }
+    },
+    "fixture": {
+      "source": "m3_benchmark_output/ablations/fixture/summary.json",
+      "variants": {
+        "V0": {
+          "accepted_facts": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": null,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V1": {
+          "accepted_facts": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": null,
+          "controls": {
+            "enforce_modality": false,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V2": {
+          "accepted_facts": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": null,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": false,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V3": {
+          "accepted_facts": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": null,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": false,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V4": {
+          "accepted_facts": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": null,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": false,
+            "enforce_polarity": true,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        },
+        "V5": {
+          "accepted_facts": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": null,
+          "controls": {
+            "enforce_modality": true,
+            "enforce_stance": true,
+            "enforce_assertion_temporal": true,
+            "enforce_identity_abstention": true,
+            "enforce_polarity": false,
+            "require_incident_status": true,
+            "require_produces_lead_time": true
+          },
+          "materialization_blocked": true
+        }
+      },
+      "deltas_vs_v0": {
+        "V1": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V2": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V3": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V4": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        },
+        "V5": {
+          "additional_accepted_facts": 0,
+          "added_edge_count": 0,
+          "removed_edge_count": 0,
+          "additional_edges": [],
+          "removed_edges": []
+        }
+      }
+    }
+  }
+}

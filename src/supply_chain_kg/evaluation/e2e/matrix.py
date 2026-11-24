@@ -21,6 +21,7 @@ from supply_chain_kg.evaluation.e2e.x4_linking import (
 from supply_chain_kg.evaluation.extraction.oracle import OracleExtractor
 from supply_chain_kg.knowledge_construction.catalogs import load_partition_base_dataset
 from supply_chain_kg.knowledge_construction.linking import M33_E3_CONFIGURATION
+from supply_chain_kg.knowledge_construction.models import ITEM_LINKING_VERSION_1_0_0
 from supply_chain_kg.knowledge_construction.pipeline import ConstructionConfig, construct_partition
 from supply_chain_kg.knowledge_construction.promotion import FROZEN_PROMOTION_CONTROLS
 from supply_chain_kg.knowledge_extraction.corpus import (
@@ -97,8 +98,14 @@ def run_method(
     allow_paid_api: bool = False,
     llm_mode: str = "offline_replay",
     run_name: str | None = None,
+    item_linking_version: str = ITEM_LINKING_VERSION_1_0_0,
+    configuration_id: str | None = None,
 ) -> dict[str, Any]:
-    """Execute one matrix method; write artifacts under m3_benchmark_output/graphs/."""
+    """Execute one matrix method; write artifacts under m3_benchmark_output/graphs/.
+
+    Default ``item_linking_version`` preserves construction-config ≤1.1.0 behavior.
+    Pass ``m3.3-item-link-1.1.0`` for construction config 1.2.0 (product_code alias).
+    """
     if method not in METHOD_SPEC:
         raise ValueError(f"unknown method {method}")
     root = root or DOCUMENTS_ROOT
@@ -159,10 +166,11 @@ def run_method(
         extract_fn = (lambda doc, _c=cache: _c[doc.document_id])
 
     config = ConstructionConfig(
-        configuration_id=f"m3.4-{method.lower()}-{partition}",
+        configuration_id=configuration_id or f"m3.4-{method.lower()}-{partition}",
         linking_mode=linking_mode,  # type: ignore[arg-type]
         matching_configuration=M33_E3_CONFIGURATION,
         promotion_controls=FROZEN_PROMOTION_CONTROLS,
+        item_linking_version=item_linking_version,
     )
     run, reconstructed, errors = construct_partition(
         partition=partition,
@@ -198,6 +206,8 @@ def run_method(
             "run_name": run_name or f"{method.lower()}_{partition}",
             "linking_mode": linking_mode,
             "linker": M33_E3_CONFIGURATION.configuration_id,
+            "item_linking_version": item_linking_version,
+            "configuration_id": config.configuration_id,
             "validation_errors": errors,
             "accepted_facts": len(run.accepted_facts),
             "promotion_edge": promotion_metrics.get("novel_edge"),

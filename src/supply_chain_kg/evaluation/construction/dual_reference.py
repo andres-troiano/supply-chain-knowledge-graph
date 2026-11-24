@@ -16,14 +16,11 @@ from supply_chain_kg.knowledge_extraction.corpus import partition_root
 
 
 def _prf(tp: int, fp: int, fn: int) -> dict[str, Any]:
-    def _div(n: float, d: float) -> float | None:
-        return None if d == 0 else n / d
-
-    precision = _div(tp, tp + fp)
-    recall = _div(tp, tp + fn)
-    f1 = None
-    if precision is not None and recall is not None and (precision + recall) > 0:
-        f1 = 2 * precision * recall / (precision + recall)
+    """Count-based PRF: F1 = 2TP/(2TP+FP+FN); undefined only when denom is 0."""
+    precision = None if (tp + fp) == 0 else tp / (tp + fp)
+    recall = None if (tp + fn) == 0 else tp / (tp + fn)
+    f1_denom = (2 * tp) + fp + fn
+    f1 = None if f1_denom == 0 else (2 * tp) / f1_denom
     return {
         "tp": tp,
         "fp": fp,

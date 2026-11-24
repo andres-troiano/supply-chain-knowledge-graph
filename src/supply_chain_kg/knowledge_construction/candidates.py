@@ -14,6 +14,7 @@ from supply_chain_kg.knowledge_construction.item_linking import (
     resolve_item,
 )
 from supply_chain_kg.knowledge_construction.models import (
+    ITEM_LINKING_VERSION_1_0_0,
     CanonicalCandidateAssertion,
     EndpointResolution,
     EntityResolutionRecord,
@@ -42,6 +43,7 @@ def build_candidates_for_document(
     item_catalog: list[ItemCatalogEntry],
     existing_incident_ids: set[str],
     oracle_identities: dict[str, tuple[str | None, ResolutionStatus]] | None = None,
+    item_linking_version: str = ITEM_LINKING_VERSION_1_0_0,
 ) -> list[CanonicalCandidateAssertion]:
     if extraction.grounded is None:
         return []
@@ -64,6 +66,7 @@ def build_candidates_for_document(
             item_catalog=item_catalog,
             existing_incident_ids=existing_incident_ids,
             oracle_identities=oracle_identities,
+            item_linking_version=item_linking_version,
         )
         candidates.append(cand)
     return candidates
@@ -81,6 +84,7 @@ def _build_one(
     item_catalog: list[ItemCatalogEntry],
     existing_incident_ids: set[str],
     oracle_identities: dict[str, tuple[str | None, ResolutionStatus]] | None,
+    item_linking_version: str = ITEM_LINKING_VERSION_1_0_0,
 ) -> CanonicalCandidateAssertion:
     subject = _resolve_endpoint(
         assertion.subject_reference,
@@ -93,6 +97,7 @@ def _build_one(
         document_id=document.document_id,
         existing_incident_ids=existing_incident_ids,
         oracle_identities=oracle_identities,
+        item_linking_version=item_linking_version,
     )
     obj = _resolve_endpoint(
         assertion.object_reference,
@@ -105,6 +110,7 @@ def _build_one(
         document_id=document.document_id,
         existing_incident_ids=existing_incident_ids,
         oracle_identities=oracle_identities,
+        item_linking_version=item_linking_version,
     )
 
     rel_attrs: dict[str, Any] = {}
@@ -194,6 +200,7 @@ def _resolve_endpoint(
     document_id: str,
     existing_incident_ids: set[str],
     oracle_identities: dict[str, tuple[str | None, ResolutionStatus]] | None,
+    item_linking_version: str = ITEM_LINKING_VERSION_1_0_0,
 ) -> EndpointResolution:
     if ref.kind == "local_event":
         eid = ref.local_event_id
@@ -234,6 +241,7 @@ def _resolve_endpoint(
             surface_form=surface,
             extracted_attributes=attrs,
             entries=item_catalog,
+            linking_version=item_linking_version,
         )
         return EndpointResolution(
             role=role,  # type: ignore[arg-type]

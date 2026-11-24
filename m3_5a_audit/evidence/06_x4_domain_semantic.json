@@ -1,0 +1,2914 @@
+{
+  "audit_id": "06_x4_domain_semantic",
+  "scope": "M3.5a independent audit \u2014 X4 recovery, domain counterfactuals, semantic review export, status null-null metrics",
+  "read_only_production": true,
+  "writable_prefix": "m3_5a_audit/",
+  "findings": [
+    {
+      "id": "F-X4-001",
+      "severity": "info",
+      "title": "X4 recovers exactly 3 Ref-A PRODUCES edges via identity intervention",
+      "detail": "X4\u2212X2 = three held-out PRODUCES(M3TFAC-0011, M3TITM-{003,005,006}); all in Ref A; X2\u2212X4 empty."
+    },
+    {
+      "id": "F-X4-002",
+      "severity": "info",
+      "title": "Recovery mechanism is aligned-oracle identity, not extraction restore",
+      "detail": "Candidates exist in both graphs with identical assertion content; X2 objects unresolved; X4 objects oracle-assigned."
+    },
+    {
+      "id": "F-X4-003",
+      "severity": "medium",
+      "title": "X2 item miss driven by product_code vs item_code attribute-key mismatch",
+      "detail": "L2 emits product_code; resolve_item reads item_code/code \u2192 unknown_item. X4 masks the linker gap."
+    },
+    {
+      "id": "F-DOM-001",
+      "severity": "info",
+      "title": "D1 additional AFFECTS facts are structurally supported; blocked only by status abstention",
+      "detail": "Four AFFECTS edges in Ref A; frozen require_incident_status blocks after status normalization abstains."
+    },
+    {
+      "id": "F-DOM-002",
+      "severity": "medium",
+      "title": "D2 PRODUCES admissions are source-supported but NOT in Ref A",
+      "detail": "M3TDOC014/040 missing lead time; absent from expected_final; gold eligibility missing_required_attribute."
+    },
+    {
+      "id": "F-DOM-003",
+      "severity": "medium",
+      "title": "Ref A agreement diverges from source support on D2",
+      "detail": "D1: Ref A yes + source yes. D2: Ref A no + source yes. Score separately."
+    },
+    {
+      "id": "F-SEM-001",
+      "severity": "info",
+      "title": "Owner-reviewable semantic sample exported with AI-assisted labels only",
+      "detail": "seed=3401, n=14; human_label null; assessments explicitly AI-assisted."
+    },
+    {
+      "id": "F-STAT-001",
+      "severity": "info",
+      "title": "cfc8362 null-null status accuracy fix verified in code and archive",
+      "detail": "Archived development diagnostics 4/16=0.25 including absent; unit expectation 4/5=0.8 reproduced."
+    },
+    {
+      "id": "F-STAT-002",
+      "severity": "low",
+      "title": "gold_distribution.None exceeds aligned null_gold_count",
+      "detail": "gold_distribution.None=4 while aligned null_gold_count=2. Corrected accuracy uses aligned pairs."
+    }
+  ],
+  "x4_recovery": {
+    "method_spec": {
+      "X2": {
+        "extraction": "l2",
+        "linking": "runtime"
+      },
+      "X4": {
+        "extraction": "l2",
+        "linking": "hybrid"
+      },
+      "x4_linking_module": "src/supply_chain_kg/evaluation/e2e/x4_linking.py",
+      "x4_docstring_claim": "Does not restore missing mentions/relations or rewrite incidents.",
+      "matrix_wiring": "matrix.run_method X4 builds extraction cache via build_extraction_cache then aligned_oracle_identity_fn_for_partition; extract_fn becomes cache lookup",
+      "x4_source_sha256": "3c588a33d3dafd516e26a07c0e3e46d1a447011380e10eb80599459c2a484460"
+    },
+    "edge_set_diff": {
+      "x2_count": 16,
+      "x4_count": 19,
+      "x4_minus_x2": [
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-003"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-005"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-006"
+        ]
+      ],
+      "x2_minus_x4": [],
+      "recovered_in_ref_a": [
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-003"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-005"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-006"
+        ]
+      ]
+    },
+    "cases": [
+      {
+        "edge": [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-003"
+        ],
+        "in_ref_a": true,
+        "in_x2_accepted": false,
+        "in_x4_accepted": true,
+        "supporting_candidate_id": "M3TDOC010:A1",
+        "document_id": "M3TDOC010",
+        "document_text": "PRODUCT REGISTRATION NOTICE\n\nRegistration confirmed: Nova Lyon Plant is authorised to manufacture Bearing Cage (Product Code: M3TITM-003). The standard lead time for this item is 21 days. Filing id M3TDOC010.",
+        "extracted_assertion": {
+          "assertion_id": "A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "source_stance": "endorsed",
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": 21,
+            "lead_time_text": "21 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "Lead time stated for the manufactured item."
+          },
+          "evidence_spans": [
+            {
+              "quote": "Registration confirmed: Nova Lyon Plant is authorised to manufacture Bearing Cage (Product Code: M3TITM-003).",
+              "start": 29,
+              "end": 138
+            },
+            {
+              "quote": "The standard lead time for this item is 21 days.",
+              "start": 139,
+              "end": 187
+            }
+          ],
+          "subject_mention_id": "M1",
+          "object_mention_id": "M2"
+        },
+        "mentions": [
+          {
+            "mention_id": "M1",
+            "entity_type": "Facility",
+            "surface_form": "Nova Lyon Plant",
+            "evidence_spans": [
+              {
+                "quote": "Nova Lyon Plant",
+                "start": 53,
+                "end": 68
+              }
+            ],
+            "extracted_attributes": {},
+            "contextual_references": [],
+            "notes": null
+          },
+          {
+            "mention_id": "M2",
+            "entity_type": "Item",
+            "surface_form": "Bearing Cage (Product Code: M3TITM-003)",
+            "evidence_spans": [
+              {
+                "quote": "Bearing Cage (Product Code: M3TITM-003)",
+                "start": 98,
+                "end": 137
+              }
+            ],
+            "extracted_attributes": {
+              "product_code": "M3TITM-003"
+            },
+            "contextual_references": [],
+            "notes": null
+          }
+        ],
+        "alignment": {
+          "pred_to_gold_strict": {
+            "M1": "M1",
+            "M2": "M2"
+          },
+          "pred_to_gold_relaxed": {
+            "M1": "M1",
+            "M2": "M2"
+          },
+          "aligned_oracle_identities_for_pred": {
+            "M1": {
+              "gold_mention_id": "M1",
+              "oracle_canonical_id": "M3TFAC-0011",
+              "oracle_status": "oracle"
+            },
+            "M2": {
+              "gold_mention_id": "M2",
+              "oracle_canonical_id": "M3TITM-003",
+              "oracle_status": "oracle"
+            }
+          }
+        },
+        "x2_endpoints": {
+          "subject": {
+            "entity_type": "Facility",
+            "local_ref_id": "LE1",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TFAC-0011",
+            "reason": "accepted_by_threshold_and_margin",
+            "score": 0.7000000000000001,
+            "candidates": [
+              {
+                "canonical_id": "M3TFAC-0011",
+                "score": 0.7000000000000001
+              },
+              {
+                "canonical_id": "M3TFAC-0111",
+                "score": 0.4516129032258065
+              }
+            ]
+          },
+          "object": {
+            "entity_type": "Item",
+            "local_ref_id": "M2",
+            "resolution_status": "unresolved",
+            "canonical_id": null,
+            "reason": "unknown_item",
+            "score": null,
+            "candidates": []
+          },
+          "promotion": {
+            "candidate_id": "M3TDOC010:A1",
+            "primary_disposition": "unresolved_entity",
+            "reason_codes": [
+              "unresolved_object"
+            ],
+            "eligible_for_materialization": false,
+            "conflict_group_id": null,
+            "policy_version": "m3.3-promotion-1.0.0",
+            "validation_outcomes": [
+              {
+                "check_id": "supported_predicate",
+                "passed": true,
+                "severity": "block",
+                "message": "predicate=PRODUCES",
+                "details": {}
+              },
+              {
+                "check_id": "evidence_present",
+                "passed": true,
+                "severity": "block",
+                "message": "candidate has evidence references",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoint_types",
+                "passed": true,
+                "severity": "block",
+                "message": "subject=Facility object=Item",
+                "details": {}
+              },
+              {
+                "check_id": "polarity_positive_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "polarity=positive",
+                "details": {}
+              },
+              {
+                "check_id": "modality_asserted",
+                "passed": true,
+                "severity": "info",
+                "message": "modality=asserted",
+                "details": {}
+              },
+              {
+                "check_id": "stance_endorsed",
+                "passed": true,
+                "severity": "info",
+                "message": "stance=endorsed",
+                "details": {}
+              },
+              {
+                "check_id": "publication_before_as_of",
+                "passed": true,
+                "severity": "block",
+                "message": "publication_date=2026-01-25 as_of=2026-06-01",
+                "details": {}
+              },
+              {
+                "check_id": "lead_time_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "lead_time_days=21 status=stated",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoints_resolved",
+                "passed": false,
+                "severity": "block",
+                "message": "facility=accepted item=unresolved",
+                "details": {}
+              }
+            ],
+            "notes": null
+          },
+          "materialization_status": "withheld"
+        },
+        "x4_endpoints": {
+          "subject": {
+            "entity_type": "Facility",
+            "local_ref_id": "M1",
+            "resolution_status": "oracle",
+            "canonical_id": "M3TFAC-0011",
+            "reason": "oracle_identity",
+            "score": null,
+            "candidates": []
+          },
+          "object": {
+            "entity_type": "Item",
+            "local_ref_id": "M2",
+            "resolution_status": "oracle",
+            "canonical_id": "M3TITM-003",
+            "reason": "oracle_identity",
+            "score": null,
+            "candidates": []
+          },
+          "promotion": {
+            "candidate_id": "M3TDOC010:A1",
+            "primary_disposition": "eligible_novel_fact",
+            "reason_codes": [
+              "eligible_novel_produces"
+            ],
+            "eligible_for_materialization": true,
+            "conflict_group_id": null,
+            "policy_version": "m3.3-promotion-1.0.0",
+            "validation_outcomes": [
+              {
+                "check_id": "supported_predicate",
+                "passed": true,
+                "severity": "block",
+                "message": "predicate=PRODUCES",
+                "details": {}
+              },
+              {
+                "check_id": "evidence_present",
+                "passed": true,
+                "severity": "block",
+                "message": "candidate has evidence references",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoint_types",
+                "passed": true,
+                "severity": "block",
+                "message": "subject=Facility object=Item",
+                "details": {}
+              },
+              {
+                "check_id": "polarity_positive_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "polarity=positive",
+                "details": {}
+              },
+              {
+                "check_id": "modality_asserted",
+                "passed": true,
+                "severity": "info",
+                "message": "modality=asserted",
+                "details": {}
+              },
+              {
+                "check_id": "stance_endorsed",
+                "passed": true,
+                "severity": "info",
+                "message": "stance=endorsed",
+                "details": {}
+              },
+              {
+                "check_id": "publication_before_as_of",
+                "passed": true,
+                "severity": "block",
+                "message": "publication_date=2026-01-25 as_of=2026-06-01",
+                "details": {}
+              },
+              {
+                "check_id": "lead_time_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "lead_time_days=21 status=stated",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoints_resolved",
+                "passed": true,
+                "severity": "block",
+                "message": "facility=oracle item=oracle",
+                "details": {}
+              }
+            ],
+            "notes": null
+          },
+          "materialization_status": "accepted"
+        },
+        "item_linking_diagnosis": {
+          "surface_form": "Bearing Cage (Product Code: M3TITM-003)",
+          "extracted_attributes": {
+            "product_code": "M3TITM-003"
+          },
+          "linker_reads_keys": [
+            "item_code",
+            "code"
+          ],
+          "extraction_has_product_code": true,
+          "linker_would_see_code": false,
+          "x2_object_reason": "unknown_item",
+          "x2_object_status": "unresolved",
+          "x4_object_reason": "oracle_identity",
+          "x4_object_status": "oracle",
+          "x4_object_canonical_id": "M3TITM-003"
+        },
+        "extraction_content_preserved": {
+          "same_mention_ids": true,
+          "same_relationship_attributes": true,
+          "same_polarity": true,
+          "same_modality": true,
+          "same_stance": true,
+          "same_evidence_refs": true,
+          "same_document_content_hash": true,
+          "extraction_configuration_id_x2": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+          "extraction_configuration_id_x4": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17"
+        },
+        "x4_accepted_fact_lineage": [
+          {
+            "document_id": "M3TDOC010",
+            "document_content_hash": "b1b0e02d19ad6093ea3a9e6cc3c31080ca2b52de760cd4ab3fe2043ac28c47fc",
+            "assertion_id": "A1",
+            "candidate_id": "M3TDOC010:A1",
+            "extraction_configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+            "evidence_refs": [
+              {
+                "quote": "Registration confirmed: Nova Lyon Plant is authorised to manufacture Bearing Cage (Product Code: M3TITM-003).",
+                "start": 29,
+                "end": 138
+              },
+              {
+                "quote": "The standard lead time for this item is 21 days.",
+                "start": 139,
+                "end": 187
+              }
+            ],
+            "policy_version": "m3.3-promotion-1.0.0"
+          }
+        ],
+        "mechanism": "identity_intervention_on_alignable_mentions",
+        "not_mechanism": [
+          "restored_missing_mentions",
+          "restored_missing_relations",
+          "rewrote_incidents",
+          "changed_extraction_content"
+        ]
+      },
+      {
+        "edge": [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-005"
+        ],
+        "in_ref_a": true,
+        "in_x2_accepted": false,
+        "in_x4_accepted": true,
+        "supporting_candidate_id": "M3TDOC036:A1",
+        "document_id": "M3TDOC036",
+        "document_text": "PRODUCT REGISTRATION NOTICE\n\nRegistration confirmed: Nova Lyon Plant is authorised to manufacture Pressure Transducer (Product Code: M3TITM-005). The standard lead time for this item is 11 days. Filing id M3TDOC036.",
+        "extracted_assertion": {
+          "assertion_id": "A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "source_stance": "endorsed",
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": 11,
+            "lead_time_text": "11 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "Registration confirmed and authorization to manufacture stated."
+          },
+          "evidence_spans": [
+            {
+              "quote": "Registration confirmed: Nova Lyon Plant is authorised to manufacture Pressure Transducer (Product Code: M3TITM-005).",
+              "start": 29,
+              "end": 145
+            },
+            {
+              "quote": "The standard lead time for this item is 11 days.",
+              "start": 146,
+              "end": 194
+            }
+          ],
+          "subject_mention_id": "M1",
+          "object_mention_id": "M2"
+        },
+        "mentions": [
+          {
+            "mention_id": "M1",
+            "entity_type": "Facility",
+            "surface_form": "Nova Lyon Plant",
+            "evidence_spans": [
+              {
+                "quote": "Nova Lyon Plant",
+                "start": 53,
+                "end": 68
+              }
+            ],
+            "extracted_attributes": {},
+            "contextual_references": [],
+            "notes": null
+          },
+          {
+            "mention_id": "M2",
+            "entity_type": "Item",
+            "surface_form": "Pressure Transducer (Product Code: M3TITM-005)",
+            "evidence_spans": [
+              {
+                "quote": "Pressure Transducer (Product Code: M3TITM-005)",
+                "start": 98,
+                "end": 144
+              }
+            ],
+            "extracted_attributes": {
+              "product_name": "Pressure Transducer",
+              "product_code": "M3TITM-005"
+            },
+            "contextual_references": [],
+            "notes": null
+          }
+        ],
+        "alignment": {
+          "pred_to_gold_strict": {
+            "M1": "M1",
+            "M2": "M2"
+          },
+          "pred_to_gold_relaxed": {
+            "M1": "M1",
+            "M2": "M2"
+          },
+          "aligned_oracle_identities_for_pred": {
+            "M1": {
+              "gold_mention_id": "M1",
+              "oracle_canonical_id": "M3TFAC-0011",
+              "oracle_status": "oracle"
+            },
+            "M2": {
+              "gold_mention_id": "M2",
+              "oracle_canonical_id": "M3TITM-005",
+              "oracle_status": "oracle"
+            }
+          }
+        },
+        "x2_endpoints": {
+          "subject": {
+            "entity_type": "Facility",
+            "local_ref_id": "LE1",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TFAC-0011",
+            "reason": "accepted_by_threshold_and_margin",
+            "score": 0.7000000000000001,
+            "candidates": [
+              {
+                "canonical_id": "M3TFAC-0011",
+                "score": 0.7000000000000001
+              },
+              {
+                "canonical_id": "M3TFAC-0111",
+                "score": 0.4516129032258065
+              }
+            ]
+          },
+          "object": {
+            "entity_type": "Item",
+            "local_ref_id": "M2",
+            "resolution_status": "unresolved",
+            "canonical_id": null,
+            "reason": "unknown_item",
+            "score": null,
+            "candidates": []
+          },
+          "promotion": {
+            "candidate_id": "M3TDOC036:A1",
+            "primary_disposition": "unresolved_entity",
+            "reason_codes": [
+              "unresolved_object"
+            ],
+            "eligible_for_materialization": false,
+            "conflict_group_id": null,
+            "policy_version": "m3.3-promotion-1.0.0",
+            "validation_outcomes": [
+              {
+                "check_id": "supported_predicate",
+                "passed": true,
+                "severity": "block",
+                "message": "predicate=PRODUCES",
+                "details": {}
+              },
+              {
+                "check_id": "evidence_present",
+                "passed": true,
+                "severity": "block",
+                "message": "candidate has evidence references",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoint_types",
+                "passed": true,
+                "severity": "block",
+                "message": "subject=Facility object=Item",
+                "details": {}
+              },
+              {
+                "check_id": "polarity_positive_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "polarity=positive",
+                "details": {}
+              },
+              {
+                "check_id": "modality_asserted",
+                "passed": true,
+                "severity": "info",
+                "message": "modality=asserted",
+                "details": {}
+              },
+              {
+                "check_id": "stance_endorsed",
+                "passed": true,
+                "severity": "info",
+                "message": "stance=endorsed",
+                "details": {}
+              },
+              {
+                "check_id": "publication_before_as_of",
+                "passed": true,
+                "severity": "block",
+                "message": "publication_date=2026-02-20 as_of=2026-06-01",
+                "details": {}
+              },
+              {
+                "check_id": "lead_time_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "lead_time_days=11 status=stated",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoints_resolved",
+                "passed": false,
+                "severity": "block",
+                "message": "facility=accepted item=unresolved",
+                "details": {}
+              }
+            ],
+            "notes": null
+          },
+          "materialization_status": "withheld"
+        },
+        "x4_endpoints": {
+          "subject": {
+            "entity_type": "Facility",
+            "local_ref_id": "M1",
+            "resolution_status": "oracle",
+            "canonical_id": "M3TFAC-0011",
+            "reason": "oracle_identity",
+            "score": null,
+            "candidates": []
+          },
+          "object": {
+            "entity_type": "Item",
+            "local_ref_id": "M2",
+            "resolution_status": "oracle",
+            "canonical_id": "M3TITM-005",
+            "reason": "oracle_identity",
+            "score": null,
+            "candidates": []
+          },
+          "promotion": {
+            "candidate_id": "M3TDOC036:A1",
+            "primary_disposition": "eligible_novel_fact",
+            "reason_codes": [
+              "eligible_novel_produces"
+            ],
+            "eligible_for_materialization": true,
+            "conflict_group_id": null,
+            "policy_version": "m3.3-promotion-1.0.0",
+            "validation_outcomes": [
+              {
+                "check_id": "supported_predicate",
+                "passed": true,
+                "severity": "block",
+                "message": "predicate=PRODUCES",
+                "details": {}
+              },
+              {
+                "check_id": "evidence_present",
+                "passed": true,
+                "severity": "block",
+                "message": "candidate has evidence references",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoint_types",
+                "passed": true,
+                "severity": "block",
+                "message": "subject=Facility object=Item",
+                "details": {}
+              },
+              {
+                "check_id": "polarity_positive_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "polarity=positive",
+                "details": {}
+              },
+              {
+                "check_id": "modality_asserted",
+                "passed": true,
+                "severity": "info",
+                "message": "modality=asserted",
+                "details": {}
+              },
+              {
+                "check_id": "stance_endorsed",
+                "passed": true,
+                "severity": "info",
+                "message": "stance=endorsed",
+                "details": {}
+              },
+              {
+                "check_id": "publication_before_as_of",
+                "passed": true,
+                "severity": "block",
+                "message": "publication_date=2026-02-20 as_of=2026-06-01",
+                "details": {}
+              },
+              {
+                "check_id": "lead_time_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "lead_time_days=11 status=stated",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoints_resolved",
+                "passed": true,
+                "severity": "block",
+                "message": "facility=oracle item=oracle",
+                "details": {}
+              }
+            ],
+            "notes": null
+          },
+          "materialization_status": "accepted"
+        },
+        "item_linking_diagnosis": {
+          "surface_form": "Pressure Transducer (Product Code: M3TITM-005)",
+          "extracted_attributes": {
+            "product_name": "Pressure Transducer",
+            "product_code": "M3TITM-005"
+          },
+          "linker_reads_keys": [
+            "item_code",
+            "code"
+          ],
+          "extraction_has_product_code": true,
+          "linker_would_see_code": false,
+          "x2_object_reason": "unknown_item",
+          "x2_object_status": "unresolved",
+          "x4_object_reason": "oracle_identity",
+          "x4_object_status": "oracle",
+          "x4_object_canonical_id": "M3TITM-005"
+        },
+        "extraction_content_preserved": {
+          "same_mention_ids": true,
+          "same_relationship_attributes": true,
+          "same_polarity": true,
+          "same_modality": true,
+          "same_stance": true,
+          "same_evidence_refs": true,
+          "same_document_content_hash": true,
+          "extraction_configuration_id_x2": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+          "extraction_configuration_id_x4": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17"
+        },
+        "x4_accepted_fact_lineage": [
+          {
+            "document_id": "M3TDOC036",
+            "document_content_hash": "80105dd38888234f381caed8d7e63d2ca3b277f64da8ba1fa2a4c98661568bfb",
+            "assertion_id": "A1",
+            "candidate_id": "M3TDOC036:A1",
+            "extraction_configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+            "evidence_refs": [
+              {
+                "quote": "Registration confirmed: Nova Lyon Plant is authorised to manufacture Pressure Transducer (Product Code: M3TITM-005).",
+                "start": 29,
+                "end": 145
+              },
+              {
+                "quote": "The standard lead time for this item is 11 days.",
+                "start": 146,
+                "end": 194
+              }
+            ],
+            "policy_version": "m3.3-promotion-1.0.0"
+          }
+        ],
+        "mechanism": "identity_intervention_on_alignable_mentions",
+        "not_mechanism": [
+          "restored_missing_mentions",
+          "restored_missing_relations",
+          "rewrote_incidents",
+          "changed_extraction_content"
+        ]
+      },
+      {
+        "edge": [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-006"
+        ],
+        "in_ref_a": true,
+        "in_x2_accepted": false,
+        "in_x4_accepted": true,
+        "supporting_candidate_id": "M3TDOC062:A1",
+        "document_id": "M3TDOC062",
+        "document_text": "PRODUCT REGISTRATION NOTICE\n\nRegistration confirmed: Nova Lyon Plant is authorised to manufacture Thermal Probe (Product Code: M3TITM-006). The standard lead time for this item is 13 days. Filing id M3TDOC062.",
+        "extracted_assertion": {
+          "assertion_id": "A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "source_stance": "endorsed",
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": 13,
+            "lead_time_text": "13 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "Authorised to manufacture; lead time explicitly stated."
+          },
+          "evidence_spans": [
+            {
+              "quote": "Registration confirmed: Nova Lyon Plant is authorised to manufacture Thermal Probe (Product Code: M3TITM-006).",
+              "start": 29,
+              "end": 139
+            },
+            {
+              "quote": "The standard lead time for this item is 13 days.",
+              "start": 140,
+              "end": 188
+            }
+          ],
+          "subject_mention_id": "M1",
+          "object_mention_id": "M2"
+        },
+        "mentions": [
+          {
+            "mention_id": "M1",
+            "entity_type": "Facility",
+            "surface_form": "Nova Lyon Plant",
+            "evidence_spans": [
+              {
+                "quote": "Nova Lyon Plant",
+                "start": 53,
+                "end": 68
+              }
+            ],
+            "extracted_attributes": {},
+            "contextual_references": [],
+            "notes": null
+          },
+          {
+            "mention_id": "M2",
+            "entity_type": "Item",
+            "surface_form": "Thermal Probe (Product Code: M3TITM-006)",
+            "evidence_spans": [
+              {
+                "quote": "Thermal Probe (Product Code: M3TITM-006)",
+                "start": 98,
+                "end": 138
+              }
+            ],
+            "extracted_attributes": {
+              "product_name": "Thermal Probe",
+              "product_code": "M3TITM-006"
+            },
+            "contextual_references": [],
+            "notes": null
+          }
+        ],
+        "alignment": {
+          "pred_to_gold_strict": {
+            "M1": "M1",
+            "M2": "M2"
+          },
+          "pred_to_gold_relaxed": {
+            "M1": "M1",
+            "M2": "M2"
+          },
+          "aligned_oracle_identities_for_pred": {
+            "M1": {
+              "gold_mention_id": "M1",
+              "oracle_canonical_id": "M3TFAC-0011",
+              "oracle_status": "oracle"
+            },
+            "M2": {
+              "gold_mention_id": "M2",
+              "oracle_canonical_id": "M3TITM-006",
+              "oracle_status": "oracle"
+            }
+          }
+        },
+        "x2_endpoints": {
+          "subject": {
+            "entity_type": "Facility",
+            "local_ref_id": "LE1",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TFAC-0011",
+            "reason": "accepted_by_threshold_and_margin",
+            "score": 0.7000000000000001,
+            "candidates": [
+              {
+                "canonical_id": "M3TFAC-0011",
+                "score": 0.7000000000000001
+              },
+              {
+                "canonical_id": "M3TFAC-0111",
+                "score": 0.4516129032258065
+              }
+            ]
+          },
+          "object": {
+            "entity_type": "Item",
+            "local_ref_id": "M2",
+            "resolution_status": "unresolved",
+            "canonical_id": null,
+            "reason": "unknown_item",
+            "score": null,
+            "candidates": []
+          },
+          "promotion": {
+            "candidate_id": "M3TDOC062:A1",
+            "primary_disposition": "unresolved_entity",
+            "reason_codes": [
+              "unresolved_object"
+            ],
+            "eligible_for_materialization": false,
+            "conflict_group_id": null,
+            "policy_version": "m3.3-promotion-1.0.0",
+            "validation_outcomes": [
+              {
+                "check_id": "supported_predicate",
+                "passed": true,
+                "severity": "block",
+                "message": "predicate=PRODUCES",
+                "details": {}
+              },
+              {
+                "check_id": "evidence_present",
+                "passed": true,
+                "severity": "block",
+                "message": "candidate has evidence references",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoint_types",
+                "passed": true,
+                "severity": "block",
+                "message": "subject=Facility object=Item",
+                "details": {}
+              },
+              {
+                "check_id": "polarity_positive_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "polarity=positive",
+                "details": {}
+              },
+              {
+                "check_id": "modality_asserted",
+                "passed": true,
+                "severity": "info",
+                "message": "modality=asserted",
+                "details": {}
+              },
+              {
+                "check_id": "stance_endorsed",
+                "passed": true,
+                "severity": "info",
+                "message": "stance=endorsed",
+                "details": {}
+              },
+              {
+                "check_id": "publication_before_as_of",
+                "passed": true,
+                "severity": "block",
+                "message": "publication_date=2026-03-18 as_of=2026-06-01",
+                "details": {}
+              },
+              {
+                "check_id": "lead_time_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "lead_time_days=13 status=stated",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoints_resolved",
+                "passed": false,
+                "severity": "block",
+                "message": "facility=accepted item=unresolved",
+                "details": {}
+              }
+            ],
+            "notes": null
+          },
+          "materialization_status": "withheld"
+        },
+        "x4_endpoints": {
+          "subject": {
+            "entity_type": "Facility",
+            "local_ref_id": "M1",
+            "resolution_status": "oracle",
+            "canonical_id": "M3TFAC-0011",
+            "reason": "oracle_identity",
+            "score": null,
+            "candidates": []
+          },
+          "object": {
+            "entity_type": "Item",
+            "local_ref_id": "M2",
+            "resolution_status": "oracle",
+            "canonical_id": "M3TITM-006",
+            "reason": "oracle_identity",
+            "score": null,
+            "candidates": []
+          },
+          "promotion": {
+            "candidate_id": "M3TDOC062:A1",
+            "primary_disposition": "eligible_novel_fact",
+            "reason_codes": [
+              "eligible_novel_produces"
+            ],
+            "eligible_for_materialization": true,
+            "conflict_group_id": null,
+            "policy_version": "m3.3-promotion-1.0.0",
+            "validation_outcomes": [
+              {
+                "check_id": "supported_predicate",
+                "passed": true,
+                "severity": "block",
+                "message": "predicate=PRODUCES",
+                "details": {}
+              },
+              {
+                "check_id": "evidence_present",
+                "passed": true,
+                "severity": "block",
+                "message": "candidate has evidence references",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoint_types",
+                "passed": true,
+                "severity": "block",
+                "message": "subject=Facility object=Item",
+                "details": {}
+              },
+              {
+                "check_id": "polarity_positive_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "polarity=positive",
+                "details": {}
+              },
+              {
+                "check_id": "modality_asserted",
+                "passed": true,
+                "severity": "info",
+                "message": "modality=asserted",
+                "details": {}
+              },
+              {
+                "check_id": "stance_endorsed",
+                "passed": true,
+                "severity": "info",
+                "message": "stance=endorsed",
+                "details": {}
+              },
+              {
+                "check_id": "publication_before_as_of",
+                "passed": true,
+                "severity": "block",
+                "message": "publication_date=2026-03-18 as_of=2026-06-01",
+                "details": {}
+              },
+              {
+                "check_id": "lead_time_for_novel",
+                "passed": true,
+                "severity": "info",
+                "message": "lead_time_days=13 status=stated",
+                "details": {}
+              },
+              {
+                "check_id": "produces_endpoints_resolved",
+                "passed": true,
+                "severity": "block",
+                "message": "facility=oracle item=oracle",
+                "details": {}
+              }
+            ],
+            "notes": null
+          },
+          "materialization_status": "accepted"
+        },
+        "item_linking_diagnosis": {
+          "surface_form": "Thermal Probe (Product Code: M3TITM-006)",
+          "extracted_attributes": {
+            "product_name": "Thermal Probe",
+            "product_code": "M3TITM-006"
+          },
+          "linker_reads_keys": [
+            "item_code",
+            "code"
+          ],
+          "extraction_has_product_code": true,
+          "linker_would_see_code": false,
+          "x2_object_reason": "unknown_item",
+          "x2_object_status": "unresolved",
+          "x4_object_reason": "oracle_identity",
+          "x4_object_status": "oracle",
+          "x4_object_canonical_id": "M3TITM-006"
+        },
+        "extraction_content_preserved": {
+          "same_mention_ids": true,
+          "same_relationship_attributes": true,
+          "same_polarity": true,
+          "same_modality": true,
+          "same_stance": true,
+          "same_evidence_refs": true,
+          "same_document_content_hash": true,
+          "extraction_configuration_id_x2": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+          "extraction_configuration_id_x4": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17"
+        },
+        "x4_accepted_fact_lineage": [
+          {
+            "document_id": "M3TDOC062",
+            "document_content_hash": "285252eb3af4d88f9a52641e38514aadea36ffb5d71ffb07b0f6bdbfd718897a",
+            "assertion_id": "A1",
+            "candidate_id": "M3TDOC062:A1",
+            "extraction_configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+            "evidence_refs": [
+              {
+                "quote": "Registration confirmed: Nova Lyon Plant is authorised to manufacture Thermal Probe (Product Code: M3TITM-006).",
+                "start": 29,
+                "end": 139
+              },
+              {
+                "quote": "The standard lead time for this item is 13 days.",
+                "start": 140,
+                "end": 188
+              }
+            ],
+            "policy_version": "m3.3-promotion-1.0.0"
+          }
+        ],
+        "mechanism": "identity_intervention_on_alignable_mentions",
+        "not_mechanism": [
+          "restored_missing_mentions",
+          "restored_missing_relations",
+          "rewrote_incidents",
+          "changed_extraction_content"
+        ]
+      }
+    ],
+    "verdict": {
+      "severity": "info",
+      "summary": "All 3 X4-only held-out PRODUCES edges are Ref-A TPs recovered solely by identity intervention on alignable item mentions; extraction content unchanged.",
+      "root_cause_of_x2_miss": "Item linker resolve_item reads item_code/code but L2 emits product_code; parenthetical surface forms prevent unique name match \u2192 unknown_item."
+    }
+  },
+  "domain_counterfactuals": {
+    "policy": {
+      "D0": "FROZEN_PROMOTION_CONTROLS",
+      "D1": "require_incident_status=False + analytical_partial_knowledge",
+      "D2": "require_produces_lead_time=False + analytical_partial_knowledge",
+      "source_module": "src/supply_chain_kg/evaluation/e2e/domain_counterfactuals.py"
+    },
+    "cases": [
+      {
+        "variant": "D1",
+        "edge": [
+          "AFFECTS",
+          "DOCINC-M3TDOC009-EV1",
+          "M3TFAC-0092"
+        ],
+        "in_ref_a": true,
+        "ref_a_agreement": "agrees_with_ref_a",
+        "source_support_assessment": "AI_ASSISTED: Source text supports the AFFECTS structural relation. Incident status is not stated in M1 vocabulary; L2 status_original abstains. Ref A agreement: YES.",
+        "distinction": {
+          "ref_a_agreement": true,
+          "source_structural_support": true,
+          "attribute_complete_under_frozen_policy": false,
+          "blocked_attribute": "incident_status"
+        },
+        "candidate_id": "M3TDOC009:A1",
+        "document_id": "M3TDOC009",
+        "document_text": "RISK DISPATCH \u2014 2026-01-24\nA flooding event has been confirmed in the Munich area. Beacon Munich Plant is reported as affected, with operations suspended. Neighbouring Cipher Gothenburg Plant has confirmed it remains unaffected by the event. Filing id M3TDOC009.",
+        "extracted_assertion": {
+          "assertion_id": "A1",
+          "document_id": "M3TDOC009",
+          "subject_reference": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "local_event_id": "EV1"
+          },
+          "predicate": "AFFECTS",
+          "object_reference": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "operations suspended"
+          },
+          "evidence_spans": [
+            {
+              "quote": "Beacon Munich Plant is reported as affected, with operations suspended.",
+              "start": 83,
+              "end": 154
+            }
+          ],
+          "stance_evidence_spans": [],
+          "notes": null
+        },
+        "gold_annotation": {
+          "eligibility": [
+            {
+              "assertion_id": "A1",
+              "disposition": "eligible_novel_fact",
+              "notes": null
+            },
+            {
+              "assertion_id": "A2",
+              "disposition": "negative_assertion",
+              "notes": null
+            }
+          ],
+          "canonical_facts": [
+            {
+              "fact_id": "F1",
+              "predicate": "AFFECTS",
+              "subject_canonical_id": "DOCINC-M3TDOC009-EV1",
+              "object_canonical_id": "M3TFAC-0092",
+              "relationship_attributes": {},
+              "incident_attributes": {
+                "type": "natural_disaster",
+                "start_date": "2026-01-24",
+                "status": "open"
+              },
+              "source_assertion_ids": [
+                "A1"
+              ],
+              "is_novel": true,
+              "notes": null
+            }
+          ],
+          "identities": [
+            {
+              "mention_id": "M1",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0092",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            },
+            {
+              "mention_id": "M2",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0101",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            }
+          ]
+        },
+        "x2_promotion": {
+          "candidate_id": "M3TDOC009:A1",
+          "primary_disposition": "missing_required_attribute",
+          "reason_codes": [
+            "missing_incident_status"
+          ],
+          "eligible_for_materialization": false,
+          "conflict_group_id": null,
+          "policy_version": "m3.3-promotion-1.0.0",
+          "validation_outcomes": [
+            {
+              "check_id": "supported_predicate",
+              "passed": true,
+              "severity": "block",
+              "message": "predicate=AFFECTS",
+              "details": {}
+            },
+            {
+              "check_id": "evidence_present",
+              "passed": true,
+              "severity": "block",
+              "message": "candidate has evidence references",
+              "details": {}
+            },
+            {
+              "check_id": "affects_endpoint_types",
+              "passed": true,
+              "severity": "block",
+              "message": "subject=Incident object=Facility",
+              "details": {}
+            },
+            {
+              "check_id": "polarity_positive_for_novel",
+              "passed": true,
+              "severity": "info",
+              "message": "polarity=positive",
+              "details": {}
+            },
+            {
+              "check_id": "modality_asserted",
+              "passed": true,
+              "severity": "info",
+              "message": "modality=asserted",
+              "details": {}
+            },
+            {
+              "check_id": "stance_endorsed",
+              "passed": true,
+              "severity": "info",
+              "message": "stance=endorsed",
+              "details": {}
+            },
+            {
+              "check_id": "publication_before_as_of",
+              "passed": true,
+              "severity": "block",
+              "message": "publication_date=2026-01-24 as_of=2026-06-01",
+              "details": {}
+            },
+            {
+              "check_id": "incident_type_valid",
+              "passed": true,
+              "severity": "block",
+              "message": "type=natural_disaster",
+              "details": {}
+            },
+            {
+              "check_id": "incident_start_date_present",
+              "passed": true,
+              "severity": "block",
+              "message": "start_date=2026-01-24",
+              "details": {}
+            },
+            {
+              "check_id": "incident_status_valid",
+              "passed": false,
+              "severity": "block",
+              "message": "status=None",
+              "details": {}
+            },
+            {
+              "check_id": "incident_id_no_base_collision",
+              "passed": true,
+              "severity": "block",
+              "message": "no base collision",
+              "details": {}
+            },
+            {
+              "check_id": "affected_facility_resolved",
+              "passed": true,
+              "severity": "block",
+              "message": "facility_status=accepted",
+              "details": {}
+            }
+          ],
+          "notes": null
+        },
+        "x2_materialization_status": "withheld",
+        "attributes": {
+          "type": "natural_disaster",
+          "type_original": "flooding",
+          "type_normalization": {
+            "original": "flooding",
+            "normalized": "natural_disaster",
+            "status": "mapped",
+            "rule_id": "lex.natural.flood",
+            "message": "lexical variant mapped to natural_disaster",
+            "version": "m3.2-incident-type-norm-1.0.0"
+          },
+          "start_date": "2026-01-24",
+          "start_date_text": "2026-01-24",
+          "status": null,
+          "status_original": "confirmed",
+          "status_normalization": {
+            "original": "confirmed",
+            "normalized": null,
+            "status": "abstain_unsupported",
+            "rule_id": "abstain.unsupported",
+            "message": "no justified mapping to M1 IncidentStatus vocabulary",
+            "version": "m3.3-incident-status-norm-1.0.0"
+          },
+          "description": "Flooding event in the Munich area"
+        },
+        "evidence_refs": [
+          {
+            "quote": "Beacon Munich Plant is reported as affected, with operations suspended.",
+            "start": 83,
+            "end": 154
+          }
+        ],
+        "endpoints": {
+          "subject": {
+            "entity_type": "Incident",
+            "local_ref_id": "EV1",
+            "resolution_status": "new_incident",
+            "canonical_id": "DOCINC-M3TDOC009-EV1",
+            "reason": "new_document_incident",
+            "score": null,
+            "candidates": []
+          },
+          "object": {
+            "entity_type": "Facility",
+            "local_ref_id": "LE1",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TFAC-0092",
+            "reason": "accepted_by_threshold_and_margin",
+            "score": 0.7000000000000001,
+            "candidates": [
+              {
+                "canonical_id": "M3TFAC-0092",
+                "score": 0.7000000000000001
+              },
+              {
+                "canonical_id": "M3TFAC-0061",
+                "score": 0.4421052631578948
+              }
+            ]
+          }
+        },
+        "why_frozen_policy_blocked": {
+          "reason_codes": [
+            "missing_incident_status"
+          ],
+          "primary_disposition": "missing_required_attribute"
+        },
+        "structural_relation_supported_independent_of_attribute_completeness": {
+          "endpoints_resolved": true,
+          "polarity": "positive",
+          "modality": "asserted",
+          "source_stance": "endorsed",
+          "evidence_present": true,
+          "predicate": "AFFECTS"
+        },
+        "counterfactual_admission": "D1 relaxes require_incident_status"
+      },
+      {
+        "variant": "D1",
+        "edge": [
+          "AFFECTS",
+          "DOCINC-M3TDOC021-EV1",
+          "M3TFAC-0122"
+        ],
+        "in_ref_a": true,
+        "ref_a_agreement": "agrees_with_ref_a",
+        "source_support_assessment": "AI_ASSISTED: Source text supports the AFFECTS structural relation. Incident status is not stated in M1 vocabulary; L2 status_original abstains. Ref A agreement: YES.",
+        "distinction": {
+          "ref_a_agreement": true,
+          "source_structural_support": true,
+          "attribute_complete_under_frozen_policy": false,
+          "blocked_attribute": "incident_status"
+        },
+        "candidate_id": "M3TDOC021:A1",
+        "document_id": "M3TDOC021",
+        "document_text": "CONSOLIDATED ALERT \u2014 2026-02-05\n\nTwo separate incidents have been documented. Forge Stuttgart Plant reported a power outage beginning 2026-02-05. Additionally, Nova Lyon Plant issued a disruption notice citing a water supply failure on the same date. Filing id M3TDOC021.",
+        "extracted_assertion": {
+          "assertion_id": "A1",
+          "document_id": "M3TDOC021",
+          "subject_reference": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "local_event_id": "EV1"
+          },
+          "predicate": "AFFECTS",
+          "object_reference": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "Power outage at facility"
+          },
+          "evidence_spans": [
+            {
+              "quote": "Forge Stuttgart Plant reported a power outage beginning 2026-02-05.",
+              "start": 78,
+              "end": 145
+            }
+          ],
+          "stance_evidence_spans": [],
+          "notes": null
+        },
+        "gold_annotation": {
+          "eligibility": [
+            {
+              "assertion_id": "A1",
+              "disposition": "eligible_novel_fact",
+              "notes": null
+            },
+            {
+              "assertion_id": "A2",
+              "disposition": "eligible_novel_fact",
+              "notes": null
+            }
+          ],
+          "canonical_facts": [
+            {
+              "fact_id": "F1",
+              "predicate": "AFFECTS",
+              "subject_canonical_id": "DOCINC-M3TDOC021-EV1",
+              "object_canonical_id": "M3TFAC-0122",
+              "relationship_attributes": {},
+              "incident_attributes": {
+                "type": "outage",
+                "start_date": "2026-02-05",
+                "status": "open"
+              },
+              "source_assertion_ids": [
+                "A1"
+              ],
+              "is_novel": true,
+              "notes": null
+            },
+            {
+              "fact_id": "F2",
+              "predicate": "AFFECTS",
+              "subject_canonical_id": "DOCINC-M3TDOC021-EV2",
+              "object_canonical_id": "M3TFAC-0011",
+              "relationship_attributes": {},
+              "incident_attributes": {
+                "type": "outage",
+                "start_date": "2026-02-05",
+                "status": "open"
+              },
+              "source_assertion_ids": [
+                "A2"
+              ],
+              "is_novel": true,
+              "notes": null
+            }
+          ],
+          "identities": [
+            {
+              "mention_id": "M1",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0122",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            },
+            {
+              "mention_id": "M2",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0011",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            }
+          ]
+        },
+        "x2_promotion": {
+          "candidate_id": "M3TDOC021:A1",
+          "primary_disposition": "missing_required_attribute",
+          "reason_codes": [
+            "missing_incident_status"
+          ],
+          "eligible_for_materialization": false,
+          "conflict_group_id": null,
+          "policy_version": "m3.3-promotion-1.0.0",
+          "validation_outcomes": [
+            {
+              "check_id": "supported_predicate",
+              "passed": true,
+              "severity": "block",
+              "message": "predicate=AFFECTS",
+              "details": {}
+            },
+            {
+              "check_id": "evidence_present",
+              "passed": true,
+              "severity": "block",
+              "message": "candidate has evidence references",
+              "details": {}
+            },
+            {
+              "check_id": "affects_endpoint_types",
+              "passed": true,
+              "severity": "block",
+              "message": "subject=Incident object=Facility",
+              "details": {}
+            },
+            {
+              "check_id": "polarity_positive_for_novel",
+              "passed": true,
+              "severity": "info",
+              "message": "polarity=positive",
+              "details": {}
+            },
+            {
+              "check_id": "modality_asserted",
+              "passed": true,
+              "severity": "info",
+              "message": "modality=asserted",
+              "details": {}
+            },
+            {
+              "check_id": "stance_endorsed",
+              "passed": true,
+              "severity": "info",
+              "message": "stance=endorsed",
+              "details": {}
+            },
+            {
+              "check_id": "publication_before_as_of",
+              "passed": true,
+              "severity": "block",
+              "message": "publication_date=2026-02-05 as_of=2026-06-01",
+              "details": {}
+            },
+            {
+              "check_id": "incident_type_valid",
+              "passed": true,
+              "severity": "block",
+              "message": "type=outage",
+              "details": {}
+            },
+            {
+              "check_id": "incident_start_date_present",
+              "passed": true,
+              "severity": "block",
+              "message": "start_date=2026-02-05",
+              "details": {}
+            },
+            {
+              "check_id": "incident_status_valid",
+              "passed": false,
+              "severity": "block",
+              "message": "status=None",
+              "details": {}
+            },
+            {
+              "check_id": "incident_id_no_base_collision",
+              "passed": true,
+              "severity": "block",
+              "message": "no base collision",
+              "details": {}
+            },
+            {
+              "check_id": "affected_facility_resolved",
+              "passed": true,
+              "severity": "block",
+              "message": "facility_status=accepted",
+              "details": {}
+            }
+          ],
+          "notes": null
+        },
+        "x2_materialization_status": "withheld",
+        "attributes": {
+          "type": "outage",
+          "type_original": "power_outage",
+          "type_normalization": {
+            "original": "power_outage",
+            "normalized": "outage",
+            "status": "mapped",
+            "rule_id": "lex.outage.power",
+            "message": "lexical variant mapped to outage",
+            "version": "m3.2-incident-type-norm-1.0.0"
+          },
+          "start_date": "2026-02-05",
+          "start_date_text": null,
+          "status": null,
+          "status_original": "reported",
+          "status_normalization": {
+            "original": "reported",
+            "normalized": null,
+            "status": "abstain_ambiguous",
+            "rule_id": "abstain.ambiguous_or_facility_state",
+            "message": "label is a reporting verb, occurrence verb, review state, or facility operational phrasing \u2014 not a justified incident status",
+            "version": "m3.3-incident-status-norm-1.0.0"
+          },
+          "description": "Power outage reported at Forge Stuttgart Plant"
+        },
+        "evidence_refs": [
+          {
+            "quote": "Forge Stuttgart Plant reported a power outage beginning 2026-02-05.",
+            "start": 78,
+            "end": 145
+          }
+        ],
+        "endpoints": {
+          "subject": {
+            "entity_type": "Incident",
+            "local_ref_id": "EV1",
+            "resolution_status": "new_incident",
+            "canonical_id": "DOCINC-M3TDOC021-EV1",
+            "reason": "new_document_incident",
+            "score": null,
+            "candidates": []
+          },
+          "object": {
+            "entity_type": "Facility",
+            "local_ref_id": "LE1",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TFAC-0122",
+            "reason": "accepted_by_threshold_and_margin",
+            "score": 0.7000000000000001,
+            "candidates": [
+              {
+                "canonical_id": "M3TFAC-0122",
+                "score": 0.7000000000000001
+              },
+              {
+                "canonical_id": "M3TFAC-0091",
+                "score": 0.5534883720930233
+              }
+            ]
+          }
+        },
+        "why_frozen_policy_blocked": {
+          "reason_codes": [
+            "missing_incident_status"
+          ],
+          "primary_disposition": "missing_required_attribute"
+        },
+        "structural_relation_supported_independent_of_attribute_completeness": {
+          "endpoints_resolved": true,
+          "polarity": "positive",
+          "modality": "asserted",
+          "source_stance": "endorsed",
+          "evidence_present": true,
+          "predicate": "AFFECTS"
+        },
+        "counterfactual_admission": "D1 relaxes require_incident_status"
+      },
+      {
+        "variant": "D1",
+        "edge": [
+          "AFFECTS",
+          "DOCINC-M3TDOC047-EV1",
+          "M3TFAC-0111"
+        ],
+        "in_ref_a": true,
+        "ref_a_agreement": "agrees_with_ref_a",
+        "source_support_assessment": "AI_ASSISTED: Source text supports the AFFECTS structural relation. Incident status is not stated in M1 vocabulary; L2 status_original abstains. Ref A agreement: YES.",
+        "distinction": {
+          "ref_a_agreement": true,
+          "source_structural_support": true,
+          "attribute_complete_under_frozen_policy": false,
+          "blocked_attribute": "incident_status"
+        },
+        "candidate_id": "M3TDOC047:A1",
+        "document_id": "M3TDOC047",
+        "document_text": "CONSOLIDATED ALERT \u2014 2026-03-03\n\nTwo separate incidents have been documented. Ember Lyon Plant reported a power outage beginning 2026-03-03. Additionally, Forge Wroclaw Plant issued a disruption notice citing a water supply failure on the same date. Filing id M3TDOC047.",
+        "extracted_assertion": {
+          "assertion_id": "A1",
+          "document_id": "M3TDOC047",
+          "subject_reference": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "local_event_id": "EV1"
+          },
+          "predicate": "AFFECTS",
+          "object_reference": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": null
+          },
+          "evidence_spans": [
+            {
+              "quote": "Ember Lyon Plant reported a power outage beginning 2026-03-03.",
+              "start": 78,
+              "end": 140
+            }
+          ],
+          "stance_evidence_spans": [],
+          "notes": null
+        },
+        "gold_annotation": {
+          "eligibility": [
+            {
+              "assertion_id": "A1",
+              "disposition": "eligible_novel_fact",
+              "notes": null
+            },
+            {
+              "assertion_id": "A2",
+              "disposition": "eligible_novel_fact",
+              "notes": null
+            }
+          ],
+          "canonical_facts": [
+            {
+              "fact_id": "F1",
+              "predicate": "AFFECTS",
+              "subject_canonical_id": "DOCINC-M3TDOC047-EV1",
+              "object_canonical_id": "M3TFAC-0111",
+              "relationship_attributes": {},
+              "incident_attributes": {
+                "type": "outage",
+                "start_date": "2026-03-03",
+                "status": "open"
+              },
+              "source_assertion_ids": [
+                "A1"
+              ],
+              "is_novel": true,
+              "notes": null
+            },
+            {
+              "fact_id": "F2",
+              "predicate": "AFFECTS",
+              "subject_canonical_id": "DOCINC-M3TDOC047-EV2",
+              "object_canonical_id": "M3TFAC-0121",
+              "relationship_attributes": {},
+              "incident_attributes": {
+                "type": "outage",
+                "start_date": "2026-03-03",
+                "status": "open"
+              },
+              "source_assertion_ids": [
+                "A2"
+              ],
+              "is_novel": true,
+              "notes": null
+            }
+          ],
+          "identities": [
+            {
+              "mention_id": "M1",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0111",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            },
+            {
+              "mention_id": "M2",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0121",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            }
+          ]
+        },
+        "x2_promotion": {
+          "candidate_id": "M3TDOC047:A1",
+          "primary_disposition": "missing_required_attribute",
+          "reason_codes": [
+            "missing_incident_status"
+          ],
+          "eligible_for_materialization": false,
+          "conflict_group_id": null,
+          "policy_version": "m3.3-promotion-1.0.0",
+          "validation_outcomes": [
+            {
+              "check_id": "supported_predicate",
+              "passed": true,
+              "severity": "block",
+              "message": "predicate=AFFECTS",
+              "details": {}
+            },
+            {
+              "check_id": "evidence_present",
+              "passed": true,
+              "severity": "block",
+              "message": "candidate has evidence references",
+              "details": {}
+            },
+            {
+              "check_id": "affects_endpoint_types",
+              "passed": true,
+              "severity": "block",
+              "message": "subject=Incident object=Facility",
+              "details": {}
+            },
+            {
+              "check_id": "polarity_positive_for_novel",
+              "passed": true,
+              "severity": "info",
+              "message": "polarity=positive",
+              "details": {}
+            },
+            {
+              "check_id": "modality_asserted",
+              "passed": true,
+              "severity": "info",
+              "message": "modality=asserted",
+              "details": {}
+            },
+            {
+              "check_id": "stance_endorsed",
+              "passed": true,
+              "severity": "info",
+              "message": "stance=endorsed",
+              "details": {}
+            },
+            {
+              "check_id": "publication_before_as_of",
+              "passed": true,
+              "severity": "block",
+              "message": "publication_date=2026-03-03 as_of=2026-06-01",
+              "details": {}
+            },
+            {
+              "check_id": "incident_type_valid",
+              "passed": true,
+              "severity": "block",
+              "message": "type=outage",
+              "details": {}
+            },
+            {
+              "check_id": "incident_start_date_present",
+              "passed": true,
+              "severity": "block",
+              "message": "start_date=2026-03-03",
+              "details": {}
+            },
+            {
+              "check_id": "incident_status_valid",
+              "passed": false,
+              "severity": "block",
+              "message": "status=None",
+              "details": {}
+            },
+            {
+              "check_id": "incident_id_no_base_collision",
+              "passed": true,
+              "severity": "block",
+              "message": "no base collision",
+              "details": {}
+            },
+            {
+              "check_id": "affected_facility_resolved",
+              "passed": true,
+              "severity": "block",
+              "message": "facility_status=accepted",
+              "details": {}
+            }
+          ],
+          "notes": null
+        },
+        "x2_materialization_status": "withheld",
+        "attributes": {
+          "type": "outage",
+          "type_original": "power_outage",
+          "type_normalization": {
+            "original": "power_outage",
+            "normalized": "outage",
+            "status": "mapped",
+            "rule_id": "lex.outage.power",
+            "message": "lexical variant mapped to outage",
+            "version": "m3.2-incident-type-norm-1.0.0"
+          },
+          "start_date": "2026-03-03",
+          "start_date_text": "2026-03-03",
+          "status": null,
+          "status_original": "reported",
+          "status_normalization": {
+            "original": "reported",
+            "normalized": null,
+            "status": "abstain_ambiguous",
+            "rule_id": "abstain.ambiguous_or_facility_state",
+            "message": "label is a reporting verb, occurrence verb, review state, or facility operational phrasing \u2014 not a justified incident status",
+            "version": "m3.3-incident-status-norm-1.0.0"
+          },
+          "description": "Power outage reported at Ember Lyon Plant"
+        },
+        "evidence_refs": [
+          {
+            "quote": "Ember Lyon Plant reported a power outage beginning 2026-03-03.",
+            "start": 78,
+            "end": 140
+          }
+        ],
+        "endpoints": {
+          "subject": {
+            "entity_type": "Incident",
+            "local_ref_id": "EV1",
+            "resolution_status": "new_incident",
+            "canonical_id": "DOCINC-M3TDOC047-EV1",
+            "reason": "new_document_incident",
+            "score": null,
+            "candidates": []
+          },
+          "object": {
+            "entity_type": "Facility",
+            "local_ref_id": "LE1",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TFAC-0111",
+            "reason": "accepted_by_threshold_and_margin",
+            "score": 0.7000000000000001,
+            "candidates": [
+              {
+                "canonical_id": "M3TFAC-0111",
+                "score": 0.7000000000000001
+              },
+              {
+                "canonical_id": "M3TFAC-0011",
+                "score": 0.4516129032258065
+              }
+            ]
+          }
+        },
+        "why_frozen_policy_blocked": {
+          "reason_codes": [
+            "missing_incident_status"
+          ],
+          "primary_disposition": "missing_required_attribute"
+        },
+        "structural_relation_supported_independent_of_attribute_completeness": {
+          "endpoints_resolved": true,
+          "polarity": "positive",
+          "modality": "asserted",
+          "source_stance": "endorsed",
+          "evidence_present": true,
+          "predicate": "AFFECTS"
+        },
+        "counterfactual_admission": "D1 relaxes require_incident_status"
+      },
+      {
+        "variant": "D1",
+        "edge": [
+          "AFFECTS",
+          "DOCINC-M3TDOC061-EV1",
+          "M3TFAC-0062"
+        ],
+        "in_ref_a": true,
+        "ref_a_agreement": "agrees_with_ref_a",
+        "source_support_assessment": "AI_ASSISTED: Source text supports the AFFECTS structural relation. Incident status is not stated in M1 vocabulary; L2 status_original abstains. Ref A agreement: YES.",
+        "distinction": {
+          "ref_a_agreement": true,
+          "source_structural_support": true,
+          "attribute_complete_under_frozen_policy": false,
+          "blocked_attribute": "incident_status"
+        },
+        "candidate_id": "M3TDOC061:A1",
+        "document_id": "M3TDOC061",
+        "document_text": "RISK DISPATCH \u2014 2026-03-17\nA flooding event has been confirmed in the Osaka area. Willow Osaka Plant is reported as affected, with operations suspended. Neighbouring Zenith Manchester Plant has confirmed it remains unaffected by the event. Filing id M3TDOC061.",
+        "extracted_assertion": {
+          "assertion_id": "A1",
+          "document_id": "M3TDOC061",
+          "subject_reference": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "local_event_id": "EV1"
+          },
+          "predicate": "AFFECTS",
+          "object_reference": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "operations suspended"
+          },
+          "evidence_spans": [
+            {
+              "quote": "Willow Osaka Plant is reported as affected, with operations suspended.",
+              "start": 82,
+              "end": 152
+            }
+          ],
+          "stance_evidence_spans": [],
+          "notes": null
+        },
+        "gold_annotation": {
+          "eligibility": [
+            {
+              "assertion_id": "A1",
+              "disposition": "eligible_novel_fact",
+              "notes": null
+            },
+            {
+              "assertion_id": "A2",
+              "disposition": "negative_assertion",
+              "notes": null
+            }
+          ],
+          "canonical_facts": [
+            {
+              "fact_id": "F1",
+              "predicate": "AFFECTS",
+              "subject_canonical_id": "DOCINC-M3TDOC061-EV1",
+              "object_canonical_id": "M3TFAC-0062",
+              "relationship_attributes": {},
+              "incident_attributes": {
+                "type": "natural_disaster",
+                "start_date": "2026-03-17",
+                "status": "open"
+              },
+              "source_assertion_ids": [
+                "A1"
+              ],
+              "is_novel": true,
+              "notes": null
+            }
+          ],
+          "identities": [
+            {
+              "mention_id": "M1",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0062",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            },
+            {
+              "mention_id": "M2",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0071",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            }
+          ]
+        },
+        "x2_promotion": {
+          "candidate_id": "M3TDOC061:A1",
+          "primary_disposition": "missing_required_attribute",
+          "reason_codes": [
+            "missing_incident_status"
+          ],
+          "eligible_for_materialization": false,
+          "conflict_group_id": null,
+          "policy_version": "m3.3-promotion-1.0.0",
+          "validation_outcomes": [
+            {
+              "check_id": "supported_predicate",
+              "passed": true,
+              "severity": "block",
+              "message": "predicate=AFFECTS",
+              "details": {}
+            },
+            {
+              "check_id": "evidence_present",
+              "passed": true,
+              "severity": "block",
+              "message": "candidate has evidence references",
+              "details": {}
+            },
+            {
+              "check_id": "affects_endpoint_types",
+              "passed": true,
+              "severity": "block",
+              "message": "subject=Incident object=Facility",
+              "details": {}
+            },
+            {
+              "check_id": "polarity_positive_for_novel",
+              "passed": true,
+              "severity": "info",
+              "message": "polarity=positive",
+              "details": {}
+            },
+            {
+              "check_id": "modality_asserted",
+              "passed": true,
+              "severity": "info",
+              "message": "modality=asserted",
+              "details": {}
+            },
+            {
+              "check_id": "stance_endorsed",
+              "passed": true,
+              "severity": "info",
+              "message": "stance=endorsed",
+              "details": {}
+            },
+            {
+              "check_id": "publication_before_as_of",
+              "passed": true,
+              "severity": "block",
+              "message": "publication_date=2026-03-17 as_of=2026-06-01",
+              "details": {}
+            },
+            {
+              "check_id": "incident_type_valid",
+              "passed": true,
+              "severity": "block",
+              "message": "type=natural_disaster",
+              "details": {}
+            },
+            {
+              "check_id": "incident_start_date_present",
+              "passed": true,
+              "severity": "block",
+              "message": "start_date=2026-03-17",
+              "details": {}
+            },
+            {
+              "check_id": "incident_status_valid",
+              "passed": false,
+              "severity": "block",
+              "message": "status=None",
+              "details": {}
+            },
+            {
+              "check_id": "incident_id_no_base_collision",
+              "passed": true,
+              "severity": "block",
+              "message": "no base collision",
+              "details": {}
+            },
+            {
+              "check_id": "affected_facility_resolved",
+              "passed": true,
+              "severity": "block",
+              "message": "facility_status=accepted",
+              "details": {}
+            }
+          ],
+          "notes": null
+        },
+        "x2_materialization_status": "withheld",
+        "attributes": {
+          "type": "natural_disaster",
+          "type_original": "flooding",
+          "type_normalization": {
+            "original": "flooding",
+            "normalized": "natural_disaster",
+            "status": "mapped",
+            "rule_id": "lex.natural.flood",
+            "message": "lexical variant mapped to natural_disaster",
+            "version": "m3.2-incident-type-norm-1.0.0"
+          },
+          "start_date": "2026-03-17",
+          "start_date_text": "2026-03-17",
+          "status": null,
+          "status_original": "confirmed",
+          "status_normalization": {
+            "original": "confirmed",
+            "normalized": null,
+            "status": "abstain_unsupported",
+            "rule_id": "abstain.unsupported",
+            "message": "no justified mapping to M1 IncidentStatus vocabulary",
+            "version": "m3.3-incident-status-norm-1.0.0"
+          },
+          "description": "Flooding event in the Osaka area"
+        },
+        "evidence_refs": [
+          {
+            "quote": "Willow Osaka Plant is reported as affected, with operations suspended.",
+            "start": 82,
+            "end": 152
+          }
+        ],
+        "endpoints": {
+          "subject": {
+            "entity_type": "Incident",
+            "local_ref_id": "EV1",
+            "resolution_status": "new_incident",
+            "canonical_id": "DOCINC-M3TDOC061-EV1",
+            "reason": "new_document_incident",
+            "score": null,
+            "candidates": []
+          },
+          "object": {
+            "entity_type": "Facility",
+            "local_ref_id": "LE1",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TFAC-0062",
+            "reason": "accepted_by_threshold_and_margin",
+            "score": 0.7000000000000001,
+            "candidates": [
+              {
+                "canonical_id": "M3TFAC-0062",
+                "score": 0.7000000000000001
+              },
+              {
+                "canonical_id": "M3TFAC-0031",
+                "score": 0.52
+              }
+            ]
+          }
+        },
+        "why_frozen_policy_blocked": {
+          "reason_codes": [
+            "missing_incident_status"
+          ],
+          "primary_disposition": "missing_required_attribute"
+        },
+        "structural_relation_supported_independent_of_attribute_completeness": {
+          "endpoints_resolved": true,
+          "polarity": "positive",
+          "modality": "asserted",
+          "source_stance": "endorsed",
+          "evidence_present": true,
+          "predicate": "AFFECTS"
+        },
+        "counterfactual_admission": "D1 relaxes require_incident_status"
+      },
+      {
+        "variant": "D2",
+        "edge": [
+          "PRODUCES",
+          "M3TFAC-0071",
+          "M3TITM-006"
+        ],
+        "in_ref_a": false,
+        "ref_a_agreement": "not_in_ref_a",
+        "source_support_assessment": "AI_ASSISTED: Source text supports a PRODUCES/new-supplier structural relation and explicitly states lead time has not been obtained. Ref A agreement: NO \u2014 absent from expected_final produces.csv; gold eligibility missing_required_attribute.",
+        "distinction": {
+          "ref_a_agreement": false,
+          "source_structural_support": true,
+          "attribute_complete_under_frozen_policy": false,
+          "blocked_attribute": "lead_time_days",
+          "in_expected_final": false,
+          "gold_eligibility": "missing_required_attribute"
+        },
+        "candidate_id": "M3TDOC040:A1",
+        "document_id": "M3TDOC040",
+        "document_text": "SOURCING ALERT\n\nZenith Manchester Plant has been identified as a new supplier for Thermal Probe. Lead time information has not yet been obtained from the facility. Filing id M3TDOC040.",
+        "extracted_assertion": {
+          "assertion_id": "A1",
+          "document_id": "M3TDOC040",
+          "subject_reference": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1"
+          },
+          "predicate": "PRODUCES",
+          "object_reference": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": null,
+            "lead_time_text": null,
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "Source says lead time information has not yet been obtained."
+          },
+          "evidence_spans": [
+            {
+              "quote": "Zenith Manchester Plant has been identified as a new supplier for Thermal Probe.",
+              "start": 16,
+              "end": 96
+            }
+          ],
+          "stance_evidence_spans": [],
+          "notes": "Conservatively treated as a production/supply claim about the facility and item."
+        },
+        "gold_annotation": {
+          "eligibility": [
+            {
+              "assertion_id": "A1",
+              "disposition": "missing_required_attribute",
+              "notes": null
+            }
+          ],
+          "canonical_facts": [],
+          "identities": [
+            {
+              "mention_id": "M1",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0071",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            },
+            {
+              "mention_id": "M2",
+              "entity_type": "Item",
+              "identity_status": "match",
+              "canonical_id": "M3TITM-006",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            }
+          ]
+        },
+        "x2_promotion": {
+          "candidate_id": "M3TDOC040:A1",
+          "primary_disposition": "missing_required_attribute",
+          "reason_codes": [
+            "missing_required_lead_time"
+          ],
+          "eligible_for_materialization": false,
+          "conflict_group_id": null,
+          "policy_version": "m3.3-promotion-1.0.0",
+          "validation_outcomes": [
+            {
+              "check_id": "supported_predicate",
+              "passed": true,
+              "severity": "block",
+              "message": "predicate=PRODUCES",
+              "details": {}
+            },
+            {
+              "check_id": "evidence_present",
+              "passed": true,
+              "severity": "block",
+              "message": "candidate has evidence references",
+              "details": {}
+            },
+            {
+              "check_id": "produces_endpoint_types",
+              "passed": true,
+              "severity": "block",
+              "message": "subject=Facility object=Item",
+              "details": {}
+            },
+            {
+              "check_id": "polarity_positive_for_novel",
+              "passed": true,
+              "severity": "info",
+              "message": "polarity=positive",
+              "details": {}
+            },
+            {
+              "check_id": "modality_asserted",
+              "passed": true,
+              "severity": "info",
+              "message": "modality=asserted",
+              "details": {}
+            },
+            {
+              "check_id": "stance_endorsed",
+              "passed": true,
+              "severity": "info",
+              "message": "stance=endorsed",
+              "details": {}
+            },
+            {
+              "check_id": "publication_before_as_of",
+              "passed": true,
+              "severity": "block",
+              "message": "publication_date=2026-02-24 as_of=2026-06-01",
+              "details": {}
+            },
+            {
+              "check_id": "lead_time_for_novel",
+              "passed": false,
+              "severity": "info",
+              "message": "lead_time_days=None status=missing",
+              "details": {}
+            },
+            {
+              "check_id": "produces_endpoints_resolved",
+              "passed": true,
+              "severity": "block",
+              "message": "facility=accepted item=accepted",
+              "details": {}
+            }
+          ],
+          "notes": null
+        },
+        "x2_materialization_status": "withheld",
+        "attributes": {
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        },
+        "evidence_refs": [
+          {
+            "quote": "Zenith Manchester Plant has been identified as a new supplier for Thermal Probe.",
+            "start": 16,
+            "end": 96
+          }
+        ],
+        "endpoints": {
+          "subject": {
+            "entity_type": "Facility",
+            "local_ref_id": "LE1",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TFAC-0071",
+            "reason": "accepted_by_threshold_and_margin",
+            "score": 0.7000000000000001,
+            "candidates": [
+              {
+                "canonical_id": "M3TFAC-0071",
+                "score": 0.7000000000000001
+              },
+              {
+                "canonical_id": "M3TFAC-0061",
+                "score": 0.4
+              }
+            ]
+          },
+          "object": {
+            "entity_type": "Item",
+            "local_ref_id": "M2",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TITM-006",
+            "reason": "unique_name_or_alias",
+            "score": null,
+            "candidates": [
+              {
+                "canonical_id": "M3TITM-006"
+              }
+            ]
+          }
+        },
+        "why_frozen_policy_blocked": {
+          "reason_codes": [
+            "missing_required_lead_time"
+          ],
+          "primary_disposition": "missing_required_attribute"
+        },
+        "structural_relation_supported_independent_of_attribute_completeness": {
+          "endpoints_resolved": true,
+          "polarity": "positive",
+          "modality": "asserted",
+          "source_stance": "endorsed",
+          "evidence_present": true,
+          "predicate": "PRODUCES"
+        },
+        "counterfactual_admission": "D2 relaxes require_produces_lead_time"
+      },
+      {
+        "variant": "D2",
+        "edge": [
+          "PRODUCES",
+          "M3TFAC-0091",
+          "M3TITM-006"
+        ],
+        "in_ref_a": false,
+        "ref_a_agreement": "not_in_ref_a",
+        "source_support_assessment": "AI_ASSISTED: Source text supports a PRODUCES/new-supplier structural relation and explicitly states lead time has not been obtained. Ref A agreement: NO \u2014 absent from expected_final produces.csv; gold eligibility missing_required_attribute.",
+        "distinction": {
+          "ref_a_agreement": false,
+          "source_structural_support": true,
+          "attribute_complete_under_frozen_policy": false,
+          "blocked_attribute": "lead_time_days",
+          "in_expected_final": false,
+          "gold_eligibility": "missing_required_attribute"
+        },
+        "candidate_id": "M3TDOC014:A1",
+        "document_id": "M3TDOC014",
+        "document_text": "SOURCING ALERT\n\nBeacon Stuttgart Plant has been identified as a new supplier for Thermal Probe. Lead time information has not yet been obtained from the facility. Filing id M3TDOC014.",
+        "extracted_assertion": {
+          "assertion_id": "A1",
+          "document_id": "M3TDOC014",
+          "subject_reference": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1"
+          },
+          "predicate": "PRODUCES",
+          "object_reference": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": null,
+            "lead_time_text": null,
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "Source says the facility is a new supplier for the item."
+          },
+          "evidence_spans": [
+            {
+              "quote": "Beacon Stuttgart Plant has been identified as a new supplier for Thermal Probe.",
+              "start": 16,
+              "end": 95
+            }
+          ],
+          "stance_evidence_spans": [],
+          "notes": "Conservative mapping from 'new supplier for' to production/supply relationship; lead time unavailable."
+        },
+        "gold_annotation": {
+          "eligibility": [
+            {
+              "assertion_id": "A1",
+              "disposition": "missing_required_attribute",
+              "notes": null
+            }
+          ],
+          "canonical_facts": [],
+          "identities": [
+            {
+              "mention_id": "M1",
+              "entity_type": "Facility",
+              "identity_status": "match",
+              "canonical_id": "M3TFAC-0091",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            },
+            {
+              "mention_id": "M2",
+              "entity_type": "Item",
+              "identity_status": "match",
+              "canonical_id": "M3TITM-006",
+              "candidate_canonical_ids": [],
+              "underlying_identity": null,
+              "notes": null
+            }
+          ]
+        },
+        "x2_promotion": {
+          "candidate_id": "M3TDOC014:A1",
+          "primary_disposition": "missing_required_attribute",
+          "reason_codes": [
+            "missing_required_lead_time"
+          ],
+          "eligible_for_materialization": false,
+          "conflict_group_id": null,
+          "policy_version": "m3.3-promotion-1.0.0",
+          "validation_outcomes": [
+            {
+              "check_id": "supported_predicate",
+              "passed": true,
+              "severity": "block",
+              "message": "predicate=PRODUCES",
+              "details": {}
+            },
+            {
+              "check_id": "evidence_present",
+              "passed": true,
+              "severity": "block",
+              "message": "candidate has evidence references",
+              "details": {}
+            },
+            {
+              "check_id": "produces_endpoint_types",
+              "passed": true,
+              "severity": "block",
+              "message": "subject=Facility object=Item",
+              "details": {}
+            },
+            {
+              "check_id": "polarity_positive_for_novel",
+              "passed": true,
+              "severity": "info",
+              "message": "polarity=positive",
+              "details": {}
+            },
+            {
+              "check_id": "modality_asserted",
+              "passed": true,
+              "severity": "info",
+              "message": "modality=asserted",
+              "details": {}
+            },
+            {
+              "check_id": "stance_endorsed",
+              "passed": true,
+              "severity": "info",
+              "message": "stance=endorsed",
+              "details": {}
+            },
+            {
+              "check_id": "publication_before_as_of",
+              "passed": true,
+              "severity": "block",
+              "message": "publication_date=2026-01-29 as_of=2026-06-01",
+              "details": {}
+            },
+            {
+              "check_id": "lead_time_for_novel",
+              "passed": false,
+              "severity": "info",
+              "message": "lead_time_days=None status=missing",
+              "details": {}
+            },
+            {
+              "check_id": "produces_endpoints_resolved",
+              "passed": true,
+              "severity": "block",
+              "message": "facility=accepted item=accepted",
+              "details": {}
+            }
+          ],
+          "notes": null
+        },
+        "x2_materialization_status": "withheld",
+        "attributes": {
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        },
+        "evidence_refs": [
+          {
+            "quote": "Beacon Stuttgart Plant has been identified as a new supplier for Thermal Probe.",
+            "start": 16,
+            "end": 95
+          }
+        ],
+        "endpoints": {
+          "subject": {
+            "entity_type": "Facility",
+            "local_ref_id": "LE1",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TFAC-0091",
+            "reason": "accepted_by_threshold_and_margin",
+            "score": 0.7000000000000001,
+            "candidates": [
+              {
+                "canonical_id": "M3TFAC-0091",
+                "score": 0.7000000000000001
+              },
+              {
+                "canonical_id": "M3TFAC-0122",
+                "score": 0.5534883720930233
+              }
+            ]
+          },
+          "object": {
+            "entity_type": "Item",
+            "local_ref_id": "M2",
+            "resolution_status": "accepted",
+            "canonical_id": "M3TITM-006",
+            "reason": "unique_name_or_alias",
+            "score": null,
+            "candidates": [
+              {
+                "canonical_id": "M3TITM-006"
+              }
+            ]
+          }
+        },
+        "why_frozen_policy_blocked": {
+          "reason_codes": [
+            "missing_required_lead_time"
+          ],
+          "primary_disposition": "missing_required_attribute"
+        },
+        "structural_relation_supported_independent_of_attribute_completeness": {
+          "endpoints_resolved": true,
+          "polarity": "positive",
+          "modality": "asserted",
+          "source_stance": "endorsed",
+          "evidence_present": true,
+          "predicate": "PRODUCES"
+        },
+        "counterfactual_admission": "D2 relaxes require_produces_lead_time"
+      }
+    ],
+    "summary": {
+      "D1_all_in_ref_a": true,
+      "D2_all_in_ref_a": false,
+      "ref_a_vs_source_support": "D1: Ref A yes + source yes + attrs incomplete. D2: Ref A no + source yes + attrs incomplete."
+    }
+  },
+  "semantic_review_export": {
+    "source_sample": "m3_benchmark_output/semantic_review/heldout_test/sample.json",
+    "seed": 3401,
+    "n_claims": 14,
+    "human_validation_completed_in_source": false,
+    "exported_to": [
+      "m3_5a_audit/review/heldout_semantic_review.json",
+      "m3_5a_audit/review/heldout_semantic_review.md"
+    ],
+    "strata": {
+      "random_promoted_x2": 6,
+      "rejected_assertion": 4,
+      "domain_counterfactual_admitted": 4
+    },
+    "all_human_labels_null": true,
+    "all_assessments_ai_labeled": true,
+    "disclaimer": "AI-assisted semantic assessments only. Does NOT constitute human validation."
+  },
+  "status_metrics_null_null": {
+    "commit": "cfc8362",
+    "commit_subject": "fix: correct status accuracy when gold and prediction are both absent",
+    "module": "src/supply_chain_kg/evaluation/construction/status_metrics.py",
+    "behavior": {
+      "null_gold_and_null_normalized_counts_correct": true,
+      "correct_absent_match_flag": true,
+      "normalized_accuracy_including_absent_includes_null_null": true
+    },
+    "unit_test_recompute": {
+      "normalized_correct_including_absent": 4,
+      "normalized_accuracy_including_absent": 0.8,
+      "pass": true
+    },
+    "archived_development_diagnostics": {
+      "path": "construction_output/status_normalization_diagnostics/development.json",
+      "aligned_events": 16,
+      "raw_accuracy": 0.125,
+      "normalized_accuracy_including_absent": 0.25,
+      "normalized_correct_including_absent": 4,
+      "null_gold_count": 2,
+      "correct_abstentions_on_null_gold": 2,
+      "matches_docs_claim_4_of_16": true,
+      "gold_distribution": {
+        "open": 12,
+        "None": 4,
+        "resolved": 2
+      }
+    },
+    "recomputed_from_archived_rows": {
+      "status_normalization_version": "m3.3-incident-status-norm-1.0.0",
+      "aligned_events": 16,
+      "raw_correct": 2,
+      "raw_accuracy": 0.125,
+      "normalized_correct_including_absent": 4,
+      "normalized_accuracy_including_absent": 0.25,
+      "nonnull_gold_count": 14,
+      "normalized_correct_on_nonnull_gold": 2,
+      "normalized_accuracy_on_nonnull_gold": 0.14285714285714285,
+      "evidence_supported_gold_count": 0,
+      "normalized_correct_on_evidence_supported_gold": 0,
+      "normalized_accuracy_on_evidence_supported_gold": null,
+      "normalization_coverage_canonical": 2,
+      "normalization_coverage_rate": 0.125,
+      "correct_abstentions_on_null_gold": 2,
+      "null_gold_count": 2,
+      "unsupported_or_incompatible_raw_count": 14,
+      "note": "Normalized accuracy including absent counts gold=null with normalized=null as correct. Non-null gold values are not assumed to be explicitly evidence-supported; use evidence_supported_* when attribute_evidence.reported_status is present."
+    },
+    "null_null_correct_absent_matches": 2,
+    "row_count_used": 16,
+    "archive_vs_recompute": {
+      "normalized_correct_including_absent_match": true,
+      "normalized_accuracy_including_absent_match": true
+    }
+  },
+  "artifact_hashes": {
+    "x2_accepted_facts": "b1ac7864f094a36463482082e6ee0517ea2d2363310857bf7de833c45a7993a8",
+    "x4_accepted_facts": "0cee2ab1412260efceeeafc2e59ae9b91e3a7e87abdce504f723781a79c7e719",
+    "l2_grounded": "2abe7d7196b52258450cff73c4de93602b03138747ddedba00219fcbfac55698",
+    "domain_summary": "396467726bcac5b7f48b36f2206f23ce58f67e1c8937fc0d73305083b41341a4",
+    "semantic_sample": "8cef4c69d73b0e167a0af64fa4a8f341882119a8549b334415f5dc5b6ed9c8f3",
+    "status_diag": "881ccb249fce9d97b197b0f86feee0462cce9f94dbbcd8ec558073438f44340c"
+  }
+}

@@ -89,12 +89,28 @@ def summarize_aligned_status_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "normalization_coverage_canonical": len(canonical_norm),
         "normalization_coverage_rate": _rate(len(canonical_norm), n),
         "correct_abstentions_on_null_gold": correct_abstentions,
-        "null_gold_count": len(null_gold),
+        # Aligned-pair denominators (preferred for accuracy).
+        "aligned_null_gold_count": len(null_gold),
+        "null_gold_count": len(null_gold),  # alias retained for compatibility
         "unsupported_or_incompatible_raw_count": unsupported_raw,
+        "denominator_labels": {
+            "aligned_events": "Event pairs after frozen event alignment (accuracy denominator).",
+            "aligned_null_gold_count": (
+                "Aligned gold events whose gold_status is null "
+                "(subset of aligned_events)."
+            ),
+            "all_gold_status_distribution": (
+                "If reported elsewhere as gold_distribution, that counts ALL gold "
+                "events in the partition/document set — not only aligned pairs. "
+                "Do not treat all-gold null counts as the accuracy denominator."
+            ),
+        },
         "note": (
             "Normalized accuracy including absent counts gold=null with "
-            "normalized=null as correct. Non-null gold values are not assumed "
-            "to be explicitly evidence-supported; use evidence_supported_* when "
-            "attribute_evidence.reported_status is present."
+            "normalized=null as correct on ALIGNED pairs only. "
+            "Non-null gold values are not assumed to be explicitly "
+            "evidence-supported; use evidence_supported_* when "
+            "attribute_evidence.reported_status is present. "
+            "Do not confuse all-gold status distributions with aligned null-gold counts."
         ),
     }

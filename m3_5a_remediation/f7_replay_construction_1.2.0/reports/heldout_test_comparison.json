@@ -1,0 +1,1518 @@
+{
+  "label": "posthoc_defect_remediation_diagnostic",
+  "not_a_new_independent_heldout_evaluation": true,
+  "partition": "heldout_test",
+  "construction_config": "m3.3-construction-config-1.2.0",
+  "item_linking_version": "m3.3-item-link-1.1.0",
+  "construction_config_sha256": "1f29434494701c8abb52d5a5bb08fc23efbbff2c0f61810d2acfda29ab3c9c04",
+  "original_artifact_root": "m3_benchmark_output/graphs/x2/heldout_test",
+  "corrected_artifact_root": "m3_5a_remediation/f7_replay_construction_1.2.0/graphs/x2/heldout_test",
+  "item_linking": {
+    "original": {
+      "tp": 22,
+      "fp": 5,
+      "fn": 9,
+      "precision": 0.8148148148148148,
+      "recall": 0.7096774193548387,
+      "f1": 0.7586206896551724,
+      "coverage_denom_item_gold_mentions": 37,
+      "coverage": 0.7297297297297297
+    },
+    "corrected": {
+      "tp": 25,
+      "fp": 5,
+      "fn": 6,
+      "precision": 0.8333333333333334,
+      "recall": 0.8064516129032258,
+      "f1": 0.819672131147541,
+      "coverage_denom_item_gold_mentions": 37,
+      "coverage": 0.8108108108108109
+    }
+  },
+  "identity_deltas": {
+    "changed_count": 3,
+    "changed_identity_assignments": [
+      {
+        "document_id": "M3TDOC010",
+        "mention_id": "M2",
+        "original": {
+          "document_id": "M3TDOC010",
+          "mention_id": "M2",
+          "canonical_id": null,
+          "resolution_status": "unresolved",
+          "reason": "unknown_item",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        },
+        "corrected": {
+          "document_id": "M3TDOC010",
+          "mention_id": "M2",
+          "canonical_id": "M3TITM-003",
+          "resolution_status": "accepted",
+          "reason": "explicit_code",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        }
+      },
+      {
+        "document_id": "M3TDOC036",
+        "mention_id": "M2",
+        "original": {
+          "document_id": "M3TDOC036",
+          "mention_id": "M2",
+          "canonical_id": null,
+          "resolution_status": "unresolved",
+          "reason": "unknown_item",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        },
+        "corrected": {
+          "document_id": "M3TDOC036",
+          "mention_id": "M2",
+          "canonical_id": "M3TITM-005",
+          "resolution_status": "accepted",
+          "reason": "explicit_code",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        }
+      },
+      {
+        "document_id": "M3TDOC062",
+        "mention_id": "M2",
+        "original": {
+          "document_id": "M3TDOC062",
+          "mention_id": "M2",
+          "canonical_id": null,
+          "resolution_status": "unresolved",
+          "reason": "unknown_item",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        },
+        "corrected": {
+          "document_id": "M3TDOC062",
+          "mention_id": "M2",
+          "canonical_id": "M3TITM-006",
+          "resolution_status": "accepted",
+          "reason": "explicit_code",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        }
+      }
+    ],
+    "newly_resolved_mentions": [
+      {
+        "document_id": "M3TDOC010",
+        "mention_id": "M2",
+        "original": {
+          "document_id": "M3TDOC010",
+          "mention_id": "M2",
+          "canonical_id": null,
+          "resolution_status": "unresolved",
+          "reason": "unknown_item",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        },
+        "corrected": {
+          "document_id": "M3TDOC010",
+          "mention_id": "M2",
+          "canonical_id": "M3TITM-003",
+          "resolution_status": "accepted",
+          "reason": "explicit_code",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        }
+      },
+      {
+        "document_id": "M3TDOC036",
+        "mention_id": "M2",
+        "original": {
+          "document_id": "M3TDOC036",
+          "mention_id": "M2",
+          "canonical_id": null,
+          "resolution_status": "unresolved",
+          "reason": "unknown_item",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        },
+        "corrected": {
+          "document_id": "M3TDOC036",
+          "mention_id": "M2",
+          "canonical_id": "M3TITM-005",
+          "resolution_status": "accepted",
+          "reason": "explicit_code",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        }
+      },
+      {
+        "document_id": "M3TDOC062",
+        "mention_id": "M2",
+        "original": {
+          "document_id": "M3TDOC062",
+          "mention_id": "M2",
+          "canonical_id": null,
+          "resolution_status": "unresolved",
+          "reason": "unknown_item",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        },
+        "corrected": {
+          "document_id": "M3TDOC062",
+          "mention_id": "M2",
+          "canonical_id": "M3TITM-006",
+          "resolution_status": "accepted",
+          "reason": "explicit_code",
+          "assertion_id": "A1",
+          "predicate": "PRODUCES"
+        }
+      }
+    ],
+    "newly_unresolved_or_lost": [],
+    "identity_reassignments": []
+  },
+  "novel_facts": {
+    "reference_a": {
+      "original": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 21,
+        "precision": 1.0,
+        "recall": 0.43243243243243246,
+        "f1": 0.6037735849056604,
+        "false_promotion_fraction": 0.0,
+        "tp_edges": [
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC003-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC006-EV1",
+            "M3TFAC-0031"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC029-EV1",
+            "M3TFAC-0062"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC032-EV1",
+            "M3TFAC-0011"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC055-EV1",
+            "M3TFAC-0051"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC058-EV1",
+            "M3TFAC-0121"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-011"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-013"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0021",
+            "M3TITM-012"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-015"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-001"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-017"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0111",
+            "M3TITM-008"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0122",
+            "M3TITM-010"
+          ]
+        ],
+        "fp_edges": [],
+        "fn_edges": [
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC001-EV1",
+            "M3TFAC-0032"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC002-EV1",
+            "M3TFAC-0061"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC009-EV1",
+            "M3TFAC-0092"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC021-EV1",
+            "M3TFAC-0122"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC021-EV2",
+            "M3TFAC-0011"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC025-EV1",
+            "M3TFAC-0092"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC027-EV1",
+            "M3TFAC-0021"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC028-EV1",
+            "M3TFAC-0041"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC035-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC047-EV1",
+            "M3TFAC-0111"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC047-EV2",
+            "M3TFAC-0121"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC051-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC053-EV1",
+            "M3TFAC-0122"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC054-EV1",
+            "M3TFAC-0031"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC061-EV1",
+            "M3TFAC-0062"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-003"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-005"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-006"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-001"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0061",
+            "M3TITM-003"
+          ]
+        ]
+      },
+      "corrected": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 18,
+        "precision": 1.0,
+        "recall": 0.5135135135135135,
+        "f1": 0.6785714285714286,
+        "false_promotion_fraction": 0.0,
+        "tp_edges": [
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC003-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC006-EV1",
+            "M3TFAC-0031"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC029-EV1",
+            "M3TFAC-0062"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC032-EV1",
+            "M3TFAC-0011"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC055-EV1",
+            "M3TFAC-0051"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC058-EV1",
+            "M3TFAC-0121"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-003"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-005"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-006"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-011"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-013"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0021",
+            "M3TITM-012"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-015"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-001"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-017"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0111",
+            "M3TITM-008"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0122",
+            "M3TITM-010"
+          ]
+        ],
+        "fp_edges": [],
+        "fn_edges": [
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC001-EV1",
+            "M3TFAC-0032"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC002-EV1",
+            "M3TFAC-0061"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC009-EV1",
+            "M3TFAC-0092"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC021-EV1",
+            "M3TFAC-0122"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC021-EV2",
+            "M3TFAC-0011"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC025-EV1",
+            "M3TFAC-0092"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC027-EV1",
+            "M3TFAC-0021"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC028-EV1",
+            "M3TFAC-0041"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC035-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC047-EV1",
+            "M3TFAC-0111"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC047-EV2",
+            "M3TFAC-0121"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC051-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC053-EV1",
+            "M3TFAC-0122"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC054-EV1",
+            "M3TFAC-0031"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC061-EV1",
+            "M3TFAC-0062"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-001"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0061",
+            "M3TITM-003"
+          ]
+        ]
+      }
+    },
+    "reference_b": {
+      "original": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 19,
+        "precision": 1.0,
+        "recall": 0.45714285714285713,
+        "f1": 0.6274509803921569,
+        "false_promotion_fraction": 0.0,
+        "tp_edges": [
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC003-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC006-EV1",
+            "M3TFAC-0031"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC029-EV1",
+            "M3TFAC-0062"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC032-EV1",
+            "M3TFAC-0011"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC055-EV1",
+            "M3TFAC-0051"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC058-EV1",
+            "M3TFAC-0121"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-011"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-013"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0021",
+            "M3TITM-012"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-015"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-001"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-017"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0111",
+            "M3TITM-008"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0122",
+            "M3TITM-010"
+          ]
+        ],
+        "fp_edges": [],
+        "fn_edges": [
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC001-EV1",
+            "M3TFAC-0032"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC002-EV1",
+            "M3TFAC-0061"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC009-EV1",
+            "M3TFAC-0092"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC021-EV1",
+            "M3TFAC-0122"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC021-EV2",
+            "M3TFAC-0011"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC025-EV1",
+            "M3TFAC-0092"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC027-EV1",
+            "M3TFAC-0021"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC028-EV1",
+            "M3TFAC-0041"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC035-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC047-EV1",
+            "M3TFAC-0111"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC047-EV2",
+            "M3TFAC-0121"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC051-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC053-EV1",
+            "M3TFAC-0122"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC054-EV1",
+            "M3TFAC-0031"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC061-EV1",
+            "M3TFAC-0062"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-003"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-005"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-006"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0061",
+            "M3TITM-003"
+          ]
+        ]
+      },
+      "corrected": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 16,
+        "precision": 1.0,
+        "recall": 0.5428571428571428,
+        "f1": 0.7037037037037037,
+        "false_promotion_fraction": 0.0,
+        "tp_edges": [
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC003-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC006-EV1",
+            "M3TFAC-0031"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC029-EV1",
+            "M3TFAC-0062"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC032-EV1",
+            "M3TFAC-0011"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC055-EV1",
+            "M3TFAC-0051"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC058-EV1",
+            "M3TFAC-0121"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-003"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-005"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-006"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-011"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0011",
+            "M3TITM-013"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0021",
+            "M3TITM-012"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-015"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0031",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-001"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-017"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0041",
+            "M3TITM-021"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0111",
+            "M3TITM-008"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0122",
+            "M3TITM-010"
+          ]
+        ],
+        "fp_edges": [],
+        "fn_edges": [
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC001-EV1",
+            "M3TFAC-0032"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC002-EV1",
+            "M3TFAC-0061"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC009-EV1",
+            "M3TFAC-0092"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC021-EV1",
+            "M3TFAC-0122"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC021-EV2",
+            "M3TFAC-0011"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC025-EV1",
+            "M3TFAC-0092"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC027-EV1",
+            "M3TFAC-0021"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC028-EV1",
+            "M3TFAC-0041"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC035-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC047-EV1",
+            "M3TFAC-0111"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC047-EV2",
+            "M3TFAC-0121"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC051-EV1",
+            "M3TFAC-0081"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC053-EV1",
+            "M3TFAC-0122"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC054-EV1",
+            "M3TFAC-0031"
+          ],
+          [
+            "AFFECTS",
+            "DOCINC-M3TDOC061-EV1",
+            "M3TFAC-0062"
+          ],
+          [
+            "PRODUCES",
+            "M3TFAC-0061",
+            "M3TITM-003"
+          ]
+        ]
+      }
+    },
+    "added_canonical_facts": [
+      [
+        "PRODUCES",
+        "M3TFAC-0011",
+        "M3TITM-003"
+      ],
+      [
+        "PRODUCES",
+        "M3TFAC-0011",
+        "M3TITM-005"
+      ],
+      [
+        "PRODUCES",
+        "M3TFAC-0011",
+        "M3TITM-006"
+      ]
+    ],
+    "removed_canonical_facts": []
+  },
+  "fully_qualified_fact_correctness": {
+    "original": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 21,
+      "precision": 1.0,
+      "recall": 0.43243243243243246,
+      "f1": 0.6037735849056604
+    },
+    "corrected": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 18,
+      "precision": 1.0,
+      "recall": 0.5135135135135135,
+      "f1": 0.6785714285714285
+    }
+  },
+  "downstream_q4_q7_reference_a": {
+    "original": {
+      "q4": {
+        "tp": 104,
+        "fp": 0,
+        "fn": 190,
+        "precision": 1.0,
+        "recall": 0.35374149659863946,
+        "f1": 0.5226130653266332
+      },
+      "q5": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 56,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "q6": {
+        "tp": 37,
+        "fp": 0,
+        "fn": 97,
+        "precision": 1.0,
+        "recall": 0.27611940298507465,
+        "f1": 0.4327485380116959
+      },
+      "q7": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75
+      },
+      "availability": {
+        "available": 9,
+        "missing": 15,
+        "empty_answer": 2,
+        "nonempty_answer": 7,
+        "availability_rate": 0.375
+      }
+    },
+    "corrected": {
+      "q4": {
+        "tp": 104,
+        "fp": 0,
+        "fn": 190,
+        "precision": 1.0,
+        "recall": 0.35374149659863946,
+        "f1": 0.5226130653266332
+      },
+      "q5": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 56,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "q6": {
+        "tp": 47,
+        "fp": 0,
+        "fn": 87,
+        "precision": 1.0,
+        "recall": 0.35074626865671643,
+        "f1": 0.5193370165745856
+      },
+      "q7": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "availability": {
+        "available": 9,
+        "missing": 15,
+        "empty_answer": 2,
+        "nonempty_answer": 7,
+        "availability_rate": 0.375
+      }
+    }
+  },
+  "base_graph_preservation": {
+    "base_incidents_preserved": true,
+    "unexpected_incident_deletions": [],
+    "base_affects_preserved": true,
+    "unexpected_affects_deletions": [],
+    "base_produces_keys_preserved": true,
+    "unexpected_produces_deletions": [],
+    "lead_time_overwrites": [],
+    "ownership_overwrites": []
+  },
+  "x4_recovered_fact_check": [
+    {
+      "document": "M3TDOC010",
+      "edge": [
+        "PRODUCES",
+        "M3TFAC-0011",
+        "M3TITM-003"
+      ],
+      "in_original_x2": false,
+      "in_corrected_x2": true,
+      "recovered_by_corrected_runtime": true
+    },
+    {
+      "document": "M3TDOC036",
+      "edge": [
+        "PRODUCES",
+        "M3TFAC-0011",
+        "M3TITM-005"
+      ],
+      "in_original_x2": false,
+      "in_corrected_x2": true,
+      "recovered_by_corrected_runtime": true
+    },
+    {
+      "document": "M3TDOC062",
+      "edge": [
+        "PRODUCES",
+        "M3TFAC-0011",
+        "M3TITM-006"
+      ],
+      "in_original_x2": false,
+      "in_corrected_x2": true,
+      "recovered_by_corrected_runtime": true
+    }
+  ],
+  "compare_edges_vs_ref_a": {
+    "original": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 21,
+      "precision": 1.0,
+      "recall": 0.43243243243243246,
+      "f1": 0.6037735849056604,
+      "tp_edges": [
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC003-EV1",
+          "M3TFAC-0081"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC006-EV1",
+          "M3TFAC-0031"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC029-EV1",
+          "M3TFAC-0062"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC032-EV1",
+          "M3TFAC-0011"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC055-EV1",
+          "M3TFAC-0051"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC058-EV1",
+          "M3TFAC-0121"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-011"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-013"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0021",
+          "M3TITM-012"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0031",
+          "M3TITM-015"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0031",
+          "M3TITM-021"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0041",
+          "M3TITM-001"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0041",
+          "M3TITM-017"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0041",
+          "M3TITM-021"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0111",
+          "M3TITM-008"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0122",
+          "M3TITM-010"
+        ]
+      ],
+      "fp_edges": [],
+      "fn_edges": [
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC001-EV1",
+          "M3TFAC-0032"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC002-EV1",
+          "M3TFAC-0061"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC009-EV1",
+          "M3TFAC-0092"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC021-EV1",
+          "M3TFAC-0122"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC021-EV2",
+          "M3TFAC-0011"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC025-EV1",
+          "M3TFAC-0092"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC027-EV1",
+          "M3TFAC-0021"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC028-EV1",
+          "M3TFAC-0041"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC035-EV1",
+          "M3TFAC-0081"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC047-EV1",
+          "M3TFAC-0111"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC047-EV2",
+          "M3TFAC-0121"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC051-EV1",
+          "M3TFAC-0081"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC053-EV1",
+          "M3TFAC-0122"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC054-EV1",
+          "M3TFAC-0031"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC061-EV1",
+          "M3TFAC-0062"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-003"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-005"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-006"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-021"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0031",
+          "M3TITM-001"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0061",
+          "M3TITM-003"
+        ]
+      ]
+    },
+    "corrected": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 18,
+      "precision": 1.0,
+      "recall": 0.5135135135135135,
+      "f1": 0.6785714285714286,
+      "tp_edges": [
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC003-EV1",
+          "M3TFAC-0081"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC006-EV1",
+          "M3TFAC-0031"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC029-EV1",
+          "M3TFAC-0062"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC032-EV1",
+          "M3TFAC-0011"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC055-EV1",
+          "M3TFAC-0051"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC058-EV1",
+          "M3TFAC-0121"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-003"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-005"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-006"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-011"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-013"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0021",
+          "M3TITM-012"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0031",
+          "M3TITM-015"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0031",
+          "M3TITM-021"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0041",
+          "M3TITM-001"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0041",
+          "M3TITM-017"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0041",
+          "M3TITM-021"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0111",
+          "M3TITM-008"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0122",
+          "M3TITM-010"
+        ]
+      ],
+      "fp_edges": [],
+      "fn_edges": [
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC001-EV1",
+          "M3TFAC-0032"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC002-EV1",
+          "M3TFAC-0061"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC009-EV1",
+          "M3TFAC-0092"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC021-EV1",
+          "M3TFAC-0122"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC021-EV2",
+          "M3TFAC-0011"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC025-EV1",
+          "M3TFAC-0092"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC027-EV1",
+          "M3TFAC-0021"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC028-EV1",
+          "M3TFAC-0041"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC035-EV1",
+          "M3TFAC-0081"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC047-EV1",
+          "M3TFAC-0111"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC047-EV2",
+          "M3TFAC-0121"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC051-EV1",
+          "M3TFAC-0081"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC053-EV1",
+          "M3TFAC-0122"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC054-EV1",
+          "M3TFAC-0031"
+        ],
+        [
+          "AFFECTS",
+          "DOCINC-M3TDOC061-EV1",
+          "M3TFAC-0062"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0011",
+          "M3TITM-021"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0031",
+          "M3TITM-001"
+        ],
+        [
+          "PRODUCES",
+          "M3TFAC-0061",
+          "M3TITM-003"
+        ]
+      ]
+    }
+  }
+}

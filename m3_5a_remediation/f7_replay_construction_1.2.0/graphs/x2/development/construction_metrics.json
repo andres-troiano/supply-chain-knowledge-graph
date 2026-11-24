@@ -1,0 +1,141 @@
+{
+  "linking": {
+    "by_type": {
+      "Facility": {
+        "tp": 33,
+        "fp": 3,
+        "fn": 6,
+        "precision": 0.9166666666666666,
+        "recall": 0.8461538461538461,
+        "f1": 0.8799999999999999
+      },
+      "Item": {
+        "tp": 12,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.8,
+        "recall": 0.7058823529411765,
+        "f1": 0.7500000000000001
+      },
+      "Supplier": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715
+      }
+    },
+    "no_match_false_acceptance_rate": 0.0,
+    "no_match_total": 3,
+    "ambiguity_false_acceptance_rate": 0.0,
+    "ambiguity_total": 1,
+    "gold_mention_coverage_denom": {
+      "Facility": 41,
+      "Item": 19,
+      "Supplier": 4
+    }
+  },
+  "promotion": {
+    "aligned_assertions": 41,
+    "disposition_accuracy": 0.6829268292682927,
+    "disposition_confusion": {
+      "eligible_novel_fact": {
+        "missing_required_attribute": 5,
+        "eligible_novel_fact": 8,
+        "unresolved_entity": 3,
+        "__missing_prediction__": 2
+      },
+      "possible_only": {
+        "possible_only": 3
+      },
+      "planned_or_conditional": {
+        "planned_or_conditional": 3
+      },
+      "negative_assertion": {
+        "negative_assertion": 2,
+        "__missing_prediction__": 1
+      },
+      "missing_required_attribute": {
+        "missing_required_attribute": 4
+      },
+      "unresolved_entity": {
+        "unresolved_entity": 3
+      },
+      "eligible_relationship_corroboration": {
+        "eligible_relationship_corroboration": 3,
+        "unresolved_entity": 1
+      },
+      "historical_not_current": {
+        "historical_not_current": 1
+      },
+      "conflicting_with_authoritative_source": {
+        "rejected_or_unendorsed": 1
+      },
+      "ambiguous_entity": {
+        "unresolved_entity": 1
+      },
+      "eligible_attribute_corroboration": {
+        "rejected_or_unendorsed": 1,
+        "attribute_conflict": 1
+      },
+      "rejected_or_unendorsed": {
+        "rejected_or_unendorsed": 1
+      }
+    },
+    "predicted_disposition_counts": {
+      "missing_required_attribute": 11,
+      "possible_only": 3,
+      "planned_or_conditional": 3,
+      "negative_assertion": 3,
+      "eligible_novel_fact": 9,
+      "unresolved_entity": 9,
+      "eligible_relationship_corroboration": 3,
+      "historical_not_current": 1,
+      "rejected_or_unendorsed": 3,
+      "attribute_conflict": 1
+    },
+    "novel_edge": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.4444444444444444,
+      "f1": 0.6153846153846153
+    },
+    "novel_qualified": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.4444444444444444,
+      "f1": 0.6153846153846153
+    },
+    "false_promotion_rate": 0.0,
+    "eligible_fact_recall": 0.4444444444444444,
+    "false_promotion_rate_qualified": 0.0,
+    "eligible_fact_recall_qualified": 0.4444444444444444,
+    "gold_novel_facts": 18,
+    "pred_accepted_facts": 8,
+    "pred_affects": 2,
+    "pred_produces": 6,
+    "gold_affects": 10,
+    "gold_produces": 8
+  },
+  "attribution": {
+    "first_blocker": {
+      "missing_incident_status": 4,
+      "constructed_successfully": 8,
+      "unresolved_object": 3,
+      "missing_incident_type": 1,
+      "missing_extraction": 2
+    },
+    "concurrent_reasons": {
+      "missing_incident_status": 6,
+      "unresolved_object": 3,
+      "missing_incident_type": 1,
+      "missing_extraction": 2,
+      "unresolved_facility": 1
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "limitation_no_confusion_matrix": "No artifact stores a full qualifier-value confusion matrix; recovery uses qualifier-field mismatch tallies from audit recomputation.",
+  "source": "m3_5a_audit/evidence/02_extraction_metrics.json",
+  "mismatch_blocks_found": [
+    {
+      "path": "heldout_l2",
+      "qualifier_field_mismatches": {
+        "temporal_scope": 17,
+        "source_stance": 14,
+        "modality": 3
+      },
+      "n_docs_with_qualifier_gap": 28,
+      "status_diag": {
+        "event_reported_status:aligned": 33,
+        "event_reported_status:correct": 6
+      },
+      "run_dir": "extraction_output/runs/l2_heldout_m34",
+      "denominator_documents": null
+    },
+    {
+      "path": "development_l2",
+      "qualifier_field_mismatches": {
+        "polarity": 1,
+        "modality": 1,
+        "temporal_scope": 2,
+        "source_stance": 2
+      },
+      "n_docs_with_qualifier_gap": 5,
+      "status_diag": {
+        "event_reported_status:aligned": 16,
+        "event_reported_status:correct": 2
+      },
+      "run_dir": "extraction_output/runs/l2_dev_m32_final_replay",
+      "denominator_documents": null
+    }
+  ],
+  "taxonomy_diag": {
+    "heldout_test": {
+      "path": "m3_benchmark_output/metrics/heldout_test/taxonomy_diag.json",
+      "keys": [
+        "partition",
+        "raw_predicted_type_distribution",
+        "normalized_type_distribution",
+        "accepted_normalization_mappings",
+        "abstentions",
+        "aligned_events_missing_normalized_type",
+        "facts_blocked_solely_by_type",
+        "concurrent_type_related_blockers",
+        "note"
+      ],
+      "highlights": {
+        "aligned_events_missing_normalized_type": 22,
+        "concurrent_type_related_blockers": 25
+      }
+    },
+    "development": {
+      "path": "m3_benchmark_output/metrics/development/taxonomy_diag.json",
+      "keys": [
+        "partition",
+        "raw_predicted_type_distribution",
+        "normalized_type_distribution",
+        "accepted_normalization_mappings",
+        "abstentions",
+        "aligned_events_missing_normalized_type",
+        "facts_blocked_solely_by_type",
+        "concurrent_type_related_blockers",
+        "note"
+      ],
+      "highlights": {
+        "aligned_events_missing_normalized_type": 4,
+        "concurrent_type_related_blockers": 2
+      }
+    }
+  }
+}

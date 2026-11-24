@@ -1,0 +1,26 @@
+{
+  "source": "parallel audit explore agent 213232c3-d375-4870-94ed-18fbf7388683",
+  "incorporated_into_report": true,
+  "integrity_verified": true,
+  "counts": {
+    "fixture": {"documents": 18, "gold_assertions": 28, "ref_a_novel": 5},
+    "development": {"documents": 36, "gold_assertions": 44, "ref_a_novel": 18},
+    "heldout_test": {"documents": 72, "gold_assertions": 90, "ref_a_novel": 37}
+  },
+  "identity_separation_clean": true,
+  "reported_plus_eligible_novel": [
+    {"document_id": "M3DDOC019", "assertion": "A2", "partition": "development"},
+    {"document_id": "M3TDOC022", "assertion": "A1", "partition": "heldout_test", "edge": ["PRODUCES", "M3TFAC-0031", "M3TITM-001"]},
+    {"document_id": "M3TDOC048", "assertion": "A1", "partition": "heldout_test", "edge": ["PRODUCES", "M3TFAC-0011", "M3TITM-021"]}
+  ],
+  "lt_mislabeled_as_corroboration": [
+    {"document_id": "M3DDOC019", "assertion": "A1", "gold_lt": 10, "base_final_lt": 12},
+    {"document_id": "M3DDOC023", "assertion": "A2", "gold_lt": 13, "base_final_lt": 12},
+    {"document_id": "M3TDOC038", "assertion": "A2", "gold_lt": 23, "base_final_lt": 11}
+  ],
+  "attribute_conflict_disposition_count": 0,
+  "fxdoc03_a1_false_corroboration": true,
+  "fxdoc_scope_exclusions": ["FXDOC03:A2", "FXDOC14:A1"],
+  "cross_partition_verbatim_template_clones": 0,
+  "thematic_near_dupe_residual_risk": true
+}

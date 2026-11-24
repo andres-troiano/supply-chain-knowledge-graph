@@ -1,0 +1,30 @@
+{
+  "source": "parallel audit explore agent 58200a92-a14d-4f9f-9d82-5e13d575acba",
+  "incorporated_into_report": true,
+  "verdict": "No confirmed held-out annotation/eligibility/expected-graph leakage into ordinary runtime paths",
+  "confirmed_absence_inspected_paths": true,
+  "historical_human_inspection_ruled_out": false,
+  "fixture_demos_only": ["FXDOC01", "FXDOC04", "FXDOC09", "FXDOC11", "FXDOC12", "FXDOC18"],
+  "cache": {
+    "partition_in_key": false,
+    "doc_id_overlap_across_partitions": 0,
+    "content_hash_overlap": 0,
+    "heldout_cache_files": 72,
+    "heldout_cache_after_protocol_freeze": true
+  },
+  "protocol_gaps": [
+    "construction_config_sha256_not_pinned",
+    "x4_relaxed_first_alignment_not_explicit",
+    "retry_allowance_vs_runtime_max_retries"
+  ],
+  "process_gaps": [
+    "extraction_construction_cli_heldout_flag_without_phase_b_file"
+  ],
+  "matrix_one_factor_integrity": {
+    "X0_X4": true,
+    "V0_V5": true,
+    "D0_D3": true
+  },
+  "x4_claims_hold": true,
+  "x4_caveat": "relaxed mention alignment preferred, then strict overlay"
+}

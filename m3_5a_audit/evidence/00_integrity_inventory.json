@@ -1,0 +1,534 @@
+{
+  "artifact_inventory": {
+    "extraction_output/runs/l2_heldout_m34/extraction_metrics.csv": true,
+    "extraction_output/runs/l2_heldout_m34/grounded_extractions.jsonl": true,
+    "extraction_output/runs/l2_heldout_m34/raw_extractions.jsonl": true,
+    "extraction_output/usage_ledger.json": true,
+    "m3_benchmark_output/ablations/heldout_test/summary.json": true,
+    "m3_benchmark_output/domain_counterfactuals/heldout_test/summary.json": true,
+    "m3_benchmark_output/downstream/heldout_test/summary.json": true,
+    "m3_benchmark_output/error_attribution/heldout_test/propagation.json": true,
+    "m3_benchmark_output/graphs/base/heldout_test/accepted_facts.jsonl": true,
+    "m3_benchmark_output/graphs/base/heldout_test/reconstructed_dataset/incidents.csv": true,
+    "m3_benchmark_output/graphs/reference_a/heldout_test/reconstructed_dataset/incidents.csv": true,
+    "m3_benchmark_output/graphs/x0/heldout_test/accepted_facts.jsonl": true,
+    "m3_benchmark_output/graphs/x0/heldout_test/reconstructed_dataset/incidents.csv": true,
+    "m3_benchmark_output/graphs/x1/heldout_test/accepted_facts.jsonl": true,
+    "m3_benchmark_output/graphs/x1/heldout_test/reconstructed_dataset/incidents.csv": true,
+    "m3_benchmark_output/graphs/x2/heldout_test/accepted_facts.jsonl": true,
+    "m3_benchmark_output/graphs/x2/heldout_test/reconstructed_dataset/incidents.csv": true,
+    "m3_benchmark_output/graphs/x3/heldout_test/accepted_facts.jsonl": true,
+    "m3_benchmark_output/graphs/x3/heldout_test/reconstructed_dataset/incidents.csv": true,
+    "m3_benchmark_output/graphs/x4/heldout_test/accepted_facts.jsonl": true,
+    "m3_benchmark_output/graphs/x4/heldout_test/reconstructed_dataset/incidents.csv": true,
+    "m3_benchmark_output/metrics/heldout_test/phase_b_headline.json": true,
+    "m3_benchmark_output/metrics/heldout_test/summary.json": true,
+    "m3_benchmark_output/semantic_review/heldout_test/sample.json": true,
+    "m3_benchmark_output/verification/heldout_parity.json": true
+  },
+  "audited_at": "2026-11-24T21:56:22.969277+00:00",
+  "checks": {
+    "construction_alias_eq_1_1_0": true,
+    "corpus_version": "m3.1-corpus-1.1.0",
+    "extraction_config_sha_matches": true,
+    "freeze_aggregate_matches_claimed": true,
+    "integrity_manifest_verify_errors": [],
+    "phase_b_auth_heldout_true": true,
+    "phase_b_auth_protocol_sha": true,
+    "protocol_copy_matches": true,
+    "protocol_heldout_flag_false_in_frozen_file": true,
+    "protocol_phase": "A",
+    "protocol_sha_matches_claimed": true,
+    "protocol_status": "frozen_phase_a",
+    "recomputed_aggregate_matches_claimed": true
+  },
+  "corpus_statistics_partitions": {
+    "development": {
+      "assertion_count": 44,
+      "assertions_by_predicate": {
+        "AFFECTS": 20,
+        "OPERATES": 4,
+        "PRODUCES": 20
+      },
+      "base_graph_counts": {
+        "customers": 5,
+        "facilities": 13,
+        "incident_facilities": 3,
+        "incidents": 3,
+        "items": 18,
+        "nodes": 69,
+        "order_items": 20,
+        "orders": 20,
+        "produces": 25,
+        "relationships": 93,
+        "suppliers": 10,
+        "used_in": 12
+      },
+      "benchmark_as_of_date": "2026-06-01",
+      "corpus_version": "m3.1-corpus-1.1.0",
+      "corroborating_assertions": 6,
+      "disposition_distribution": {
+        "ambiguous_entity": 1,
+        "conflicting_with_authoritative_source": 1,
+        "eligible_attribute_corroboration": 2,
+        "eligible_novel_fact": 18,
+        "eligible_relationship_corroboration": 4,
+        "historical_not_current": 1,
+        "missing_required_attribute": 4,
+        "negative_assertion": 3,
+        "planned_or_conditional": 3,
+        "possible_only": 3,
+        "rejected_or_unendorsed": 1,
+        "unresolved_entity": 3
+      },
+      "document_count": 36,
+      "document_length": {
+        "max": 283,
+        "mean": 194.25,
+        "median": 190,
+        "min": 151
+      },
+      "documents_by_family": {
+        "incident_report": 7,
+        "risk_bulletin": 11,
+        "supplier_announcement": 18
+      },
+      "documents_without_in_scope_assertions": 1,
+      "eligible_novel_fact_assertions": 18,
+      "final_graph_counts": {
+        "customers": 5,
+        "facilities": 13,
+        "incident_facilities": 13,
+        "incidents": 13,
+        "items": 18,
+        "nodes": 79,
+        "order_items": 20,
+        "orders": 20,
+        "produces": 33,
+        "relationships": 111,
+        "suppliers": 10,
+        "used_in": 12
+      },
+      "identity_status_counts": {
+        "ambiguous": 1,
+        "match": 60,
+        "no_match": 3
+      },
+      "incident_event_count": 18,
+      "manifest_document_count": 36,
+      "mention_counts_by_type": {
+        "Facility": 41,
+        "Item": 19,
+        "Supplier": 4
+      },
+      "missing_required_attribute_assertions": 4,
+      "modality_distribution": {
+        "asserted": 38,
+        "conditional": 2,
+        "planned": 1,
+        "possible": 3
+      },
+      "multi_assertion_document_count": 9,
+      "multi_event_document_count": 1,
+      "multi_span_assertion_count": 10,
+      "non_materializable_assertions": 20,
+      "ownership_contradiction_assertions": 1,
+      "partition": "development",
+      "polarity_distribution": {
+        "negative": 3,
+        "positive": 41
+      },
+      "scenario_count_unique": 28,
+      "scenario_coverage": {
+        "S01_single_incident_one_facility": 3,
+        "S02_incident_multi_facility": 3,
+        "S03_multiple_incidents": 1,
+        "S05_explicitly_unaffected": 2,
+        "S06_hypothetical_future_incident": 4,
+        "S07_confirmed_historical_incident": 4,
+        "S08_explicitly_resolved": 2,
+        "S10_missing_occurrence_date": 2,
+        "S12_unknown_facility": 2,
+        "S13_new_confirmed_production": 4,
+        "S14_corroborated_production": 3,
+        "S16_production_discontinued": 1,
+        "S17_planned_future_production": 1,
+        "S18_conditional_production": 1,
+        "S19_production_with_lead_time": 4,
+        "S20_production_without_lead_time": 4,
+        "S21_multi_item_one_facility": 2,
+        "S23_abbreviated_org_name": 1,
+        "S29_unknown_facility_entity": 2,
+        "S30_unknown_item": 1,
+        "S31_ambiguous_item_alias": 1,
+        "S32_product_code_disambiguates": 2,
+        "S33_pronoun_indirect_ref": 1,
+        "S34_multiple_mentions_same_entity": 1,
+        "S35_ownership_contradiction": 2,
+        "S36_ownership_corroboration": 2,
+        "S37_multi_span_evidence": 10,
+        "S40_no_in_scope_assertions": 1
+      },
+      "source_stance_distribution": {
+        "endorsed": 41,
+        "rejected": 1,
+        "reported": 2
+      },
+      "temporal_scope_distribution": {
+        "current_at_publication": 23,
+        "future": 6,
+        "historical": 13,
+        "unspecified": 2
+      }
+    },
+    "fixture": {
+      "assertion_count": 28,
+      "assertions_by_predicate": {
+        "AFFECTS": 12,
+        "OPERATES": 3,
+        "PRODUCES": 13
+      },
+      "base_graph_counts": {
+        "customers": 5,
+        "facilities": 5,
+        "incident_facilities": 4,
+        "incidents": 3,
+        "items": 15,
+        "nodes": 42,
+        "order_items": 11,
+        "orders": 10,
+        "produces": 16,
+        "relationships": 63,
+        "suppliers": 4,
+        "used_in": 17
+      },
+      "benchmark_as_of_date": "2026-06-01",
+      "corpus_version": "m3.1-corpus-1.1.0",
+      "corroborating_assertions": 8,
+      "disposition_distribution": {
+        "ambiguous_entity": 1,
+        "eligible_attribute_corroboration": 4,
+        "eligible_corroboration": 3,
+        "eligible_novel_fact": 5,
+        "eligible_relationship_corroboration": 1,
+        "historical_not_current": 1,
+        "missing_required_attribute": 1,
+        "negative_assertion": 3,
+        "outside_materialization_scope": 2,
+        "planned_or_conditional": 3,
+        "possible_only": 1,
+        "rejected_or_unendorsed": 1,
+        "unresolved_entity": 2
+      },
+      "document_count": 18,
+      "document_length": {
+        "max": 372,
+        "mean": 223.5,
+        "median": 209,
+        "min": 137
+      },
+      "documents_by_family": {
+        "incident_report": 5,
+        "risk_bulletin": 6,
+        "supplier_announcement": 7
+      },
+      "documents_without_in_scope_assertions": 1,
+      "eligible_novel_fact_assertions": 5,
+      "final_graph_counts": {
+        "customers": 5,
+        "facilities": 5,
+        "incident_facilities": 8,
+        "incidents": 7,
+        "items": 15,
+        "nodes": 46,
+        "order_items": 11,
+        "orders": 10,
+        "produces": 17,
+        "relationships": 68,
+        "suppliers": 4,
+        "used_in": 17
+      },
+      "identity_status_counts": {
+        "ambiguous": 1,
+        "match": 49,
+        "no_match": 6
+      },
+      "incident_event_count": 11,
+      "manifest_document_count": 18,
+      "mention_counts_by_type": {
+        "Facility": 35,
+        "Item": 12,
+        "Supplier": 9
+      },
+      "missing_required_attribute_assertions": 1,
+      "modality_distribution": {
+        "asserted": 24,
+        "conditional": 2,
+        "planned": 1,
+        "possible": 1
+      },
+      "multi_assertion_document_count": 7,
+      "multi_event_document_count": 1,
+      "multi_span_assertion_count": 1,
+      "non_materializable_assertions": 15,
+      "ownership_contradiction_assertions": 0,
+      "partition": "fixture",
+      "polarity_distribution": {
+        "negative": 3,
+        "positive": 25
+      },
+      "scenario_count_unique": 41,
+      "scenario_coverage": {
+        "S01_single_incident_one_facility": 2,
+        "S03_multiple_incidents": 1,
+        "S04_facility_mentioned_not_affected": 1,
+        "S05_explicitly_unaffected": 1,
+        "S06_hypothetical_future_incident": 2,
+        "S07_confirmed_historical_incident": 2,
+        "S08_explicitly_resolved": 1,
+        "S09_expected_recovery_not_yet": 1,
+        "S10_missing_occurrence_date": 1,
+        "S11_ambiguous_date": 1,
+        "S12_unknown_facility": 1,
+        "S13_new_confirmed_production": 1,
+        "S14_corroborated_production": 3,
+        "S15_explicit_denial_production": 1,
+        "S16_production_discontinued": 1,
+        "S17_planned_future_production": 1,
+        "S18_conditional_production": 2,
+        "S19_production_with_lead_time": 2,
+        "S20_production_without_lead_time": 1,
+        "S21_multi_item_one_facility": 1,
+        "S22_same_item_multi_facility": 1,
+        "S23_abbreviated_org_name": 1,
+        "S24_alternative_facility_name": 1,
+        "S25_similar_names_diff_supplier": 1,
+        "S26_similar_names_same_supplier": 1,
+        "S27_city_supplier_context": 1,
+        "S28_unknown_supplier": 1,
+        "S29_unknown_facility_entity": 1,
+        "S30_unknown_item": 1,
+        "S31_ambiguous_item_alias": 1,
+        "S32_product_code_disambiguates": 1,
+        "S33_pronoun_indirect_ref": 1,
+        "S34_multiple_mentions_same_entity": 1,
+        "S35_ownership_contradiction": 1,
+        "S36_ownership_corroboration": 2,
+        "S37_multi_span_evidence": 1,
+        "S38_repeated_quotation": 1,
+        "S39_relevant_and_irrelevant": 2,
+        "S40_no_in_scope_assertions": 1,
+        "S41_multiple_difficulties": 1,
+        "S42_quoted_instructions": 1
+      },
+      "source_stance_distribution": {
+        "endorsed": 26,
+        "rejected": 1,
+        "reported": 1
+      },
+      "temporal_scope_distribution": {
+        "current_at_publication": 14,
+        "future": 3,
+        "historical": 10,
+        "unspecified": 1
+      }
+    },
+    "heldout_test": {
+      "assertion_count": 90,
+      "assertions_by_predicate": {
+        "AFFECTS": 42,
+        "OPERATES": 8,
+        "PRODUCES": 40
+      },
+      "base_graph_counts": {
+        "customers": 5,
+        "facilities": 16,
+        "incident_facilities": 3,
+        "incidents": 3,
+        "items": 22,
+        "nodes": 86,
+        "order_items": 28,
+        "orders": 28,
+        "produces": 28,
+        "relationships": 115,
+        "suppliers": 12,
+        "used_in": 12
+      },
+      "benchmark_as_of_date": "2026-06-01",
+      "corpus_version": "m3.1-corpus-1.1.0",
+      "corroborating_assertions": 7,
+      "disposition_distribution": {
+        "ambiguous_entity": 3,
+        "conflicting_with_authoritative_source": 3,
+        "eligible_attribute_corroboration": 1,
+        "eligible_novel_fact": 37,
+        "eligible_relationship_corroboration": 6,
+        "historical_not_current": 3,
+        "missing_required_attribute": 6,
+        "negative_assertion": 12,
+        "planned_or_conditional": 6,
+        "possible_only": 5,
+        "rejected_or_unendorsed": 2,
+        "unresolved_entity": 6
+      },
+      "document_count": 72,
+      "document_length": {
+        "max": 361,
+        "mean": 225.23611111111111,
+        "median": 218,
+        "min": 171
+      },
+      "documents_by_family": {
+        "incident_report": 9,
+        "risk_bulletin": 24,
+        "supplier_announcement": 39
+      },
+      "documents_without_in_scope_assertions": 2,
+      "eligible_novel_fact_assertions": 37,
+      "final_graph_counts": {
+        "customers": 5,
+        "facilities": 16,
+        "incident_facilities": 24,
+        "incidents": 24,
+        "items": 22,
+        "nodes": 107,
+        "order_items": 28,
+        "orders": 28,
+        "produces": 44,
+        "relationships": 152,
+        "suppliers": 12,
+        "used_in": 12
+      },
+      "identity_status_counts": {
+        "ambiguous": 3,
+        "match": 120,
+        "no_match": 6
+      },
+      "incident_event_count": 33,
+      "manifest_document_count": 72,
+      "mention_counts_by_type": {
+        "Facility": 81,
+        "Item": 37,
+        "Supplier": 11
+      },
+      "missing_required_attribute_assertions": 6,
+      "modality_distribution": {
+        "asserted": 79,
+        "conditional": 3,
+        "planned": 3,
+        "possible": 5
+      },
+      "multi_assertion_document_count": 20,
+      "multi_event_document_count": 2,
+      "multi_span_assertion_count": 14,
+      "non_materializable_assertions": 46,
+      "ownership_contradiction_assertions": 3,
+      "partition": "heldout_test",
+      "polarity_distribution": {
+        "negative": 12,
+        "positive": 78
+      },
+      "scenario_count_unique": 26,
+      "scenario_coverage": {
+        "S01_single_incident_one_facility": 5,
+        "S02_incident_multi_facility": 11,
+        "S03_multiple_incidents": 2,
+        "S04_facility_mentioned_not_affected": 3,
+        "S05_explicitly_unaffected": 9,
+        "S06_hypothetical_future_incident": 6,
+        "S07_confirmed_historical_incident": 3,
+        "S08_explicitly_resolved": 3,
+        "S10_missing_occurrence_date": 3,
+        "S12_unknown_facility": 3,
+        "S13_new_confirmed_production": 9,
+        "S14_corroborated_production": 5,
+        "S16_production_discontinued": 3,
+        "S17_planned_future_production": 3,
+        "S18_conditional_production": 2,
+        "S19_production_with_lead_time": 9,
+        "S20_production_without_lead_time": 6,
+        "S21_multi_item_one_facility": 3,
+        "S29_unknown_facility_entity": 3,
+        "S30_unknown_item": 3,
+        "S31_ambiguous_item_alias": 3,
+        "S32_product_code_disambiguates": 3,
+        "S35_ownership_contradiction": 5,
+        "S36_ownership_corroboration": 3,
+        "S37_multi_span_evidence": 14,
+        "S40_no_in_scope_assertions": 2
+      },
+      "source_stance_distribution": {
+        "endorsed": 86,
+        "rejected": 2,
+        "reported": 2
+      },
+      "temporal_scope_distribution": {
+        "current_at_publication": 42,
+        "future": 11,
+        "historical": 34,
+        "unspecified": 3
+      }
+    }
+  },
+  "expected": {
+    "corpus_aggregate": "889e6832eca01516058bc3c916f757e7516f211f7068c9de361cd5e4bff407e0",
+    "extraction_sha256": "83f7a6a9e7b806f273cb26b9bdd82810011771602e787bb9b221f1b886887314",
+    "protocol_sha256": "a7b9c87045c7db3f829b084a321ed5e83b122522071d1075b7222361ebbd914d"
+  },
+  "file_hashes": {
+    "construction_1_1_0": "d7bf992b2aba277eea8ce28ad61b6337340219e8276ed1caa3983f40528a02ce",
+    "construction_alias": "d7bf992b2aba277eea8ce28ad61b6337340219e8276ed1caa3983f40528a02ce",
+    "extraction": "83f7a6a9e7b806f273cb26b9bdd82810011771602e787bb9b221f1b886887314",
+    "freeze": "431b912cd068c42fa47adbe9c22bbd9d945e9b967686493c0da8a1b9af912cdc",
+    "integrity_manifest": "e8982b1a6733675bbb251c61f234c3e53708e9fae31385f5cab823dbe36d28d5",
+    "phase_b_auth": "61524a12e87e399d4a0bcbc301b573371eb79bb497bae4c5f79e956a65b4753f",
+    "protocol": "a7b9c87045c7db3f829b084a321ed5e83b122522071d1075b7222361ebbd914d",
+    "protocol_copy": "a7b9c87045c7db3f829b084a321ed5e83b122522071d1075b7222361ebbd914d",
+    "protocol_sha_txt": "346721316a58ab38021811a734e0457016e938adf72ff97bf1eb5b72b5c0127d"
+  },
+  "git": {
+    "branch": "main",
+    "commit": "4d7d5a3054c534fbab687ff2b6c10883547d1441",
+    "recent_commits": [
+      "4d7d5a3 feat: held-out evaluation under frozen protocol",
+      "6584bf7 feat: add end-to-end evaluation protocol and offline harness",
+      "cfc8362 fix: correct status accuracy when gold and prediction are both absent",
+      "90c5b6f feat: build document assertions into validated graph candidates",
+      "e6f4fae feat: normalize incident labels and strengthen rule-based extraction",
+      "fa8fb24 fix: stabilize LLM extraction after live development evaluation",
+      "424c0e9 feat: implement knowledge extraction with rules, LLM interface, and evaluation",
+      "bf0440d fix: revise corpus semantics, diversity, and freeze protection"
+    ],
+    "status_porcelain": "?? m3_5a_audit/",
+    "working_tree_clean": false
+  },
+  "missing_artifacts": [],
+  "partition_counts": {
+    "development": {
+      "annotations": 36,
+      "documents": 36
+    },
+    "fixture": {
+      "annotations": 18,
+      "documents": 18
+    },
+    "heldout_test": {
+      "annotations": 72,
+      "documents": 72
+    }
+  },
+  "partition_id_mismatches": {
+    "development": {
+      "anns_without_doc": [],
+      "docs_without_ann": []
+    },
+    "fixture": {
+      "anns_without_doc": [],
+      "docs_without_ann": []
+    },
+    "heldout_test": {
+      "anns_without_doc": [],
+      "docs_without_ann": []
+    }
+  }
+}

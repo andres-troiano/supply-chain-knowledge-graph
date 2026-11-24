@@ -1,0 +1,150 @@
+{
+  "linking": {
+    "by_type": {
+      "Facility": {
+        "tp": 68,
+        "fp": 10,
+        "fn": 10,
+        "precision": 0.8717948717948718,
+        "recall": 0.8717948717948718,
+        "f1": 0.8717948717948718
+      },
+      "Supplier": {
+        "tp": 9,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.8181818181818182,
+        "recall": 0.8181818181818182,
+        "f1": 0.8181818181818182
+      },
+      "Item": {
+        "tp": 25,
+        "fp": 5,
+        "fn": 6,
+        "precision": 0.8333333333333334,
+        "recall": 0.8064516129032258,
+        "f1": 0.819672131147541
+      }
+    },
+    "no_match_false_acceptance_rate": 0.0,
+    "no_match_total": 6,
+    "ambiguity_false_acceptance_rate": 0.0,
+    "ambiguity_total": 3,
+    "gold_mention_coverage_denom": {
+      "Facility": 81,
+      "Supplier": 11,
+      "Item": 37
+    }
+  },
+  "promotion": {
+    "aligned_assertions": 85,
+    "disposition_accuracy": 0.5764705882352941,
+    "disposition_confusion": {
+      "eligible_novel_fact": {
+        "eligible_relationship_corroboration": 4,
+        "rejected_or_unendorsed": 6,
+        "eligible_novel_fact": 17,
+        "missing_required_attribute": 7,
+        "__missing_prediction__": 3
+      },
+      "negative_assertion": {
+        "missing_required_attribute": 2,
+        "negative_assertion": 6,
+        "eligible_relationship_corroboration": 1,
+        "eligible_novel_fact": 2,
+        "__missing_prediction__": 1
+      },
+      "planned_or_conditional": {
+        "planned_or_conditional": 6
+      },
+      "possible_only": {
+        "possible_only": 4,
+        "rejected_or_unendorsed": 1
+      },
+      "missing_required_attribute": {
+        "rejected_or_unendorsed": 3,
+        "missing_required_attribute": 3
+      },
+      "unresolved_entity": {
+        "unresolved_entity": 3,
+        "rejected_or_unendorsed": 3
+      },
+      "eligible_relationship_corroboration": {
+        "eligible_relationship_corroboration": 6
+      },
+      "historical_not_current": {
+        "historical_not_current": 3
+      },
+      "conflicting_with_authoritative_source": {
+        "rejected_or_unendorsed": 3
+      },
+      "ambiguous_entity": {
+        "unresolved_entity": 3
+      },
+      "rejected_or_unendorsed": {
+        "__missing_prediction__": 1,
+        "rejected_or_unendorsed": 1
+      },
+      "eligible_attribute_corroboration": {
+        "attribute_conflict": 1
+      }
+    },
+    "predicted_disposition_counts": {
+      "eligible_relationship_corroboration": 12,
+      "missing_required_attribute": 16,
+      "negative_assertion": 9,
+      "rejected_or_unendorsed": 17,
+      "eligible_novel_fact": 19,
+      "planned_or_conditional": 7,
+      "possible_only": 4,
+      "unresolved_entity": 8,
+      "historical_not_current": 3,
+      "attribute_conflict": 1
+    },
+    "novel_edge": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 18,
+      "precision": 1.0,
+      "recall": 0.5135135135135135,
+      "f1": 0.6785714285714285
+    },
+    "novel_qualified": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 18,
+      "precision": 1.0,
+      "recall": 0.5135135135135135,
+      "f1": 0.6785714285714285
+    },
+    "false_promotion_rate": 0.0,
+    "eligible_fact_recall": 0.5135135135135135,
+    "false_promotion_rate_qualified": 0.0,
+    "eligible_fact_recall_qualified": 0.5135135135135135,
+    "gold_novel_facts": 37,
+    "pred_accepted_facts": 19,
+    "pred_affects": 6,
+    "pred_produces": 13,
+    "gold_affects": 21,
+    "gold_produces": 16
+  },
+  "attribution": {
+    "first_blocker": {
+      "other_promotion_blocker": 2,
+      "reported_not_endorsed": 6,
+      "constructed_successfully": 19,
+      "missing_incident_status": 4,
+      "missing_extraction": 3,
+      "missing_incident_type": 3
+    },
+    "concurrent_reasons": {
+      "ownership_corroboration": 2,
+      "missing_incident_status": 11,
+      "missing_incident_type": 6,
+      "reported_not_endorsed": 6,
+      "missing_extraction": 3,
+      "eligible_novel_produces": 2,
+      "missing_incident_date": 2
+    }
+  }
+}

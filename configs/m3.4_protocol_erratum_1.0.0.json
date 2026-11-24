@@ -1,0 +1,54 @@
+{
+  "erratum_version": "m3.4-protocol-erratum-1.0.0",
+  "status": "audit_remediation_documentation",
+  "kind": "retrospective_protocol_integrity_erratum",
+  "does_not_replace_frozen_protocol": true,
+  "frozen_protocol_path": "configs/m3.4_evaluation_protocol.json",
+  "frozen_protocol_sha256": "a7b9c87045c7db3f829b084a321ed5e83b122522071d1075b7222361ebbd914d",
+  "audited_commit": "4d7d5a3054c534fbab687ff2b6c10883547d1441",
+  "created_for": "M3.5a owner remediation (F2/F8)",
+  "contemporaneously_frozen": {
+    "description": "Settings that were hash-pinned or byte-frozen before held-out execution",
+    "protocol_sha256": "a7b9c87045c7db3f829b084a321ed5e83b122522071d1075b7222361ebbd914d",
+    "corpus_integrity_aggregate_sha256": "889e6832eca01516058bc3c916f757e7516f211f7068c9de361cd5e4bff407e0",
+    "extraction_config_path": "configs/m3.2_frozen_extraction_config.json",
+    "extraction_config_sha256": "83f7a6a9e7b806f273cb26b9bdd82810011771602e787bb9b221f1b886887314",
+    "construction_config_path_in_protocol": "configs/m3.3_frozen_construction_config_1.1.0.json",
+    "construction_config_sha256_was_pinned_in_protocol": false
+  },
+  "documented_retrospectively_by_audit": {
+    "description": "Material execution settings verified after the fact; not originally hash-pinned in the protocol JSON",
+    "construction_config_1_1_0_path": "configs/m3.3_frozen_construction_config_1.1.0.json",
+    "construction_config_1_1_0_sha256": "d7bf992b2aba277eea8ce28ad61b6337340219e8276ed1caa3983f40528a02ce",
+    "construction_alias_path": "configs/m3.3_frozen_construction_config.json",
+    "construction_alias_equals_1_1_0": true,
+    "heldout_effective_max_retries_per_document": 1,
+    "heldout_retries_consumed": 0,
+    "protocol_budget_retry_allowance_field": 2,
+    "x4_alignment_policy": {
+      "mention_alignment": "m3.2-mention-align-1.1.0",
+      "policy": "relaxed_first_then_strict_overlay",
+      "detail": "X4 seeds pred→gold from relaxed alignment, then overlays strict pairs without removing relaxed-only links (evaluation/e2e/x4_linking.py).",
+      "originally_named_in_frozen_protocol": false
+    },
+    "phase_b_authorization_path": "configs/m3.4_phase_b_authorization.json",
+    "phase_b_authorization_sha256": "61524a12e87e399d4a0bcbc301b573371eb79bb497bae4c5f79e956a65b4753f",
+    "heldout_extraction_run": "extraction_output/runs/l2_heldout_m34"
+  },
+  "posthoc_construction_config_1_2_0": {
+    "path": "configs/m3.3_frozen_construction_config_1.2.0.json",
+    "sha256": "1f29434494701c8abb52d5a5bb08fc23efbbff2c0f61810d2acfda29ab3c9c04",
+    "item_linking_version": "m3.3-item-link-1.1.0",
+    "kind": "posthoc_defect_remediation",
+    "not_part_of_frozen_protocol_hash": true
+  },
+  "future_protocol_requirements": {
+    "construction_config_sha256_required": true,
+    "note": "Future protocol versions must pin construction config sha256 and verify it the same way extraction config is verified."
+  },
+  "notes": [
+    "This erratum must not be mistaken for a mutation of the frozen M3.4 protocol.",
+    "Original held-out results remain the primary evaluation of the frozen system.",
+    "Construction config 1.2.0 is a post-hoc F7 remediation and is out of scope for the frozen protocol hash."
+  ]
+}

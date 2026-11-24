@@ -19,7 +19,10 @@ from supply_chain_kg.knowledge_extraction.models import (
 
 CONSTRUCTION_POLICY_VERSION = "m3.3-promotion-1.0.0"
 LOCAL_GROUPING_VERSION = "m3.3-local-grouping-1.0.0"
-ITEM_LINKING_VERSION = "m3.3-item-link-1.0.0"
+ITEM_LINKING_VERSION_1_0_0 = "m3.3-item-link-1.0.0"
+ITEM_LINKING_VERSION_1_1_0 = "m3.3-item-link-1.1.0"
+# Default / historical (construction config ≤1.1.0)
+ITEM_LINKING_VERSION = ITEM_LINKING_VERSION_1_0_0
 INCIDENT_IDENTITY_VERSION = "m3.3-incident-id-1.0.0"
 BENCHMARK_AS_OF_DATE = date(2026, 6, 1)
 
