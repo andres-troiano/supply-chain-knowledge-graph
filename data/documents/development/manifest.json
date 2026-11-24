@@ -1,0 +1,366 @@
+{
+  "partition": "development",
+  "corpus_version": "m3.1-corpus-1.1.0",
+  "generation_seed": 3101,
+  "benchmark_as_of_date": "2026-06-01",
+  "base_dataset_version": "m3.1-development-base-1.0",
+  "annotation_version": "m3.1-annotations-1.1.0",
+  "documents": [
+    {
+      "document_id": "M3DDOC001",
+      "relative_path": "documents/M3DDOC001.json",
+      "document_type": "incident_report",
+      "content_hash": "ae75de0842db8fa12c83020929af58b41ffac2ff9b73a0dba63b7f09b8a6b0ce",
+      "scenarios": [
+        "S01_single_incident_one_facility",
+        "S07_confirmed_historical_incident",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC002",
+      "relative_path": "documents/M3DDOC002.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "c3cfca02d70673cfd1369f6a7c21c72c3f79bcde80ab4ab63dc04633b6b6d70b",
+      "scenarios": [
+        "S06_hypothetical_future_incident"
+      ]
+    },
+    {
+      "document_id": "M3DDOC003",
+      "relative_path": "documents/M3DDOC003.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "d90ad251bfb9b57f857323840229408fbce69da94ef02e0435304d81c55ec4ff",
+      "scenarios": [
+        "S06_hypothetical_future_incident"
+      ]
+    },
+    {
+      "document_id": "M3DDOC004",
+      "relative_path": "documents/M3DDOC004.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "c8746059742876c0c8bd1f7f7436ad63a223b421b232fcb7fb15a8107561c6bf",
+      "scenarios": [
+        "S02_incident_multi_facility",
+        "S05_explicitly_unaffected",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC005",
+      "relative_path": "documents/M3DDOC005.json",
+      "document_type": "incident_report",
+      "content_hash": "69eee58a72b9c0fb8dd93423b4928215f6681ee17b7ad017508dc909cfc2faea",
+      "scenarios": [
+        "S08_explicitly_resolved",
+        "S07_confirmed_historical_incident",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC006",
+      "relative_path": "documents/M3DDOC006.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "e256c8101ed651cba7114d2988e58fc064001f594b3ccc9a294057839b6bb39d",
+      "scenarios": [
+        "S10_missing_occurrence_date"
+      ]
+    },
+    {
+      "document_id": "M3DDOC007",
+      "relative_path": "documents/M3DDOC007.json",
+      "document_type": "incident_report",
+      "content_hash": "7a195c28496e5fc226973814d641db96401a83c16598b39d6be862605dbe6405",
+      "scenarios": [
+        "S12_unknown_facility",
+        "S29_unknown_facility_entity"
+      ]
+    },
+    {
+      "document_id": "M3DDOC008",
+      "relative_path": "documents/M3DDOC008.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "7e14c1e21588a6f30e072bacf7ee7a2e906a55b9878b71c3425649fe53783b24",
+      "scenarios": [
+        "S13_new_confirmed_production",
+        "S19_production_with_lead_time",
+        "S32_product_code_disambiguates",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC009",
+      "relative_path": "documents/M3DDOC009.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "1556ee2999217e1df762c0168dd58f6ec7150fbb12ac54373f0522aadf92f6b4",
+      "scenarios": [
+        "S21_multi_item_one_facility",
+        "S19_production_with_lead_time"
+      ]
+    },
+    {
+      "document_id": "M3DDOC010",
+      "relative_path": "documents/M3DDOC010.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "1b0c7b68ae0e201e5c60dd512fd2971cae8cb5375fbd4630073b1dc882f77560",
+      "scenarios": [
+        "S14_corroborated_production",
+        "S20_production_without_lead_time"
+      ]
+    },
+    {
+      "document_id": "M3DDOC011",
+      "relative_path": "documents/M3DDOC011.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "4e3fcfe53f8cc3c5284cfa5b790987153585fcbdcbad8f4aec6273af864d20d2",
+      "scenarios": [
+        "S13_new_confirmed_production",
+        "S20_production_without_lead_time"
+      ]
+    },
+    {
+      "document_id": "M3DDOC012",
+      "relative_path": "documents/M3DDOC012.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "f490d7bf6a99e65f62a4b9164a9ff609513b19ec69deb4ca479f5a1097c6931b",
+      "scenarios": [
+        "S17_planned_future_production"
+      ]
+    },
+    {
+      "document_id": "M3DDOC013",
+      "relative_path": "documents/M3DDOC013.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "0fc6504236d6b02fa39eaf2bc6959900e026b7415b4905b00890659bac87deb0",
+      "scenarios": [
+        "S16_production_discontinued"
+      ]
+    },
+    {
+      "document_id": "M3DDOC014",
+      "relative_path": "documents/M3DDOC014.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "6267b87e16ca15cdff935bf25180004c67d5767e08cac4c361e86d1fa54872e7",
+      "scenarios": [
+        "S35_ownership_contradiction"
+      ]
+    },
+    {
+      "document_id": "M3DDOC015",
+      "relative_path": "documents/M3DDOC015.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "73bd5a794717a293e568a553dd33b106dd8e67f3198d9c4c886badf36a51a059",
+      "scenarios": [
+        "S36_ownership_corroboration"
+      ]
+    },
+    {
+      "document_id": "M3DDOC016",
+      "relative_path": "documents/M3DDOC016.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "4a2b5915bf2886cea0eed378663742eba27cfb236b40da2fc036b918a5c13153",
+      "scenarios": [
+        "S31_ambiguous_item_alias"
+      ]
+    },
+    {
+      "document_id": "M3DDOC017",
+      "relative_path": "documents/M3DDOC017.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "27453f916b16fd26c27447926755eefd88a1a6c43a627fc873425e83e04a3e52",
+      "scenarios": [
+        "S30_unknown_item"
+      ]
+    },
+    {
+      "document_id": "M3DDOC018",
+      "relative_path": "documents/M3DDOC018.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "1b3ff411d34af8368963b4c485fc2a18b76dcfbd3f72e2b9489911086fc48ed4",
+      "scenarios": [
+        "S03_multiple_incidents",
+        "S02_incident_multi_facility"
+      ]
+    },
+    {
+      "document_id": "M3DDOC019",
+      "relative_path": "documents/M3DDOC019.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "b19105c5d4c8dd170d57eda985e376e552c1ec5cc177310f14204b940e9bc36c",
+      "scenarios": [
+        "S14_corroborated_production"
+      ]
+    },
+    {
+      "document_id": "M3DDOC020",
+      "relative_path": "documents/M3DDOC020.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "e345e23e1a31b6f10864de2ce23b4be3a46f57b591a88a69e637cd60d8b33985",
+      "scenarios": [
+        "S35_ownership_contradiction"
+      ]
+    },
+    {
+      "document_id": "M3DDOC021",
+      "relative_path": "documents/M3DDOC021.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "221e0dcef75b9f00ee6443246de87f692ae18af69d86a71b01b36a4708605e5d",
+      "scenarios": [
+        "S18_conditional_production"
+      ]
+    },
+    {
+      "document_id": "M3DDOC022",
+      "relative_path": "documents/M3DDOC022.json",
+      "document_type": "incident_report",
+      "content_hash": "83bbe1ba9dbc76941a4d540d0cfc163d6b08280c4179567da57082141e513248",
+      "scenarios": [
+        "S33_pronoun_indirect_ref",
+        "S34_multiple_mentions_same_entity"
+      ]
+    },
+    {
+      "document_id": "M3DDOC023",
+      "relative_path": "documents/M3DDOC023.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "5685ffbcfdb6fe4e2ded7a414a4a3ef1279c843ab5a38fdb380e55dcb36c8880",
+      "scenarios": [
+        "S23_abbreviated_org_name",
+        "S36_ownership_corroboration",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC024",
+      "relative_path": "documents/M3DDOC024.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "1e39ed6b04f1442cd34dc170c2ab06fc14a3190d9179bbeaca70fd37824ca4ed",
+      "scenarios": [
+        "S01_single_incident_one_facility",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC025",
+      "relative_path": "documents/M3DDOC025.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "61a9bc364e0e73d4371ac915abb1ac70e1153cc2e8b8b66e01547ef9650394c6",
+      "scenarios": [
+        "S40_no_in_scope_assertions"
+      ]
+    },
+    {
+      "document_id": "M3DDOC026",
+      "relative_path": "documents/M3DDOC026.json",
+      "document_type": "incident_report",
+      "content_hash": "4c0a2be19c22b46e5d677ded2cae4b68b0eb015052611303bd0c6f9aa1b832fd",
+      "scenarios": [
+        "S01_single_incident_one_facility",
+        "S07_confirmed_historical_incident",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC027",
+      "relative_path": "documents/M3DDOC027.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "d8e0e57cd89db0a73e0ef0ff80d410183114c77baec48b9baa2414ef70cb1379",
+      "scenarios": [
+        "S06_hypothetical_future_incident"
+      ]
+    },
+    {
+      "document_id": "M3DDOC028",
+      "relative_path": "documents/M3DDOC028.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "f457bb356c250b4f5938991a0b3a5114beb9b2fc64d31bdef0c3a2bd95e793eb",
+      "scenarios": [
+        "S06_hypothetical_future_incident"
+      ]
+    },
+    {
+      "document_id": "M3DDOC029",
+      "relative_path": "documents/M3DDOC029.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "c0c3993daa00089bf9137cc098f8c9c928e53242748a17ce9e1410bb5d219362",
+      "scenarios": [
+        "S02_incident_multi_facility",
+        "S05_explicitly_unaffected",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC030",
+      "relative_path": "documents/M3DDOC030.json",
+      "document_type": "incident_report",
+      "content_hash": "ace5be56d69a597c435aa22f47f11597401a7e8329438b19c2033c90bc735ba3",
+      "scenarios": [
+        "S08_explicitly_resolved",
+        "S07_confirmed_historical_incident",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC031",
+      "relative_path": "documents/M3DDOC031.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "b58da40398e17381e712087923e70ec98a95c25dc61f8729ee61c02c9180e3c5",
+      "scenarios": [
+        "S10_missing_occurrence_date"
+      ]
+    },
+    {
+      "document_id": "M3DDOC032",
+      "relative_path": "documents/M3DDOC032.json",
+      "document_type": "incident_report",
+      "content_hash": "5bdfdb41a98e86e0e05863093cbc2f618599267cf11f294856e4e8cf6f475a97",
+      "scenarios": [
+        "S12_unknown_facility",
+        "S29_unknown_facility_entity"
+      ]
+    },
+    {
+      "document_id": "M3DDOC033",
+      "relative_path": "documents/M3DDOC033.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "f9fe5e0159701ef6990801fb2b73bafad93f93aa5b2d2b1d6604f0b52ed31e8c",
+      "scenarios": [
+        "S13_new_confirmed_production",
+        "S19_production_with_lead_time",
+        "S32_product_code_disambiguates",
+        "S37_multi_span_evidence"
+      ]
+    },
+    {
+      "document_id": "M3DDOC034",
+      "relative_path": "documents/M3DDOC034.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "42ee885cfabdfea374549672c43a101f41af91336dc29006ca8db1fa648c11ed",
+      "scenarios": [
+        "S21_multi_item_one_facility",
+        "S19_production_with_lead_time"
+      ]
+    },
+    {
+      "document_id": "M3DDOC035",
+      "relative_path": "documents/M3DDOC035.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "aedc55a087783f4fd97589efa836ea25619d4262aff37debf609ab049e131a23",
+      "scenarios": [
+        "S14_corroborated_production",
+        "S20_production_without_lead_time"
+      ]
+    },
+    {
+      "document_id": "M3DDOC036",
+      "relative_path": "documents/M3DDOC036.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "df6c991da7aabbe488f1d5ed5c955718839f9be248f13e67804970050c841530",
+      "scenarios": [
+        "S13_new_confirmed_production",
+        "S20_production_without_lead_time"
+      ]
+    }
+  ],
+  "notes": "Linguistically-diverse development corpus with disjoint M3D* identity namespace. DEV uses 25-recipe ops-memo/announcement family; HELDOUT uses 26-recipe newswire/regulatory/investor family. Held-out texts must not be inspected for M3.2/M3.3 development."
+}

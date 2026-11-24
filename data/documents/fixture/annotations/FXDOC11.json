@@ -1,0 +1,508 @@
+{
+  "extraction": {
+    "document_id": "FXDOC11",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Pacific Osaka Works",
+        "evidence_spans": [
+          {
+            "quote": "Pacific Osaka Works",
+            "start": 0,
+            "end": 19
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Osaka works",
+        "evidence_spans": [
+          {
+            "quote": "Osaka works",
+            "start": 66,
+            "end": 77
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "Gate Valve Assembly",
+        "evidence_spans": [
+          {
+            "quote": "Gate Valve Assembly",
+            "start": 41,
+            "end": 60
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "Temperature Sensor",
+        "evidence_spans": [
+          {
+            "quote": "Temperature Sensor",
+            "start": 91,
+            "end": 109
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M5",
+        "entity_type": "Item",
+        "surface_form": "Motor Stator",
+        "evidence_spans": [
+          {
+            "quote": "Motor Stator",
+            "start": 153,
+            "end": 165
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M6",
+        "entity_type": "Item",
+        "surface_form": "Control Board",
+        "evidence_spans": [
+          {
+            "quote": "Control Board",
+            "start": 221,
+            "end": 234
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M7",
+        "entity_type": "Facility",
+        "surface_form": "Meridian Dresden Plant",
+        "evidence_spans": [
+          {
+            "quote": "Meridian Dresden Plant",
+            "start": 289,
+            "end": 311
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M8",
+        "entity_type": "Item",
+        "surface_form": "Shaft Seal Kit",
+        "evidence_spans": [
+          {
+            "quote": "Shaft Seal Kit",
+            "start": 325,
+            "end": 339
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M9",
+        "entity_type": "Facility",
+        "surface_form": "Osaka",
+        "evidence_spans": [
+          {
+            "quote": "Osaka",
+            "start": 66,
+            "end": 71
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "FXDOC11",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Pacific Osaka Works does not manufacture Gate Valve Assembly.",
+            "start": 0,
+            "end": 61
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "FXDOC11",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2023",
+          "ceased_as_of_precision": "year",
+          "notes": "Prior production entailed by stated discontinuation."
+        },
+        "evidence_spans": [
+          {
+            "quote": "The Osaka works discontinued Temperature Sensor production in 2023.",
+            "start": 62,
+            "end": 129
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Historical positive production with stated cessation boundary."
+      },
+      {
+        "assertion_id": "A2b",
+        "document_id": "FXDOC11",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The Osaka works discontinued Temperature Sensor production in 2023.",
+            "start": 62,
+            "end": 129
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Current non-production entailed at benchmark as-of date; not indefinite guarantee."
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "FXDOC11",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M9"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M5"
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Pacific plans to start Motor Stator production at Osaka in Q4 2026.",
+            "start": 130,
+            "end": 197
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A4",
+        "document_id": "FXDOC11",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M9"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M6"
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Osaka will manufacture Control Board units only if customer tooling is funded.",
+            "start": 198,
+            "end": 276
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A5",
+        "document_id": "FXDOC11",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M7"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M8"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Meridian Dresden Plant manufactures Shaft Seal Kit, though no lead time was stated.",
+            "start": 289,
+            "end": 372
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "manual",
+      "review_status": "author_inspected",
+      "notes": "Cessation split into historical positive + current negative; A5 relationship corroboration."
+    },
+    "scenarios": [
+      "S15_explicit_denial_production",
+      "S16_production_discontinued",
+      "S17_planned_future_production",
+      "S18_conditional_production",
+      "S20_production_without_lead_time",
+      "S41_multiple_difficulties"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-003",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-003",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "ITM-013",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M4",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "ITM-005",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M5",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "ITM-006",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M6",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "ITM-008",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M7",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-002",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M8",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "ITM-002",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M9",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-003",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "negative_assertion",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "historical_not_current",
+      "notes": "Prior production with ceased_as_of; not a current PRODUCES edge."
+    },
+    {
+      "assertion_id": "A2b",
+      "disposition": "negative_assertion",
+      "notes": null
+    },
+    {
+      "assertion_id": "A3",
+      "disposition": "planned_or_conditional",
+      "notes": null
+    },
+    {
+      "assertion_id": "A4",
+      "disposition": "planned_or_conditional",
+      "notes": null
+    },
+    {
+      "assertion_id": "A5",
+      "disposition": "eligible_relationship_corroboration",
+      "notes": "FAC-002→ITM-002 already in base; missing LT does not block relationship corroboration."
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

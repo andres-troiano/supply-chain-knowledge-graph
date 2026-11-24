@@ -1,0 +1,203 @@
+{
+  "extraction": {
+    "document_id": "M3TDOC055",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Titan Bilbao Plant",
+        "evidence_spans": [
+          {
+            "quote": "Titan Bilbao Plant",
+            "start": 30,
+            "end": 48
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Willow Munich Plant",
+        "evidence_spans": [
+          {
+            "quote": "Willow Munich Plant",
+            "start": 291,
+            "end": 310
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_description": "Earthquake at Titan Bilbao Plant",
+        "occurrence_date": "2026-03-11",
+        "occurrence_date_text": null,
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "On 2026-03-11, the facility was struck by an earthquake.",
+            "start": 126,
+            "end": 182
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3TDOC055",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "On 2026-03-11, the facility was struck by an earthquake.",
+            "start": 126,
+            "end": 182
+          },
+          {
+            "quote": "Operations have been suspended and structural assessments are underway.",
+            "start": 183,
+            "end": 254
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "M3TDOC055",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Willow Munich Plant has not been affected.",
+            "start": 291,
+            "end": 333
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S02_incident_multi_facility",
+      "S05_explicitly_unaffected",
+      "S37_multi_span_evidence"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3TFAC-0051",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3TFAC-0061",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-M3TDOC055-EV1",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "negative_assertion",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-M3TDOC055-EV1",
+      "object_canonical_id": "M3TFAC-0051",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-03-11",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

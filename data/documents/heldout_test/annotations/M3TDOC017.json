@@ -1,0 +1,111 @@
+{
+  "extraction": {
+    "document_id": "M3TDOC017",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Nova Industrial Ltd.",
+        "evidence_spans": [
+          {
+            "quote": "Nova Industrial Ltd.",
+            "start": 76,
+            "end": 96
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Ridge Gothenburg Plant",
+        "evidence_spans": [
+          {
+            "quote": "Ridge Gothenburg Plant",
+            "start": 126,
+            "end": 148
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3TDOC017",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nova Industrial Ltd. as the responsible party for Ridge Gothenburg Plant.",
+            "start": 76,
+            "end": 149
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S35_ownership_contradiction"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "M3TSUP-001",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3TFAC-0032",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "conflicting_with_authoritative_source",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

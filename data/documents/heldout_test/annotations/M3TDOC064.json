@@ -1,0 +1,215 @@
+{
+  "extraction": {
+    "document_id": "M3TDOC064",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Lyon Plant",
+        "evidence_spans": [
+          {
+            "quote": "Nova Lyon Plant",
+            "start": 23,
+            "end": 38
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "Centrifugal Pump",
+        "evidence_spans": [
+          {
+            "quote": "Centrifugal Pump",
+            "start": 62,
+            "end": 78
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "Drive Unit",
+        "evidence_spans": [
+          {
+            "quote": "Drive Unit",
+            "start": 111,
+            "end": 121
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3TDOC064",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 16,
+          "lead_time_text": null,
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Centrifugal Pump with a lead time of 16 days",
+            "start": 62,
+            "end": 106
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "M3TDOC064",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 17,
+          "lead_time_text": null,
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Drive Unit with a lead time of 17 days.",
+            "start": 111,
+            "end": 150
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S21_multi_item_one_facility",
+      "S19_production_with_lead_time"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3TFAC-0011",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "M3TITM-013",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "M3TITM-011",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "M3TFAC-0011",
+      "object_canonical_id": "M3TITM-013",
+      "relationship_attributes": {
+        "lead_time_days": 16
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "M3TFAC-0011",
+      "object_canonical_id": "M3TITM-011",
+      "relationship_attributes": {
+        "lead_time_days": 17
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

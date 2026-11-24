@@ -1,0 +1,116 @@
+{
+  "extraction": {
+    "document_id": "M3DDOC021",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Summit Stuttgart Plant",
+        "evidence_spans": [
+          {
+            "quote": "Summit Stuttgart Plant",
+            "start": 0,
+            "end": 22
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "Pressure Transducer",
+        "evidence_spans": [
+          {
+            "quote": "Pressure Transducer",
+            "start": 43,
+            "end": 62
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3DDOC021",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Summit Stuttgart Plant may begin producing Pressure Transducer as part of a capacity review.",
+            "start": 0,
+            "end": 92
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S18_conditional_production"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3DFAC-0092",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "M3DITM-016",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "possible_only",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

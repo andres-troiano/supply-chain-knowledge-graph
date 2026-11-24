@@ -1,0 +1,205 @@
+{
+  "partition": "fixture",
+  "corpus_version": "m3.1-corpus-1.1.0",
+  "generation_seed": null,
+  "benchmark_as_of_date": "2026-06-01",
+  "base_dataset_version": "m1-synthetic-1.0",
+  "annotation_version": "m3.1-annotations-1.1.0",
+  "documents": [
+    {
+      "document_id": "FXDOC01",
+      "relative_path": "documents/FXDOC01.json",
+      "document_type": "incident_report",
+      "content_hash": "7fa5f905081fd71c81b969f80705ed73fe8cfe7436741efc873318f845701c50",
+      "scenarios": [
+        "S01_single_incident_one_facility",
+        "S07_confirmed_historical_incident",
+        "S27_city_supplier_context",
+        "S34_multiple_mentions_same_entity",
+        "S36_ownership_corroboration",
+        "S37_multi_span_evidence",
+        "S39_relevant_and_irrelevant"
+      ]
+    },
+    {
+      "document_id": "FXDOC02",
+      "relative_path": "documents/FXDOC02.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "cf8416c4f60979f72a07756bbc336d482f5d8c38b7597ae6c9e1d8405e50e7b7",
+      "scenarios": [
+        "S01_single_incident_one_facility",
+        "S04_facility_mentioned_not_affected",
+        "S05_explicitly_unaffected",
+        "S23_abbreviated_org_name",
+        "S26_similar_names_same_supplier"
+      ]
+    },
+    {
+      "document_id": "FXDOC03",
+      "relative_path": "documents/FXDOC03.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "37475b2355b7959c8dd26a849808456c270ae6cb08d568d5b2121e535bd52f00",
+      "scenarios": [
+        "S03_multiple_incidents",
+        "S39_relevant_and_irrelevant"
+      ]
+    },
+    {
+      "document_id": "FXDOC04",
+      "relative_path": "documents/FXDOC04.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "bf4b67e312ef011f6e9c5d19df9746ff98a5497d7ab6bf565dd81f917402d18d",
+      "scenarios": [
+        "S06_hypothetical_future_incident",
+        "S18_conditional_production"
+      ]
+    },
+    {
+      "document_id": "FXDOC05",
+      "relative_path": "documents/FXDOC05.json",
+      "document_type": "incident_report",
+      "content_hash": "f5184b7d821a2e5ce83acf8b4977fec2091bbc6090f084154e362beba5b9fae4",
+      "scenarios": [
+        "S07_confirmed_historical_incident",
+        "S08_explicitly_resolved"
+      ]
+    },
+    {
+      "document_id": "FXDOC06",
+      "relative_path": "documents/FXDOC06.json",
+      "document_type": "incident_report",
+      "content_hash": "a2104de1bf15e444abd2fdf3395f98921e730fad583004f9c79f96cc8152288b",
+      "scenarios": [
+        "S09_expected_recovery_not_yet"
+      ]
+    },
+    {
+      "document_id": "FXDOC07",
+      "relative_path": "documents/FXDOC07.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "0c5f6bccd232efd87fc6bad6053bd9563699d1c8591a97861340a0c610d35289",
+      "scenarios": [
+        "S10_missing_occurrence_date"
+      ]
+    },
+    {
+      "document_id": "FXDOC08",
+      "relative_path": "documents/FXDOC08.json",
+      "document_type": "incident_report",
+      "content_hash": "965d83ff829b00bb2ba3096b77847bfe80a2161f240d5a64872aa16677843275",
+      "scenarios": [
+        "S11_ambiguous_date",
+        "S12_unknown_facility",
+        "S29_unknown_facility_entity"
+      ]
+    },
+    {
+      "document_id": "FXDOC09",
+      "relative_path": "documents/FXDOC09.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "714f0b0a09458750aa5adf15175d9ba8016d328886b5641fb387e225e2858fda",
+      "scenarios": [
+        "S13_new_confirmed_production",
+        "S19_production_with_lead_time",
+        "S22_same_item_multi_facility",
+        "S32_product_code_disambiguates",
+        "S33_pronoun_indirect_ref"
+      ]
+    },
+    {
+      "document_id": "FXDOC10",
+      "relative_path": "documents/FXDOC10.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "65ad9e66bd11a6b06359c18d8527d74cbfc878c99d25425918132d15bd6628a1",
+      "scenarios": [
+        "S14_corroborated_production",
+        "S19_production_with_lead_time"
+      ]
+    },
+    {
+      "document_id": "FXDOC11",
+      "relative_path": "documents/FXDOC11.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "ba06d2004af9f54e99835f615a7e5a476375b5bbb0a1eefd8ead04a5d5a91b27",
+      "scenarios": [
+        "S15_explicit_denial_production",
+        "S16_production_discontinued",
+        "S17_planned_future_production",
+        "S18_conditional_production",
+        "S20_production_without_lead_time",
+        "S41_multiple_difficulties"
+      ]
+    },
+    {
+      "document_id": "FXDOC12",
+      "relative_path": "documents/FXDOC12.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "24dc25996a2924060a7f88680b9d0415682def6aa2f98d0cc153cb077409f0d1",
+      "scenarios": [
+        "S35_ownership_contradiction"
+      ]
+    },
+    {
+      "document_id": "FXDOC13",
+      "relative_path": "documents/FXDOC13.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "0eb2477848acac1955115c33895f87753bf5a99a3aa91a0d5c0b17f0452ad804",
+      "scenarios": [
+        "S28_unknown_supplier",
+        "S30_unknown_item",
+        "S31_ambiguous_item_alias"
+      ]
+    },
+    {
+      "document_id": "FXDOC14",
+      "relative_path": "documents/FXDOC14.json",
+      "document_type": "incident_report",
+      "content_hash": "628631f80ccbc3e1699efd1cdf24154e71b332386d4d2dbc03c49fc2561c1216",
+      "scenarios": [
+        "S38_repeated_quotation"
+      ]
+    },
+    {
+      "document_id": "FXDOC15",
+      "relative_path": "documents/FXDOC15.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "4ebd55561d54aebf029fd1c094961b3382ef6202958aff60d9c025c861e360ee",
+      "scenarios": [
+        "S40_no_in_scope_assertions"
+      ]
+    },
+    {
+      "document_id": "FXDOC16",
+      "relative_path": "documents/FXDOC16.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "600c9ef4306368459e3fb953ef8090ac6a11379374193fcf9bf0e80dd4c1a3c6",
+      "scenarios": [
+        "S42_quoted_instructions",
+        "S14_corroborated_production"
+      ]
+    },
+    {
+      "document_id": "FXDOC17",
+      "relative_path": "documents/FXDOC17.json",
+      "document_type": "supplier_announcement",
+      "content_hash": "25114cd0a8a8a7c7e6c2a4de9624743057afd94e7799375f8fa5cf27ada80c9e",
+      "scenarios": [
+        "S21_multi_item_one_facility",
+        "S24_alternative_facility_name",
+        "S14_corroborated_production"
+      ]
+    },
+    {
+      "document_id": "FXDOC18",
+      "relative_path": "documents/FXDOC18.json",
+      "document_type": "risk_bulletin",
+      "content_hash": "5285faec2bffa8df6a0c669d199a27753f8a65abcf636ab096c80e9ae7908568",
+      "scenarios": [
+        "S25_similar_names_diff_supplier",
+        "S36_ownership_corroboration",
+        "S06_hypothetical_future_incident"
+      ]
+    }
+  ],
+  "notes": "Hand-authored fixture v1.1 over M1 world with stance, possible modality, cessation dual-assertion, and corroboration fixes."
+}

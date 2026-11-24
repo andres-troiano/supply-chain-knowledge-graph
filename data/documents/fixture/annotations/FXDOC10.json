@@ -1,0 +1,133 @@
+{
+  "extraction": {
+    "document_id": "FXDOC10",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Meridian Stuttgart Plant",
+        "evidence_spans": [
+          {
+            "quote": "Meridian Stuttgart Plant",
+            "start": 24,
+            "end": 48
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "Bearing Housing",
+        "evidence_spans": [
+          {
+            "quote": "Bearing Housing",
+            "start": 74,
+            "end": 89
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "FXDOC10",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 14,
+          "lead_time_text": "14 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Meridian Stuttgart Plant continues to manufacture Bearing Housing. Lead time remains 14 days for standard orders.",
+            "start": 24,
+            "end": 137
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "manual",
+      "review_status": "author_inspected",
+      "notes": null
+    },
+    "scenarios": [
+      "S14_corroborated_production",
+      "S19_production_with_lead_time"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-001",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "ITM-001",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_attribute_corroboration",
+      "notes": "Existing FAC-001→ITM-001 with matching stated lead time."
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "FAC-001",
+      "object_canonical_id": "ITM-001",
+      "relationship_attributes": {
+        "lead_time_days": 14
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": false,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

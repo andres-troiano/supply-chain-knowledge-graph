@@ -1,6 +1,6 @@
 # Supply Chain Knowledge Graph — Enterprise Dependency Intelligence
 
-Deterministic knowledge graph for multi-level supply-chain dependency analysis and disruption exposure, built with Neo4j and Cypher (no LLMs). Milestone 2 adds heterogeneous structured-source integration and entity resolution.
+Deterministic knowledge graph for multi-level supply-chain dependency analysis and disruption exposure, built with Neo4j and Cypher. Milestone 2 adds heterogeneous structured-source integration and entity resolution. Milestone 3.1 adds a document corpus and typed assertion model for future knowledge extraction (**no LLM extraction or document-derived graph writes yet**).
 
 ## Motivation
 
@@ -32,9 +32,20 @@ When a production facility is disrupted, which products, pending customer orders
 - Three-level evaluation: entity resolution, graph reconstruction, downstream queries
 - Isolated Neo4j experimental evaluation; development DB preserved
 
+### M3.1 — Document Corpus & Assertion Model (v1.1 frozen)
+
+- Typed document, mention, incident-event, assertion, and evidence models
+- Polarity / modality / temporal scope / **source stance** as separate dimensions
+- Typed PRODUCES attributes; cessation and corroboration policies documented
+- Fixture, development, and held-out partitions with gold annotations
+- Base vs expected-final graphs; integrity hashes; **FREEZE.json** overwrite protection
+- Corpus validation, statistics, and inspection CLI
+- **Not implemented yet:** rule/LLM extractors, entity linking of mentions, promotion, Neo4j writes from documents, M3 benchmark metrics
+
 ### Not implemented (later milestones)
 
-- Document extraction (M3), full provenance (M4), GraphRAG / LLMs (M5)
+- M3.2–M3.5 extraction pipeline and evaluation
+- Full provenance (M4), GraphRAG / LLM retrieval (M5)
 - Formal RDF/OWL/SHACL/SPARQL (M7)
 - Embedding / supervised matchers, entity clustering, collective ER
 
@@ -49,8 +60,9 @@ Heterogeneous structured sources (ERP / Procurement / Risk)
     → Neo4j upsert (constraints + single write transaction)
     → Parameterized Cypher competency queries (Q1–Q7)
 
+M3.1 (foundation only): documents → typed assertions/annotations (no extractors yet)
 Parallel: SQLite recursive CTE baseline for Q4 comparison
-Benchmark: generator → frozen configs → ER / graph / downstream metrics
+M2 benchmark: generator → frozen configs → ER / graph / downstream metrics
 ```
 
 Neo4j runs in Docker. The Python application runs locally via `uv`.
@@ -74,17 +86,18 @@ Neo4j runs in Docker. The Python application runs locally via `uv`.
 supply-chain-knowledge-graph/
 ├── data/synthetic/                 # M1 canonical CSV dataset
 ├── data/heterogeneous/m1_fixture/  # M1-derived ERP/Procurement/Risk CSVs
+├── data/documents/                 # M3.1 fixture / development / held-out corpus
 ├── docs/
 │   ├── domain_model.md
-│   ├── synthetic_dataset.md
-│   ├── data_integration.md
-│   ├── entity_resolution.md
-│   └── m2_benchmark.md
+│   ├── m3_design.md
+│   ├── assertion_model.md
+│   ├── document_corpus.md
+│   └── ...
 ├── src/supply_chain_kg/
-│   ├── (M1 modules)
-│   ├── integration/                # source schemas, adapters, reconstruction
-│   ├── entity_resolution/          # normalization, scoring, matchers, policy
-│   └── evaluation/                 # generator, metrics, benchmark, oracle
+│   ├── knowledge_extraction/       # M3.1 document/assertion/evidence models
+│   ├── integration/                # M2 source schemas, adapters, reconstruction
+│   ├── entity_resolution/          # M2 matching
+│   └── evaluation/document_corpus/ # M3.1 annotations, validation, build
 └── tests/unit/ + tests/integration/
 ```
 
@@ -140,6 +153,28 @@ uv run --locked supply-chain-kg-benchmark context-ablation \
 
 Machine-readable outputs land in `benchmark_output/` (gitignored). Do not overwrite original frozen configs or original held-out artifacts when re-running diagnostics.
 
+## M3.1 usage
+
+```bash
+# Validate documents, annotations, evidence offsets, and graphs
+uv run --locked supply-chain-kg corpus validate
+
+# Corpus statistics (computed from artifacts)
+uv run --locked supply-chain-kg corpus stats
+
+# Inspect a fixture example (add --with-annotations for gold)
+uv run --locked supply-chain-kg corpus inspect \
+  --partition fixture --document-id FXDOC01 --with-annotations
+
+# Verify document + integrity hashes
+uv run --locked supply-chain-kg corpus verify-hashes
+
+# Rebuild only into a separate directory (active corpus is frozen)
+uv run --locked supply-chain-kg-corpus-build --root /tmp/m3-corpus-rebuild --no-freeze
+```
+
+Active corpus version: `m3.1-corpus-1.1.0`. Overwriting the frozen tree requires an explicit `--allow-replace-frozen` flag (backup written first). M3.1 does **not** call LLM APIs, does **not** write document-derived knowledge to Neo4j, and does **not** report extraction metrics yet.
+
 ### How Level-3 metrics are computed
 
 Published order / customer / evidence (and related) F1 scores are **Python reference traversals** over reconstructed datasets versus the canonical reference graph. Expected and predicted outcomes share the same traversal code on different data. Live Neo4j Q4–Q7 checks are a **separate parity** verification against that Python reference on the reconstructed graph—not the source of the comparative table.
@@ -187,6 +222,9 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 - M2 integration: [`docs/data_integration.md`](docs/data_integration.md)
 - M2 entity resolution: [`docs/entity_resolution.md`](docs/entity_resolution.md)
 - M2 benchmark: [`docs/m2_benchmark.md`](docs/m2_benchmark.md)
+- M3 architecture: [`docs/m3_design.md`](docs/m3_design.md)
+- Assertion model: [`docs/assertion_model.md`](docs/assertion_model.md)
+- Document corpus: [`docs/document_corpus.md`](docs/document_corpus.md)
 
 ## Current limitations
 
@@ -199,7 +237,7 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 
 ## Future milestones
 
-- M3 — Knowledge extraction from documents
+- M3.2–M3.5 — Extractors, linking/promotion, end-to-end evaluation, audit
 - M4 — Provenance, validation, knowledge maintenance
 - M5 — GraphRAG and AI-assisted retrieval
 - M6 — Comparative evaluation & failure analysis (expanded)

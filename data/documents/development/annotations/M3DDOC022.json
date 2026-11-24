@@ -1,0 +1,161 @@
+{
+  "extraction": {
+    "document_id": "M3DDOC022",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Glacier Bilbao Plant",
+        "evidence_spans": [
+          {
+            "quote": "Glacier Bilbao Plant",
+            "start": 0,
+            "end": 20
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "It",
+        "evidence_spans": [
+          {
+            "quote": "It",
+            "start": 77,
+            "end": 79
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": "Pronoun coreferent with M1"
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_description": "Force majeure at Glacier Bilbao Plant",
+        "occurrence_date": "2026-02-06",
+        "occurrence_date_text": null,
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "declared a force majeure on 2026-02-06 due to flooding.",
+            "start": 21,
+            "end": 76
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3DDOC022",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "It has suspended all outbound shipments pending an engineering assessment.",
+            "start": 77,
+            "end": 151
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S33_pronoun_indirect_ref",
+      "S34_multiple_mentions_same_entity"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3DFAC-0021",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3DFAC-0021",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-M3DDOC022-EV1",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-M3DDOC022-EV1",
+      "object_canonical_id": "M3DFAC-0021",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-02-06",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

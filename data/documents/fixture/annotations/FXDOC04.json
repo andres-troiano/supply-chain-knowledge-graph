@@ -1,0 +1,145 @@
+{
+  "extraction": {
+    "document_id": "FXDOC04",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Meridian Dresden Plant",
+        "evidence_spans": [
+          {
+            "quote": "Meridian Dresden Plant",
+            "start": 54,
+            "end": 76
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Dresden plant",
+        "evidence_spans": [
+          {
+            "quote": "Dresden plant",
+            "start": 138,
+            "end": 151
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_description": "Conditional future flooding at Dresden",
+        "occurrence_date": null,
+        "occurrence_date_text": "next week",
+        "reported_status": null,
+        "evidence": [
+          {
+            "quote": "Meridian Dresden Plant may be affected by flooding",
+            "start": 54,
+            "end": 104
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {
+          "occurrence_date": "future/conditional; not assigned"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "FXDOC04",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "If river levels rise further next week, Meridian Dresden Plant may be affected by flooding.",
+            "start": 14,
+            "end": 105
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "manual",
+      "review_status": "author_inspected",
+      "notes": "Explicit if-condition → conditional (not bare possible)."
+    },
+    "scenarios": [
+      "S06_hypothetical_future_incident",
+      "S18_conditional_production"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-002",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-002",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-FXDOC04-EV1",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "planned_or_conditional",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

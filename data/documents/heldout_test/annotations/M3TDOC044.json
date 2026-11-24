@@ -1,0 +1,194 @@
+{
+  "extraction": {
+    "document_id": "M3TDOC044",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Solace Industrial Ltd.",
+        "evidence_spans": [
+          {
+            "quote": "Solace Industrial Ltd.",
+            "start": 20,
+            "end": 42
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Solace Turin Plant",
+        "evidence_spans": [
+          {
+            "quote": "Solace Turin Plant",
+            "start": 85,
+            "end": 103
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "Actuator Arm",
+        "evidence_spans": [
+          {
+            "quote": "Actuator Arm",
+            "start": 154,
+            "end": 166
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3TDOC044",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Solace Industrial Ltd. owns and operates Solace Turin Plant in Turin.",
+            "start": 44,
+            "end": 113
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "M3TDOC044",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 22,
+          "lead_time_text": null,
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The facility is listed as a producer of Actuator Arm with a standard lead time of 22 days.",
+            "start": 114,
+            "end": 204
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S36_ownership_corroboration"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "M3TSUP-004",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3TFAC-0041",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "M3TITM-001",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_relationship_corroboration",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "M3TFAC-0041",
+      "object_canonical_id": "M3TITM-001",
+      "relationship_attributes": {
+        "lead_time_days": 22
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

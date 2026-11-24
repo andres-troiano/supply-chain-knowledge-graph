@@ -1,0 +1,117 @@
+{
+  "extraction": {
+    "document_id": "M3DDOC007",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Eastside Gothenburg Annex",
+        "evidence_spans": [
+          {
+            "quote": "Eastside Gothenburg Annex",
+            "start": 77,
+            "end": 102
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_description": "Flooding at Eastside Gothenburg Annex",
+        "occurrence_date": null,
+        "occurrence_date_text": "recent",
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "reported locally as Eastside Gothenburg Annex.",
+            "start": 57,
+            "end": 103
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3DDOC007",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The site was disrupted and inbound shipments have been rerouted.",
+            "start": 104,
+            "end": 168
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S12_unknown_facility",
+      "S29_unknown_facility_entity"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "no_match",
+      "canonical_id": null,
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-M3DDOC007-EV1",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "unresolved_entity",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

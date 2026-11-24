@@ -1,0 +1,167 @@
+{
+  "extraction": {
+    "document_id": "M3DDOC001",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Osaka Plant",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Osaka Plant",
+            "start": 30,
+            "end": 49
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Osaka facility",
+        "evidence_spans": [
+          {
+            "quote": "Osaka facility",
+            "start": 160,
+            "end": 174
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_description": "Flooding at Horizon Osaka Plant",
+        "occurrence_date": "2026-01-16",
+        "occurrence_date_text": null,
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "flooding event affecting its production lines",
+            "start": 65,
+            "end": 110
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3DDOC001",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Horizon Osaka Plant has reported a flooding event affecting its production lines.",
+            "start": 30,
+            "end": 111
+          },
+          {
+            "quote": "Output at the Osaka facility remains suspended.",
+            "start": 146,
+            "end": 193
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S01_single_incident_one_facility",
+      "S07_confirmed_historical_incident",
+      "S37_multi_span_evidence"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3DFAC-0032",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3DFAC-0032",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-M3DDOC001-EV1",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-M3DDOC001-EV1",
+      "object_canonical_id": "M3DFAC-0032",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-01-16",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

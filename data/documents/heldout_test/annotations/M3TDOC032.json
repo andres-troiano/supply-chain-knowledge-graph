@@ -1,0 +1,141 @@
+{
+  "extraction": {
+    "document_id": "M3TDOC032",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Lyon Plant",
+        "evidence_spans": [
+          {
+            "quote": "Nova Lyon Plant",
+            "start": 50,
+            "end": 65
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "outage",
+        "event_description": "Outage at Nova Lyon Plant",
+        "occurrence_date": "2026-01-26",
+        "occurrence_date_text": null,
+        "reported_status": "resolved",
+        "evidence": [
+          {
+            "quote": "The outage previously reported at Nova Lyon Plant on 2026-01-26 has been resolved.",
+            "start": 16,
+            "end": 98
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3TDOC032",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The outage previously reported at Nova Lyon Plant on 2026-01-26 has been resolved.",
+            "start": 16,
+            "end": 98
+          },
+          {
+            "quote": "Full production capacity was restored on 2026-02-16.",
+            "start": 99,
+            "end": 151
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S08_explicitly_resolved",
+      "S07_confirmed_historical_incident",
+      "S37_multi_span_evidence"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3TFAC-0011",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-M3TDOC032-EV1",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-M3TDOC032-EV1",
+      "object_canonical_id": "M3TFAC-0011",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "outage",
+        "start_date": "2026-01-26",
+        "status": "resolved"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

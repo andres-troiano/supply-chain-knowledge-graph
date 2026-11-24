@@ -1,0 +1,292 @@
+{
+  "extraction": {
+    "document_id": "FXDOC01",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Nordic Casting AB",
+        "evidence_spans": [
+          {
+            "quote": "Nordic Casting AB",
+            "start": 0,
+            "end": 17
+          }
+        ],
+        "extracted_attributes": {
+          "organization_name": "Nordic Casting AB"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "manufacturing facility in Gothenburg",
+        "evidence_spans": [
+          {
+            "quote": "manufacturing facility in Gothenburg",
+            "start": 29,
+            "end": 65
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Gothenburg"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Facility",
+        "surface_form": "Gothenburg site",
+        "evidence_spans": [
+          {
+            "quote": "Gothenburg site",
+            "start": 143,
+            "end": 158
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Gothenburg"
+        },
+        "contextual_references": [
+          "M2"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Facility",
+        "surface_form": "Meridian Stuttgart Plant",
+        "evidence_spans": [
+          {
+            "quote": "Meridian Stuttgart Plant",
+            "start": 294,
+            "end": 318
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_description": "Flooding of the Gothenburg foundry floor",
+        "occurrence_date": "2026-05-12",
+        "occurrence_date_text": null,
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "On 12 May 2026, flooding from the Göta älv inundated the foundry floor.",
+            "start": 67,
+            "end": 138
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "flooding from the Göta älv inundated the foundry floor",
+              "start": 83,
+              "end": 137
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "12 May 2026",
+              "start": 70,
+              "end": 81
+            }
+          ],
+          "reported_status": []
+        },
+        "attribute_notes": {
+          "reported_status": "Not explicitly stated; left open for materialization policy rather than inferred from ongoing halt wording."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "FXDOC01",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nordic Casting AB operates a manufacturing facility in Gothenburg.",
+            "start": 0,
+            "end": 66
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "FXDOC01",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nordic Casting AB operates a manufacturing facility in Gothenburg.",
+            "start": 0,
+            "end": 66
+          },
+          {
+            "quote": "The Gothenburg site was affected by the flooding and casting lines were halted.",
+            "start": 139,
+            "end": 218
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "manual",
+      "review_status": "author_inspected",
+      "notes": "Corrected: no inferred country; exposure verified via reference traversal."
+    },
+    "scenarios": [
+      "S01_single_incident_one_facility",
+      "S07_confirmed_historical_incident",
+      "S27_city_supplier_context",
+      "S34_multiple_mentions_same_entity",
+      "S36_ownership_corroboration",
+      "S37_multi_span_evidence",
+      "S39_relevant_and_irrelevant"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "SUP-003",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-004",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-004",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M4",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-001",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-FXDOC01-EV1",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_corroboration",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-FXDOC01-EV1",
+      "object_canonical_id": "FAC-004",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-05-12",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": [
+    {
+      "candidate_id": "NEG1",
+      "document_id": "FXDOC01",
+      "defect_codes": [
+        "quote_not_entailing"
+      ],
+      "assertion": {
+        "predicate": "AFFECTS",
+        "bogus_quote": "Meridian Stuttgart Plant continued normal shipments."
+      },
+      "notes": "Exact quote exists but does not support AFFECTS on FAC-001."
+    }
+  ]
+}

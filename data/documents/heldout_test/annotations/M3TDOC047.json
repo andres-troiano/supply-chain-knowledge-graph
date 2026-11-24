@@ -1,0 +1,241 @@
+{
+  "extraction": {
+    "document_id": "M3TDOC047",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ember Lyon Plant",
+        "evidence_spans": [
+          {
+            "quote": "Ember Lyon Plant",
+            "start": 78,
+            "end": 94
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Forge Wroclaw Plant",
+        "evidence_spans": [
+          {
+            "quote": "Forge Wroclaw Plant",
+            "start": 155,
+            "end": 174
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "outage",
+        "event_description": "Power outage at Ember Lyon Plant",
+        "occurrence_date": "2026-03-03",
+        "occurrence_date_text": null,
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "Ember Lyon Plant reported a power outage beginning 2026-03-03.",
+            "start": 78,
+            "end": 140
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "outage",
+        "event_description": "Water supply failure at Forge Wroclaw Plant",
+        "occurrence_date": "2026-03-03",
+        "occurrence_date_text": null,
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "Forge Wroclaw Plant issued a disruption notice citing a water supply failure on the same date.",
+            "start": 155,
+            "end": 249
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3TDOC047",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Ember Lyon Plant reported a power outage beginning 2026-03-03.",
+            "start": 78,
+            "end": 140
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "M3TDOC047",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV2"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Forge Wroclaw Plant issued a disruption notice citing a water supply failure on the same date.",
+            "start": 155,
+            "end": 249
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S03_multiple_incidents",
+      "S02_incident_multi_facility"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3TFAC-0111",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3TFAC-0121",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-M3TDOC047-EV1",
+      "cross_document_group": null,
+      "notes": null
+    },
+    {
+      "local_event_id": "EV2",
+      "planned_canonical_incident_id": "DOCINC-M3TDOC047-EV2",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-M3TDOC047-EV1",
+      "object_canonical_id": "M3TFAC-0111",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "outage",
+        "start_date": "2026-03-03",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-M3TDOC047-EV2",
+      "object_canonical_id": "M3TFAC-0121",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "outage",
+        "start_date": "2026-03-03",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

@@ -1,0 +1,266 @@
+{
+  "extraction": {
+    "document_id": "FXDOC17",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Atlas Electronics Ltd.",
+        "evidence_spans": [
+          {
+            "quote": "Atlas Electronics Ltd.",
+            "start": 0,
+            "end": 22
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Atlas Manchester Works",
+        "evidence_spans": [
+          {
+            "quote": "Atlas Manchester Works",
+            "start": 38,
+            "end": 60
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Facility",
+        "surface_form": "Trafford campus",
+        "evidence_spans": [
+          {
+            "quote": "Trafford campus",
+            "start": 78,
+            "end": 93
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M2"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "Pressure Sensor",
+        "evidence_spans": [
+          {
+            "quote": "Pressure Sensor",
+            "start": 108,
+            "end": 123
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M5",
+        "entity_type": "Item",
+        "surface_form": "Control Board",
+        "evidence_spans": [
+          {
+            "quote": "Control Board",
+            "start": 128,
+            "end": 141
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "FXDOC17",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 7,
+          "lead_time_text": null,
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Atlas Manchester Works, also called the Trafford campus, manufactures Pressure Sensor and Control Board. Lead times are 7 and 11 days respectively.",
+            "start": 38,
+            "end": 185
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "FXDOC17",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M3"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M5"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 11,
+          "lead_time_text": null,
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Atlas Manchester Works, also called the Trafford campus, manufactures Pressure Sensor and Control Board. Lead times are 7 and 11 days respectively.",
+            "start": 38,
+            "end": 185
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "manual",
+      "review_status": "author_inspected",
+      "notes": null
+    },
+    "scenarios": [
+      "S21_multi_item_one_facility",
+      "S24_alternative_facility_name",
+      "S14_corroborated_production"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "SUP-004",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-005",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-005",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M4",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "ITM-004",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M5",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "ITM-008",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_attribute_corroboration",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_attribute_corroboration",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "FAC-005",
+      "object_canonical_id": "ITM-004",
+      "relationship_attributes": {
+        "lead_time_days": 7
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": false,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "FAC-005",
+      "object_canonical_id": "ITM-008",
+      "relationship_attributes": {
+        "lead_time_days": 11
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": false,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

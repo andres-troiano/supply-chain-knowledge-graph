@@ -1,0 +1,117 @@
+{
+  "extraction": {
+    "document_id": "M3DDOC020",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Forge Industrial Ltd.",
+        "evidence_spans": [
+          {
+            "quote": "Forge Industrial Ltd.",
+            "start": 57,
+            "end": 78
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Helix Gothenburg Plant",
+        "evidence_spans": [
+          {
+            "quote": "Helix Gothenburg Plant",
+            "start": 31,
+            "end": 53
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "M3DDOC020",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "rejected",
+        "attributed_to": "M3DSUP-001",
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "attributed Helix Gothenburg Plant to Forge Industrial Ltd..",
+            "start": 20,
+            "end": 79
+          }
+        ],
+        "stance_evidence_spans": [
+          {
+            "quote": "this attribution was found to be incorrect and has been set aside.",
+            "start": 104,
+            "end": 170
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": null
+    },
+    "scenarios": [
+      "S35_ownership_contradiction"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "M3DSUP-001",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "M3DFAC-0071",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "rejected_or_unendorsed",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

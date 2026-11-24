@@ -1,0 +1,122 @@
+{
+  "extraction": {
+    "document_id": "FXDOC12",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Pacific Precision Parts Inc.",
+        "evidence_spans": [
+          {
+            "quote": "Pacific Precision Parts Inc.",
+            "start": 42,
+            "end": 70
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Meridian Stuttgart Plant",
+        "evidence_spans": [
+          {
+            "quote": "Meridian Stuttgart Plant",
+            "start": 80,
+            "end": 104
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "FXDOC12",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "rejected",
+        "attributed_to": "trade directory",
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Pacific Precision Parts Inc. operates Meridian Stuttgart Plant",
+            "start": 42,
+            "end": 104
+          }
+        ],
+        "stance_evidence_spans": [
+          {
+            "quote": "incorrectly states",
+            "start": 18,
+            "end": 36
+          },
+          {
+            "quote": "That ownership claim conflicts with ERP master data.",
+            "start": 106,
+            "end": 158
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "manual",
+      "review_status": "author_inspected",
+      "notes": "Source stance=rejected; not materialization-eligible."
+    },
+    "scenarios": [
+      "S35_ownership_contradiction"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "SUP-002",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-001",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "rejected_or_unendorsed",
+      "notes": "Positive proposition attributed and rejected; also conflicts with ERP if endorsed."
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

@@ -1,0 +1,318 @@
+{
+  "extraction": {
+    "document_id": "FXDOC03",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Pacific Precision Parts Inc.",
+        "evidence_spans": [
+          {
+            "quote": "Pacific Precision Parts Inc.",
+            "start": 31,
+            "end": 59
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Pacific Osaka Works",
+        "evidence_spans": [
+          {
+            "quote": "Pacific Osaka Works",
+            "start": 92,
+            "end": 111
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Facility",
+        "surface_form": "Osaka works",
+        "evidence_spans": [
+          {
+            "quote": "Osaka works",
+            "start": 133,
+            "end": 144
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M2"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Supplier",
+        "surface_form": "Atlas Electronics Ltd.",
+        "evidence_spans": [
+          {
+            "quote": "Atlas Electronics Ltd.",
+            "start": 171,
+            "end": 193
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M5",
+        "entity_type": "Facility",
+        "surface_form": "Atlas Manchester Works",
+        "evidence_spans": [
+          {
+            "quote": "Atlas Manchester Works",
+            "start": 227,
+            "end": 249
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M6",
+        "entity_type": "Facility",
+        "surface_form": "Manchester works",
+        "evidence_spans": [
+          {
+            "quote": "Manchester works",
+            "start": 272,
+            "end": 288
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M5"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "quality_issue",
+        "event_description": "Quality stoppage at Osaka",
+        "occurrence_date": "2026-03-05",
+        "occurrence_date_text": null,
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "quality stoppage at Pacific Osaka Works on 5 March 2026",
+            "start": 72,
+            "end": 127
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [
+            {
+              "quote": "5 March 2026",
+              "start": 115,
+              "end": 127
+            }
+          ],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "labor_strike",
+        "event_description": "Labor action at Manchester",
+        "occurrence_date": "2026-03-10",
+        "occurrence_date_text": null,
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "labor action at Atlas Manchester Works on 10 March 2026",
+            "start": 211,
+            "end": 266
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [
+            {
+              "quote": "10 March 2026",
+              "start": 253,
+              "end": 266
+            }
+          ],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "FXDOC03",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "the Osaka works was affected",
+            "start": 129,
+            "end": 157
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "FXDOC03",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV2"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M6"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "the Manchester works was affected",
+            "start": 268,
+            "end": 301
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "manual",
+      "review_status": "author_inspected",
+      "notes": null
+    },
+    "scenarios": [
+      "S03_multiple_incidents",
+      "S39_relevant_and_irrelevant"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "SUP-002",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-003",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-003",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M4",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "SUP-004",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M5",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-005",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M6",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "FAC-005",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-FXDOC03-EV1",
+      "cross_document_group": null,
+      "notes": "Diagnostic; may align with INC-002 narrative."
+    },
+    {
+      "local_event_id": "EV2",
+      "planned_canonical_incident_id": "DOCINC-FXDOC03-EV2",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_corroboration",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "outside_materialization_scope",
+      "notes": "Avoid auto-merging cross-document events."
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

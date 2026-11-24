@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 from typing import Any
 
 from supply_chain_kg.config import Settings, get_settings
@@ -168,10 +169,126 @@ def cmd_evaluate_oracle_fixture(settings: Settings, args: argparse.Namespace) ->
     return 0
 
 
+def cmd_corpus(args: argparse.Namespace) -> int:
+    """M3.1 corpus validation, statistics, and inspection (no Neo4j writes)."""
+    from supply_chain_kg.evaluation.document_corpus.statistics import (
+        corpus_statistics,
+        partition_statistics,
+    )
+    from supply_chain_kg.evaluation.document_corpus.validation import (
+        load_annotation_bundle,
+        validate_corpus,
+        validate_partition,
+    )
+    from supply_chain_kg.knowledge_extraction.corpus import (
+        DOCUMENTS_ROOT,
+        document_input_view,
+        load_document,
+        load_partition_documents,
+        partition_root,
+    )
+
+    root = Path(args.root) if args.root else DOCUMENTS_ROOT
+    action = args.corpus_action
+
+    if action == "validate":
+        if args.partition:
+            result = validate_partition(args.partition, root=root)
+        else:
+            result = validate_corpus(root=root)
+        payload = {
+            "ok": result.ok,
+            "errors": [e.__dict__ for e in result.errors],
+            "warnings": [w.__dict__ for w in result.warnings],
+        }
+        _json_print(payload)
+        return 0 if result.ok else 1
+
+    if action == "stats":
+        if args.partition:
+            _json_print(partition_statistics(args.partition, root=root))
+        else:
+            _json_print(corpus_statistics(root=root))
+        return 0
+
+    if action == "list":
+        partition = args.partition or "fixture"
+        docs = load_partition_documents(partition, root=root)
+        _json_print(
+            {
+                "partition": partition,
+                "documents": [
+                    {
+                        "document_id": d.document_id,
+                        "document_type": d.document_type.value,
+                        "title": d.title,
+                        "publication_date": d.publication_date.isoformat(),
+                        "text_length": len(d.text),
+                        "content_hash": d.content_hash,
+                    }
+                    for d in docs
+                ],
+            }
+        )
+        return 0
+
+    if action == "inspect":
+        partition = args.partition or "fixture"
+        if not args.document_id:
+            raise ValueError("inspect requires --document-id")
+        if partition == "heldout_test" and not args.allow_heldout:
+            raise ValueError(
+                "Refusing to inspect held-out documents without --allow-heldout "
+                "(experimental leakage control)."
+            )
+        doc_path = partition_root(partition, root) / "documents" / f"{args.document_id}.json"
+        ann_path = partition_root(partition, root) / "annotations" / f"{args.document_id}.json"
+        doc = load_document(doc_path)
+        payload: dict[str, Any] = {"document": document_input_view(doc)}
+        if args.with_annotations:
+            payload["annotations"] = load_annotation_bundle(ann_path).model_dump(mode="json")
+        _json_print(payload)
+        return 0
+
+    if action == "verify-hashes":
+        from supply_chain_kg.evaluation.document_corpus.integrity import verify_integrity_manifest
+        from supply_chain_kg.knowledge_extraction.corpus import load_partition_manifest
+        from supply_chain_kg.knowledge_extraction.models import content_hash_for_text
+
+        partitions = [args.partition] if args.partition else ["fixture", "development", "heldout_test"]
+        mismatches = []
+        for partition in partitions:
+            manifest = load_partition_manifest(partition, root=root)
+            for entry in manifest.documents:
+                doc = load_document(partition_root(partition, root) / entry.relative_path)
+                computed = content_hash_for_text(doc.text)
+                if computed != entry.content_hash or computed != doc.content_hash:
+                    mismatches.append(
+                        {
+                            "partition": partition,
+                            "document_id": entry.document_id,
+                            "manifest_hash": entry.content_hash,
+                            "document_hash": doc.content_hash,
+                            "computed_hash": computed,
+                        }
+                    )
+        integrity_errors = verify_integrity_manifest(root) if args.partition is None else []
+        _json_print(
+            {
+                "ok": not mismatches and not integrity_errors,
+                "mismatches": mismatches,
+                "integrity_errors": integrity_errors,
+            }
+        )
+        return 0 if not mismatches and not integrity_errors else 1
+
+    raise ValueError(f"Unknown corpus action: {action}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="supply-chain-kg",
-        description="Supply Chain Knowledge Graph — M1/M2 CLI",
+        description="Supply Chain Knowledge Graph — M1/M2/M3.1 CLI",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -224,6 +341,42 @@ def build_parser() -> argparse.ArgumentParser:
         help="Ingest oracle-reconstructed dataset into configured Neo4j",
     )
 
+    corpus = sub.add_parser(
+        "corpus",
+        help="M3.1 document corpus validate / stats / inspect (no graph writes)",
+    )
+    corpus_sub = corpus.add_subparsers(dest="corpus_action", required=True)
+    for action, help_text in [
+        ("validate", "Validate documents, annotations, evidence, and graphs"),
+        ("stats", "Compute corpus statistics from artifacts"),
+        ("list", "List documents in a partition"),
+        ("inspect", "Inspect a fixture/development document"),
+        ("verify-hashes", "Verify document content hashes against manifests"),
+    ]:
+        p = corpus_sub.add_parser(action, help=help_text)
+        p.add_argument(
+            "--partition",
+            choices=["fixture", "development", "heldout_test"],
+            default=None,
+        )
+        p.add_argument(
+            "--root",
+            default=None,
+            help="Optional alternate data/documents root",
+        )
+        if action == "inspect":
+            p.add_argument("--document-id", required=True)
+            p.add_argument(
+                "--with-annotations",
+                action="store_true",
+                help="Include evaluation-only gold annotations in output",
+            )
+            p.add_argument(
+                "--allow-heldout",
+                action="store_true",
+                help="Permit inspecting held-out documents (discouraged before M3.4)",
+            )
+
     return parser
 
 
@@ -251,6 +404,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_integrate_fixture(settings, args)
         if args.command == "evaluate-oracle-fixture":
             return cmd_evaluate_oracle_fixture(settings, args)
+        if args.command == "corpus":
+            return cmd_corpus(args)
     except Exception as exc:  # noqa: BLE001 - CLI boundary
         print(f"error: {exc}", file=sys.stderr)
         return 1

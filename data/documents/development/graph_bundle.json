@@ -1,0 +1,49 @@
+{
+  "partition": "development",
+  "base_dataset_version": "m3.1-development-base-1.0",
+  "final_dataset_version": "m3.1-development-final-1.0",
+  "novel_fact_ids": [
+    "M3DDOC001:F1",
+    "M3DDOC004:F1",
+    "M3DDOC005:F1",
+    "M3DDOC008:F1",
+    "M3DDOC009:F1",
+    "M3DDOC009:F2",
+    "M3DDOC015:F1",
+    "M3DDOC018:F1",
+    "M3DDOC018:F2",
+    "M3DDOC019:F2",
+    "M3DDOC022:F1",
+    "M3DDOC024:F1",
+    "M3DDOC026:F1",
+    "M3DDOC029:F1",
+    "M3DDOC030:F1",
+    "M3DDOC033:F1",
+    "M3DDOC034:F1",
+    "M3DDOC034:F2"
+  ],
+  "corroboration_fact_ids": [
+    "M3DDOC010:F1",
+    "M3DDOC019:F1",
+    "M3DDOC023:F1",
+    "M3DDOC035:F1"
+  ],
+  "downstream_expectations": [
+    {
+      "incident_id": "DOCINC-M3DDOC001-EV1",
+      "pending_order_ids": [
+        "M3DORD-003",
+        "M3DORD-007",
+        "M3DORD-011",
+        "M3DORD-019"
+      ],
+      "customer_ids": [
+        "M3DCUS-001",
+        "M3DCUS-002",
+        "M3DCUS-003",
+        "M3DCUS-004"
+      ],
+      "notes": null
+    }
+  ]
+}
