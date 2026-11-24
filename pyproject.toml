@@ -1,7 +1,7 @@
 [project]
 name = "supply-chain-kg"
 version = "0.3.0"
-description = "Supply Chain Knowledge Graph — Enterprise Dependency Intelligence (M3 Knowledge Extraction)"
+description = "Supply Chain Knowledge Graph — Enterprise Dependency Intelligence (M3 Knowledge Construction)"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -23,6 +23,7 @@ supply-chain-kg = "supply_chain_kg.cli:main"
 supply-chain-kg-benchmark = "supply_chain_kg.evaluation.benchmark:main"
 supply-chain-kg-corpus-build = "supply_chain_kg.evaluation.document_corpus.build:main"
 supply-chain-kg-extract = "supply_chain_kg.evaluation.extraction.benchmark:main"
+supply-chain-kg-construct = "supply_chain_kg.evaluation.construction.benchmark:main"
 
 [build-system]
 requires = ["hatchling"]

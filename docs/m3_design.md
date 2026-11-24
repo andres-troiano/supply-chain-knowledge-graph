@@ -1,6 +1,6 @@
 # M3 Design — Knowledge Extraction from Documents
 
-**Status:** M3.1 v1.1 frozen. **M3.2 implemented** (offline contracts + rules/oracle evaluation; live LLM experiments pending owner authorization). M3.3–M3.5 remain planned.
+**Status:** M3.1 v1.1 frozen. **M3.2 frozen** (L2 few-shot). **M3.3 implemented** (linking, promotion, canonical delta, optional test Neo4j). M3.4–M3.5 remain planned.
 
 ## Pipeline
 
@@ -17,10 +17,10 @@ Structured events and typed assertions
 Schema and evidence validation / grounding    ← M3.2
        |
        v
-Entity resolution and event identity          ← M3.3 (planned)
+Entity resolution and event identity          ← M3.3
        |
        v
-Semantic validation and integration policy    ← M3.3 (planned)
+Semantic validation and integration policy    ← M3.3
        |
        +------> Candidate / rejected / conflicting assertions
        |
@@ -31,7 +31,7 @@ Eligible canonical facts
 M1 dataset validation
        |
        v
-Isolated Neo4j graph construction             ← not in M3.2
+Isolated Neo4j graph construction             ← M3.3 (test DB opt-in)
        |
        v
 Downstream competency questions               ← M3.4 evaluation (planned)
@@ -43,7 +43,7 @@ Downstream competency questions               ← M3.4 evaluation (planned)
 |---|---|---|
 | **M3.1** | Document corpus, assertion model, evaluation ground truth | **Frozen** |
 | **M3.2** | Rule-based and LLM-based extraction + extraction metrics | **Implemented (live LLM pending)** |
-| M3.3 | Entity linking, validation, staging, knowledge construction | Planned |
+| **M3.3** | Entity linking, validation, staging, knowledge construction | **Implemented** |
 | M3.4 | End-to-end experimental evaluation (incl. held-out) | Planned |
 | M3.5 | Independent audit, corrections, closure | Planned |
 

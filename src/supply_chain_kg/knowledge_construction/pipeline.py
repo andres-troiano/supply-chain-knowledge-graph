@@ -1,0 +1,191 @@
+"""End-to-end knowledge construction pipeline (in-memory by default)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+from typing import Any, Callable, Literal
+
+from supply_chain_kg.knowledge_construction.candidates import build_candidates_for_document
+from supply_chain_kg.knowledge_construction.catalogs import (
+    existing_incident_ids,
+    existing_operates_index,
+    existing_produces_index,
+    load_item_catalog,
+    load_partition_base_dataset,
+    master_candidates_from_dataset,
+)
+from supply_chain_kg.knowledge_construction.conflicts import (
+    apply_conflict_markers,
+    detect_batch_conflicts,
+)
+from supply_chain_kg.knowledge_construction.dataset_build import (
+    apply_delta,
+    collect_accepted_facts,
+    validate_reconstructed,
+)
+from supply_chain_kg.knowledge_construction.linking import (
+    M33_E4_CONFIGURATION,
+    resolve_local_entities,
+)
+from supply_chain_kg.knowledge_construction.local_grouping import (
+    group_document_mentions,
+    independent_groups,
+)
+from supply_chain_kg.knowledge_construction.models import (
+    BENCHMARK_AS_OF_DATE,
+    CONSTRUCTION_POLICY_VERSION,
+    ConstructionRunResult,
+    ResolutionStatus,
+)
+from supply_chain_kg.knowledge_construction.promotion import evaluate_candidate
+from supply_chain_kg.knowledge_extraction.interface import ExtractionResult, KnowledgeExtractor
+from supply_chain_kg.knowledge_extraction.models import Document, MentionEntityType
+from supply_chain_kg.models import Dataset
+
+LinkingMode = Literal["runtime", "oracle", "none"]
+GroupingMode = Literal["grouped", "independent"]
+
+
+@dataclass
+class ConstructionConfig:
+    configuration_id: str = "m3.3-construction-1.0.0"
+    linking_configuration_id: str = M33_E4_CONFIGURATION.configuration_id
+    linking_mode: LinkingMode = "runtime"
+    grouping_mode: GroupingMode = "grouped"
+    as_of_date: date = BENCHMARK_AS_OF_DATE
+    matching_configuration: Any = None  # MatchingConfiguration | None
+
+
+def construct_partition(
+    *,
+    partition: str,
+    documents: list[Document],
+    extract_fn: Callable[[Document], ExtractionResult],
+    config: ConstructionConfig,
+    oracle_identity_fn: Callable[[str], dict[str, tuple[str, ResolutionStatus]]] | None = None,
+    root: Path | None = None,
+) -> tuple[ConstructionRunResult, Dataset, list[str]]:
+    """Run construction over a partition. Returns (result, reconstructed, validation_errors)."""
+    base = load_partition_base_dataset(partition, root=root)
+    catalog = master_candidates_from_dataset(base)
+    items = load_item_catalog(partition, root=root)
+    produces_idx = existing_produces_index(base)
+    operates_idx = existing_operates_index(base)
+    incident_ids = existing_incident_ids(base)
+
+    match_cfg = config.matching_configuration or M33_E4_CONFIGURATION
+
+    all_groups = []
+    all_resolutions = []
+    all_candidates = []
+
+    # Process documents independently for grouping/linking; conflicts across batch later.
+    doc_results: list[tuple[Document, ExtractionResult]] = []
+    for doc in sorted(documents, key=lambda d: d.document_id):
+        result = extract_fn(doc)
+        doc_results.append((doc, result))
+
+    for doc, result in doc_results:
+        if result.grounded is None:
+            continue
+        mentions = [
+            m
+            for m in result.grounded.mentions
+            if m.entity_type != MentionEntityType.INCIDENT
+        ]
+        if config.grouping_mode == "independent":
+            groups = independent_groups(doc.document_id, mentions)
+        else:
+            groups = group_document_mentions(doc.document_id, mentions)
+            # Drop incident-typed if any slipped through
+            groups = [g for g in groups if g.entity_type.lower() != "incident"]
+
+        if config.linking_mode == "runtime":
+            resolutions = resolve_local_entities(groups, catalog, configuration=match_cfg)
+        else:
+            resolutions = []
+
+        oracle_ids = None
+        if config.linking_mode == "oracle":
+            if oracle_identity_fn is None:
+                raise ValueError("oracle linking mode requires oracle_identity_fn")
+            oracle_ids = oracle_identity_fn(doc.document_id)
+
+        candidates = build_candidates_for_document(
+            doc,
+            result,
+            groups,
+            resolutions,
+            item_catalog=items,
+            existing_incident_ids=incident_ids,
+            oracle_identities=oracle_ids,
+        )
+
+        all_groups.extend(groups)
+        all_resolutions.extend(resolutions)
+        all_candidates.extend(candidates)
+
+    # Order-independent conflict detection on full batch
+    conflicts = detect_batch_conflicts(all_candidates)
+    conflict_map = apply_conflict_markers(all_candidates, conflicts)
+
+    # Promote each candidate
+    for c in all_candidates:
+        decision = evaluate_candidate(
+            c,
+            base_produces=produces_idx,
+            base_operates=operates_idx,
+            existing_incident_ids=incident_ids,
+            batch_conflict_group_id=conflict_map.get(c.candidate_id),
+            as_of=config.as_of_date,
+        )
+        c.promotion = decision
+        c.validation_outcomes = decision.validation_outcomes
+
+    accepted, corroborations = collect_accepted_facts(all_candidates)
+
+    # Partial incident materialization: drop incidents with zero accepted AFFECTS
+    # (collect_accepted_facts already only accepts AFFECTS with facility; orphan prevention
+    # is enforced in apply_delta + M1 validation requiring >=1 facility.)
+    reconstructed = apply_delta(base, accepted)
+    errors = validate_reconstructed(reconstructed)
+
+    run = ConstructionRunResult(
+        run_id=config.configuration_id,
+        partition=partition,
+        configuration_id=config.configuration_id,
+        extraction_method="provided",
+        linking_method=config.linking_mode,
+        policy_version=CONSTRUCTION_POLICY_VERSION,
+        as_of_date=config.as_of_date,
+        document_ids=[d.document_id for d in documents],
+        local_entities=all_groups,
+        entity_resolutions=all_resolutions,
+        candidates=all_candidates,
+        conflict_groups=conflicts,
+        accepted_facts=accepted,
+        corroborations=corroborations,
+        withheld_candidates=[
+            c.candidate_id
+            for c in all_candidates
+            if c.materialization_status == "withheld"
+        ],
+        metadata={
+            "grouping_mode": config.grouping_mode,
+            "linking_configuration_id": match_cfg.configuration_id,
+            "validation_error_count": len(errors),
+            "base_incident_count": len(base.incidents),
+            "base_produces_count": len(base.produces),
+            "base_affects_count": len(base.incident_facilities),
+            "reconstructed_incident_count": len(reconstructed.incidents),
+            "reconstructed_produces_count": len(reconstructed.produces),
+            "reconstructed_affects_count": len(reconstructed.incident_facilities),
+        },
+    )
+    return run, reconstructed, errors
+
+
+def extract_with_extractor(extractor: KnowledgeExtractor) -> Callable[[Document], ExtractionResult]:
+    return extractor.extract

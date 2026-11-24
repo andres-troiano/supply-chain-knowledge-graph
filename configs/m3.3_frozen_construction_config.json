@@ -1,0 +1,129 @@
+{
+  "configuration_version": "m3.3-construction-config-1.0.0",
+  "status": "frozen",
+  "milestone": "M3.3",
+  "corpus": {
+    "version": "m3.1-corpus-1.1.0",
+    "integrity_aggregate_sha256": "889e6832eca01516058bc3c916f757e7516f211f7068c9de361cd5e4bff407e0"
+  },
+  "m32_extraction_config": {
+    "path": "configs/m3.2_frozen_extraction_config.json",
+    "sha256": "83f7a6a9e7b806f273cb26b9bdd82810011771602e787bb9b221f1b886887314",
+    "selected": "L2-few-shot-v1",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "rules_baseline": "m3.2-rules-2.0.0"
+  },
+  "incident_type_normalization_version": "m3.2-incident-type-norm-1.0.0",
+  "incident_status_normalization_version": "m3.3-incident-status-norm-1.0.0",
+  "document_local_grouping": "m3.3-local-grouping-1.0.0",
+  "supplier_facility_linker": {
+    "selected": {
+      "configuration_id": "M33_E4_rel_aware_doc_v1",
+      "method": "E4_relationship_aware",
+      "min_score": 0.7,
+      "min_margin": 0.08,
+      "min_evidence_features": 0,
+      "weights": {
+        "name": 0.45,
+        "city": 0.25,
+        "country": 0.15,
+        "address": 0.1,
+        "postal_code": 0.05
+      },
+      "similarity_function": "token_sort_ratio",
+      "notes": "E4 with soft supplier context; matched threshold/margin with M33 E3."
+    },
+    "e3_alternative": {
+      "configuration_id": "M33_E3_multi_attr_doc_v1",
+      "method": "E3_multi_attribute",
+      "min_score": 0.7,
+      "min_margin": 0.08,
+      "min_evidence_features": 0,
+      "weights": {
+        "name": 0.45,
+        "city": 0.25,
+        "country": 0.15,
+        "address": 0.1,
+        "postal_code": 0.05
+      },
+      "similarity_function": "token_sort_ratio",
+      "notes": "Document-mention linking; min_score aligned to name-only facility scores."
+    },
+    "matched_policy_e3": {
+      "configuration_id": "M33_E3_matched_policy_v1",
+      "method": "E3_multi_attribute",
+      "min_score": 0.7,
+      "min_margin": 0.08,
+      "min_evidence_features": 0,
+      "weights": {
+        "name": 0.45,
+        "city": 0.25,
+        "country": 0.15,
+        "address": 0.1,
+        "postal_code": 0.05
+      },
+      "similarity_function": "token_sort_ratio",
+      "notes": "Matched policy vs E4 (min_score=0.70, min_margin=0.08)."
+    },
+    "matched_policy_e4": {
+      "configuration_id": "M33_E4_matched_policy_v1",
+      "method": "E4_relationship_aware",
+      "min_score": 0.7,
+      "min_margin": 0.08,
+      "min_evidence_features": 0,
+      "weights": {
+        "name": 0.45,
+        "city": 0.25,
+        "country": 0.15,
+        "address": 0.1,
+        "postal_code": 0.05
+      },
+      "similarity_function": "token_sort_ratio",
+      "notes": "Matched policy vs E3 (min_score=0.70, min_margin=0.08)."
+    },
+    "selection_rationale": "Document mentions often lack city/country, so name-only facility scores cluster near 0.70 under M2 facility weights. Selected min_score=0.70 and min_margin=0.08 (E4 soft supplier context). Matched-policy E3 vs E4 produced identical development novel-fact F1 (0.909). Grouped local entities beat independent mentions (recall 0.83 vs 0.67). Zero no-match/ambiguity false acceptances on development gold. M2 frozen configs unchanged."
+  },
+  "item_linking_version": "m3.3-item-link-1.0.0",
+  "incident_identity_version": "m3.3-incident-id-1.0.0",
+  "promotion_policy_version": "m3.3-promotion-1.0.0",
+  "temporal_eligibility": {
+    "as_of_date": "2026-06-01",
+    "publication_cutoff": true,
+    "produces_current_at_publication_persistence_assumption": true,
+    "historical_incidents_eligible": true,
+    "historical_produces_not_current": true
+  },
+  "source_authority": {
+    "operates": "erp_authoritative_no_overwrite",
+    "produces": "documents_may_add_novel_with_lead_time",
+    "affects": "documents_may_add_incidents"
+  },
+  "heldout_results_used": false,
+  "new_paid_api_calls": false,
+  "selection_objective": [
+    "correct identity assignments",
+    "low false acceptance on unknown/ambiguous",
+    "appropriate abstention",
+    "linking recall/coverage",
+    "simplicity/reproducibility"
+  ],
+  "notes": "Bulk construction_output/ remains gitignored. This manifest is the versionable M3.3 freeze record.",
+  "development_experiment_ids": [
+    "x0_fixture",
+    "x0_development",
+    "x1_development",
+    "x2_development",
+    "x3_development",
+    "x3_development_e3",
+    "x3_matched_e3",
+    "x3_matched_e4",
+    "x3_independent"
+  ],
+  "development_summary": {
+    "X0_edge_f1": 0.971,
+    "X3_edge_f1": 0.909,
+    "X2_edge_f1": 0.615,
+    "X1_edge_f1": 0.0,
+    "X2_status_blocked_first": 4
+  }
+}

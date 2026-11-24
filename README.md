@@ -41,7 +41,7 @@ When a production facility is disrupted, which products, pending customer orders
 - Base vs expected-final graphs; integrity hashes; **FREEZE.json** overwrite protection
 - Corpus validation, statistics, and inspection CLI
 
-### M3.2 — Knowledge Extraction (implemented; live LLM pending authorization)
+### M3.2 — Knowledge Extraction (implemented; frozen L2)
 
 - Raw → grounded extraction contracts with deterministic evidence alignment
 - X0 oracle (evaluation-only), X1 rule baseline, X2 OpenAI structured extraction
@@ -50,9 +50,16 @@ When a production facility is disrupted, which products, pending customer orders
 - CLI: `supply-chain-kg-extract` (fixture/development only; held-out refused)
 - See [`docs/knowledge_extraction.md`](docs/knowledge_extraction.md)
 
+### M3.3 — Knowledge Construction (implemented)
+
+- Document-local grouping, M2-based Supplier/Facility linking, deterministic Item linking
+- Canonical incident identities, validation, batch conflicts, promotion policy
+- Accepted dataset deltas + M1 validation; optional isolated test Neo4j materialization
+- CLI: `supply-chain-kg-construct` (X0–X4; held-out refused)
+- See [`docs/knowledge_construction.md`](docs/knowledge_construction.md)
+
 ### Not implemented (later milestones)
 
-- M3.3 knowledge construction / promotion / Neo4j document ingestion
 - M3.4 held-out end-to-end evaluation; M3.5 audit closure
 - Full provenance (M4), GraphRAG / LLM retrieval (M5)
 - Formal RDF/OWL/SHACL/SPARQL (M7)
@@ -69,7 +76,8 @@ Heterogeneous structured sources (ERP / Procurement / Risk)
     → Parameterized Cypher competency queries (Q1–Q7)
 
 M3.2: documents → rule/LLM/oracle extraction → grounded assertions → extraction metrics
-       (no canonical linking / promotion / Neo4j document writes yet)
+M3.3: grounded assertions → linking / promotion → validated canonical delta
+       → optional test-DB Neo4j materialization (dev graph untouched)
 Parallel: SQLite recursive CTE baseline for Q4 comparison
 M2 benchmark: generator → frozen configs → ER / graph / downstream metrics
 ```
