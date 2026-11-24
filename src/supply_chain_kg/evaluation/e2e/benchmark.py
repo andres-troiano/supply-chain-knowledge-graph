@@ -15,6 +15,7 @@ from supply_chain_kg.config import REPO_ROOT
 from supply_chain_kg.evaluation.e2e.protocol import (
     assert_paid_allowed,
     assert_partition_allowed,
+    effective_authorization,
     load_protocol,
     protocol_hash,
     verify_frozen_configs,
@@ -30,14 +31,18 @@ def _print(payload: Any) -> None:
 def cmd_verify_protocol(_args: argparse.Namespace) -> int:
     proto = load_protocol()
     errors = verify_frozen_configs(proto)
+    auth = effective_authorization(proto)
     _print(
         {
             "ok": not errors,
             "protocol_sha256": protocol_hash(),
             "protocol_version": proto["protocol_version"],
             "phase": proto.get("phase"),
-            "heldout_execution_authorized": proto.get("heldout_execution_authorized"),
-            "paid_api_authorized": proto.get("paid_api_authorized"),
+            "protocol_manifest_heldout_flag": proto.get("heldout_execution_authorized"),
+            "protocol_manifest_paid_flag": proto.get("paid_api_authorized"),
+            "heldout_execution_authorized": auth["heldout_execution_authorized"],
+            "paid_api_authorized": auth["paid_api_authorized"],
+            "authorization_source": auth["authorization_source"],
             "errors": errors,
             "x4_included": proto["experimental_matrix"]["X4"].get("included"),
         }
@@ -54,14 +59,15 @@ def cmd_run_offline(args: argparse.Namespace) -> int:
     proto = load_protocol()
     assert_partition_allowed(args.partition, proto)
     if args.partition == "heldout_test":
-        # Double gate: protocol flag + CLI flag
+        # Double gate: authorization record + CLI flag
         if not args.allow_heldout_eval:
             raise SystemExit(
                 "Refusing held-out: pass --allow-heldout-eval only after owner authorization."
             )
-        if not proto.get("heldout_execution_authorized"):
+        auth = effective_authorization(proto)
+        if not auth["heldout_execution_authorized"]:
             raise SystemExit(
-                "Refusing held-out: set protocol.heldout_execution_authorized=true after authorization."
+                "Refusing held-out: Phase B authorization file is missing or inactive."
             )
 
     result = run_primary_benchmark(
@@ -116,28 +122,31 @@ def cmd_reproduce_development(args: argparse.Namespace) -> int:
 def cmd_heldout_preflight(args: argparse.Namespace) -> int:
     proto = load_protocol()
     errors = verify_frozen_configs(proto)
+    auth = effective_authorization(proto)
     cost = estimate_heldout_cost()
     ready = (
         not errors
-        and proto.get("heldout_execution_authorized") is True
-        and (args.allow_paid_api is False or proto.get("paid_api_authorized") is True)
-        and cost["within_ceiling"]
+        and auth["heldout_execution_authorized"] is True
+        and (args.allow_paid_api is False or auth["paid_api_authorized"] is True)
+        and cost.get("within_ceiling", False)
+        and cost.get("worst_case_within_ceiling", cost.get("within_ceiling", False))
     )
     _print(
         {
             "ready": ready,
             "protocol_sha256": protocol_hash(),
             "config_errors": errors,
-            "heldout_execution_authorized": proto.get("heldout_execution_authorized"),
-            "paid_api_authorized": proto.get("paid_api_authorized"),
+            "authorization_source": auth["authorization_source"],
+            "heldout_execution_authorized": auth["heldout_execution_authorized"],
+            "paid_api_authorized": auth["paid_api_authorized"],
             "cost_estimate": cost,
             "commands_after_authorization": [
-                "uv run supply-chain-kg-e2e verify-protocol",
-                "uv run supply-chain-kg-extract run --partition heldout_test --method L2 "
+                "uv run --locked supply-chain-kg-e2e verify-protocol",
+                "uv run --locked supply-chain-kg-extract run --partition heldout_test --method L2 "
                 "--mode paid --allow-paid-api --allow-heldout-eval --run-name l2_heldout_m34",
-                "uv run supply-chain-kg-e2e run-offline --partition heldout_test --allow-heldout-eval",
+                "uv run --locked supply-chain-kg-e2e run-offline --partition heldout_test --allow-heldout-eval",
             ],
-            "note": "This preflight does not authorize spending or held-out access.",
+            "note": "Authorization is stored separately from the immutable protocol manifest.",
         }
     )
     return 0 if ready else 1

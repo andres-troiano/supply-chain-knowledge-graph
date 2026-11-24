@@ -1,6 +1,6 @@
 # M3 Design — Knowledge Extraction from Documents
 
-**Status:** M3.1 v1.1 frozen. **M3.2 frozen** (L2 few-shot). **M3.3 frozen** (E3 construction 1.1.0). **M3.4 Phase A frozen** (evaluation protocol + offline verification; held-out pending authorization). M3.5 remains planned.
+**Status:** M3.1 v1.1 frozen. **M3.2 frozen** (L2 few-shot). **M3.3 frozen** (E3 construction 1.1.0). **M3.4 complete** (Phase B held-out evaluation executed under separate authorization; protocol SHA unchanged). M3.5 remains planned.
 
 ## Pipeline
 
@@ -44,7 +44,7 @@ Downstream competency questions               ← M3.4 evaluation (Phase A ready
 | **M3.1** | Document corpus, assertion model, evaluation ground truth | **Frozen** |
 | **M3.2** | Rule-based and LLM-based extraction + extraction metrics | **Implemented (live LLM pending)** |
 | **M3.3** | Entity linking, validation, staging, knowledge construction | **Implemented** |
-| M3.4 | End-to-end experimental evaluation (incl. held-out) | **Phase A frozen**; Phase B pending authorization |
+| M3.4 | End-to-end experimental evaluation (incl. held-out) | **Complete** (protocol frozen; held-out executed) |
 | M3.5 | Independent audit, corrections, closure | Planned |
 
 ## Central semantic principle
@@ -92,4 +92,4 @@ Details: [`knowledge_extraction.md`](knowledge_extraction.md), [`assertion_model
 
 ## Explicitly deferred (still)
 
-Entailment judges; credibility scoring; RDF/OWL/SHACL; GraphRAG; OCR/PDF; multi-provider comparisons; cross-document incident identity. Held-out M3.4 execution remains gated on owner authorization.
+Entailment judges; credibility scoring; RDF/OWL/SHACL; GraphRAG; OCR/PDF; multi-provider comparisons; cross-document incident identity. Independent audit and Architecture Retrospective belong to M3.5.

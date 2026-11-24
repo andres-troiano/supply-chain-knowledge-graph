@@ -300,28 +300,94 @@ def run_primary_benchmark(
 
 
 def estimate_heldout_cost() -> dict[str, Any]:
-    """Conservative held-out cost estimate without inspecting document bodies."""
+    """Conservative held-out cost estimate using token bounds and pricing.
+
+    Retries in ``LLMExtractor`` are per-document. Unconstrained
+    ``planned * (1 + retry_allowance)`` worst-case may exceed the project
+    ceiling; callers must limit retries and rely on pre-request budget gates.
+    """
+    from supply_chain_kg.knowledge_extraction.budget import (
+        estimate_request_cost,
+        estimate_tokens_from_text,
+    )
+    from supply_chain_kg.knowledge_extraction.corpus import load_partition_documents
+    from supply_chain_kg.knowledge_extraction.prompts.catalog import (
+        PROMPT_L2_FEW_SHOT,
+        get_prompt_configuration,
+    )
+    from supply_chain_kg.knowledge_extraction.prompts.demos import load_l2_demos
+    from supply_chain_kg.knowledge_extraction.pricing import DEFAULT_MODEL_SNAPSHOT
+
     protocol = load_protocol()
     ledger = UsageLedger.load()
-    limits = BudgetLimits(max_cumulative_usd=float(protocol["budget"]["project_ceiling_usd"]))
+    ceiling = float(protocol["budget"]["project_ceiling_usd"])
+    limits = BudgetLimits(max_cumulative_usd=ceiling)
     planned = int(protocol["budget"]["heldout_planned_requests"])
-    # Rough extrapolation from development L2: ~USD 0.60 / 72 docs (protocol note).
-    # Use conservative bound: 2x that rate + retry allowance.
-    per_doc = 0.60 / 72.0
     retries = int(protocol["budget"]["retry_allowance"])
-    conservative = planned * per_doc * (1 + retries) * 2.0
+    max_out = int(protocol["extraction_config"]["max_output_tokens"])
+    model = protocol["extraction_config"]["model_snapshot"]
+
+    prompt = get_prompt_configuration(PROMPT_L2_FEW_SHOT)
+    demos = load_l2_demos()
+    docs = load_partition_documents("heldout_test")
+    per_costs: list[float] = []
+    for d in docs:
+        messages = prompt.build_input_messages(
+            document_type=d.document_type.value,
+            title=d.title,
+            publication_date=d.publication_date.isoformat(),
+            source_name=d.source_name,
+            text=d.text,
+            demos=demos,
+        )
+        est_in = estimate_tokens_from_text("\n".join(m["content"] for m in messages))
+        per_costs.append(
+            estimate_request_cost(
+                input_tokens=est_in,
+                max_output_tokens=max_out,
+                model=model or DEFAULT_MODEL_SNAPSHOT,
+            )
+        )
+    one_pass = sum(per_costs)
+    worst_unconstrained = one_pass * (1 + retries)
+    remaining = ledger.remaining_usd(limits)
+    after_one = remaining - one_pass
+    max_c = max(per_costs) if per_costs else 0.0
+    # Limit global retries so remaining budget after one-pass is respected.
+    limited_global_retries = max(0, int(after_one // max_c)) if max_c > 0 else 0
+    # Per-document retry limit used for Phase B when unconstrained exceeds ceiling.
+    limited_per_doc_retries = 1 if worst_unconstrained > remaining else retries
+    limited_worst = one_pass + limited_global_retries * max_c
     return {
         "planned_requests": planned,
-        "retry_allowance_per_request": retries,
+        "documents_counted": len(docs),
+        "retry_policy": "per_document_in_LLMExtractor",
+        "protocol_retry_allowance_per_document": retries,
+        "phase_b_limited_retries_per_document": limited_per_doc_retries,
+        "affordable_global_retry_attempts_after_one_pass": limited_global_retries,
         "historical_paid_requests": ledger.paid_requests,
         "historical_estimated_spend_usd": ledger.estimated_spend_usd,
-        "remaining_budget_usd": ledger.remaining_usd(limits),
-        "conservative_incremental_estimate_usd": round(conservative, 4),
-        "cumulative_if_spent_usd": round(ledger.estimated_spend_usd + conservative, 4),
-        "within_ceiling": (ledger.estimated_spend_usd + conservative) <= limits.max_cumulative_usd,
-        "model": protocol["extraction_config"]["model_snapshot"],
+        "remaining_budget_usd": remaining,
+        "one_pass_conservative_usd": round(one_pass, 6),
+        "unconstrained_worst_case_usd": round(worst_unconstrained, 6),
+        "limited_worst_case_usd": round(limited_worst, 6),
+        "conservative_incremental_estimate_usd": round(one_pass, 6),
+        "cumulative_if_one_pass_usd": round(ledger.estimated_spend_usd + one_pass, 6),
+        "cumulative_if_unconstrained_retries_usd": round(
+            ledger.estimated_spend_usd + worst_unconstrained, 6
+        ),
+        "within_ceiling": (ledger.estimated_spend_usd + one_pass) <= ceiling,
+        "worst_case_within_ceiling": (ledger.estimated_spend_usd + limited_worst) <= ceiling,
+        "unconstrained_worst_exceeds_ceiling": (
+            ledger.estimated_spend_usd + worst_unconstrained
+        )
+        > ceiling,
+        "sdk_automatic_retries": "disabled (OpenAI client max_retries=0)",
+        "model": model,
+        "max_output_tokens": max_out,
         "note": (
-            "Estimate uses aggregate historical rate × safety factor; "
-            "not a provider billing guarantee. Fail-closed preflight still required."
+            "Conservative estimate assumes full max_output_tokens billed. "
+            "Local estimated controls only; not a provider billing guarantee. "
+            "Pre-request can_afford gates remain fail-closed."
         ),
     }

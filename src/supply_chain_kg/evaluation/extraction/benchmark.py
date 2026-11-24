@@ -406,10 +406,16 @@ def _build_extractor(args: argparse.Namespace, *, document_id: str, root: Path):
             ),
             allow_paid_api=bool(args.allow_paid_api),
             mode=mode,
+            max_retries=getattr(args, "max_retries", None),
             limits=BudgetLimits(
                 max_cumulative_usd=args.max_spend,
                 max_output_tokens=args.max_output_tokens,
                 max_paid_requests=args.max_requests,
+                max_retries=(
+                    args.max_retries
+                    if getattr(args, "max_retries", None) is not None
+                    else 2
+                ),
             ),
         )
     raise SystemExit(f"unknown extractor: {args.extractor}")
@@ -573,6 +579,12 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--max-spend", type=float, default=5.0)
         p.add_argument("--max-requests", type=int, default=200)
         p.add_argument("--max-output-tokens", type=int, default=4096)
+        p.add_argument(
+            "--max-retries",
+            type=int,
+            default=None,
+            help="Per-document operational retry allowance (SDK auto-retries disabled)",
+        )
         p.add_argument("--run-name", default=None)
 
     p_est = sub.add_parser("estimate", help="Dry-run paid cost estimate (no API calls)")

@@ -1,0 +1,25 @@
+{
+  "authorization_version": "m3.4-phase-b-authorization-1.0.0",
+  "status": "authorized",
+  "authorized_at": "2026-11-24T20:12:00Z",
+  "authorized_by": "repository_owner",
+  "frozen_protocol_path": "configs/m3.4_evaluation_protocol.json",
+  "frozen_protocol_sha256": "a7b9c87045c7db3f829b084a321ed5e83b122522071d1075b7222361ebbd914d",
+  "heldout_execution_authorized": true,
+  "paid_api_authorized": true,
+  "scope": [
+    "heldout_test partition (72 documents)",
+    "paid L2 extraction with frozen model/prompt/schema/inference",
+    "frozen B0/X0/X1/X2/X3/X4 matrix",
+    "validation ablations V0-V5",
+    "domain counterfactuals D0-D3",
+    "error propagation analysis",
+    "isolated Neo4j parity verification"
+  ],
+  "budget_ceiling_usd": 5.0,
+  "includes_historical_m32_spend": true,
+  "notes": [
+    "This file stores execution authorization separately from immutable experimental settings.",
+    "Do not modify configs/m3.4_evaluation_protocol.json experimental fields for Phase B."
+  ]
+}

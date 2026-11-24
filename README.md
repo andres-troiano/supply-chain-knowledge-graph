@@ -58,17 +58,18 @@ When a production facility is disrupted, which products, pending customer orders
 - CLI: `supply-chain-kg-construct` (X0–X4; held-out refused)
 - See [`docs/knowledge_construction.md`](docs/knowledge_construction.md)
 
-### M3.4 — End-to-End Evaluation (Phase A frozen; held-out pending authorization)
+### M3.4 — End-to-End Evaluation (complete)
 
-- Frozen protocol: `configs/m3.4_evaluation_protocol.json`
-- Matrix B0/X0–X4, dual references A/B, Q4–Q7 cohorts, ablations V0–V5, domain D0–D3
-- CLI: `supply-chain-kg-e2e` (held-out and paid API separately gated)
+- Frozen protocol: `configs/m3.4_evaluation_protocol.json` (immutable SHA preserved)
+- Phase B authorization: `configs/m3.4_phase_b_authorization.json` (separate from experimental settings)
+- Matrix B0/X0–X4, dual references A/B, Q4–Q7, ablations, domain counterfactuals, Neo4j parity
+- CLI: `supply-chain-kg-e2e`
 - See [`docs/m3_end_to_end_evaluation.md`](docs/m3_end_to_end_evaluation.md)
 
 ### Not implemented (later milestones)
 
-- M3.4 Phase B held-out execution (requires owner authorization)
-- M3.5 audit closure; full provenance (M4); GraphRAG (M5); RDF/OWL/SHACL (M7)
+- M3.5 independent audit / architecture retrospective
+- Full provenance (M4); GraphRAG (M5); RDF/OWL/SHACL (M7)
 
 ## Architecture overview
 
