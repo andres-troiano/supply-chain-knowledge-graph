@@ -18,7 +18,7 @@ from supply_chain_kg.knowledge_extraction.models import (
 )
 
 MENTION_ALIGNMENT_VERSION = "m3.2-mention-align-1.0.0"
-EVENT_ALIGNMENT_VERSION = "m3.2-event-align-1.0.0"
+EVENT_ALIGNMENT_VERSION = "m3.2-event-align-1.1.0"
 ASSERTION_MATCH_VERSION = "m3.2-assertion-match-1.0.0"
 
 DEFAULT_IOU_THRESHOLD = 0.5
@@ -127,7 +127,14 @@ def mention_edge_scores(
     *,
     iou_threshold: float = DEFAULT_IOU_THRESHOLD,
 ) -> tuple[bool, bool, float]:
-    """Return (strict_ok, relaxed_ok, quality_score)."""
+    """Return (strict_ok, relaxed_ok, quality_score).
+
+    Strict requires compatible type and identical primary boundaries.
+    Relaxed accepts type-compatible mentions with either sufficient span IoU
+    and surface compatibility, or exact surface-form identity. Exact surface
+    identity matters because predictors often attach a broader evidence
+    passage while still naming the same mention surface form.
+    """
     if pred.entity_type != gold.entity_type:
         return False, False, 0.0
     p_span = primary_span(pred)
@@ -135,6 +142,10 @@ def mention_edge_scores(
     strict = False
     relaxed = False
     score = 0.0
+    exact_surface = (
+        " ".join(pred.surface_form.lower().split())
+        == " ".join(gold.surface_form.lower().split())
+    )
     if p_span is not None and g_span is not None:
         if p_span.start == g_span.start and p_span.end == g_span.end:
             strict = True
@@ -143,18 +154,21 @@ def mention_edge_scores(
         else:
             iou = span_iou(p_span, g_span)
             if iou >= iou_threshold and surface_compatible(pred.surface_form, gold.surface_form):
-                # Avoid aligning distinct adjacent mentions with weak overlap only
-                if iou >= iou_threshold:
-                    relaxed = True
-                    score = iou
+                relaxed = True
+                score = max(score, iou)
+            if exact_surface:
+                # Broader evidence passage must not block same-surface alignment.
+                relaxed = True
+                score = max(score, 0.85 if iou < iou_threshold else iou)
             elif surface_compatible(pred.surface_form, gold.surface_form) and iou > 0:
-                # type+surface+partial overlap below threshold: not relaxed
-                score = iou * 0.5
+                score = max(score, iou * 0.5)
     else:
-        # No spans: surface-form equality as weak relaxed signal only when unique context
-        if pred.surface_form == gold.surface_form:
+        if exact_surface or (pred.surface_form == gold.surface_form):
             relaxed = True
-            score = 0.6
+            score = 0.8
+        elif surface_compatible(pred.surface_form, gold.surface_form):
+            # Containment-only without spans is too weak alone.
+            score = 0.3
     return strict, relaxed, score
 
 
@@ -294,18 +308,17 @@ class EventAlignmentResult:
 
 
 def _event_anchor_spans(event: ExtractedIncident) -> list[CharSpan]:
-    spans = [CharSpan(s.start, s.end) for s in event.evidence]
-    for group in (
-        event.attribute_evidence.event_type,
-        event.attribute_evidence.occurrence_date,
-        event.attribute_evidence.reported_status,
-    ):
-        spans.extend(CharSpan(s.start, s.end) for s in group)
-    return spans
+    """Primary event occurrence spans only.
+
+    Attribute-specific evidence is evaluated after alignment and must not be
+    used as an alignment anchor (avoids circular scoring and spurious matches
+    when a model attaches unrelated date/status quotes to an event).
+    """
+    return [CharSpan(s.start, s.end) for s in event.evidence]
 
 
 def _event_score(pred: ExtractedIncident, gold: ExtractedIncident) -> float:
-    """Align using textual anchors/description — not attribute equality."""
+    """Align using primary textual occurrence + description — not attributes."""
     p_spans = _event_anchor_spans(pred)
     g_spans = _event_anchor_spans(gold)
     best_iou = 0.0
@@ -314,13 +327,20 @@ def _event_score(pred: ExtractedIncident, gold: ExtractedIncident) -> float:
             best_iou = max(best_iou, span_iou(ps, gs))
     desc_score = 0.0
     if pred.event_description and gold.event_description:
+        p_desc = pred.event_description.lower()
+        g_desc = gold.event_description.lower()
         if pred.event_description == gold.event_description:
             desc_score = 0.5
-        elif (
-            pred.event_description in gold.event_description
-            or gold.event_description in pred.event_description
-        ):
+        elif p_desc in g_desc or g_desc in p_desc:
             desc_score = 0.25
+        else:
+            # Light lexical overlap without treating every shared token as identity
+            p_toks = {t for t in p_desc.replace(",", " ").split() if len(t) > 3}
+            g_toks = {t for t in g_desc.replace(",", " ").split() if len(t) > 3}
+            if p_toks and g_toks:
+                overlap = len(p_toks & g_toks) / len(p_toks | g_toks)
+                if overlap >= 0.4:
+                    desc_score = 0.2 * overlap
     return best_iou + desc_score
 
 

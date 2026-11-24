@@ -42,9 +42,10 @@ def _provider_payload_from_gold(gold: Any) -> dict[str, Any]:
                 "entity_type": m.entity_type.value,
                 "surface_form": m.surface_form,
                 "evidence_quotes": [{"quote": s.quote} for s in m.evidence_spans],
-                "extracted_attributes": {
-                    k: str(v) for k, v in m.extracted_attributes.items()
-                },
+                "extracted_attributes": [
+                    {"key": str(k), "value": str(v)}
+                    for k, v in m.extracted_attributes.items()
+                ],
                 "contextual_references": list(m.contextual_references),
                 "notes": m.notes,
             }
@@ -71,7 +72,9 @@ def _provider_payload_from_gold(gold: Any) -> dict[str, Any]:
                         {"quote": s.quote} for s in e.attribute_evidence.reported_status
                     ],
                 },
-                "attribute_notes": dict(e.attribute_notes),
+                "attribute_notes": [
+                    {"key": str(k), "value": str(v)} for k, v in e.attribute_notes.items()
+                ],
             }
         )
     assertions = []

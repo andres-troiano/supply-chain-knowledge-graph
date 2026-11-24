@@ -22,6 +22,7 @@ from supply_chain_kg.knowledge_extraction.models import (
     Document,
     DocumentType,
     EntityMention,
+    EventAttributeEvidence,
     EvidenceSpan,
     ExtractedIncident,
     LocalEventReference,
@@ -164,6 +165,72 @@ def test_reordering_predictions_unchanged_metrics() -> None:
     )
     assert metrics_a.mention_relaxed == metrics_b.mention_relaxed
     assert metrics_a.relation == metrics_b.relation
+
+
+def test_event_alignment_ignores_attribute_evidence_spans() -> None:
+    """Spurious attribute quotes must not align unrelated predicted events."""
+    text = (
+        "An earthquake struck the Osaka region on 2026-01-19. "
+        "Cascade Osaka Plant was confirmed affected, with operations halted. "
+        "Forge Turin Plant, located in Turin, remained fully operational."
+    )
+    gold_event = ExtractedIncident(
+        local_event_id="EV1",
+        event_type="natural_disaster",
+        event_description="Earthquake in Osaka region",
+        evidence=[make_span(text, "An earthquake struck the Osaka region on 2026-01-19.")],
+    )
+    pred_quake = ExtractedIncident(
+        local_event_id="EV1",
+        event_type="earthquake",
+        event_description="Earthquake in the Osaka region",
+        evidence=[make_span(text, "An earthquake struck the Osaka region on 2026-01-19.")],
+    )
+    pred_unaffected = ExtractedIncident(
+        local_event_id="EV3",
+        event_type="operational_status",
+        event_description="Forge Turin Plant remained fully operational",
+        evidence=[
+            make_span(text, "Forge Turin Plant, located in Turin, remained fully operational.")
+        ],
+        attribute_evidence=EventAttributeEvidence(
+            occurrence_date=[
+                make_span(text, "An earthquake struck the Osaka region on 2026-01-19.")
+            ],
+        ),
+    )
+    aligned = align_events([pred_quake, pred_unaffected], [gold_event])
+    assert aligned.pred_to_gold.get("EV1") == "EV1"
+    assert "EV3" not in aligned.pred_to_gold
+
+
+def test_exact_surface_relaxed_despite_broad_evidence_span() -> None:
+    """Broader evidence passages must not block same-surface relaxed alignment."""
+    text = "Alpha Works manufactures widgets at Alpha Works today."
+    gold_m = EntityMention(
+        mention_id="G1",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Alpha Works",
+        evidence_spans=[make_span(text, "Alpha Works")],
+    )
+    pred_m = EntityMention(
+        mention_id="P1",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Alpha Works",
+        evidence_spans=[make_span(text, "Alpha Works manufactures widgets at Alpha Works today.")],
+    )
+    metrics = evaluate_document_extraction(
+        document_id="EV01",
+        gold=_gold(mentions=[gold_m]),
+        predicted_mentions=[pred_m],
+        predicted_events=[],
+        predicted_assertions=[],
+        availability="available",
+    )
+    assert metrics.mention_relaxed.tp == 1
+    assert metrics.mention_relaxed.fp == 0
+    assert metrics.mention_relaxed.fn == 0
+    assert metrics.mention_strict.tp == 0
 
 
 def test_two_preds_one_gold_mention_max_one_tp() -> None:

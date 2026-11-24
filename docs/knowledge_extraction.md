@@ -69,20 +69,16 @@ L2 demonstrations (fixture only): `FXDOC01`, `FXDOC04`, `FXDOC09`, `FXDOC11`, `F
 
 Held-out partition is refused unless `--allow-heldout-eval` (reserved for M3.4).
 
-## Development results (executed offline)
+## Development results (executed)
 
 | Method | Partition | Mention F1 strict | Mention F1 relaxed | Event F1 | Relation F1 | Qualified F1 | Quote validity | Doc availability |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Oracle | Fixture | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 | Oracle | Development | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
-| Rules | Fixture | 0.56 | 0.64 | 0.52 | 0.50 | 0.19 | 1.00 | 1.00 |
 | Rules | Development | 0.12 | 0.24 | 0.00 | 0.04 | 0.04 | 1.00 | 1.00 |
-| LLM L1 | Development | — | — | — | — | — | — | — |
-| LLM L2 | Development | — | — | — | — | — | — | — |
+| LLM L1 (replay) | Development | 0.16 | 0.91 | 0.81 | 0.74 | 0.47 | 1.00 | 1.00 |
+| LLM L2 (replay) | Development | 0.85 | 0.93 | 0.78 | 0.82 | 0.71 | 1.00 | 1.00 |
 
-LLM rows are **unexecuted** pending owner authorization. Mocked provider unit tests are not live performance.
-
-Artifacts: `extraction_output/runs/{oracle_fixture,oracle_development,rules_fixture,rules_development}/`.
+Frozen selection: **L2 few-shot** (`X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17`). Held-out unused. Live provider artifacts remain in `llm_zero_shot` / `llm_few_shot`; metric replays after evaluator fixes are in `*_replay`.
 
 ## Commands
 

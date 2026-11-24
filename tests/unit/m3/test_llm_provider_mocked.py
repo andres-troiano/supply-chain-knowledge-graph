@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
@@ -313,3 +314,50 @@ def test_provider_schema_conversion_roundtrip() -> None:
     raw = provider_to_raw(parsed, document_id="X")
     assert len(raw.assertions) == 1
     assert raw.mentions[0].surface_form == "Acme Corp."
+
+
+def test_provider_to_raw_maps_surface_form_contextual_refs() -> None:
+    parsed = ProviderExtraction(
+        mentions=[
+            ProviderMention(
+                mention_id="M1",
+                entity_type="Supplier",
+                surface_form="Acme Corp.",
+                evidence_quotes=[ProviderEvidenceQuote(quote="Acme Corp.")],
+            ),
+            ProviderMention(
+                mention_id="M2",
+                entity_type="Facility",
+                surface_form="Denver Plant",
+                evidence_quotes=[ProviderEvidenceQuote(quote="Denver Plant")],
+                contextual_references=["Acme Corp.", "M1", "unknown name"],
+            ),
+        ],
+        assertions=[],
+    )
+    raw = provider_to_raw(parsed, document_id="X")
+    assert raw.mentions[1].contextual_references == ["M1"]
+
+
+def test_provider_schema_openai_strict_compatible() -> None:
+    """Regression: free-form dict fields broke OpenAI Structured Outputs."""
+    from supply_chain_kg.knowledge_extraction.provider_schema import openai_strict_schema
+
+    schema = openai_strict_schema()
+
+    def _walk(obj: object) -> None:
+        if isinstance(obj, dict):
+            if obj.get("type") == "object" and "properties" in obj:
+                assert obj.get("additionalProperties") is False
+                assert set(obj.get("required", [])) == set(obj["properties"])
+            for value in obj.values():
+                _walk(value)
+        elif isinstance(obj, list):
+            for value in obj:
+                _walk(value)
+
+    _walk(schema)
+    dumped = json.dumps(schema, separators=(",", ":"))
+    assert "attribute_notes" in dumped
+    # Must not emit free-form map schemas under OpenAI strict mode
+    assert '"additionalProperties":{"type":"string"}' not in dumped

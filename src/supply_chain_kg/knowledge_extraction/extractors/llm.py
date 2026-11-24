@@ -223,7 +223,8 @@ class LLMExtractor:
                     "rate_limit",
                     "unknown",
                 }
-                # Conservatively account possible spend when usage unknown
+                # Conservatively account possible spend when usage unknown.
+                # Client/schema 400s are not billed as completions.
                 charged = est_cost if uncertain else 0.0
                 if code in {"rate_limit", "timeout", "server_error"} and attempt <= retries:
                     self.ledger.record(
@@ -494,7 +495,34 @@ class LLMExtractor:
         key: str,
     ) -> ExtractionResult:
         replay_started = time.perf_counter()
-        if payload.get("status") != "success":
+        from supply_chain_kg.knowledge_extraction.raw_models import RawExtraction
+
+        raw = None
+        if payload.get("status") == "success" and payload.get("parsed_raw_extraction"):
+            raw = RawExtraction.model_validate(payload["parsed_raw_extraction"])
+        elif payload.get("parsed") is not None:
+            # Re-run local conversion on previously stored provider payloads
+            # (e.g. after fixing contextual_reference normalization).
+            try:
+                parsed = ProviderExtraction.model_validate(payload["parsed"])
+                raw = provider_to_raw(parsed, document_id=document.document_id)
+            except Exception as exc:  # noqa: BLE001
+                return ExtractionResult(
+                    document_id=document.document_id,
+                    extractor_id=self.extractor_id,
+                    configuration_id=self.configuration_id,
+                    availability="parse_failure",
+                    operational_error=_redact(str(exc)),
+                    operational_error_code="schema_conversion_failure",
+                    metadata={
+                        "cache_key": key,
+                        "cache_status": cache_status,
+                        "original_estimated_cost_usd": payload.get("estimated_cost_usd", 0),
+                        "incremental_replay_cost_usd": 0,
+                        "usage": payload.get("usage"),
+                    },
+                )
+        else:
             return ExtractionResult(
                 document_id=document.document_id,
                 extractor_id=self.extractor_id,
@@ -509,9 +537,7 @@ class LLMExtractor:
                     "incremental_replay_cost_usd": 0,
                 },
             )
-        from supply_chain_kg.knowledge_extraction.raw_models import RawExtraction
 
-        raw = RawExtraction.model_validate(payload["parsed_raw_extraction"])
         grounded = ground_raw_extraction(document, raw)
         replay_latency = time.perf_counter() - replay_started
         availability = "empty_success" if grounded.status == "empty" else (
@@ -532,6 +558,7 @@ class LLMExtractor:
                 "original_estimated_cost_usd": payload.get("estimated_cost_usd", 0),
                 "incremental_replay_cost_usd": 0,
                 "usage": payload.get("usage"),
+                "recovered_from_cached_parsed": payload.get("status") != "success",
             },
         )
 
@@ -550,8 +577,12 @@ def _classify_error(exc: Exception) -> str:
         return "rate_limit"
     if "timeout" in name or "timed out" in msg:
         return "timeout"
-    if "not found" in msg or "model" in msg and "does not exist" in msg:
+    if "not found" in msg or ("model" in msg and "does not exist" in msg):
         return "model_unavailable"
+    if "invalid_json_schema" in msg or "invalid schema" in msg:
+        return "invalid_schema"
+    if "invalid_request" in msg or "error code: 400" in msg:
+        return "invalid_request"
     if "server" in name or "500" in msg or "503" in msg:
         return "server_error"
     return "unknown"
