@@ -82,9 +82,11 @@ def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def fingerprint_graph(settings: Settings) -> dict[str, Any]:
-    """Read-only fingerprint of a Neo4j graph (node/rel counts + sample ids)."""
+    """Read-only full-content fingerprint (plus legacy count summary fields)."""
+    from supply_chain_kg.evaluation.fingerprint import fingerprint_graph_full
     from supply_chain_kg.database import neo4j_session
 
+    full = fingerprint_graph_full(settings)
     with neo4j_session(settings) as session:
         node_counts = {
             record["label"]: record["c"]
@@ -107,26 +109,12 @@ def fingerprint_graph(settings: Settings) -> dict[str, Any]:
                 """
             )
         }
-        sample = [
-            record["id"]
-            for record in session.run(
-                """
-                MATCH (n)
-                WHERE n.id IS NOT NULL
-                RETURN n.id AS id
-                ORDER BY n.id
-                LIMIT 25
-                """
-            )
-        ]
     return {
-        "uri": settings.neo4j_uri,
-        "database": settings.neo4j_database,
+        **full,
         "node_counts": node_counts,
         "relationship_counts": rel_counts,
-        "sample_ids": sample,
-        "total_nodes": sum(node_counts.values()),
-        "total_relationships": sum(rel_counts.values()),
+        "total_nodes": full["node_count"],
+        "total_relationships": full["relationship_count"],
     }
 
 
@@ -178,6 +166,7 @@ def run_method(
         "quarantined": [asdict(q) for q in reconstructed.quarantined],
         "incomplete_incidents": reconstructed.incomplete_incidents,
         "ownership_conflicts": [asdict(q) for q in reconstructed.ownership_conflicts],
+        "lineage": [asdict(entry) for entry in reconstructed.lineage],
         "reconstructed_counts": {
             "suppliers": len(reconstructed.dataset.suppliers),
             "facilities": len(reconstructed.dataset.facilities),
@@ -216,16 +205,22 @@ def summarize_comparison(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "order_f1": downstream["micro_order_f1"],
                 "customer_f1": downstream["micro_customer_f1"],
                 "evidence_f1": downstream["micro_evidence_f1"],
+                "alt_f1": downstream.get("micro_alt_f1"),
                 "single_source_f1": downstream["single_source_f1"],
                 "incident_availability": downstream["incident_availability"],
+                "missing_incident_count": downstream.get("missing_incident_count"),
+                "partial_incident_count": downstream.get("partial_incident_count"),
                 "runtime_seconds": result["runtime_seconds"],
+                "evaluation_engine": "python_reference_traversal",
             }
         )
     return rows
 
 
 def analyze_errors(results: list[dict[str, Any]], ground_truth: EvaluationGroundTruth) -> dict:
-    """Collect representative error-propagation examples from actual results."""
+    """Collect representative errors with policy-vs-context attribution for E3/E4."""
+    from supply_chain_kg.evaluation.error_attribution import attribute_facility_delta
+
     lookup = ground_truth.mapping_lookup()
     examples: list[dict] = []
 
@@ -233,7 +228,6 @@ def analyze_errors(results: list[dict[str, Any]], ground_truth: EvaluationGround
         if result["method_key"] == "E0":
             continue
         decisions = result["decisions"]
-        # Wrong acceptance
         for d in decisions:
             key = (d["source_system"], d["entity_type"], d["source_record_id"])
             true_id = lookup.get(key)
@@ -253,7 +247,6 @@ def analyze_errors(results: list[dict[str, Any]], ground_truth: EvaluationGround
                     }
                 )
                 break
-        # Missed match
         for d in decisions:
             key = (d["source_system"], d["entity_type"], d["source_record_id"])
             true_id = lookup.get(key)
@@ -269,7 +262,6 @@ def analyze_errors(results: list[dict[str, Any]], ground_truth: EvaluationGround
                     }
                 )
                 break
-        # No-match false accept
         for d in decisions:
             key = (d["source_system"], d["entity_type"], d["source_record_id"])
             true_id = lookup.get(key)
@@ -284,11 +276,12 @@ def analyze_errors(results: list[dict[str, Any]], ground_truth: EvaluationGround
                 )
                 break
 
-    # E3 vs E4 facility differences
     e3 = next((r for r in results if r["method_key"] == "E3"), None)
     e4 = next((r for r in results if r["method_key"] == "E4"), None)
-    rel_context_cases: list[dict] = []
+    attributed: list[dict] = []
     if e3 and e4:
+        e3_margin = float(e3["configuration"].get("min_margin", 0.0))
+        e4_margin = float(e4["configuration"].get("min_margin", 0.0))
         e3_map = {
             (d["source_system"], d["entity_type"], d["source_record_id"]): d
             for d in e3["decisions"]
@@ -306,26 +299,31 @@ def analyze_errors(results: list[dict[str, Any]], ground_truth: EvaluationGround
                 continue
             e3_ok = d3.get("accepted_canonical_id") == true_id
             e4_ok = d4.get("accepted_canonical_id") == true_id
-            if e3_ok != e4_ok:
-                rel_context_cases.append(
-                    {
-                        "source_key": key,
-                        "true": true_id,
-                        "e3_accepted": d3.get("accepted_canonical_id"),
-                        "e4_accepted": d4.get("accepted_canonical_id"),
-                        "e3_status": d3["decision_status"],
-                        "e4_status": d4["decision_status"],
-                        "effect": "helped" if e4_ok and not e3_ok else "hurt",
-                    }
+            if e3_ok == e4_ok and d3["decision_status"] == d4["decision_status"]:
+                continue
+            attributed.append(
+                attribute_facility_delta(
+                    d3,
+                    d4,
+                    true_id=true_id,
+                    e3_min_margin=e3_margin,
+                    e4_min_margin=e4_margin,
                 )
+            )
 
+    policy_only = [c for c in attributed if c["attribution"] == "acceptance_policy"]
+    context = [c for c in attributed if c["attribution"] == "supplier_context_score_change"]
     return {
         "representative_errors": examples[:20],
-        "relationship_context_deltas": rel_context_cases[:20],
+        "e3_e4_facility_deltas": attributed[:40],
+        "policy_only_deltas": policy_only[:20],
+        "context_score_deltas": context[:20],
         "notes": (
-            "Examples are selected from actual benchmark decisions. "
-            "Relationship-aware matching can help or hurt depending on "
-            "upstream supplier resolution quality."
+            "E3 vs E4 deltas are attributed to acceptance_policy versus "
+            "supplier_context_score_change. Original independently optimized "
+            "pipelines also differ in min_margin; do not interpret coarse "
+            "helped/hurt labels as pure relational-context effects. "
+            "Example: PS-493566 is a policy-only loss under stricter E4 margin."
         ),
     }
 
@@ -357,7 +355,11 @@ def persist_run(
     all_graph = []
     all_downstream = []
     all_quarantine = []
+    all_lineage = []
     for result in results:
+        overall_er = next(
+            m for m in result["entity_metrics"] if m["entity_type"] == "overall"
+        )
         for d in result["decisions"]:
             all_decisions.append({"method": result["method_key"], **d})
         for m in result["entity_metrics"]:
@@ -368,15 +370,32 @@ def persist_run(
         all_downstream.append(
             {
                 "method": result["method_key"],
+                "evaluation_engine": "python_reference_traversal",
                 "micro_order_f1": ds["micro_order_f1"],
                 "micro_customer_f1": ds["micro_customer_f1"],
                 "micro_evidence_f1": ds["micro_evidence_f1"],
+                "micro_alt_precision": ds.get("micro_alt_precision"),
+                "micro_alt_recall": ds.get("micro_alt_recall"),
+                "micro_alt_f1": ds.get("micro_alt_f1"),
+                "no_known_alt_precision": ds.get("no_known_alt_precision"),
+                "no_known_alt_recall": ds.get("no_known_alt_recall"),
+                "no_known_alt_f1": ds.get("no_known_alt_f1"),
+                "directly_exposed_item_f1": ds.get("directly_exposed_item_f1"),
+                "single_source_precision": ds.get("single_source_precision"),
+                "single_source_recall": ds.get("single_source_recall"),
                 "single_source_f1": ds["single_source_f1"],
                 "incident_availability": ds["incident_availability"],
+                "missing_incident_count": ds.get("missing_incident_count"),
+                "partial_incident_count": ds.get("partial_incident_count"),
+                "no_match_false_accept_rate": overall_er.get(
+                    "no_match_false_accept_rate"
+                ),
             }
         )
         for q in result["quarantined"]:
             all_quarantine.append({"method": result["method_key"], **q})
+        for entry in result.get("lineage", []):
+            all_lineage.append({"method": result["method_key"], **entry})
 
     _write_csv(output_dir / "resolution_decisions.csv", all_decisions)
     unresolved = [d for d in all_decisions if d["decision_status"] != "accepted"]
@@ -385,6 +404,7 @@ def persist_run(
     _write_csv(output_dir / "entity_metrics.csv", all_entity)
     _write_csv(output_dir / "graph_metrics.csv", all_graph)
     _write_csv(output_dir / "downstream_metrics.csv", all_downstream)
+    _write_csv(output_dir / "lineage.csv", all_lineage)
     _write_json(
         output_dir / "full_results.json",
         [
@@ -474,7 +494,12 @@ def run_live_neo4j_evaluation(
     ground_truth: EvaluationGroundTruth,
     output_dir: Path,
 ) -> dict[str, Any]:
-    """Sequentially load each reconstructed dataset into the isolated test Neo4j."""
+    """Sequentially load each reconstructed dataset into the isolated test Neo4j.
+
+    Live Cypher checks are implementation-parity verification against the Python
+    reference traversal on the *same reconstructed dataset*. They are not the
+    source of published comparative Level-3 metrics.
+    """
     from supply_chain_kg.database import create_driver, ensure_constraints
     from supply_chain_kg.ingestion import ingest_dataset
     from supply_chain_kg import queries
@@ -484,10 +509,12 @@ def run_live_neo4j_evaluation(
         clear_test_graph,
     )
     from supply_chain_kg.evaluation.reference_graph import (
+        alternative_sources,
         customer_exposure,
         evidence_from_query_row,
         evidence_path_key,
         pending_order_exposure,
+        single_source_items,
     )
 
     test_settings = Settings(
@@ -503,77 +530,118 @@ def run_live_neo4j_evaluation(
 
     pre_dev = fingerprint_graph(dev_settings)
     live_rows: list[dict[str, Any]] = []
+    ref_incidents = list(ground_truth.reference_dataset.incidents)
 
     driver = create_driver(test_settings)
     try:
         for result in results:
             reconstructed = result["_reconstructed"]
+            dataset = reconstructed.dataset
             with driver.session(database=test_settings.neo4j_database) as session:
                 clear_test_graph(session, test_settings, require_docker_identity=True)
                 ensure_constraints(session)
-                ingest_dataset(session, reconstructed.dataset)
+                ingest_dataset(session, dataset)
 
-                # Verify no stale leftovers by recounting against dataset
-                counts = session.run(
-                    "MATCH (n) RETURN count(n) AS nodes"
-                ).single()
-                rels = session.run(
-                    "MATCH ()-[r]->() RETURN count(r) AS rels"
-                ).single()
+                counts = session.run("MATCH (n) RETURN count(n) AS nodes").single()
+                rels = session.run("MATCH ()-[r]->() RETURN count(r) AS rels").single()
                 expected_nodes = (
-                    len(reconstructed.dataset.suppliers)
-                    + len(reconstructed.dataset.facilities)
-                    + len(reconstructed.dataset.items)
-                    + len(reconstructed.dataset.customers)
-                    + len(reconstructed.dataset.orders)
-                    + len(reconstructed.dataset.incidents)
+                    len(dataset.suppliers)
+                    + len(dataset.facilities)
+                    + len(dataset.items)
+                    + len(dataset.customers)
+                    + len(dataset.orders)
+                    + len(dataset.incidents)
                 )
                 expected_rels = (
-                    len(reconstructed.dataset.facilities)  # OPERATES
-                    + len(reconstructed.dataset.produces)
-                    + len(reconstructed.dataset.used_in)
-                    + len(reconstructed.dataset.orders)  # PLACES
-                    + len(reconstructed.dataset.order_items)
-                    + len(reconstructed.dataset.incident_facilities)
+                    len(dataset.facilities)
+                    + len(dataset.produces)
+                    + len(dataset.used_in)
+                    + len(dataset.orders)
+                    + len(dataset.order_items)
+                    + len(dataset.incident_facilities)
                 )
-                # Spot-check Q4/Q5 against independent reference for available incidents
+
                 incident_checks = []
-                for incident in ground_truth.reference_dataset.incidents[:5]:
+                for incident in ref_incidents:
                     q4 = queries.order_exposure(session, incident.id)
-                    ref_orders = set(
-                        pending_order_exposure(reconstructed.dataset, incident.id)
-                    )
+                    ref_orders = set(pending_order_exposure(dataset, incident.id))
                     pred_orders = {o["order_id"] for o in q4.get("orders", [])}
                     q5 = queries.customer_exposure(session, incident.id)
-                    ref_customers, ref_paths = customer_exposure(
-                        reconstructed.dataset, incident.id
-                    )
+                    ref_customers, ref_paths = customer_exposure(dataset, incident.id)
                     pred_customers = set(q5.get("unique_customer_ids", []))
                     pred_paths = {
                         evidence_path_key(evidence_from_query_row(p))
                         for p in q5.get("evidence_paths", [])
                     }
                     ref_path_keys = {evidence_path_key(p) for p in ref_paths}
+                    q6 = queries.alternative_sources(session, incident.id)
+                    ref_alts = alternative_sources(dataset, incident.id)
+                    if q6.get("found"):
+                        pred_alt_pairs = {
+                            (item["item_id"], alt["facility_id"])
+                            for item in q6.get("items", [])
+                            for alt in item.get("alternatives", [])
+                            if alt.get("facility_id")
+                        }
+                        pred_no_alt = {
+                            item["item_id"]
+                            for item in q6.get("items", [])
+                            if item.get("no_known_unaffected_alternative")
+                        }
+                        pred_direct = {item["item_id"] for item in q6.get("items", [])}
+                    else:
+                        pred_alt_pairs = set()
+                        pred_no_alt = set()
+                        pred_direct = set()
+                    gold_alt_pairs = {
+                        (item, fac) for item, facs in ref_alts.items() for fac in facs
+                    }
+                    gold_no_alt = {item for item, facs in ref_alts.items() if not facs}
                     incident_checks.append(
                         {
                             "incident_id": incident.id,
-                            "found_in_graph": q4.get("found"),
+                            "found_in_graph": bool(q4.get("found")),
+                            "unavailable_in_reconstruction": incident.id
+                            not in {i.id for i in dataset.incidents},
+                            "partial_facilities": incident.id
+                            in set(reconstructed.incomplete_incidents),
                             "orders_match_python_ref": pred_orders == ref_orders,
                             "customers_match_python_ref": pred_customers
                             == set(ref_customers),
                             "evidence_match_python_ref": pred_paths == ref_path_keys,
+                            "alt_pairs_match_python_ref": pred_alt_pairs
+                            == gold_alt_pairs,
+                            "no_known_alt_match_python_ref": pred_no_alt == gold_no_alt,
+                            "directly_exposed_items_match_python_ref": pred_direct
+                            == set(ref_alts),
                         }
                     )
+
+                q7 = queries.single_source_items(session)
+                pred_ss = {i["item_id"] for i in q7.get("items", [])}
+                ref_ss = set(single_source_items(dataset))
 
                 live_rows.append(
                     {
                         "method": result["method_key"],
+                        "queries_verified": ["Q4", "Q5", "Q6", "Q7"],
+                        "incidents_verified": [i.id for i in ref_incidents],
                         "graph_nodes": counts["nodes"] if counts else None,
                         "graph_relationships": rels["rels"] if rels else None,
                         "expected_nodes": expected_nodes,
                         "expected_relationships": expected_rels,
                         "nodes_match": counts and counts["nodes"] == expected_nodes,
+                        "q7_match_python_ref": pred_ss == ref_ss,
                         "incident_checks": incident_checks,
+                        "all_incident_checks_ok": all(
+                            c["orders_match_python_ref"]
+                            and c["customers_match_python_ref"]
+                            and c["evidence_match_python_ref"]
+                            and c["alt_pairs_match_python_ref"]
+                            and c["no_known_alt_match_python_ref"]
+                            and c["directly_exposed_items_match_python_ref"]
+                            for c in incident_checks
+                        ),
                     }
                 )
     finally:
@@ -581,6 +649,10 @@ def run_live_neo4j_evaluation(
 
     post_dev = fingerprint_graph(dev_settings)
     report = {
+        "role": (
+            "Live Neo4j parity check against Python reference traversal on the "
+            "reconstructed dataset. Not the source of published comparative metrics."
+        ),
         "pre_development_fingerprint": pre_dev,
         "post_development_fingerprint": post_dev,
         "development_unchanged": pre_dev == post_dev,
@@ -723,8 +795,21 @@ def build_benchmark_parser() -> argparse.ArgumentParser:
     r.add_argument(
         "--live-neo4j",
         action="store_true",
-        help="Sequentially evaluate reconstructed graphs on isolated Neo4j test DB",
+        help=(
+            "Optional Cypher parity check on isolated Neo4j test DB "
+            "(not the source of published comparative Level-3 metrics)"
+        ),
     )
+
+    d = sub.add_parser(
+        "context-ablation",
+        help=(
+            "POST-HOC diagnostic: controlled E3/E4 relational-context ablation "
+            "(does not overwrite original benchmark artifacts)"
+        ),
+    )
+    d.add_argument("--frozen-config", default=None)
+    d.add_argument("--output", default=None)
     return parser
 
 
@@ -739,6 +824,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_select(args)
     if args.command == "run":
         return cmd_run(args)
+    if args.command == "context-ablation":
+        from supply_chain_kg.evaluation.diagnostics import cmd_context_ablation
+
+        return cmd_context_ablation(args)
     parser.error(f"Unknown command {args.command}")
     return 2
 

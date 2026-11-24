@@ -10,6 +10,7 @@ from abc import ABC, abstractmethod
 
 from supply_chain_kg.entity_resolution.models import (
     CandidateScore,
+    DecisionStatus,
     EntityType,
     MatchingConfiguration,
     MatchingMethod,
@@ -234,8 +235,15 @@ def resolve_entities(
     configuration: MatchingConfiguration,
     *,
     supplier_predictions: dict[tuple[str, str], str] | None = None,
+    freeze_supplier_predictions: bool = False,
 ) -> ResolutionBundle:
-    """Resolve suppliers first, then facilities (for relationship-aware methods)."""
+    """Resolve suppliers first, then facilities (for relationship-aware methods).
+
+    When ``freeze_supplier_predictions`` is True, supplier records are not
+    re-scored; the provided ``supplier_predictions`` map is used as-is for
+    facility context, and supplier decisions are emitted as accepted/unresolved
+    according to that map (evaluation/diagnostic use).
+    """
     matcher = build_matcher(configuration)
     supplier_records = [r for r in records if r.entity_type == EntityType.SUPPLIER]
     facility_records = [r for r in records if r.entity_type == EntityType.FACILITY]
@@ -243,13 +251,45 @@ def resolve_entities(
     decisions: list[ResolutionDecision] = []
     predicted_suppliers: dict[tuple[str, str], str] = dict(supplier_predictions or {})
 
-    for record in supplier_records:
-        decision = matcher.resolve_record(record, catalog, supplier_predictions=None)
-        decisions.append(decision)
-        if decision.decision_status.value == "accepted" and decision.accepted_canonical_id:
-            predicted_suppliers[(record.source_system.value, record.source_record_id)] = (
-                decision.accepted_canonical_id
-            )
+    if freeze_supplier_predictions:
+        for record in supplier_records:
+            key = (record.source_system.value, record.source_record_id)
+            canonical = predicted_suppliers.get(key)
+            if canonical is None:
+                decisions.append(
+                    ResolutionDecision(
+                        source_system=record.source_system,
+                        source_record_id=record.source_record_id,
+                        entity_type=record.entity_type,
+                        matching_method=configuration.method,
+                        decision_status=DecisionStatus.UNRESOLVED,
+                        decision_reason="frozen_supplier_map_unresolved",
+                        matching_configuration_id=configuration.configuration_id,
+                    )
+                )
+            else:
+                decisions.append(
+                    ResolutionDecision(
+                        source_system=record.source_system,
+                        source_record_id=record.source_record_id,
+                        entity_type=record.entity_type,
+                        matching_method=configuration.method,
+                        decision_status=DecisionStatus.ACCEPTED,
+                        accepted_canonical_id=canonical,
+                        top_candidate_id=canonical,
+                        top_candidate_score=1.0,
+                        decision_reason="frozen_supplier_map",
+                        matching_configuration_id=configuration.configuration_id,
+                    )
+                )
+    else:
+        for record in supplier_records:
+            decision = matcher.resolve_record(record, catalog, supplier_predictions=None)
+            decisions.append(decision)
+            if decision.decision_status.value == "accepted" and decision.accepted_canonical_id:
+                predicted_suppliers[(record.source_system.value, record.source_record_id)] = (
+                    decision.accepted_canonical_id
+                )
 
     use_supplier_context = configuration.method in {
         MatchingMethod.RELATIONSHIP_AWARE,

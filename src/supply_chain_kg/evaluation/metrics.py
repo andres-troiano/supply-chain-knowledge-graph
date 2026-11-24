@@ -78,6 +78,11 @@ def evaluate_entity_resolution(
 
     ``ranked_top1`` optional map source_key -> top candidate id for recall@1 /
     top-1 accuracy among resolvable records (defaults to decision top candidate).
+
+    ``candidate_recall_at_1`` measures whether the correct canonical id is the
+    top-ranked candidate under the method's exhaustive type-compatible
+    comparison. It is not an independent blocking / candidate-generation recall
+    metric.
     """
     lookup = ground_truth.mapping_lookup()
     difficulty = {
@@ -400,6 +405,17 @@ class DownstreamSummary:
     single_source_f1: float | None
     incident_availability: float | None
     query_availability: float | None
+    micro_alt_precision: float | None = None
+    micro_alt_recall: float | None = None
+    micro_alt_f1: float | None = None
+    no_known_alt_precision: float | None = None
+    no_known_alt_recall: float | None = None
+    no_known_alt_f1: float | None = None
+    missing_incident_count: int = 0
+    partial_incident_count: int = 0
+    directly_exposed_item_precision: float | None = None
+    directly_exposed_item_recall: float | None = None
+    directly_exposed_item_f1: float | None = None
 
 
 def _set_prf(pred: set, gold: set) -> tuple[float | None, float | None, float | None, int, int]:
@@ -427,6 +443,11 @@ def evaluate_downstream(
     sum_tp_o = sum_fp_o = sum_fn_o = 0
     sum_tp_c = sum_fp_c = sum_fn_c = 0
     sum_tp_e = sum_fp_e = sum_fn_e = 0
+    sum_tp_a = sum_fp_a = sum_fn_a = 0
+    gold_no_alt: set[str] = set()
+    pred_no_alt: set[str] = set()
+    gold_direct_items: set[str] = set()
+    pred_direct_items: set[str] = set()
     order_f1s: list[float] = []
     customer_f1s: list[float] = []
 
@@ -439,6 +460,9 @@ def evaluate_downstream(
         gold_alt_pairs = {
             (item, fac) for item, facs in gold_alts.items() for fac in facs
         }
+        gold_direct = set(gold_alts)
+        gold_direct_items |= gold_direct
+        gold_no_alt |= {item for item, facs in gold_alts.items() if not facs}
 
         available = incident_id in pred_incident_ids
         partial = incident_id in incomplete
@@ -456,6 +480,7 @@ def evaluate_downstream(
                 sum_fn_c += len(gold_customers_set)
             if gold_path_keys:
                 sum_fn_e += len(gold_path_keys)
+            sum_fn_a += len(gold_alt_pairs)
             incident_metrics.append(
                 DownstreamIncidentMetrics(
                     incident_id=incident_id,
@@ -486,11 +511,13 @@ def evaluate_downstream(
         pred_alt_pairs = {
             (item, fac) for item, facs in pred_alts.items() for fac in facs
         }
+        pred_direct_items |= set(pred_alts)
+        pred_no_alt |= {item for item, facs in pred_alts.items() if not facs}
 
         p_o, r_o, f_o, fp_o, fn_o = _set_prf(pred_orders, gold_orders)
         p_c, r_c, f_c, fp_c, fn_c = _set_prf(pred_customers_set, gold_customers_set)
         p_e, r_e, f_e, fp_e, fn_e = _set_prf(pred_path_keys, gold_path_keys)
-        p_a, r_a, _, _, _ = _set_prf(pred_alt_pairs, gold_alt_pairs)
+        p_a, r_a, _, fp_a, fn_a = _set_prf(pred_alt_pairs, gold_alt_pairs)
 
         sum_tp_o += len(pred_orders & gold_orders)
         sum_fp_o += fp_o
@@ -501,6 +528,9 @@ def evaluate_downstream(
         sum_tp_e += len(pred_path_keys & gold_path_keys)
         sum_fp_e += fp_e
         sum_fn_e += fn_e
+        sum_tp_a += len(pred_alt_pairs & gold_alt_pairs)
+        sum_fp_a += fp_a
+        sum_fn_a += fn_a
         if f_o is not None:
             order_f1s.append(f_o)
         if f_c is not None:
@@ -530,6 +560,8 @@ def evaluate_downstream(
     gold_ss = set(single_source_items(ref))
     pred_ss = set(single_source_items(pred))
     p_ss, r_ss, f_ss, _, _ = _set_prf(pred_ss, gold_ss)
+    p_direct, r_direct, f_direct, _, _ = _set_prf(pred_direct_items, gold_direct_items)
+    p_no_alt, r_no_alt, f_no_alt, _, _ = _set_prf(pred_no_alt, gold_no_alt)
 
     def _micro_f1(tp: int, fp: int, fn: int) -> float | None:
         # No gold and no predictions => undefined. Predictions absent but gold
@@ -546,8 +578,13 @@ def evaluate_downstream(
     micro_order_f1 = _micro_f1(sum_tp_o, sum_fp_o, sum_fn_o)
     micro_customer_f1 = _micro_f1(sum_tp_c, sum_fp_c, sum_fn_c)
     micro_evidence_f1 = _micro_f1(sum_tp_e, sum_fp_e, sum_fn_e)
+    micro_alt_p = _safe_div(sum_tp_a, sum_tp_a + sum_fp_a)
+    micro_alt_r = _safe_div(sum_tp_a, sum_tp_a + sum_fn_a)
+    micro_alt_f1 = _micro_f1(sum_tp_a, sum_fp_a, sum_fn_a)
 
     available_count = sum(1 for m in incident_metrics if m.available)
+    missing_count = sum(1 for m in incident_metrics if not m.available)
+    partial_count = sum(1 for m in incident_metrics if m.partial_facilities)
     return DownstreamSummary(
         incidents=incident_metrics,
         micro_order_f1=micro_order_f1,
@@ -560,6 +597,17 @@ def evaluate_downstream(
         single_source_f1=f_ss,
         incident_availability=_safe_div(available_count, len(ref_incident_ids)),
         query_availability=_safe_div(available_count, len(ref_incident_ids)),
+        micro_alt_precision=micro_alt_p,
+        micro_alt_recall=micro_alt_r,
+        micro_alt_f1=micro_alt_f1,
+        no_known_alt_precision=p_no_alt,
+        no_known_alt_recall=r_no_alt,
+        no_known_alt_f1=f_no_alt,
+        missing_incident_count=missing_count,
+        partial_incident_count=partial_count,
+        directly_exposed_item_precision=p_direct,
+        directly_exposed_item_recall=r_direct,
+        directly_exposed_item_f1=f_direct,
     )
 
 

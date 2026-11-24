@@ -115,27 +115,36 @@ uv run --locked supply-chain-kg relational --incident-id INC-001
 ## M2 usage
 
 ```bash
-# Small heterogeneous fixture → oracle reconstruction summary
-uv run --locked supply-chain-kg integrate-fixture --method E0
+# Ordinary integration on the M1-derived fixture (deployable matchers E1–E4 only)
+uv run --locked supply-chain-kg integrate-fixture --method E1
 
-# Materialize fixture CSVs
+# EVALUATION-ONLY oracle reconstruction
+uv run --locked supply-chain-kg evaluate-oracle-fixture
+
+# Materialize fixture CSVs / select frozen configs / run benchmarks
 uv run --locked supply-chain-kg-benchmark write-fixture
-
-# Development threshold selection (writes frozen configs)
 uv run --locked supply-chain-kg-benchmark select
-
-# Fixture correctness benchmark
 uv run --locked supply-chain-kg-benchmark run --partition m1_fixture
+uv run --locked supply-chain-kg-benchmark run --partition heldout_test \
+  --frozen-config benchmark_output/frozen_configurations.json
 
-# Held-out evaluation with frozen configs (+ optional isolated Neo4j)
+# Optional Cypher parity check (isolated test Neo4j; not the comparative metric source)
 uv run --locked supply-chain-kg-benchmark run --partition heldout_test \
   --frozen-config benchmark_output/frozen_configurations.json \
-  --live-neo4j
+  --live-neo4j --output verification_output/heldout_parity
+
+# POST-HOC controlled E3/E4 context ablation (separate outputs)
+uv run --locked supply-chain-kg-benchmark context-ablation \
+  --output posthoc_output/context_ablation
 ```
 
-Machine-readable outputs land in `benchmark_output/` (gitignored).
+Machine-readable outputs land in `benchmark_output/` (gitignored). Do not overwrite original frozen configs or original held-out artifacts when re-running diagnostics.
 
-## Held-out comparative results (executed)
+### How Level-3 metrics are computed
+
+Published order / customer / evidence (and related) F1 scores are **Python reference traversals** over reconstructed datasets versus the canonical reference graph. Expected and predicted outcomes share the same traversal code on different data. Live Neo4j Q4–Q7 checks are a **separate parity** verification against that Python reference on the reconstructed graph—not the source of the comparative table.
+
+### Held-out comparative results (original executed Python metrics)
 
 Frozen configs selected on development only (`precision_target=0.90`). Generator `m2-generator-1.0.0`, test seed `20260399`.
 
@@ -147,7 +156,7 @@ Frozen configs selected on development only (`precision_target=0.90`). Generator
 | Multi-attribute | 0.985 | 0.919 | 0.950 | 0.864 | 0.998 | 1.000 | 1.000 | 1.000 |
 | Relationship-aware | 0.989 | 0.914 | 0.950 | 0.857 | 0.998 | 0.994 | 0.990 | 0.995 |
 
-On this held-out world, relationship-aware matching did **not** improve downstream order/customer F1 versus multi-attribute matching, despite slightly higher ER precision. Development showed a small E4 ER-F1 edge; held-out did not transfer that edge to business queries. Synthetic results do not establish production accuracy.
+Original E3 vs E4 compares **independently optimized** pipelines (relational context **and** different `min_margin`). It is not a pure context ablation; see [`docs/m2_benchmark.md`](docs/m2_benchmark.md) for attribution, E3 masking analysis, and post-hoc diagnostics. Synthetic results do not establish production accuracy.
 
 Oracle reconstructed the in-scope graph with relationship F1 = 1.0 on fixture, development, and held-out partitions.
 
@@ -169,7 +178,7 @@ Destructive cleanup uses `supply_chain_kg.safety.clear_test_graph` (fail-closed)
 
 ## Database safety (M2 experiments)
 
-Live benchmark Neo4j evaluation runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:7688`), sequentially clearing between methods. Development fingerprint before/after the held-out live run: **42 nodes / 63 relationships unchanged**.
+Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:7688`), sequentially clearing between methods via fail-closed guards. Development graphs are fingerprinted with a deterministic **full-content** digest (nodes, properties, typed relationships, relationship properties)—not merely sample ids.
 
 ## Documentation
 

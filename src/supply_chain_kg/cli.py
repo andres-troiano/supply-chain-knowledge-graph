@@ -72,14 +72,12 @@ def cmd_relational(settings: Settings, args: argparse.Namespace) -> int:
 
 
 def cmd_integrate_fixture(settings: Settings, args: argparse.Namespace) -> int:
-    """Resolve M1-derived heterogeneous sources and optionally ingest into Neo4j."""
+    """Resolve M1-derived heterogeneous sources with deployable matchers only."""
     from supply_chain_kg.evaluation.m1_fixture import (
         FIXTURE_ROOT,
-        build_m1_ground_truth,
         build_m1_heterogeneous_sources,
         write_m1_fixture,
     )
-    from supply_chain_kg.evaluation.oracle import resolve_with_oracle
     from supply_chain_kg.entity_resolution.resolver import default_configurations, resolve_entities
     from supply_chain_kg.integration.adapters import (
         build_master_catalog,
@@ -99,12 +97,15 @@ def cmd_integrate_fixture(settings: Settings, args: argparse.Namespace) -> int:
     records = extract_matching_records(sources)
     method = args.method.upper()
     if method == "E0":
-        bundle = resolve_with_oracle(records, build_m1_ground_truth())
-    else:
-        configs = default_configurations()
-        if method not in configs:
-            raise ValueError(f"Unknown method {method}; expected E0-E4")
-        bundle = resolve_entities(records, catalog, configs[method])
+        raise ValueError(
+            "E0 oracle is evaluation-only and is not available from integrate-fixture. "
+            "Use: supply-chain-kg-benchmark run --partition m1_fixture "
+            "or supply-chain-kg evaluate-oracle-fixture"
+        )
+    configs = default_configurations()
+    if method not in configs:
+        raise ValueError(f"Unknown method {method}; expected E1-E4")
+    bundle = resolve_entities(records, catalog, configs[method])
     result = reconstruct_canonical_dataset(sources, bundle)
     payload: dict[str, Any] = {
         "method": method,
@@ -113,6 +114,49 @@ def cmd_integrate_fixture(settings: Settings, args: argparse.Namespace) -> int:
         "unresolved": sum(1 for d in bundle.decisions if d.decision_status.value == "unresolved"),
         "quarantined": len(result.quarantined),
         "incomplete_incidents": result.incomplete_incidents,
+        "dataset_incidents": len(result.dataset.incidents),
+        "dataset_produces": len(result.dataset.produces),
+    }
+    if args.ingest:
+        with neo4j_session(settings) as session:
+            stats = ingest_dataset(session, result.dataset)
+        payload["ingestion"] = stats.__dict__
+    _json_print(payload)
+    return 0
+
+
+def cmd_evaluate_oracle_fixture(settings: Settings, args: argparse.Namespace) -> int:
+    """Evaluation-only oracle reconstruction of the M1-derived fixture."""
+    from supply_chain_kg.evaluation.m1_fixture import (
+        FIXTURE_ROOT,
+        build_m1_ground_truth,
+        build_m1_heterogeneous_sources,
+        write_m1_fixture,
+    )
+    from supply_chain_kg.evaluation.oracle import resolve_with_oracle
+    from supply_chain_kg.integration.adapters import (
+        extract_matching_records,
+        load_heterogeneous_sources,
+    )
+    from supply_chain_kg.integration.reconstruction import reconstruct_canonical_dataset
+    from supply_chain_kg.ingestion import ingest_dataset
+
+    write_m1_fixture(FIXTURE_ROOT)
+    sources = (
+        load_heterogeneous_sources(FIXTURE_ROOT)
+        if args.from_files
+        else build_m1_heterogeneous_sources()
+    )
+    bundle = resolve_with_oracle(extract_matching_records(sources), build_m1_ground_truth())
+    result = reconstruct_canonical_dataset(sources, bundle)
+    payload: dict[str, Any] = {
+        "method": "E0",
+        "evaluation_only": True,
+        "accepted": sum(1 for d in bundle.decisions if d.decision_status.value == "accepted"),
+        "unresolved": sum(
+            1 for d in bundle.decisions if d.decision_status.value == "unresolved"
+        ),
+        "quarantined": len(result.quarantined),
         "dataset_incidents": len(result.dataset.incidents),
         "dataset_produces": len(result.dataset.produces),
     }
@@ -151,12 +195,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     integ = sub.add_parser(
         "integrate-fixture",
-        help="Run M2 integration on the M1-derived heterogeneous fixture",
+        help="Run M2 integration on the M1-derived heterogeneous fixture (E1–E4 only)",
     )
     integ.add_argument(
         "--method",
-        default="E0",
-        help="Matching method: E0 (oracle), E1, E2, E3, or E4",
+        default="E1",
+        help="Deployable matching method: E1, E2, E3, or E4 (default: E1)",
     )
     integ.add_argument(
         "--from-files",
@@ -167,6 +211,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--ingest",
         action="store_true",
         help="Ingest reconstructed canonical dataset into configured Neo4j",
+    )
+
+    oracle = sub.add_parser(
+        "evaluate-oracle-fixture",
+        help="EVALUATION-ONLY: oracle (E0) reconstruction of the M1-derived fixture",
+    )
+    oracle.add_argument("--from-files", action="store_true")
+    oracle.add_argument(
+        "--ingest",
+        action="store_true",
+        help="Ingest oracle-reconstructed dataset into configured Neo4j",
     )
 
     return parser
@@ -194,6 +249,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_relational(settings, args)
         if args.command == "integrate-fixture":
             return cmd_integrate_fixture(settings, args)
+        if args.command == "evaluate-oracle-fixture":
+            return cmd_evaluate_oracle_fixture(settings, args)
     except Exception as exc:  # noqa: BLE001 - CLI boundary
         print(f"error: {exc}", file=sys.stderr)
         return 1

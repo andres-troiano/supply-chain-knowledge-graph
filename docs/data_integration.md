@@ -57,4 +57,8 @@ Reconstruction records lightweight lineage from accepted source records to canon
 
 ## Database safety
 
-Benchmark live Neo4j evaluation uses only the isolated test instance (`bolt://127.0.0.1:7688`) with existing fail-closed cleanup. The development database is never reset by M2 automation.
+Benchmark live Neo4j **parity** checks use only the isolated test instance (`bolt://127.0.0.1:7688`) with existing fail-closed cleanup. The development database is never reset by M2 automation. Development integrity uses a deterministic full-content graph fingerprint.
+
+## Downstream evaluation note
+
+Comparative business-query metrics are computed in Python over reconstructed datasets. Neo4j Cypher execution is used for optional parity verification, not as the primary published metric source.
