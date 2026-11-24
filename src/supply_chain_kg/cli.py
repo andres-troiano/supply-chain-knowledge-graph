@@ -71,10 +71,63 @@ def cmd_relational(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_integrate_fixture(settings: Settings, args: argparse.Namespace) -> int:
+    """Resolve M1-derived heterogeneous sources and optionally ingest into Neo4j."""
+    from supply_chain_kg.evaluation.m1_fixture import (
+        FIXTURE_ROOT,
+        build_m1_ground_truth,
+        build_m1_heterogeneous_sources,
+        write_m1_fixture,
+    )
+    from supply_chain_kg.evaluation.oracle import resolve_with_oracle
+    from supply_chain_kg.entity_resolution.resolver import default_configurations, resolve_entities
+    from supply_chain_kg.integration.adapters import (
+        build_master_catalog,
+        extract_matching_records,
+        load_heterogeneous_sources,
+    )
+    from supply_chain_kg.integration.reconstruction import reconstruct_canonical_dataset
+    from supply_chain_kg.ingestion import ingest_dataset
+
+    write_m1_fixture(FIXTURE_ROOT)
+    sources = (
+        load_heterogeneous_sources(FIXTURE_ROOT)
+        if args.from_files
+        else build_m1_heterogeneous_sources()
+    )
+    catalog = build_master_catalog(sources.erp)
+    records = extract_matching_records(sources)
+    method = args.method.upper()
+    if method == "E0":
+        bundle = resolve_with_oracle(records, build_m1_ground_truth())
+    else:
+        configs = default_configurations()
+        if method not in configs:
+            raise ValueError(f"Unknown method {method}; expected E0-E4")
+        bundle = resolve_entities(records, catalog, configs[method])
+    result = reconstruct_canonical_dataset(sources, bundle)
+    payload: dict[str, Any] = {
+        "method": method,
+        "accepted": sum(1 for d in bundle.decisions if d.decision_status.value == "accepted"),
+        "ambiguous": sum(1 for d in bundle.decisions if d.decision_status.value == "ambiguous"),
+        "unresolved": sum(1 for d in bundle.decisions if d.decision_status.value == "unresolved"),
+        "quarantined": len(result.quarantined),
+        "incomplete_incidents": result.incomplete_incidents,
+        "dataset_incidents": len(result.dataset.incidents),
+        "dataset_produces": len(result.dataset.produces),
+    }
+    if args.ingest:
+        with neo4j_session(settings) as session:
+            stats = ingest_dataset(session, result.dataset)
+        payload["ingestion"] = stats.__dict__
+    _json_print(payload)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="supply-chain-kg",
-        description="Supply Chain Knowledge Graph — M1 CLI",
+        description="Supply Chain Knowledge Graph — M1/M2 CLI",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -95,6 +148,26 @@ def build_parser() -> argparse.ArgumentParser:
     r = sub.add_parser("relational", help="Run the SQLite relational baseline exposure query")
     r.add_argument("--incident-id", required=True)
     r.add_argument("--max-depth", type=int, default=10)
+
+    integ = sub.add_parser(
+        "integrate-fixture",
+        help="Run M2 integration on the M1-derived heterogeneous fixture",
+    )
+    integ.add_argument(
+        "--method",
+        default="E0",
+        help="Matching method: E0 (oracle), E1, E2, E3, or E4",
+    )
+    integ.add_argument(
+        "--from-files",
+        action="store_true",
+        help="Load fixture CSVs from data/heterogeneous/m1_fixture",
+    )
+    integ.add_argument(
+        "--ingest",
+        action="store_true",
+        help="Ingest reconstructed canonical dataset into configured Neo4j",
+    )
 
     return parser
 
@@ -119,6 +192,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_query(settings, args)
         if args.command == "relational":
             return cmd_relational(settings, args)
+        if args.command == "integrate-fixture":
+            return cmd_integrate_fixture(settings, args)
     except Exception as exc:  # noqa: BLE001 - CLI boundary
         print(f"error: {exc}", file=sys.stderr)
         return 1

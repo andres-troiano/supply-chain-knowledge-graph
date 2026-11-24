@@ -1,43 +1,56 @@
 # Supply Chain Knowledge Graph — Enterprise Dependency Intelligence
 
-Deterministic knowledge graph for multi-level supply-chain dependency analysis and disruption exposure, built with Neo4j and Cypher (no LLMs).
+Deterministic knowledge graph for multi-level supply-chain dependency analysis and disruption exposure, built with Neo4j and Cypher (no LLMs). Milestone 2 adds heterogeneous structured-source integration and entity resolution.
 
 ## Motivation
 
-Enterprise supply networks are multi-hop dependency structures. Relational joins struggle to express variable-depth BOM traversal and evidence paths clearly. This project builds an independently useful labeled property graph that can answer dependency and exposure questions with auditable graph traversal, then (in later milestones) support richer integration, extraction, provenance, and GraphRAG evaluation.
+Enterprise supply networks are multi-hop dependency structures. Relational joins struggle to express variable-depth BOM traversal and evidence paths clearly. This project builds an independently useful labeled property graph that can answer dependency and exposure questions with auditable graph traversal, then support richer integration, extraction, provenance, and GraphRAG evaluation.
 
 ## Business problem
 
 When a production facility is disrupted, which products, pending customer orders, and customers are **potentially structurally exposed**, and through which dependency paths? Which items have known alternative production sources that are unaffected by the same incident?
 
-## Current milestone scope (M1)
+**M2 research question:** How do different entity resolution strategies affect the correctness and operational usefulness of an integrated enterprise knowledge graph?
 
-**Implemented**
+## Current milestone scope
 
-- Domain model for suppliers, facilities, items, BOMs, customers, orders, incidents
-- Synthetic deterministic dataset with documented ground truth
-- Pydantic validation + Neo4j ingestion (idempotent upsert)
-- Seven competency Cypher queries with Python API and CLI
-- Unit tests (no Neo4j) and integration tests (isolated Neo4j)
-- SQLite relational baseline for pending-order exposure (Q4-equivalent)
-- Domain, dataset, and operator documentation
+### M1 — Knowledge Graph Foundation (complete)
 
-**Not implemented (later milestones)**
+- Domain model, synthetic dataset, Pydantic + dataset validation
+- Neo4j ingestion (idempotent upsert) and competency queries Q1–Q7
+- SQLite relational baseline for pending-order exposure
+- Isolated Neo4j integration tests with fail-closed destructive guards
 
-- Entity resolution, document extraction, provenance systems
-- Formal RDF/OWL/SHACL/SPARQL ontologies
-- GraphRAG / LLMs / embeddings
+### M2 — Data Integration & Entity Resolution (implemented)
+
+- Three complementary structured sources: ERP (master), Procurement, Risk
+- Schema mapping adapters and opaque external identifiers
+- Entity linking for Supplier and Facility (exact, fuzzy, multi-attribute, relationship-aware + oracle control)
+- Explicit `accepted` / `ambiguous` / `unresolved` decisions with evidence
+- Canonical reconstruction into the existing M1 domain model (quarantine on conflicts / unresolved endpoints)
+- Reproducible synthetic benchmark with development / held-out partitions
+- Three-level evaluation: entity resolution, graph reconstruction, downstream queries
+- Isolated Neo4j experimental evaluation; development DB preserved
+
+### Not implemented (later milestones)
+
+- Document extraction (M3), full provenance (M4), GraphRAG / LLMs (M5)
+- Formal RDF/OWL/SHACL/SPARQL (M7)
+- Embedding / supervised matchers, entity clustering, collective ER
 
 ## Architecture overview
 
 ```text
-CSV synthetic data
-    → Pydantic load + dataset validation
+Heterogeneous structured sources (ERP / Procurement / Risk)
+    → Source adapters + schema mapping
+    → Entity linking (Supplier, Facility) → resolution decisions
+    → Canonical relationship construction (+ quarantine)
+    → M1 Dataset validation
     → Neo4j upsert (constraints + single write transaction)
     → Parameterized Cypher competency queries (Q1–Q7)
-    → CLI / pytest
 
 Parallel: SQLite recursive CTE baseline for Q4 comparison
+Benchmark: generator → frozen configs → ER / graph / downstream metrics
 ```
 
 Neo4j runs in Docker. The Python application runs locally via `uv`.
@@ -51,6 +64,7 @@ Neo4j runs in Docker. The Python application runs locally via `uv`.
 | Graph DB | Neo4j Community `5.26.4` (Docker Compose) |
 | Driver | Official `neo4j` Python driver |
 | Validation | Pydantic v2 |
+| Fuzzy matching | RapidFuzz |
 | Tests | Pytest |
 | Relational baseline | SQLite |
 
@@ -58,33 +72,20 @@ Neo4j runs in Docker. The Python application runs locally via `uv`.
 
 ```text
 supply-chain-knowledge-graph/
-├── README.md
-├── docker-compose.yml
-├── pyproject.toml
-├── uv.lock
-├── .python-version
-├── .env.example
-├── data/synthetic/          # CSV source dataset
+├── data/synthetic/                 # M1 canonical CSV dataset
+├── data/heterogeneous/m1_fixture/  # M1-derived ERP/Procurement/Risk CSVs
 ├── docs/
 │   ├── domain_model.md
-│   └── synthetic_dataset.md
-├── queries/
-│   ├── constraints.cypher
-│   └── dependency_queries.cypher
+│   ├── synthetic_dataset.md
+│   ├── data_integration.md
+│   ├── entity_resolution.md
+│   └── m2_benchmark.md
 ├── src/supply_chain_kg/
-│   ├── config.py
-│   ├── models.py
-│   ├── dataset.py
-│   ├── validation.py
-│   ├── database.py
-│   ├── ingestion.py
-│   ├── queries.py
-│   ├── relational_baseline.py
-│   └── cli.py
-└── tests/
-    ├── fixtures/ground_truth.py
-    ├── unit/
-    └── integration/
+│   ├── (M1 modules)
+│   ├── integration/                # source schemas, adapters, reconstruction
+│   ├── entity_resolution/          # normalization, scoring, matchers, policy
+│   └── evaluation/                 # generator, metrics, benchmark, oracle
+└── tests/unit/ + tests/integration/
 ```
 
 ## Prerequisites
@@ -96,205 +97,101 @@ supply-chain-knowledge-graph/
 ## Setup
 
 ```bash
-# Reproduce the Python environment
 uv sync --locked
-
-# Configure environment
 cp .env.example .env
-
-# Start development Neo4j
 docker compose up -d
-
-# Wait until healthy
 docker compose ps
-# or:
-docker inspect --format='{{.State.Health.Status}}' sckg-neo4j-dev
-```
-
-Verify Bolt connectivity:
-
-```bash
 uv run --locked supply-chain-kg ping
 ```
 
-## Ingest the dataset
+## M1 usage
 
 ```bash
 uv run --locked supply-chain-kg ingest
-```
-
-Repeated ingestion of the unchanged dataset is idempotent (no duplicate nodes/relationships). Ingestion is upsert-only: records removed from source files are **not** deleted from Neo4j in M1.
-
-## Example queries
-
-```bash
-# Q1 — items produced by Stuttgart plant
-uv run --locked supply-chain-kg query q1 --facility-id FAC-001
-
-# Q2 — direct parents of Pressure Sensor
-uv run --locked supply-chain-kg query q2 --item-id ITM-004
-
-# Q3 — transitive dependents of Pressure Sensor
-uv run --locked supply-chain-kg query q3 --item-id ITM-004
-
-# Q4 — pending orders exposed to INC-001
 uv run --locked supply-chain-kg query q4 --incident-id INC-001
-
-# Q5 — customer exposure + evidence paths
-uv run --locked supply-chain-kg query q5 --incident-id INC-001
-
-# Q6 — alternative unaffected producers
-uv run --locked supply-chain-kg query q6 --incident-id INC-001
-
-# Q7 — single-source items
-uv run --locked supply-chain-kg query q7
-```
-
-### Example results (INC-001)
-
-After ingesting the synthetic dataset, Q4 returns pending orders:
-
-`ORD-001`, `ORD-002`, `ORD-003`, `ORD-008`, `ORD-010`
-
-Q5 unique exposed customers:
-
-`CUS-001`, `CUS-002`, `CUS-003`, `CUS-005` (`CUS-004` unaffected)
-
-Representative evidence path:
-
-```text
-INC-001 → FAC-001 → ITM-001 → ITM-009 → ITM-012 → ORD-001 → CUS-001
-```
-
-Q6 reports `FAC-002` as a known alternative for `ITM-002`, and no known unaffected alternatives for `ITM-001`, `ITM-007`, and `ITM-009`.
-
-`INC-003` (labor strike at both Meridian facilities) preserves the same pending-order exposure as `INC-001` for this corpus, but Q6 reports **no** unaffected alternative for `ITM-002` because both `FAC-001` and `FAC-002` are affected.
-
-Full ground truth: [`docs/synthetic_dataset.md`](docs/synthetic_dataset.md).
-
-## Neo4j Browser
-
-Open [http://127.0.0.1:7474](http://127.0.0.1:7474) (user `neo4j`, password from `.env`).
-
-Example Browser query:
-
-```cypher
-MATCH path = (inc:Incident {id:'INC-001'})-[:AFFECTS]->(:Facility)
-  -[:PRODUCES]->(:Item)-[:USED_IN*0..5]->(:Item)-[:REQUIRED_BY]->(o:Order {status:'pending'})
-RETURN path LIMIT 25;
-```
-
-## Stop services (keep data)
-
-```bash
-# Stop all Compose services for this project; named volumes are retained
-docker compose stop
-
-# Stop only the test service; development Neo4j and all volumes remain
-docker compose stop neo4j-test
-```
-
-Removing containers without deleting volumes:
-
-```bash
-docker compose down                 # removes containers for default services; keeps volumes
-docker compose rm -f neo4j-test     # remove stopped test container only; keeps volumes
-```
-
-**Do not** use `docker compose --profile test down -v` to “clean up tests”.
-With the `test` profile enabled, Compose also activates the default `neo4j`
-development service, so `down -v` would delete **development** volumes as well
-as test volumes.
-
-Optional destructive removal of **test data only** (explicit, manual):
-
-```bash
-docker compose stop neo4j-test
-docker compose rm -f neo4j-test
-# Verify the volume name before deletion, e.g.:
-docker volume ls | grep neo4j_test_data
-# Only after confirming the name is the test volume for this project:
-# docker volume rm <exact_test_volume_name>
-```
-
-## Testing
-
-### Unit tests (no Neo4j)
-
-```bash
-uv run --locked pytest tests/unit -q
-```
-
-### Integration tests (isolated Neo4j on port 7688)
-
-```bash
-# Start test database only (separate volume + credentials; no image pull if local)
-docker compose --profile test up -d neo4j-test
-
-# Wait until healthy, then run
-uv run --locked pytest tests/integration -q
-
-# Stop test service; retain the test volume for faster restarts
-docker compose stop neo4j-test
-```
-
-Destructive graph cleanup inside tests runs only through a fail-closed safety
-gate (`supply_chain_kg.safety.clear_test_graph`): exact local URI
-`bolt://127.0.0.1:7688` (or `localhost`), database `neo4j`, plus Docker
-confirmation that container `sckg-neo4j-test` publishes host port 7688 and
-mounts a `neo4j_test_data` volume. Development port `7687` is rejected.
-If the test instance is down, those tests are **skipped** with an explicit
-reason — not silently treated as passed verification of Neo4j behavior.
-
-Run everything:
-
-```bash
-uv run --locked pytest -q
-```
-
-## Relational baseline
-
-SQLite recursive CTE equivalent of Q4:
-
-```bash
 uv run --locked supply-chain-kg relational --incident-id INC-001
 ```
 
-See comparison notes below. Implementation: `src/supply_chain_kg/relational_baseline.py`.
+## M2 usage
 
-### Graph vs relational (illustrative)
+```bash
+# Small heterogeneous fixture → oracle reconstruction summary
+uv run --locked supply-chain-kg integrate-fixture --method E0
 
-| Concern | Graph (Neo4j) | Relational (SQLite CTE) |
-|---|---|---|
-| Multi-hop BOM | Variable-length `USED_IN` paths | Recursive CTE |
-| Evidence paths | First-class path values | Requires extra path-array bookkeeping |
-| Readability for dependency Qs | Often more direct | Verbose joins / recursion |
-| Tabular reporting / BI | Possible via export | Often preferable |
-| When relational may suffice | — | Fixed shallow depth, strong SQL tooling, no path evidence needed |
+# Materialize fixture CSVs
+uv run --locked supply-chain-kg-benchmark write-fixture
 
-No performance superiority is claimed without measurement.
+# Development threshold selection (writes frozen configs)
+uv run --locked supply-chain-kg-benchmark select
 
-## Current limitations
+# Fixture correctness benchmark
+uv run --locked supply-chain-kg-benchmark run --partition m1_fixture
 
-- Upsert-only ingestion (no deletion sync of removed source rows)
-- Conflicting order/facility ownership changes are **rejected** (no automatic edge rewrite)
-- Structural exposure ≠ confirmed operational impact
-- Traversal depth default/limit: 10 (`MAX_TRAVERSAL_DEPTH` / `--max-depth`); results are exhaustive only within that bound
-- Community Edition constraints only (uniqueness)
-- Synthetic data only
-- Executable Cypher lives in Python; `queries/*.cypher` files are illustrative defaults
+# Held-out evaluation with frozen configs (+ optional isolated Neo4j)
+uv run --locked supply-chain-kg-benchmark run --partition heldout_test \
+  --frozen-config benchmark_output/frozen_configurations.json \
+  --live-neo4j
+```
 
-## Future milestones
+Machine-readable outputs land in `benchmark_output/` (gitignored).
 
-- M2 — Data integration and entity resolution
-- M3 — Knowledge extraction from documents
-- M4 — Provenance, validation, knowledge maintenance
-- M5 — GraphRAG and AI-assisted retrieval
-- M6 — Comparative evaluation and failure analysis
-- M7 — RDF / OWL / SHACL / SPARQL (optional)
+## Held-out comparative results (executed)
+
+Frozen configs selected on development only (`precision_target=0.90`). Generator `m2-generator-1.0.0`, test seed `20260399`.
+
+| Method | ER precision | ER recall | ER F1 | Coverage | Graph F1 | Order F1 | Customer F1 | Evidence F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Oracle | 1.000 | 1.000 | 1.000 | 0.926 | 1.000 | 1.000 | 1.000 | 1.000 |
+| Exact | 1.000 | 0.556 | 0.715 | 0.515 | 0.920 | 0.701 | 0.715 | 0.691 |
+| Fuzzy | 0.971 | 0.831 | 0.896 | 0.792 | 0.982 | 0.992 | 0.998 | 0.990 |
+| Multi-attribute | 0.985 | 0.919 | 0.950 | 0.864 | 0.998 | 1.000 | 1.000 | 1.000 |
+| Relationship-aware | 0.989 | 0.914 | 0.950 | 0.857 | 0.998 | 0.994 | 0.990 | 0.995 |
+
+On this held-out world, relationship-aware matching did **not** improve downstream order/customer F1 versus multi-attribute matching, despite slightly higher ER precision. Development showed a small E4 ER-F1 edge; held-out did not transfer that edge to business queries. Synthetic results do not establish production accuracy.
+
+Oracle reconstructed the in-scope graph with relationship F1 = 1.0 on fixture, development, and held-out partitions.
+
+## Testing
+
+```bash
+# Unit tests (no Neo4j)
+uv run --locked pytest tests/unit -q
+
+# Integration tests (isolated Neo4j on port 7688)
+docker compose --profile test up -d neo4j-test
+uv run --locked pytest tests/integration -q
+docker compose stop neo4j-test
+
+uv run --locked pytest -q
+```
+
+Destructive cleanup uses `supply_chain_kg.safety.clear_test_graph` (fail-closed). Do **not** run `docker compose --profile test down -v`.
+
+## Database safety (M2 experiments)
+
+Live benchmark Neo4j evaluation runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:7688`), sequentially clearing between methods. Development fingerprint before/after the held-out live run: **42 nodes / 63 relationships unchanged**.
 
 ## Documentation
 
 - Domain model: [`docs/domain_model.md`](docs/domain_model.md)
-- Dataset & ground truth: [`docs/synthetic_dataset.md`](docs/synthetic_dataset.md)
-- Cypher reference copies: [`queries/`](queries/)
+- M1 dataset & ground truth: [`docs/synthetic_dataset.md`](docs/synthetic_dataset.md)
+- M2 integration: [`docs/data_integration.md`](docs/data_integration.md)
+- M2 entity resolution: [`docs/entity_resolution.md`](docs/entity_resolution.md)
+- M2 benchmark: [`docs/m2_benchmark.md`](docs/m2_benchmark.md)
+
+## Current limitations
+
+- Upsert-only ingestion (no deletion sync)
+- Conservative ownership conflict rejection / quarantine
+- Exhaustive candidate generation (fine at current scale)
+- Scores are not calibrated match probabilities
+- Structural exposure ≠ confirmed operational impact
+- Synthetic data only
+
+## Future milestones
+
+- M3 — Knowledge extraction from documents
+- M4 — Provenance, validation, knowledge maintenance
+- M5 — GraphRAG and AI-assisted retrieval
+- M6 — Comparative evaluation & failure analysis (expanded)
+- M7 — RDF / OWL / SHACL / SPARQL (optional)

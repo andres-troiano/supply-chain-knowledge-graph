@@ -1,13 +1,14 @@
 [project]
 name = "supply-chain-kg"
-version = "0.1.0"
-description = "Supply Chain Knowledge Graph — Enterprise Dependency Intelligence (M1 Foundation)"
+version = "0.2.0"
+description = "Supply Chain Knowledge Graph — Enterprise Dependency Intelligence (M2 Data Integration)"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "neo4j>=5.27.0,<6",
     "pydantic>=2.10.0,<3",
     "pydantic-settings>=2.7.0,<3",
+    "rapidfuzz>=3.10.0,<4",
 ]
 
 [dependency-groups]
@@ -18,6 +19,7 @@ dev = [
 
 [project.scripts]
 supply-chain-kg = "supply_chain_kg.cli:main"
+supply-chain-kg-benchmark = "supply_chain_kg.evaluation.benchmark:main"
 
 [build-system]
 requires = ["hatchling"]

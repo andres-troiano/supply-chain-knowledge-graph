@@ -1,3 +1,3 @@
-"""Supply Chain Knowledge Graph — Milestone 1 foundation package."""
+"""Supply Chain Knowledge Graph — Enterprise Dependency Intelligence."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
