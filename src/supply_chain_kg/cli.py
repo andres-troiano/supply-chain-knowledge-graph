@@ -1,0 +1,131 @@
+"""Command-line interface for ingestion and competency queries."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from typing import Any
+
+from supply_chain_kg.config import Settings, get_settings
+from supply_chain_kg.database import neo4j_session, verify_connectivity
+from supply_chain_kg.ingestion import ingest_from_directory
+from supply_chain_kg import queries
+
+
+def _json_print(payload: Any) -> None:
+    print(json.dumps(payload, indent=2, default=str))
+
+
+def cmd_ping(settings: Settings) -> int:
+    ok = verify_connectivity(settings)
+    _json_print({"uri": settings.neo4j_uri, "connected": ok})
+    return 0 if ok else 1
+
+
+def cmd_ingest(settings: Settings) -> int:
+    data_dir = settings.resolve_data_dir()
+    with neo4j_session(settings) as session:
+        stats = ingest_from_directory(session, data_dir)
+    _json_print({"data_dir": str(data_dir), "stats": stats.__dict__})
+    return 0
+
+
+def cmd_query(settings: Settings, args: argparse.Namespace) -> int:
+    depth = args.max_depth if args.max_depth is not None else settings.max_traversal_depth
+    with neo4j_session(settings) as session:
+        if args.question == "q1":
+            result = queries.facility_production(session, args.facility_id)
+        elif args.question == "q2":
+            result = queries.direct_dependencies(session, args.item_id)
+        elif args.question == "q3":
+            result = queries.transitive_dependencies(session, args.item_id, max_depth=depth)
+        elif args.question == "q4":
+            result = queries.order_exposure(session, args.incident_id, max_depth=depth)
+        elif args.question == "q5":
+            result = queries.customer_exposure(session, args.incident_id, max_depth=depth)
+        elif args.question == "q6":
+            result = queries.alternative_sources(session, args.incident_id)
+        elif args.question == "q7":
+            result = queries.single_source_items(session)
+        else:
+            raise ValueError(f"Unknown question: {args.question}")
+    _json_print(result)
+    return 0
+
+
+def cmd_relational(settings: Settings, args: argparse.Namespace) -> int:
+    from supply_chain_kg.relational_baseline import (
+        load_sqlite_from_dataset,
+        pending_order_exposure_sql,
+    )
+    from supply_chain_kg.ingestion import prepare_dataset
+
+    dataset = prepare_dataset(settings.resolve_data_dir())
+    conn = load_sqlite_from_dataset(dataset)
+    try:
+        orders = pending_order_exposure_sql(conn, args.incident_id, max_depth=args.max_depth or 10)
+    finally:
+        conn.close()
+    _json_print({"incident_id": args.incident_id, "orders": orders, "engine": "sqlite"})
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="supply-chain-kg",
+        description="Supply Chain Knowledge Graph — M1 CLI",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("ping", help="Verify Neo4j connectivity")
+    sub.add_parser("ingest", help="Validate and ingest the synthetic dataset")
+
+    q = sub.add_parser("query", help="Run a competency question")
+    q.add_argument(
+        "question",
+        choices=["q1", "q2", "q3", "q4", "q5", "q6", "q7"],
+        help="Competency question id",
+    )
+    q.add_argument("--facility-id", dest="facility_id")
+    q.add_argument("--item-id", dest="item_id")
+    q.add_argument("--incident-id", dest="incident_id")
+    q.add_argument("--max-depth", type=int, default=None)
+
+    r = sub.add_parser("relational", help="Run the SQLite relational baseline exposure query")
+    r.add_argument("--incident-id", required=True)
+    r.add_argument("--max-depth", type=int, default=10)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    settings = get_settings()
+
+    try:
+        if args.command == "ping":
+            return cmd_ping(settings)
+        if args.command == "ingest":
+            return cmd_ingest(settings)
+        if args.command == "query":
+            if args.question == "q1" and not args.facility_id:
+                parser.error("q1 requires --facility-id")
+            if args.question in {"q2", "q3"} and not args.item_id:
+                parser.error(f"{args.question} requires --item-id")
+            if args.question in {"q4", "q5", "q6"} and not args.incident_id:
+                parser.error(f"{args.question} requires --incident-id")
+            return cmd_query(settings, args)
+        if args.command == "relational":
+            return cmd_relational(settings, args)
+    except Exception as exc:  # noqa: BLE001 - CLI boundary
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    parser.error(f"Unhandled command: {args.command}")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,48 @@
+services:
+  neo4j:
+    image: neo4j:5.26.4-community
+    container_name: sckg-neo4j-dev
+    ports:
+      - "127.0.0.1:7474:7474" # HTTP / Neo4j Browser
+      - "127.0.0.1:7687:7687" # Bolt
+    environment:
+      NEO4J_AUTH: neo4j/changeme-dev-password
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+    volumes:
+      - neo4j_dev_data:/data
+      - neo4j_dev_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  neo4j-test:
+    image: neo4j:5.26.4-community
+    container_name: sckg-neo4j-test
+    profiles: ["test"]
+    ports:
+      - "127.0.0.1:7475:7474" # Browser (test)
+      - "127.0.0.1:7688:7687" # Bolt (test)
+    environment:
+      NEO4J_AUTH: neo4j/changeme-test-password
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+    volumes:
+      - neo4j_test_data:/data
+      - neo4j_test_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  neo4j_dev_data:
+  neo4j_dev_logs:
+  neo4j_test_data:
+  neo4j_test_logs:
