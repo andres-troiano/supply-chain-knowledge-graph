@@ -1,0 +1,153 @@
+{
+  "protocol_version": "m3.4-evaluation-protocol-1.0.0",
+  "status": "frozen_phase_a",
+  "milestone": "M3.4",
+  "phase": "A",
+  "heldout_execution_authorized": false,
+  "paid_api_authorized": false,
+  "frozen_before_heldout": true,
+  "benchmark_as_of_date": "2026-06-01",
+  "corpus": {
+    "version": "m3.1-corpus-1.1.0",
+    "integrity_aggregate_sha256": "889e6832eca01516058bc3c916f757e7516f211f7068c9de361cd5e4bff407e0",
+    "annotation_version": "m3.1-annotations-1.1.0",
+    "partitions": {
+      "fixture": {"documents": 18, "gold_assertions": 28, "novel_affects": 4, "novel_produces": 1},
+      "development": {"documents": 36, "gold_assertions": 44, "novel_affects": 10, "novel_produces": 8},
+      "heldout_test": {"documents": 72, "gold_assertions": 90, "novel_affects": 21, "novel_produces": 16}
+    }
+  },
+  "extraction_config": {
+    "path": "configs/m3.2_frozen_extraction_config.json",
+    "sha256": "83f7a6a9e7b806f273cb26b9bdd82810011771602e787bb9b221f1b886887314",
+    "model_snapshot": "gpt-5.4-mini-2026-03-17",
+    "prompt": "L2-few-shot-v1",
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096,
+    "rule_baseline": "m3.2-rules-2.0.0",
+    "incident_type_normalization_version": "m3.2-incident-type-norm-1.0.0",
+    "mention_alignment": "m3.2-mention-align-1.1.0",
+    "event_alignment": "m3.2-event-align-1.1.0",
+    "assertion_match": "m3.2-assertion-match-1.0.0"
+  },
+  "construction_config": {
+    "path": "configs/m3.3_frozen_construction_config_1.1.0.json",
+    "alias_path": "configs/m3.3_frozen_construction_config.json",
+    "configuration_version": "m3.3-construction-config-1.1.0",
+    "linker": "M33_E3_multi_attr_doc_v1",
+    "min_score": 0.7,
+    "min_margin": 0.08,
+    "grouping": "m3.3-local-grouping-1.0.0",
+    "promotion_policy_version": "m3.3-promotion-1.0.0",
+    "endorsed_only": true,
+    "mandatory_incident_attributes": ["type", "start_date", "status"],
+    "mandatory_produces_lead_time": true
+  },
+  "experimental_matrix": {
+    "B0": {"extraction": "none", "linking": "none", "construction": "structured_only_base"},
+    "X0": {"extraction": "oracle", "linking": "oracle", "construction": "frozen_policy", "role": "evaluation_only"},
+    "X1": {"extraction": "rules_v2", "linking": "E3", "construction": "frozen_policy"},
+    "X2": {"extraction": "L2_few_shot", "linking": "E3", "construction": "frozen_policy", "role": "primary_deployable"},
+    "X3": {"extraction": "oracle", "linking": "E3", "construction": "frozen_policy", "role": "evaluation_only"},
+    "X4": {
+      "extraction": "L2_few_shot",
+      "linking": "aligned_oracle_partial",
+      "construction": "frozen_policy",
+      "included": true,
+      "rationale": "Reuse frozen mention alignment to assign oracle identities only to legitimately alignable predicted mentions; unmatched predictions retain frozen E3 runtime linking. Does not restore missing mentions/relations, rewrite incident IDs, or merge groups."
+    }
+  },
+  "references": {
+    "A": {
+      "name": "original_benchmark",
+      "definition": "expected_final_graph novel edges (expected_final − base)",
+      "role": "primary"
+    },
+    "B": {
+      "name": "policy_conditioned_oracle",
+      "definition": "X0 accepted novel facts under frozen construction policy",
+      "role": "diagnostic_only"
+    }
+  },
+  "metric_definitions": {
+    "novel_fact_precision": "TP / (TP + FP); undefined when TP+FP=0",
+    "novel_fact_recall": "TP / (TP + FN); undefined when TP+FN=0",
+    "novel_fact_f1": "2*TP / (2*TP + FP + FN); 0 when all zero",
+    "false_promotion_fraction": "FP / (TP + FP); not FP/(FP+TN); undefined when TP+FP=0",
+    "b0_novel_recall": "0 when reference has novel facts; precision and false_promotion_fraction undefined when no facts promoted",
+    "empty_denominator": "report null, never invent 1.0",
+    "headline_downstream": "Python reference_graph traversals; Neo4j is parity verification only",
+    "incident_availability_states": [
+      "incident_not_found",
+      "incident_found_empty_answer",
+      "incident_found_nonempty_answer"
+    ],
+    "max_traversal_depth": 10,
+    "pending_order_status": "pending"
+  },
+  "query_cohorts": {
+    "A_all_reference": "full applicable reference incident/query population",
+    "B_base_incidents": "incidents present in structured-only base graph",
+    "C_novel_document_incidents": "incidents novel in the selected reference",
+    "D_knowledge_sensitive": "queries whose expected answer differs between B0 and the selected reference (defined independently of predictions)",
+    "E_unchanged": "queries whose expected answer is unchanged after enrichment"
+  },
+  "validation_ablations": {
+    "V0": "frozen construction policy",
+    "V1": "disable modality eligibility filtering",
+    "V2": "disable source stance eligibility filtering",
+    "V3": "disable assertion temporal eligibility filtering (not publication cutoff)",
+    "V4": {
+      "description": "disable identity acceptance abstention where a legitimate candidate exists",
+      "tie_break": "highest score then lexicographically smallest canonical_id",
+      "scope": "Supplier/Facility/Item endpoints with non-empty candidate lists; never invent identities"
+    },
+    "V5": {
+      "description": "disable polarity eligibility filtering",
+      "warning": "Projecting negative propositions as positive edges is intentionally semantically incorrect; diagnostic only"
+    }
+  },
+  "domain_counterfactuals": {
+    "D0": {"incident_status": "required", "produces_lead_time": "required", "equals_frozen_policy": true},
+    "D1": {"incident_status": "optional", "produces_lead_time": "required"},
+    "D2": {"incident_status": "required", "produces_lead_time": "optional"},
+    "D3": {"incident_status": "optional", "produces_lead_time": "optional"},
+    "materialization": "analytical_in_memory_only",
+    "variant_references": "B_D1/B_D2/B_D3 = oracle construction under the same analytical attribute requirements"
+  },
+  "error_propagation": {
+    "individual_missing_fact": true,
+    "individual_false_fact": true,
+    "grouped_categories": ["missed_affects", "missed_produces", "incorrect_identity_clean", "first_blocked_missing_incident_status"],
+    "execution": "in_memory_only"
+  },
+  "semantic_review_sampling": {
+    "seed": 3401,
+    "random_promoted_x2": 6,
+    "rejected_assertions": 4,
+    "incorrect_or_disputed": 4,
+    "domain_counterfactual_admitted": 4,
+    "target_total_range": [12, 20],
+    "labels": ["supported", "partially_supported", "unsupported", "uncertain", "possible_annotation_issue"]
+  },
+  "budget": {
+    "project_ceiling_usd": 5.0,
+    "historical_paid_requests": 75,
+    "historical_estimated_spend_usd": 0.479607,
+    "heldout_planned_requests": 72,
+    "retry_allowance": 2,
+    "pricing_version": "m3.2-pricing-gpt-5.4-mini-2026-03-17-v1",
+    "note": "Local estimated controls only; not provider billing guarantees"
+  },
+  "gates": {
+    "heldout_requires": ["--allow-heldout-eval", "protocol.heldout_execution_authorized=true"],
+    "paid_requires": ["--allow-paid-api", "protocol.paid_api_authorized=true"],
+    "default_extraction_mode": "offline_replay"
+  },
+  "artifact_root": "m3_benchmark_output",
+  "notes": [
+    "Phase A freezes this protocol using fixture/development only.",
+    "Phase B requires explicit owner authorization.",
+    "Do not tune frozen extraction or construction policies on held-out."
+  ]
+}

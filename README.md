@@ -58,11 +58,17 @@ When a production facility is disrupted, which products, pending customer orders
 - CLI: `supply-chain-kg-construct` (X0–X4; held-out refused)
 - See [`docs/knowledge_construction.md`](docs/knowledge_construction.md)
 
+### M3.4 — End-to-End Evaluation (Phase A frozen; held-out pending authorization)
+
+- Frozen protocol: `configs/m3.4_evaluation_protocol.json`
+- Matrix B0/X0–X4, dual references A/B, Q4–Q7 cohorts, ablations V0–V5, domain D0–D3
+- CLI: `supply-chain-kg-e2e` (held-out and paid API separately gated)
+- See [`docs/m3_end_to_end_evaluation.md`](docs/m3_end_to_end_evaluation.md)
+
 ### Not implemented (later milestones)
 
-- M3.4 held-out end-to-end evaluation; M3.5 audit closure
-- Full provenance (M4), GraphRAG / LLM retrieval (M5)
-- Formal RDF/OWL/SHACL/SPARQL (M7)
+- M3.4 Phase B held-out execution (requires owner authorization)
+- M3.5 audit closure; full provenance (M4); GraphRAG (M5); RDF/OWL/SHACL (M7)
 
 ## Architecture overview
 
@@ -117,8 +123,12 @@ supply-chain-knowledge-graph/
 │   ├── entity_resolution/          # M2 matching
 │   └── evaluation/
 │       ├── document_corpus/        # M3.1 annotations, validation, build
-│       └── extraction/             # M3.2 oracle, metrics, benchmark CLI
+│       ├── extraction/             # M3.2 oracle, metrics, benchmark CLI
+│       ├── construction/           # M3.3 construction evaluation
+│       └── e2e/                    # M3.4 end-to-end evaluation
+├── configs/m3.4_evaluation_protocol.json
 ├── extraction_output/              # gitignored run artifacts / cache / ledger
+├── m3_benchmark_output/            # gitignored M3.4 artifacts
 └── tests/unit/ + tests/integration/
 ```
 

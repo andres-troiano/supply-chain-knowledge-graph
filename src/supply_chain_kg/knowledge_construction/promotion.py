@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
@@ -10,6 +11,7 @@ from supply_chain_kg.knowledge_construction.models import (
     BENCHMARK_AS_OF_DATE,
     CONSTRUCTION_POLICY_VERSION,
     CanonicalCandidateAssertion,
+    EndpointResolution,
     PromotionDecision,
     ResolutionStatus,
     ValidationOutcome,
@@ -22,6 +24,51 @@ from supply_chain_kg.knowledge_extraction.models import (
     SourceStance,
     TemporalScope,
 )
+
+
+@dataclass(frozen=True)
+class PromotionControls:
+    """Frozen-policy controls; ablation/counterfactual variants flip one factor."""
+
+    enforce_modality: bool = True
+    enforce_stance: bool = True
+    enforce_assertion_temporal: bool = True
+    enforce_identity_abstention: bool = True
+    enforce_polarity: bool = True
+    require_incident_status: bool = True
+    require_produces_lead_time: bool = True
+    # Diagnostic only: never materialize when True without explicit analytical path.
+    analytical_partial_knowledge: bool = False
+
+
+FROZEN_PROMOTION_CONTROLS = PromotionControls()
+
+
+def _force_accept_top_candidate(ep: EndpointResolution) -> EndpointResolution:
+    """V4 diagnostic: accept top legitimate candidate when abstaining on ambiguity."""
+    if ep.resolution_status != ResolutionStatus.AMBIGUOUS:
+        return ep
+    cands = list(ep.candidates or [])
+    if not cands:
+        return ep
+    scored: list[tuple[float, str]] = []
+    for c in cands:
+        cid = c.get("canonical_id") or c.get("id")
+        if not cid:
+            continue
+        score = float(c.get("score", c.get("similarity", 0.0)) or 0.0)
+        scored.append((score, str(cid)))
+    if not scored:
+        return ep
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    chosen = scored[0][1]
+    return ep.model_copy(
+        update={
+            "resolution_status": ResolutionStatus.ACCEPTED,
+            "canonical_id": chosen,
+            "reason": (ep.reason or "") + "|ablation_v4_force_accept_top",
+        }
+    )
 
 
 def _safe_primary(candidates: list[IntegrationDisposition]) -> IntegrationDisposition:
@@ -58,8 +105,20 @@ def evaluate_candidate(
     existing_incident_ids: set[str],
     batch_conflict_group_id: str | None = None,
     as_of: date = BENCHMARK_AS_OF_DATE,
+    controls: PromotionControls | None = None,
 ) -> PromotionDecision:
     """Evaluate promotion without accessing gold eligibility labels."""
+    ctrl = controls or FROZEN_PROMOTION_CONTROLS
+
+    # V4: optionally force-accept ambiguous endpoints with legitimate candidates.
+    if not ctrl.enforce_identity_abstention:
+        candidate = candidate.model_copy(
+            update={
+                "subject": _force_accept_top_candidate(candidate.subject),
+                "object": _force_accept_top_candidate(candidate.object),
+            }
+        )
+
     outcomes = validate_candidate(
         candidate,
         as_of=as_of,
@@ -83,21 +142,23 @@ def evaluate_candidate(
             reasons.append("incident_id_collision")
             dispositions.append(IntegrationDisposition.CONFLICTING_WITH_AUTHORITATIVE_SOURCE)
 
-    if candidate.source_stance in {SourceStance.REJECTED, SourceStance.UNCLEAR}:
-        reasons.append("rejected_or_unendorsed_stance")
-        dispositions.append(IntegrationDisposition.REJECTED_OR_UNENDORSED)
-    elif candidate.source_stance == SourceStance.REPORTED:
-        reasons.append("reported_not_endorsed")
-        dispositions.append(IntegrationDisposition.REJECTED_OR_UNENDORSED)
+    if ctrl.enforce_stance:
+        if candidate.source_stance in {SourceStance.REJECTED, SourceStance.UNCLEAR}:
+            reasons.append("rejected_or_unendorsed_stance")
+            dispositions.append(IntegrationDisposition.REJECTED_OR_UNENDORSED)
+        elif candidate.source_stance == SourceStance.REPORTED:
+            reasons.append("reported_not_endorsed")
+            dispositions.append(IntegrationDisposition.REJECTED_OR_UNENDORSED)
 
-    if candidate.modality == Modality.POSSIBLE:
-        reasons.append("possible_only")
-        dispositions.append(IntegrationDisposition.POSSIBLE_ONLY)
-    elif candidate.modality in {Modality.PLANNED, Modality.CONDITIONAL}:
-        reasons.append("planned_or_conditional")
-        dispositions.append(IntegrationDisposition.PLANNED_OR_CONDITIONAL)
+    if ctrl.enforce_modality:
+        if candidate.modality == Modality.POSSIBLE:
+            reasons.append("possible_only")
+            dispositions.append(IntegrationDisposition.POSSIBLE_ONLY)
+        elif candidate.modality in {Modality.PLANNED, Modality.CONDITIONAL}:
+            reasons.append("planned_or_conditional")
+            dispositions.append(IntegrationDisposition.PLANNED_OR_CONDITIONAL)
 
-    if candidate.polarity == Polarity.NEGATIVE:
+    if ctrl.enforce_polarity and candidate.polarity == Polarity.NEGATIVE:
         reasons.append("negative_assertion")
         dispositions.append(IntegrationDisposition.NEGATIVE_ASSERTION)
 
@@ -124,6 +185,7 @@ def evaluate_candidate(
             reasons=reasons,
             dispositions=dispositions,
             as_of=as_of,
+            controls=ctrl,
         )
     elif candidate.predicate == Predicate.AFFECTS:
         _evaluate_affects(
@@ -131,6 +193,7 @@ def evaluate_candidate(
             outcomes=outcomes,
             reasons=reasons,
             dispositions=dispositions,
+            controls=ctrl,
         )
     elif candidate.predicate == Predicate.OPERATES:
         _evaluate_operates(
@@ -195,6 +258,7 @@ def _evaluate_produces(
     reasons: list[str],
     dispositions: list[IntegrationDisposition],
     as_of: date,
+    controls: PromotionControls = FROZEN_PROMOTION_CONTROLS,
 ) -> None:
     fac = candidate.subject.canonical_id
     item = candidate.object.canonical_id
@@ -204,20 +268,21 @@ def _evaluate_produces(
     ceased = attrs.get("ceased_as_of")
 
     # Historical / ceased production is not current materialization
-    if candidate.temporal_scope == TemporalScope.HISTORICAL or ceased:
-        reasons.append("historical_not_current")
-        dispositions.append(IntegrationDisposition.HISTORICAL_NOT_CURRENT)
-        return
-    if candidate.temporal_scope == TemporalScope.FUTURE:
-        reasons.append("future_not_current")
-        dispositions.append(IntegrationDisposition.PLANNED_OR_CONDITIONAL)
-        return
-    if candidate.temporal_scope == TemporalScope.UNSPECIFIED:
-        reasons.append("unspecified_temporal_scope")
-        dispositions.append(IntegrationDisposition.OUTSIDE_MATERIALIZATION_SCOPE)
-        return
+    if controls.enforce_assertion_temporal:
+        if candidate.temporal_scope == TemporalScope.HISTORICAL or ceased:
+            reasons.append("historical_not_current")
+            dispositions.append(IntegrationDisposition.HISTORICAL_NOT_CURRENT)
+            return
+        if candidate.temporal_scope == TemporalScope.FUTURE:
+            reasons.append("future_not_current")
+            dispositions.append(IntegrationDisposition.PLANNED_OR_CONDITIONAL)
+            return
+        if candidate.temporal_scope == TemporalScope.UNSPECIFIED:
+            reasons.append("unspecified_temporal_scope")
+            dispositions.append(IntegrationDisposition.OUTSIDE_MATERIALIZATION_SCOPE)
+            return
 
-    # current_at_publication persistence assumption when publication <= as_of
+    # Publication cutoff always preserved (never introduce future publications).
     if candidate.publication_date and candidate.publication_date > as_of:
         reasons.append("temporal_cutoff")
         dispositions.append(IntegrationDisposition.OUTSIDE_MATERIALIZATION_SCOPE)
@@ -240,9 +305,15 @@ def _evaluate_produces(
             dispositions.append(IntegrationDisposition.ATTRIBUTE_CONFLICT)
         return
 
-    # Novel PRODUCES requires lead time
-    if not isinstance(lt, int) or lt < 0 or lt_status == "ambiguous":
+    # Novel PRODUCES requires lead time under frozen policy / D0/D1.
+    lead_time_ok = isinstance(lt, int) and lt >= 0 and lt_status != "ambiguous"
+    if controls.require_produces_lead_time and not lead_time_ok:
         reasons.append("missing_required_lead_time")
+        dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+        return
+    if not controls.require_produces_lead_time and lt_status == "ambiguous":
+        # Optionality does not convert invalid/ambiguous explicit values into missing.
+        reasons.append("ambiguous_lead_time_not_optional")
         dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
         return
 
@@ -256,23 +327,26 @@ def _evaluate_affects(
     outcomes: list[ValidationOutcome],
     reasons: list[str],
     dispositions: list[IntegrationDisposition],
+    controls: PromotionControls = FROZEN_PROMOTION_CONTROLS,
 ) -> None:
     # Historical incidents remain eligible (structural exposure questions).
-    if candidate.temporal_scope == TemporalScope.FUTURE:
-        reasons.append("future_incident")
-        dispositions.append(IntegrationDisposition.PLANNED_OR_CONDITIONAL)
-        return
-    if candidate.temporal_scope == TemporalScope.UNSPECIFIED:
-        # Conservative for unspecified incident temporal scope: still allow if attrs complete
-        reasons.append("unspecified_temporal_scope_info")
+    if controls.enforce_assertion_temporal:
+        if candidate.temporal_scope == TemporalScope.FUTURE:
+            reasons.append("future_incident")
+            dispositions.append(IntegrationDisposition.PLANNED_OR_CONDITIONAL)
+            return
+        if candidate.temporal_scope == TemporalScope.UNSPECIFIED:
+            reasons.append("unspecified_temporal_scope_info")
 
     attrs = candidate.incident_attributes or {}
-    for check_id, reason in (
+    attr_checks = [
         ("incident_type_valid", "missing_incident_type"),
         ("incident_start_date_present", "missing_incident_date"),
-        ("incident_status_valid", "missing_incident_status"),
         ("affected_facility_resolved", "unresolved_facility"),
-    ):
+    ]
+    if controls.require_incident_status:
+        attr_checks.insert(2, ("incident_status_valid", "missing_incident_status"))
+    for check_id, reason in attr_checks:
         failed = next((o for o in outcomes if o.check_id == check_id and not o.passed), None)
         if failed:
             reasons.append(reason)
@@ -297,13 +371,16 @@ def _evaluate_affects(
         }
         for d in dispositions
     ):
-        if candidate.polarity == Polarity.POSITIVE and candidate.modality == Modality.ASSERTED:
+        polarity_ok = (not controls.enforce_polarity) or candidate.polarity == Polarity.POSITIVE
+        modality_ok = (not controls.enforce_modality) or candidate.modality == Modality.ASSERTED
+        if polarity_ok and modality_ok:
             fac_ok = candidate.object.resolution_status in {
                 ResolutionStatus.ACCEPTED,
                 ResolutionStatus.ORACLE,
             }
             if fac_ok and candidate.object.canonical_id:
-                if attrs.get("type") and attrs.get("start_date") and attrs.get("status"):
+                status_ok = bool(attrs.get("status")) if controls.require_incident_status else True
+                if attrs.get("type") and attrs.get("start_date") and status_ok:
                     reasons.append("eligible_novel_affects")
                     dispositions.append(IntegrationDisposition.ELIGIBLE_NOVEL_FACT)
 

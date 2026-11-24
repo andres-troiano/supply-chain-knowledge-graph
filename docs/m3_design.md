@@ -1,6 +1,6 @@
 # M3 Design — Knowledge Extraction from Documents
 
-**Status:** M3.1 v1.1 frozen. **M3.2 frozen** (L2 few-shot). **M3.3 implemented** (linking, promotion, canonical delta, optional test Neo4j). M3.4–M3.5 remain planned.
+**Status:** M3.1 v1.1 frozen. **M3.2 frozen** (L2 few-shot). **M3.3 frozen** (E3 construction 1.1.0). **M3.4 Phase A frozen** (evaluation protocol + offline verification; held-out pending authorization). M3.5 remains planned.
 
 ## Pipeline
 
@@ -34,7 +34,7 @@ M1 dataset validation
 Isolated Neo4j graph construction             ← M3.3 (test DB opt-in)
        |
        v
-Downstream competency questions               ← M3.4 evaluation (planned)
+Downstream competency questions               ← M3.4 evaluation (Phase A ready)
 ```
 
 ## Stage scope
@@ -44,7 +44,7 @@ Downstream competency questions               ← M3.4 evaluation (planned)
 | **M3.1** | Document corpus, assertion model, evaluation ground truth | **Frozen** |
 | **M3.2** | Rule-based and LLM-based extraction + extraction metrics | **Implemented (live LLM pending)** |
 | **M3.3** | Entity linking, validation, staging, knowledge construction | **Implemented** |
-| M3.4 | End-to-end experimental evaluation (incl. held-out) | Planned |
+| M3.4 | End-to-end experimental evaluation (incl. held-out) | **Phase A frozen**; Phase B pending authorization |
 | M3.5 | Independent audit, corrections, closure | Planned |
 
 ## Central semantic principle
@@ -92,4 +92,4 @@ Details: [`knowledge_extraction.md`](knowledge_extraction.md), [`assertion_model
 
 ## Explicitly deferred (still)
 
-Canonical linking of mentions; promotion; Neo4j document ingestion; Q4–Q7 document-derived eval; entailment judges; credibility scoring; RDF/OWL/SHACL; GraphRAG; OCR/PDF; multi-provider comparisons.
+Entailment judges; credibility scoring; RDF/OWL/SHACL; GraphRAG; OCR/PDF; multi-provider comparisons; cross-document incident identity. Held-out M3.4 execution remains gated on owner authorization.
