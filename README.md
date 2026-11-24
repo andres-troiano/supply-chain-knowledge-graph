@@ -168,6 +168,8 @@ INC-001 → FAC-001 → ITM-001 → ITM-009 → ITM-012 → ORD-001 → CUS-001
 
 Q6 reports `FAC-002` as a known alternative for `ITM-002`, and no known unaffected alternatives for `ITM-001`, `ITM-007`, and `ITM-009`.
 
+`INC-003` (labor strike at both Meridian facilities) preserves the same pending-order exposure as `INC-001` for this corpus, but Q6 reports **no** unaffected alternative for `ITM-002` because both `FAC-001` and `FAC-002` are affected.
+
 Full ground truth: [`docs/synthetic_dataset.md`](docs/synthetic_dataset.md).
 
 ## Neo4j Browser
@@ -185,15 +187,34 @@ RETURN path LIMIT 25;
 ## Stop services (keep data)
 
 ```bash
+# Stop all Compose services for this project; named volumes are retained
 docker compose stop
-# or:
-docker compose down          # removes containers, keeps named volumes
+
+# Stop only the test service; development Neo4j and all volumes remain
+docker compose stop neo4j-test
 ```
 
-Destroy development data only if intentionally desired:
+Removing containers without deleting volumes:
 
 ```bash
-docker compose down -v
+docker compose down                 # removes containers for default services; keeps volumes
+docker compose rm -f neo4j-test     # remove stopped test container only; keeps volumes
+```
+
+**Do not** use `docker compose --profile test down -v` to “clean up tests”.
+With the `test` profile enabled, Compose also activates the default `neo4j`
+development service, so `down -v` would delete **development** volumes as well
+as test volumes.
+
+Optional destructive removal of **test data only** (explicit, manual):
+
+```bash
+docker compose stop neo4j-test
+docker compose rm -f neo4j-test
+# Verify the volume name before deletion, e.g.:
+docker volume ls | grep neo4j_test_data
+# Only after confirming the name is the test volume for this project:
+# docker volume rm <exact_test_volume_name>
 ```
 
 ## Testing
@@ -207,17 +228,23 @@ uv run --locked pytest tests/unit -q
 ### Integration tests (isolated Neo4j on port 7688)
 
 ```bash
-# Start test database (separate volume + credentials)
+# Start test database only (separate volume + credentials; no image pull if local)
 docker compose --profile test up -d neo4j-test
 
 # Wait until healthy, then run
 uv run --locked pytest tests/integration -q
 
-# Clean up test resources (deletes test volume)
-docker compose --profile test down -v
+# Stop test service; retain the test volume for faster restarts
+docker compose stop neo4j-test
 ```
 
-Integration tests refuse to run destructive cleanup unless the URI targets port `7688`. If the test instance is down, those tests are **skipped** with an explicit reason — not silently treated as passed verification of Neo4j behavior.
+Destructive graph cleanup inside tests runs only through a fail-closed safety
+gate (`supply_chain_kg.safety.clear_test_graph`): exact local URI
+`bolt://127.0.0.1:7688` (or `localhost`), database `neo4j`, plus Docker
+confirmation that container `sckg-neo4j-test` publishes host port 7688 and
+mounts a `neo4j_test_data` volume. Development port `7687` is rejected.
+If the test instance is down, those tests are **skipped** with an explicit
+reason — not silently treated as passed verification of Neo4j behavior.
 
 Run everything:
 
@@ -249,11 +276,13 @@ No performance superiority is claimed without measurement.
 
 ## Current limitations
 
-- Upsert-only ingestion (no deletion sync)
+- Upsert-only ingestion (no deletion sync of removed source rows)
+- Conflicting order/facility ownership changes are **rejected** (no automatic edge rewrite)
 - Structural exposure ≠ confirmed operational impact
-- Traversal depth default/limit: 10
+- Traversal depth default/limit: 10 (`MAX_TRAVERSAL_DEPTH` / `--max-depth`); results are exhaustive only within that bound
 - Community Edition constraints only (uniqueness)
 - Synthetic data only
+- Executable Cypher lives in Python; `queries/*.cypher` files are illustrative defaults
 
 ## Future milestones
 

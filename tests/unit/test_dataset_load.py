@@ -15,7 +15,8 @@ def test_load_synthetic_dataset(data_dir: Path) -> None:
     assert len(dataset.suppliers) == 4
     assert len(dataset.items) == 15
     assert len(dataset.orders) == 10
-    assert len(dataset.incidents) == 2
+    assert len(dataset.incidents) == 3
+    assert len(dataset.incident_facilities) == 4
     assert validate_dataset(dataset).ok
 
 

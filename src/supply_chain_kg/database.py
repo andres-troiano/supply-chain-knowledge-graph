@@ -58,11 +58,3 @@ def ensure_constraints(session: Session) -> None:
     """
     for statement in CONSTRAINT_STATEMENTS:
         session.run(statement).consume()
-
-
-def clear_graph(session: Session) -> None:
-    """Delete all nodes and relationships.
-
-    Intended only for explicitly identified test databases.
-    """
-    session.run("MATCH (n) DETACH DELETE n").consume()

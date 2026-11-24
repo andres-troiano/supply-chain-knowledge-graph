@@ -1,7 +1,8 @@
-// Documented competency queries for M1.
-// Executable parameterized variants live in supply_chain_kg.queries.
-// Variable-length path bounds are literals in Neo4j; Python interpolates
-// a validated integer max_depth (default 10).
+// Illustrative competency queries for M1 (Neo4j Browser / documentation).
+// AUTHORITATIVE executable source: supply_chain_kg.queries (Python).
+// Bounds below hardcode the default max_depth=10 for readability.
+// Variable-length path bounds are literals in Neo4j; the Python API
+// interpolates a validated integer max_depth (default 10, configurable).
 
 // Q1 — Facility production
 // Parameters: $facility_id

@@ -13,13 +13,13 @@ The M1 dataset is a small, manually designed, deterministic CSV corpus under `da
 | Items | 15 |
 | Customers | 5 |
 | Orders | 10 |
-| Incidents | 2 |
+| Incidents | 3 |
 | OPERATES | 5 |
 | PRODUCES | 16 |
 | USED_IN | 17 |
 | PLACES | 10 |
 | REQUIRED_BY | 11 |
-| AFFECTS | 2 |
+| AFFECTS | 4 |
 
 ## Source file structure
 
@@ -43,7 +43,7 @@ The M1 dataset is a small, manually designed, deterministic CSV corpus under `da
 - **Flow Controller (`ITM-011`)** is sold directly (`ORD-003`) and used in `ITM-012`.
 - **Shaft Seal Kit (`ITM-002`)** is produced at both Meridian facilities.
 - **Bearing Housing (`ITM-001`)** is single-sourced at Stuttgart.
-- **INC-001** outage affects only Stuttgart; **INC-002** quality issue affects Atlas Manchester (`FAC-005`).
+- **INC-001** outage affects only Stuttgart; **INC-002** quality issue affects Atlas Manchester (`FAC-005`); **INC-003** labor strike affects both Meridian facilities.
 
 ## Designed scenarios (requirement coverage)
 
@@ -54,7 +54,7 @@ The M1 dataset is a small, manually designed, deterministic CSV corpus under `da
 | 3 | Single-source item | `ITM-001` only at `FAC-001` |
 | 4 | Shared component | `ITM-004` used in `ITM-008`, `ITM-013`, `ITM-015` |
 | 5 | ≥3 consecutive BOM edges | `ITM-004`→`ITM-008`→`ITM-011`→`ITM-012` |
-| 6 | Multiple paths to same product | `ITM-005`→`ITM-011` directly and via `ITM-008`; pump assembled from cartridge/motor/controller |
+| 6 | Multiple paths to same product | `ITM-005`→`ITM-011` directly and via `ITM-008` |
 | 7 | Sold and used as component | `ITM-011` |
 | 8 | Multi-item order | `ORD-003` contains `ITM-012` and `ITM-011` |
 | 9 | Pending and completed orders | e.g. `ORD-001` pending, `ORD-004` completed |
@@ -62,8 +62,18 @@ The M1 dataset is a small, manually designed, deterministic CSV corpus under `da
 | 11 | Customers not exposed | `CUS-004` for `INC-001` |
 | 12 | Sibling facility not auto-affected | `INC-001` affects `FAC-001` only, not `FAC-002` |
 | 13 | Direct order line exposure | `ORD-010` contains `ITM-007` produced at `FAC-001` |
-| 14 | Known unaffected alternative | `ITM-002` also produced at `FAC-002` |
-| 15 | All known producers affected | `ITM-001` / `ITM-004` / `ITM-008` / `ITM-011` / `ITM-015` under respective incidents |
+| 14 | Known unaffected alternative | `ITM-002` also produced at `FAC-002` under `INC-001` |
+| 15 | All known producers affected (single-source) | e.g. `ITM-001` under `INC-001`; `ITM-004` under `INC-002` |
+| 16 | Incident affecting multiple facilities | `INC-003` → `FAC-001`, `FAC-002` |
+| 17 | Multi-source item, all producers affected | `ITM-002` under `INC-003` (both Meridian plants) |
+
+## Direct versus USED_IN-reachable exposure
+
+These categories are **not mutually exclusive**:
+
+- **Directly exposed:** produced by an affected facility (`PRODUCES`).
+- **USED_IN-reachable:** reachable from a directly exposed item via one or more `USED_IN` edges.
+- An item may be **both** (example: `ITM-009` under `INC-001` is produced at `FAC-001` and also reached via `ITM-001 -USED_IN-> ITM-009`).
 
 ## Expected outcomes — INC-001 (FAC-001 outage)
 
@@ -74,7 +84,7 @@ Independently derived by inspecting CSV relationships (not by running applicatio
 **Directly exposed items (produced at FAC-001):**  
 `ITM-001`, `ITM-002`, `ITM-007`, `ITM-009`
 
-**Transitively exposed items (via USED_IN):**  
+**USED_IN-reachable items (may overlap the direct set):**  
 `ITM-009`, `ITM-012`, `ITM-013`
 
 **Exposed pending orders:**  
@@ -110,6 +120,52 @@ INC-001 -AFFECTS-> FAC-001 -PRODUCES-> ITM-007
   -REQUIRED_BY-> ORD-010 <-PLACES- CUS-005
 ```
 
+## Expected outcomes — INC-002 (FAC-005 quality issue)
+
+**Affected facilities:** `FAC-005`
+
+**Directly exposed items:** `ITM-004`, `ITM-008`, `ITM-011`, `ITM-015`
+
+**Exposed pending orders:**  
+`ORD-001`, `ORD-002`, `ORD-003`, `ORD-005`, `ORD-006`, `ORD-008`
+
+**Unaffected pending orders:** `ORD-007`, `ORD-010`
+
+**Exposed customers:** `CUS-001`, `CUS-002`, `CUS-003`, `CUS-004`, `CUS-005`
+
+**Q6:** no known unaffected alternative for any directly exposed item (all single-sourced at `FAC-005`).
+
+**Representative evidence path:**
+
+```text
+INC-002 -AFFECTS-> FAC-005 -PRODUCES-> ITM-004
+  -USED_IN-> ITM-008 -USED_IN-> ITM-011 -USED_IN-> ITM-012
+  -REQUIRED_BY-> ORD-001 <-PLACES- CUS-001
+```
+
+## Expected outcomes — INC-003 (FAC-001 + FAC-002 labor strike)
+
+**Affected facilities:** `FAC-001`, `FAC-002`
+
+**Directly exposed items:** `ITM-001`, `ITM-002`, `ITM-007`, `ITM-009`  
+(same production set as INC-001 for this corpus; `FAC-002` adds no additional item ids)
+
+**Exposed pending orders / customers:** same as INC-001  
+(`ORD-001`, `ORD-002`, `ORD-003`, `ORD-008`, `ORD-010` / `CUS-001`, `CUS-002`, `CUS-003`, `CUS-005`)
+
+**Unaffected customers:** `CUS-004`
+
+**Known alternative sources for directly exposed items:**
+
+| Item | Unaffected alternative facilities |
+|---|---|
+| `ITM-001` | none |
+| `ITM-002` | **none** (both `FAC-001` and `FAC-002` affected) |
+| `ITM-007` | none |
+| `ITM-009` | none |
+
+Multiple affected facilities must not duplicate unique order/customer identity sets; distinct supporting paths (e.g. via `ITM-001` vs `ITM-002`) remain distinguishable in Q5 evidence rows.
+
 Machine-readable copies of these expectations live in `tests/fixtures/ground_truth.py`.
 
 ## Ground truth methodology
@@ -126,3 +182,5 @@ Machine-readable copies of these expectations live in `tests/fixtures/ground_tru
 - Alternative facilities are known producers, not proven mitigations.
 - No inventory, capacity, or transport constraints are represented.
 - Re-ingestion does not delete entities removed from source files (M1 upsert semantics).
+- Conflicting ownership updates (`PLACES` / `OPERATES`) are rejected rather than reconciled.
+- Query traversal is exhaustive only within the configured `USED_IN` depth bound.

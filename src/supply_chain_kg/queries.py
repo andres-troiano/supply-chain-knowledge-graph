@@ -1,8 +1,16 @@
 """Competency question implementations (parameterized Cypher).
 
 Return schemas and unknown-entity behavior are documented per function.
-Cypher text is kept here as the executable source of truth and mirrored in
-``queries/dependency_queries.cypher`` for documentation.
+
+**Executable source of truth:** the Cypher strings and Python wrappers in this
+module. Files under ``queries/*.cypher`` are illustrative examples that hardcode
+the default traversal depth (10) for readability in Neo4j Browser; they are not
+executed by the application.
+
+Traversal completeness: Q3/Q4/Q5 explore ``USED_IN`` only up to the configured
+``max_depth``. Results are exhaustive within that bound and the available graph
+knowledge. Absence of a deeper dependent must not be interpreted as proof that
+no deeper dependency exists outside the bound.
 """
 
 from __future__ import annotations
@@ -249,6 +257,15 @@ def customer_exposure(
 
     Each row in ``evidence_paths`` is one supporting path. Unique customers
     and unique orders are summarized separately from path counts.
+
+    Reconstruct a full supporting path from one evidence row as::
+
+        Incident -[AFFECTS]-> Facility -[PRODUCES]-> directly_affected_item
+          then follow bom_path_item_ids along bom_relationship_types (USED_IN*)
+          then ordered_item -[REQUIRED_BY]-> Order <-[PLACES]- Customer
+
+    ``bom_relationship_types`` covers only the BOM segment; AFFECTS, PRODUCES,
+    REQUIRED_BY, and PLACES are implied by the structured fields.
 
     Returns
     -------

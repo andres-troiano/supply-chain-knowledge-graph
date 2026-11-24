@@ -14,11 +14,17 @@ Update semantics
 - **Disappeared source records**: **not deleted**. Ingestion is additive /
   upsert-only. Full synchronization and deletion reconciliation are out of
   scope for M1.
+- **Ownership conflicts (PLACES / OPERATES)**: if the graph already associates
+  an order with a *different* customer, or a facility with a *different*
+  supplier, ingestion **rejects** the run with ``OwnershipConflictError``.
+  Existing ownership edges are **not** deleted or rewritten. This is a
+  targeted M1 consistency guard under a single-writer assumption — not global
+  graph validation or full source reconciliation.
 - **Validation failure**: no Neo4j writes occur; an error is raised before
   the write transaction begins.
-- **Write failure mid-ingestion**: all writes for a single ingestion run
-  occur in **one explicit write transaction**. On failure the transaction
-  is rolled back and the database remains unchanged for that run.
+- **Write failure mid-ingestion** (including ownership conflicts detected
+  inside the write transaction): the single write transaction is rolled back
+  and the database remains unchanged for that run.
 
 Transaction boundary
 --------------------
@@ -46,6 +52,10 @@ from supply_chain_kg.models import Dataset
 from supply_chain_kg.validation import validate_dataset
 
 
+class OwnershipConflictError(ValueError):
+    """Raised when incoming ownership conflicts with existing graph edges."""
+
+
 @dataclass(frozen=True)
 class IngestionStats:
     suppliers: int
@@ -60,6 +70,46 @@ class IngestionStats:
     places: int
     required_by: int
     affects: int
+
+
+def _assert_facility_operator(tx, facility_id: str, supplier_id: str) -> None:
+    record = tx.run(
+        """
+        MATCH (existing:Supplier)-[:OPERATES]->(f:Facility {id: $facility_id})
+        WHERE existing.id <> $supplier_id
+        RETURN existing.id AS supplier_id
+        LIMIT 1
+        """,
+        facility_id=facility_id,
+        supplier_id=supplier_id,
+    ).single()
+    if record is not None:
+        raise OwnershipConflictError(
+            f"Facility {facility_id} is already operated by supplier "
+            f"{record['supplier_id']}; refusing to associate supplier "
+            f"{supplier_id} without deleting the existing OPERATES edge "
+            "(M1 does not reconcile ownership automatically)."
+        )
+
+
+def _assert_order_customer(tx, order_id: str, customer_id: str) -> None:
+    record = tx.run(
+        """
+        MATCH (existing:Customer)-[:PLACES]->(o:Order {id: $order_id})
+        WHERE existing.id <> $customer_id
+        RETURN existing.id AS customer_id
+        LIMIT 1
+        """,
+        order_id=order_id,
+        customer_id=customer_id,
+    ).single()
+    if record is not None:
+        raise OwnershipConflictError(
+            f"Order {order_id} is already placed by customer "
+            f"{record['customer_id']}; refusing to associate customer "
+            f"{customer_id} without deleting the existing PLACES edge "
+            "(M1 does not reconcile ownership automatically)."
+        )
 
 
 def _ingest_tx(tx, dataset: Dataset) -> IngestionStats:
@@ -130,8 +180,9 @@ def _ingest_tx(tx, dataset: Dataset) -> IngestionStats:
             status=incident.status.value,
         )
 
-    # Relationships
+    # Relationships — ownership edges check for conflicts before MERGE
     for facility in dataset.facilities:
+        _assert_facility_operator(tx, facility.id, facility.supplier_id)
         tx.run(
             """
             MATCH (s:Supplier {id: $supplier_id})
@@ -169,6 +220,7 @@ def _ingest_tx(tx, dataset: Dataset) -> IngestionStats:
         )
 
     for order in dataset.orders:
+        _assert_order_customer(tx, order.id, order.customer_id)
         tx.run(
             """
             MATCH (c:Customer {id: $customer_id})
@@ -230,7 +282,8 @@ def ingest_dataset(session: Session, dataset: Dataset) -> IngestionStats:
     """Upsert a validated dataset into Neo4j.
 
     Constraints are applied before the data write transaction. All node and
-    relationship upserts run in a single write transaction.
+    relationship upserts run in a single write transaction. Ownership
+    conflicts abort and roll back that transaction.
     """
     ensure_constraints(session)
     return session.execute_write(_ingest_tx, dataset)

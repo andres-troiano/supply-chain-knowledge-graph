@@ -185,6 +185,15 @@ erDiagram
 
 BOM acyclicity and cardinality checks in M1 are applied to the **incoming source dataset**. They are not continuously re-validated against arbitrary concurrent graph mutations. Do not assume global graph consistency beyond what ingestion and constraints guarantee.
 
+### Ownership consistency during ingestion (targeted M1 guarantee)
+
+Under a single-writer assumption, ingestion rejects runs that would associate:
+
+- an existing `Order` with a **different** `Customer` than an already stored `PLACES` edge, or
+- an existing `Facility` with a **different** `Supplier` than an already stored `OPERATES` edge.
+
+Rejected updates raise an error and roll back the ingestion write transaction. Existing ownership edges are **not** deleted. This is **not** full source synchronization, deletion propagation, temporal modeling, or concurrent-writer conflict resolution.
+
 ## Explicit versus derived knowledge
 
 | Kind | Examples |
@@ -213,6 +222,8 @@ Q6 returns facilities that **also produce** a directly exposed item and are **no
 
 Queries answer questions over **known recorded facts** only. Missing PRODUCES/USED_IN edges are treated as absence of knowledge in this dataset, not as negative proof about the physical supply chain.
 
+Q3/Q4/Q5 additionally bound `USED_IN` traversal by a configurable `max_depth` (default 10). Results are exhaustive **within that bound**. A missing deeper dependent must not be read as proof that no deeper dependency exists beyond the bound or outside the graph.
+
 ## Lightweight domain model vs formal OWL ontology
 
 This Neo4j labeled property graph is a lightweight operational domain model. It is **not** a formal OWL ontology: there are no RDF triples, class axioms, SHACL shapes, or SPARQL endpoints in M1.
@@ -235,11 +246,23 @@ This Neo4j labeled property graph is a lightweight operational domain model. It 
 6. Alternative production sources (Q6)
 7. Single-source items (Q7)
 
-Traversal depth defaults to 10 `USED_IN` hops. Deeper dependencies are not returned; the limit is explicit.
+Traversal depth defaults to 10 `USED_IN` hops (configurable via `MAX_TRAVERSAL_DEPTH` / `--max-depth`). Deeper dependencies are not returned; the limit is explicit.
+
+**Executable Cypher source of truth:** `src/supply_chain_kg/queries.py`.  
+Files in `queries/*.cypher` are illustrative Browser examples that hardcode the default depth.
+
+**Q5 evidence reconstruction:** each evidence row provides incident, facility, directly affected item, `bom_path_item_ids`, `bom_relationship_types` (BOM segment only), ordered item, order, and customer. Reconstruct:
+
+```text
+Incident -AFFECTS-> Facility -PRODUCES-> directly_affected_item
+  -USED_IN*-> … (bom_path_item_ids) …
+  -REQUIRED_BY-> Order <-PLACES- Customer
+```
 
 ## Current modeling limitations
 
 - No temporal effectivity or revisioned BOMs.
-- No deletion reconciliation on re-ingestion.
+- No deletion reconciliation on re-ingestion (removed source rows remain in Neo4j).
+- Ownership conflicts are rejected; ownership edges are not auto-rewritten.
 - No capacity, inventory, or substitution modeling.
 - No formal ontology constraints beyond application validation + uniqueness.

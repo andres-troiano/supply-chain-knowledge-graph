@@ -23,7 +23,7 @@ def dataset(data_dir: Path) -> Dataset:
     return load_dataset(data_dir)
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def neo4j_test_settings() -> Settings:
     """Settings for the isolated Neo4j test instance (docker compose profile: test)."""
     return Settings(

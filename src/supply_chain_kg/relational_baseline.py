@@ -151,7 +151,12 @@ def pending_order_exposure_sql(
     incident_id: str,
     max_depth: int = 10,
 ) -> list[dict[str, Any]]:
-    """Q4-equivalent pending order exposure using a recursive CTE."""
+    """Q4-equivalent pending order exposure using a recursive CTE.
+
+    Depth semantics match Neo4j ``USED_IN*0..max_depth``: the seed depth is 0
+    (directly produced items), and expansion continues while
+    ``depth < max_depth``, so the deepest reached depth equals ``max_depth``.
+    """
     rows = conn.execute(
         PENDING_ORDER_EXPOSURE_SQL,
         {"incident_id": incident_id, "max_depth": max_depth},
