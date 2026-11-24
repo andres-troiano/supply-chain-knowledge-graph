@@ -17,7 +17,7 @@ from supply_chain_kg.knowledge_extraction.models import (
     MentionEntityType,
 )
 
-MENTION_ALIGNMENT_VERSION = "m3.2-mention-align-1.0.0"
+MENTION_ALIGNMENT_VERSION = "m3.2-mention-align-1.1.0"
 EVENT_ALIGNMENT_VERSION = "m3.2-event-align-1.1.0"
 ASSERTION_MATCH_VERSION = "m3.2-assertion-match-1.0.0"
 
@@ -156,8 +156,10 @@ def mention_edge_scores(
             if iou >= iou_threshold and surface_compatible(pred.surface_form, gold.surface_form):
                 relaxed = True
                 score = max(score, iou)
-            if exact_surface:
-                # Broader evidence passage must not block same-surface alignment.
+            if exact_surface and iou > 0:
+                # Broader evidence passage must not block same-surface alignment
+                # when spans overlap. Disjoint identical surfaces (repeated names
+                # at distinct offsets) are not auto-aligned solely by string identity.
                 relaxed = True
                 score = max(score, 0.85 if iou < iou_threshold else iou)
             elif surface_compatible(pred.surface_form, gold.surface_form) and iou > 0:

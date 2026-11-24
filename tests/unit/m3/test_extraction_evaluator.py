@@ -204,6 +204,100 @@ def test_event_alignment_ignores_attribute_evidence_spans() -> None:
     assert "EV3" not in aligned.pred_to_gold
 
 
+def test_repeated_identical_surfaces_require_span_overlap() -> None:
+    """Identical surface forms at disjoint offsets must not auto-align."""
+    text = (
+        "Acme site in the north continued operations. "
+        "Separately, Acme site in the south halted shipments."
+    )
+    g1 = EntityMention(
+        mention_id="G1",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Acme site",
+        evidence_spans=[make_span(text, "Acme site")],  # first occurrence
+    )
+    # Second gold occurrence: manually place at second offset
+    second_start = text.find("Acme site", g1.evidence_spans[0].end)
+    g2 = EntityMention(
+        mention_id="G2",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Acme site",
+        evidence_spans=[
+            EvidenceSpan(
+                quote="Acme site",
+                start=second_start,
+                end=second_start + len("Acme site"),
+            )
+        ],
+    )
+    # Prediction only covers the first occurrence
+    p1 = EntityMention(
+        mention_id="P1",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Acme site",
+        evidence_spans=[make_span(text, "Acme site")],
+    )
+    # Spurious second prediction with same surface but overlapping neither gold correctly
+    # — place it on a non-overlapping window that does not cover G2
+    wrong = EntityMention(
+        mention_id="P2",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Acme site",
+        evidence_spans=[
+            EvidenceSpan(quote="Acme site", start=0, end=len("Acme site"))  # same as first
+        ],
+    )
+    from supply_chain_kg.evaluation.extraction.alignment import align_mentions
+
+    aligned = align_mentions([p1, wrong], [g1, g2])
+    # At most one prediction can claim G1; G2 must remain unmatched without overlap
+    assert "G2" not in aligned.pred_to_gold_relaxed.values()
+    assert len(aligned.relaxed_pairs) == 1
+
+
+def test_cross_type_contextual_ref_is_not_coreference() -> None:
+    """Same-document contextual refs across types are not automatic coreference."""
+    text = "Harbor Components LLC operates Salem Manufacturing Plant."
+    supplier = EntityMention(
+        mention_id="M1",
+        entity_type=MentionEntityType.SUPPLIER,
+        surface_form="Harbor Components LLC",
+        evidence_spans=[make_span(text, "Harbor Components LLC")],
+        contextual_references=["M2"],  # points at facility — not coref
+    )
+    facility = EntityMention(
+        mention_id="M2",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Salem Manufacturing Plant",
+        evidence_spans=[make_span(text, "Salem Manufacturing Plant")],
+    )
+    from supply_chain_kg.evaluation.extraction.alignment import align_mentions
+
+    aligned = align_mentions([supplier, facility], [supplier, facility])
+    assert aligned.gold_to_local_entity["M1"] != aligned.gold_to_local_entity["M2"]
+
+
+def test_same_type_contextual_ref_clusters_as_coreference() -> None:
+    text = "Salem Manufacturing Plant expanded. The plant hired staff."
+    m1 = EntityMention(
+        mention_id="M1",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Salem Manufacturing Plant",
+        evidence_spans=[make_span(text, "Salem Manufacturing Plant")],
+    )
+    m2 = EntityMention(
+        mention_id="M2",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="The plant",
+        evidence_spans=[make_span(text, "The plant")],
+        contextual_references=["M1"],
+    )
+    from supply_chain_kg.evaluation.extraction.alignment import align_mentions
+
+    aligned = align_mentions([m1, m2], [m1, m2])
+    assert aligned.gold_to_local_entity["M1"] == aligned.gold_to_local_entity["M2"]
+
+
 def test_exact_surface_relaxed_despite_broad_evidence_span() -> None:
     """Broader evidence passages must not block same-surface relaxed alignment."""
     text = "Alpha Works manufactures widgets at Alpha Works today."

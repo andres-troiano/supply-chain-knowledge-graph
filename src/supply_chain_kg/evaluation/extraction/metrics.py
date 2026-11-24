@@ -102,17 +102,37 @@ class AggregateExtractionMetrics:
     def summary_row(self) -> dict[str, Any]:
         qv = None if self.quote_total == 0 else self.quote_valid / self.quote_total
         avail = None if self.documents == 0 else self.available_documents / self.documents
+        attrs = self.attribute_aggregates
         return {
             "layer": self.layer,
             "documents": self.documents,
+            "mention_tp": self.mention_relaxed.tp,
+            "mention_fp": self.mention_relaxed.fp,
+            "mention_fn": self.mention_relaxed.fn,
             "mention_f1_strict": self.mention_strict.f1,
             "mention_f1_relaxed": self.mention_relaxed.f1,
+            "event_tp": self.event.tp,
+            "event_fp": self.event.fp,
+            "event_fn": self.event.fn,
             "event_f1": self.event.f1,
+            "relation_tp": self.relation.tp,
+            "relation_fp": self.relation.fp,
+            "relation_fn": self.relation.fn,
             "relation_f1": self.relation.f1,
+            "qualified_tp": self.qualified_assertion.tp,
+            "qualified_fp": self.qualified_assertion.fp,
+            "qualified_fn": self.qualified_assertion.fn,
             "qualified_assertion_f1": self.qualified_assertion.f1,
             "quote_validity": qv,
             "doc_availability": avail,
             "operational_failures": self.operational_failures,
+            "event_type_original_acc": (attrs.get("event_type_original") or {}).get(
+                "accuracy_on_aligned"
+            ),
+            "event_type_normalized_acc": (attrs.get("event_type_normalized") or {}).get(
+                "accuracy_on_aligned"
+            ),
+            "event_type_aligned": (attrs.get("event_type_original") or {}).get("aligned"),
         }
 
 
@@ -205,7 +225,8 @@ def evaluate_document_extraction(
         fn=len(gold.assertions) - len(assertion_align.qualified_pairs),
     )
 
-    # Quote validity / evidence overlap on assertions
+    # Quote validity / evidence overlap on assertions.
+    # Exact quote presence is structural validity only — not semantic entailment.
     valid_quotes = 0
     total_quotes = 0
     overlaps: list[float] = []
@@ -224,17 +245,38 @@ def evaluate_document_extraction(
             valid_quotes += len(a.evidence_spans)
 
     ambiguous = 0
-    rejected = {}
+    missing_quotes = 0
+    invalid_quotes = 0
+    rejected_evidence = 0
+    rejected: dict[str, int] = {}
     if grounding is not None:
         ambiguous = len(grounding.ambiguities)
         for r in grounding.rejected:
             rejected[r.reason_code] = rejected.get(r.reason_code, 0) + 1
+            code = r.reason_code
+            if "ambiguous_quote" in code:
+                ambiguous += 0  # already counted via ambiguities list
+            elif "missing_quote" in code or code.endswith("missing_evidence"):
+                missing_quotes += 1
+            elif "invalid" in code and "evidence" in code:
+                invalid_quotes += 1
+            elif "evidence" in code or "quote" in code:
+                rejected_evidence += 1
 
     metrics.quote_validity = {
         "valid": valid_quotes,
+        "invalid": invalid_quotes,
+        "ambiguous": ambiguous,
+        "missing": missing_quotes,
+        "rejected_evidence": rejected_evidence,
         "total": total_quotes,
         "rate": None if total_quotes == 0 else valid_quotes / total_quotes,
         "ambiguous_locations": ambiguous,
+        "semantic_entailment_inferred": False,
+        "note": (
+            "Quote validity measures exact textual occurrence only; "
+            "it does not imply semantic support or entailment."
+        ),
     }
     metrics.evidence_overlap = {
         "mean_iou": None if not overlaps else sum(overlaps) / len(overlaps),
@@ -347,6 +389,49 @@ def _attribute_metrics(
             "aligned_proportion": None if not gold_events else aligned / len(gold_events),
             "accuracy_on_aligned": None if not aligned else correct / aligned,
         }
+
+    # Original vs normalized incident-type accuracy (same aligned event pairs).
+    # Normalization is deterministic and gold-free; apply at eval time so raw
+    # and grounded layers share the same definition.
+    from supply_chain_kg.knowledge_extraction.incident_type_normalize import (
+        normalize_incident_type,
+    )
+
+    orig_correct = 0
+    norm_correct = 0
+    norm_applicable = 0
+    aligned_events = 0
+    for pid, gid in event_map.items():
+        if pid not in pred_events_by_id or gid not in gold_events_by_id:
+            continue
+        aligned_events += 1
+        pred_e = pred_events_by_id[pid]
+        gold_e = gold_events_by_id[gid]
+        if pred_e.event_type == gold_e.event_type:
+            orig_correct += 1
+        norm = normalize_incident_type(pred_e.event_type)
+        if norm.normalized is not None:
+            norm_applicable += 1
+            if norm.normalized == gold_e.event_type:
+                norm_correct += 1
+    out["event_type_original"] = {
+        "correct": orig_correct,
+        "aligned": aligned_events,
+        "gold_total": len(gold_events),
+        "aligned_proportion": None if not gold_events else aligned_events / len(gold_events),
+        "accuracy_on_aligned": None if not aligned_events else orig_correct / aligned_events,
+    }
+    out["event_type_normalized"] = {
+        "correct": norm_correct,
+        "aligned": aligned_events,
+        "normalization_applicable": norm_applicable,
+        "gold_total": len(gold_events),
+        "aligned_proportion": None if not gold_events else aligned_events / len(gold_events),
+        "accuracy_on_aligned": None if not aligned_events else norm_correct / aligned_events,
+        "accuracy_when_normalized": (
+            None if not norm_applicable else norm_correct / norm_applicable
+        ),
+    }
     return out
 
 
@@ -418,6 +503,42 @@ def evaluate_extraction_result(
             **metrics.rejection_counts,
             "raw_rejected_assertions_as_fp": rejected_assertions,
         }
+        # Raw quote validity: check raw evidence quotes for exact occurrence
+        raw_valid = 0
+        raw_missing = 0
+        raw_ambiguous = 0
+        raw_total = 0
+        # Reconstruct quotes from raw extraction when present
+        if result.raw is not None:
+            # Caller may not pass Document; use quote occurrence relative to
+            # grounded document via rejection/ambiguity side channels when needed.
+            for a in result.raw.assertions:
+                for q in a.evidence_quotes:
+                    raw_total += 1
+            raw_ambiguous = len(grounded.ambiguities)
+            raw_missing = sum(
+                1
+                for r in grounded.rejected
+                if "missing" in r.reason_code and "quote" in r.reason_code
+                or r.reason_code in {"missing_quote", "assertion_rejected_invalid_evidence"}
+            )
+            raw_invalid = sum(
+                1
+                for r in grounded.rejected
+                if "invalid" in r.reason_code and "evidence" in r.reason_code
+            )
+            # Accepted grounded quotes are a lower bound on raw-valid exact matches
+            raw_valid = int(metrics.quote_validity.get("valid") or 0)
+            metrics.quote_validity = {
+                **metrics.quote_validity,
+                "layer": "raw",
+                "raw_quote_total": raw_total,
+                "raw_quote_valid_accepted": raw_valid,
+                "raw_quote_ambiguous": raw_ambiguous,
+                "raw_quote_missing_or_invalid": raw_missing + raw_invalid,
+                "raw_quote_rejected_evidence": raw_missing + raw_invalid,
+                "semantic_entailment_inferred": False,
+            }
     return metrics
 
 
@@ -444,6 +565,32 @@ def aggregate_metrics(
         agg.quote_valid += int(qv.get("valid") or 0)
         agg.quote_total += int(qv.get("total") or 0)
         agg.ambiguous_quotes += int(qv.get("ambiguous_locations") or 0)
+        # Aggregate attribute / event-type scores across documents
+        for key, payload in (d.attribute_scores or {}).items():
+            if not isinstance(payload, dict):
+                continue
+            bucket = agg.attribute_aggregates.setdefault(
+                key,
+                {
+                    "correct": 0,
+                    "aligned": 0,
+                    "normalization_applicable": 0,
+                    "gold_total": 0,
+                },
+            )
+            bucket["correct"] += int(payload.get("correct") or 0)
+            bucket["aligned"] += int(payload.get("aligned") or 0)
+            bucket["normalization_applicable"] += int(
+                payload.get("normalization_applicable") or 0
+            )
+            bucket["gold_total"] += int(payload.get("gold_total") or 0)
+    for key, bucket in agg.attribute_aggregates.items():
+        aligned = bucket.get("aligned") or 0
+        correct = bucket.get("correct") or 0
+        bucket["accuracy_on_aligned"] = None if not aligned else correct / aligned
+        appl = bucket.get("normalization_applicable") or 0
+        if appl:
+            bucket["accuracy_when_normalized"] = correct / appl
     return agg
 
 

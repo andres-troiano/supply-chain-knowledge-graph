@@ -24,6 +24,9 @@ from supply_chain_kg.knowledge_extraction.models import (
     ProducesAttributes,
     PREDICATE_ENDPOINT_TYPES,
 )
+from supply_chain_kg.knowledge_extraction.incident_type_normalize import (
+    normalize_incident_type,
+)
 from supply_chain_kg.knowledge_extraction.normalize import (
     NormalizationCheck,
     check_lead_time_consistency,
@@ -355,9 +358,12 @@ def ground_raw_extraction(
                     )
                 )
                 continue
+            type_norm = normalize_incident_type(event.event_type)
             grounded_event = ExtractedIncident(
                 local_event_id=event.local_event_id,
-                event_type=event.event_type,
+                event_type=event.event_type,  # preserve original extracted label
+                event_type_normalized=type_norm.normalized,
+                event_type_normalization=type_norm.as_dict(),
                 event_description=event.event_description,
                 occurrence_date=event.occurrence_date,
                 occurrence_date_text=event.occurrence_date_text,

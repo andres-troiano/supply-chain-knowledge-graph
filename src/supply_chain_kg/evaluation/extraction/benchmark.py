@@ -36,7 +36,10 @@ from supply_chain_kg.knowledge_extraction.extractors.llm import (
     LLMExtractor,
     LLMInferenceConfig,
 )
-from supply_chain_kg.knowledge_extraction.extractors.rules import RuleBasedExtractor
+from supply_chain_kg.knowledge_extraction.extractors.rules import (
+    RuleBasedExtractor,
+    RuleBasedExtractorV2,
+)
 from supply_chain_kg.knowledge_extraction.pricing import (
     DEFAULT_MODEL_SNAPSHOT,
     PRICING_SOURCE,
@@ -391,6 +394,8 @@ def _build_extractor(args: argparse.Namespace, *, document_id: str, root: Path):
         )
     if args.extractor == "rules":
         return RuleBasedExtractor()
+    if args.extractor == "rules-v2":
+        return RuleBasedExtractorV2()
     if args.extractor == "llm":
         mode = args.mode or ("paid" if args.allow_paid_api else "cached_only")
         return LLMExtractor(
@@ -558,7 +563,7 @@ def build_parser() -> argparse.ArgumentParser:
         )
         p.add_argument(
             "--extractor",
-            choices=["oracle", "rules", "llm"],
+            choices=["oracle", "rules", "rules-v2", "llm"],
             default="rules",
         )
         p.add_argument("--prompt", default=PROMPT_L1_ZERO_SHOT)

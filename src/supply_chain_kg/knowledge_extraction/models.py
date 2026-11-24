@@ -197,7 +197,9 @@ class ExtractedIncident(BaseModel):
     """
 
     local_event_id: LocalId
-    event_type: str | None = None  # Aligns with M1 IncidentType when known
+    event_type: str | None = None  # Original extracted label (may be non-canonical)
+    event_type_normalized: str | None = None  # M1 IncidentType when deterministically mapped
+    event_type_normalization: dict[str, Any] | None = None  # Rule/outcome audit record
     event_description: NonEmptyStr
     occurrence_date: date | None = None
     occurrence_date_text: str | None = None  # Preserve incomplete / ambiguous date wording
