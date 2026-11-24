@@ -117,6 +117,39 @@ def test_grouping_refuses_city_conflict() -> None:
     assert len(groups) == 2
 
 
+def test_grouping_does_not_merge_on_shared_supplier_or_city_alone() -> None:
+    """Distinct compatible facilities must not merge without same-type coref refs."""
+    from supply_chain_kg.knowledge_extraction.models import EvidenceSpan
+
+    m1 = EntityMention(
+        mention_id="M1",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Horizon Osaka Plant",
+        evidence_spans=[EvidenceSpan(quote="Horizon Osaka Plant", start=0, end=19)],
+        extracted_attributes={
+            "city": "Osaka",
+            "country": "JP",
+            "supplier_name": "Horizon Components GmbH",
+        },
+        contextual_references=[],
+    )
+    m2 = EntityMention(
+        mention_id="M2",
+        entity_type=MentionEntityType.FACILITY,
+        surface_form="Horizon Munich Plant",
+        evidence_spans=[EvidenceSpan(quote="Horizon Munich Plant", start=40, end=60)],
+        extracted_attributes={
+            "city": "Osaka",  # shared/compatible location signal must not force merge
+            "country": "JP",
+            "supplier_name": "Horizon Components GmbH",
+        },
+        contextual_references=[],
+    )
+    groups = group_document_mentions("D1", [m1, m2])
+    assert len(groups) == 2
+    assert sorted(g.mention_ids for g in groups) == [["M1"], ["M2"]]
+
+
 def _endpoint(role: str, etype: str, cid: str | None, status: ResolutionStatus) -> EndpointResolution:
     return EndpointResolution(
         role=role,  # type: ignore[arg-type]

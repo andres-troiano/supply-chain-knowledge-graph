@@ -1,7 +1,9 @@
 {
-  "configuration_version": "m3.3-construction-config-1.0.0",
+  "configuration_version": "m3.3-construction-config-1.1.0",
   "status": "frozen",
   "milestone": "M3.3",
+  "supersedes": "m3.3-construction-config-1.0.0",
+  "prior_manifest": "configs/m3.3_frozen_construction_config_1.0.0.json",
   "corpus": {
     "version": "m3.1-corpus-1.1.0",
     "integrity_aggregate_sha256": "889e6832eca01516058bc3c916f757e7516f211f7068c9de361cd5e4bff407e0"
@@ -18,22 +20,6 @@
   "document_local_grouping": "m3.3-local-grouping-1.0.0",
   "supplier_facility_linker": {
     "selected": {
-      "configuration_id": "M33_E4_rel_aware_doc_v1",
-      "method": "E4_relationship_aware",
-      "min_score": 0.7,
-      "min_margin": 0.08,
-      "min_evidence_features": 0,
-      "weights": {
-        "name": 0.45,
-        "city": 0.25,
-        "country": 0.15,
-        "address": 0.1,
-        "postal_code": 0.05
-      },
-      "similarity_function": "token_sort_ratio",
-      "notes": "E4 with soft supplier context; matched threshold/margin with M33 E3."
-    },
-    "e3_alternative": {
       "configuration_id": "M33_E3_multi_attr_doc_v1",
       "method": "E3_multi_attribute",
       "min_score": 0.7,
@@ -48,6 +34,22 @@
       },
       "similarity_function": "token_sort_ratio",
       "notes": "Document-mention linking; min_score aligned to name-only facility scores."
+    },
+    "e4_retained_ablation": {
+      "configuration_id": "M33_E4_rel_aware_doc_v1",
+      "method": "E4_relationship_aware",
+      "min_score": 0.7,
+      "min_margin": 0.08,
+      "min_evidence_features": 0,
+      "weights": {
+        "name": 0.45,
+        "city": 0.25,
+        "country": 0.15,
+        "address": 0.1,
+        "postal_code": 0.05
+      },
+      "similarity_function": "token_sort_ratio",
+      "notes": "E4 with soft supplier context; matched threshold/margin with M33 E3."
     },
     "matched_policy_e3": {
       "configuration_id": "M33_E3_matched_policy_v1",
@@ -81,7 +83,7 @@
       "similarity_function": "token_sort_ratio",
       "notes": "Matched policy vs E3 (min_score=0.70, min_margin=0.08)."
     },
-    "selection_rationale": "Document mentions often lack city/country, so name-only facility scores cluster near 0.70 under M2 facility weights. Selected min_score=0.70 and min_margin=0.08 (E4 soft supplier context). Matched-policy E3 vs E4 produced identical development novel-fact F1 (0.909). Grouped local entities beat independent mentions (recall 0.83 vs 0.67). Zero no-match/ambiguity false acceptances on development gold. M2 frozen configs unchanged."
+    "selection_rationale": "Owner closure selected E3 (M33_E3_multi_attr_doc_v1) with matched acceptance policy min_score=0.70, min_margin=0.08 and conservative document-local grouping. Matched-policy replay: identical novel-edge F1 vs E4, higher Facility recall, identical Facility precision, better disposition accuracy, no added false acceptances. Soft supplier context on E4 can down-score correct facilities when the document asserts an incorrect operator, obscuring ownership conflicts. E4 results retained as ablation under construction_output/runs/*_e4 and prior manifest 1.0.0. M2 frozen configs unchanged."
   },
   "item_linking_version": "m3.3-item-link-1.0.0",
   "incident_identity_version": "m3.3-incident-id-1.0.0",
@@ -107,23 +109,42 @@
     "linking recall/coverage",
     "simplicity/reproducibility"
   ],
-  "notes": "Bulk construction_output/ remains gitignored. This manifest is the versionable M3.3 freeze record.",
+  "notes": "Bulk construction_output/ remains gitignored. This manifest supersedes 1.0.0 (E4-selected) without deleting it. Known annotation/benchmark limitations are documented in docs/knowledge_construction.md; dual-reference A/B evaluation is reserved for M3.4 reporting.",
+  "archive_1_0_0_present": true,
   "development_experiment_ids": [
     "x0_fixture",
     "x0_development",
     "x1_development",
     "x2_development",
     "x3_development",
+    "x1_development_e3",
+    "x2_development_e3",
     "x3_development_e3",
+    "x1_development_e4",
+    "x2_development_e4",
+    "x3_development_e4",
     "x3_matched_e3",
     "x3_matched_e4",
     "x3_independent"
   ],
   "development_summary": {
+    "selected_linker": "M33_E3_multi_attr_doc_v1",
     "X0_edge_f1": 0.971,
     "X3_edge_f1": 0.909,
     "X2_edge_f1": 0.615,
     "X1_edge_f1": 0.0,
-    "X2_status_blocked_first": 4
+    "X2_status_blocked_first": 4,
+    "X2_vs_ref_a_tp_fp_fn": [
+      8,
+      0,
+      10
+    ],
+    "X2_vs_ref_b_tp_fp_fn": [
+      7,
+      1,
+      10
+    ],
+    "status_raw_accuracy": 0.125,
+    "status_normalized_accuracy_including_absent": 0.25
   }
 }

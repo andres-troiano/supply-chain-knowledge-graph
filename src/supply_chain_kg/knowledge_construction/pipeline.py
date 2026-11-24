@@ -26,6 +26,7 @@ from supply_chain_kg.knowledge_construction.dataset_build import (
     validate_reconstructed,
 )
 from supply_chain_kg.knowledge_construction.linking import (
+    M33_E3_CONFIGURATION,
     M33_E4_CONFIGURATION,
     resolve_local_entities,
 )
@@ -51,7 +52,7 @@ GroupingMode = Literal["grouped", "independent"]
 @dataclass
 class ConstructionConfig:
     configuration_id: str = "m3.3-construction-1.0.0"
-    linking_configuration_id: str = M33_E4_CONFIGURATION.configuration_id
+    linking_configuration_id: str = M33_E3_CONFIGURATION.configuration_id
     linking_mode: LinkingMode = "runtime"
     grouping_mode: GroupingMode = "grouped"
     as_of_date: date = BENCHMARK_AS_OF_DATE
@@ -75,7 +76,7 @@ def construct_partition(
     operates_idx = existing_operates_index(base)
     incident_ids = existing_incident_ids(base)
 
-    match_cfg = config.matching_configuration or M33_E4_CONFIGURATION
+    match_cfg = config.matching_configuration or M33_E3_CONFIGURATION
 
     all_groups = []
     all_resolutions = []

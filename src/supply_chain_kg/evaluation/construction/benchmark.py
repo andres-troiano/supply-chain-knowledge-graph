@@ -122,13 +122,15 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     extract_fn = _build_extract_fn(extract_map[method], args.partition, root)
     linking_mode = link_map[method]
-    match_cfg = M33_E4_CONFIGURATION
-    if args.linker == "E3":
-        match_cfg = M33_E3_CONFIGURATION
+    match_cfg = M33_E3_CONFIGURATION
+    if args.linker == "E4":
+        match_cfg = M33_E4_CONFIGURATION
     elif args.linker == "E4-matched":
         match_cfg = M33_MATCHED_E4
     elif args.linker == "E3-matched":
         match_cfg = M33_MATCHED_E3
+    elif args.linker == "E3":
+        match_cfg = M33_E3_CONFIGURATION
 
     config = ConstructionConfig(
         configuration_id=f"m3.3-{method.lower()}-{args.partition}",
@@ -261,11 +263,15 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 def cmd_status_diag(args: argparse.Namespace) -> int:
     _refuse_heldout(args.partition, allow=args.allow_heldout_eval)
-    # Reuse diagnostic script inline
     from collections import Counter, defaultdict
-    from supply_chain_kg.evaluation.extraction.alignment import align_events
+
+    from supply_chain_kg.evaluation.construction.status_metrics import (
+        aligned_status_row,
+        gold_status_has_attribute_evidence,
+        summarize_aligned_status_rows,
+    )
     from supply_chain_kg.evaluation.document_corpus.validation import load_annotation_bundle
-    from supply_chain_kg.knowledge_construction.status_normalize import normalize_incident_status
+    from supply_chain_kg.evaluation.extraction.alignment import align_events
     from supply_chain_kg.models import IncidentStatus
 
     docs = load_partition_documents(args.partition)
@@ -276,13 +282,10 @@ def cmd_status_diag(args: argparse.Namespace) -> int:
     )
     gold_c: Counter = Counter()
     pred_c: Counter = Counter()
-    aligned = 0
-    orig_ok = 0
-    norm_ok = 0
-    norm_applicable = 0
     abstain = Counter()
     conf: dict = defaultdict(Counter)
-    missing_cache = []
+    missing_cache: list[str] = []
+    rows: list[dict[str, Any]] = []
     for doc in docs:
         gold = load_annotation_bundle(
             partition_root(args.partition) / "annotations" / f"{doc.document_id}.json"
@@ -299,36 +302,38 @@ def cmd_status_diag(args: argparse.Namespace) -> int:
         gb = {e.local_event_id: e for e in gold.events}
         pb = {e.local_event_id: e for e in r.grounded.events}
         for pid, gid in al.pred_to_gold.items():
-            aligned += 1
             pe, ge = pb[pid], gb[gid]
             conf[str(ge.reported_status)][str(pe.reported_status)] += 1
-            if pe.reported_status == ge.reported_status:
-                orig_ok += 1
-            n = normalize_incident_status(pe.reported_status)
-            abstain[n.status] += 1
-            if n.normalized is not None:
-                norm_applicable += 1
-                if n.normalized == ge.reported_status:
-                    norm_ok += 1
+            row = aligned_status_row(
+                gold_status=ge.reported_status,
+                pred_raw=pe.reported_status,
+                gold_has_status_evidence=gold_status_has_attribute_evidence(ge),
+            )
+            row["document_id"] = doc.document_id
+            row["pred_event_id"] = pid
+            row["gold_event_id"] = gid
+            rows.append(row)
+            abstain[row["normalization_status"]] += 1
+    summary = summarize_aligned_status_rows(rows)
     payload = {
         "partition": args.partition,
         "m1_vocabulary": [s.value for s in IncidentStatus],
         "status_normalization_version": INCIDENT_STATUS_NORMALIZATION_VERSION,
         "gold_distribution": {str(k): v for k, v in gold_c.items()},
         "predicted_distribution": {str(k): v for k, v in pred_c.items()},
-        "aligned_events": aligned,
-        "original_correct": orig_ok,
-        "original_accuracy": None if not aligned else orig_ok / aligned,
-        "normalized_correct": norm_ok,
-        "normalized_accuracy_on_aligned": None if not aligned else norm_ok / aligned,
-        "normalization_applicable": norm_applicable,
         "normalization_statuses": dict(abstain),
         "confusion_gold_to_pred": {k: dict(v) for k, v in conf.items()},
         "missing_cache_documents": missing_cache,
-        "note": (
-            "Exact quote / reporting verbs are not incident status. "
-            "Facility operational phrasing is not auto-mapped."
-        ),
+        "aligned_pairs": rows,
+        **summary,
+        # Backward-compatible aliases (corrected semantics for normalized_*).
+        "original_correct": summary["raw_correct"],
+        "original_accuracy": summary["raw_accuracy"],
+        "normalized_correct": summary["normalized_correct_including_absent"],
+        "normalized_accuracy_on_aligned": summary[
+            "normalized_accuracy_including_absent"
+        ],
+        "normalization_applicable": summary["normalization_coverage_canonical"],
     }
     out = OUTPUT_ROOT / "status_normalization_diagnostics" / f"{args.partition}.json"
     _write_json(out, payload)
@@ -343,15 +348,20 @@ def cmd_verify_integrity(args: argparse.Namespace) -> int:
 
 
 def cmd_freeze(args: argparse.Namespace) -> int:
+    """Write the current (1.1.0) freeze manifest; never silently overwrite 1.0.0."""
+    import hashlib
+
     frozen_ext = REPO_ROOT / "configs" / "m3.2_frozen_extraction_config.json"
     ext_hash = None
     if frozen_ext.exists():
-        import hashlib
         ext_hash = hashlib.sha256(frozen_ext.read_bytes()).hexdigest()
+    archive_v100 = REPO_ROOT / "configs" / "m3.3_frozen_construction_config_1.0.0.json"
     payload = {
-        "configuration_version": "m3.3-construction-config-1.0.0",
+        "configuration_version": "m3.3-construction-config-1.1.0",
         "status": "frozen",
         "milestone": "M3.3",
+        "supersedes": "m3.3-construction-config-1.0.0",
+        "prior_manifest": "configs/m3.3_frozen_construction_config_1.0.0.json",
         "corpus": {
             "version": "m3.1-corpus-1.1.0",
             "integrity_aggregate_sha256": (
@@ -369,14 +379,20 @@ def cmd_freeze(args: argparse.Namespace) -> int:
         "incident_status_normalization_version": INCIDENT_STATUS_NORMALIZATION_VERSION,
         "document_local_grouping": "m3.3-local-grouping-1.0.0",
         "supplier_facility_linker": {
-            "selected": M33_E4_CONFIGURATION.model_dump(mode="json"),
-            "e3_alternative": M33_E3_CONFIGURATION.model_dump(mode="json"),
+            "selected": M33_E3_CONFIGURATION.model_dump(mode="json"),
+            "e4_retained_ablation": M33_E4_CONFIGURATION.model_dump(mode="json"),
             "matched_policy_e3": M33_MATCHED_E3.model_dump(mode="json"),
             "matched_policy_e4": M33_MATCHED_E4.model_dump(mode="json"),
             "selection_rationale": (
-                "Conservative min_score=0.78 favoring linking precision and "
-                "abstention on document-derived mentions; E4 soft supplier context "
-                "retained after matched-policy comparison."
+                "Owner closure selected E3 (M33_E3_multi_attr_doc_v1) with matched "
+                "acceptance policy min_score=0.70, min_margin=0.08 and conservative "
+                "document-local grouping. Matched-policy replay: identical novel-edge "
+                "F1 vs E4, higher Facility recall, identical Facility precision, better "
+                "disposition accuracy, no added false acceptances. Soft supplier context "
+                "on E4 can down-score correct facilities when the document asserts an "
+                "incorrect operator, obscuring ownership conflicts. E4 results retained "
+                "as ablation under construction_output/runs/*_e4 and prior manifest "
+                "1.0.0. M2 frozen configs unchanged."
             ),
         },
         "item_linking_version": "m3.3-item-link-1.0.0",
@@ -405,12 +421,46 @@ def cmd_freeze(args: argparse.Namespace) -> int:
         ],
         "notes": (
             "Bulk construction_output/ remains gitignored. "
-            "This manifest is the versionable M3.3 freeze record."
+            "This manifest supersedes 1.0.0 (E4-selected) without deleting it. "
+            "Known annotation/benchmark limitations are documented in "
+            "docs/knowledge_construction.md; dual-reference A/B evaluation is "
+            "reserved for M3.4 reporting."
         ),
+        "archive_1_0_0_present": archive_v100.exists(),
+        "development_experiment_ids": [
+            "x0_fixture",
+            "x0_development",
+            "x1_development",
+            "x2_development",
+            "x3_development",
+            "x1_development_e3",
+            "x2_development_e3",
+            "x3_development_e3",
+            "x1_development_e4",
+            "x2_development_e4",
+            "x3_development_e4",
+            "x3_matched_e3",
+            "x3_matched_e4",
+            "x3_independent",
+        ],
+        "development_summary": {
+            "selected_linker": "M33_E3_multi_attr_doc_v1",
+            "X0_edge_f1": 0.971,
+            "X3_edge_f1": 0.909,
+            "X2_edge_f1": 0.615,
+            "X1_edge_f1": 0.0,
+            "X2_status_blocked_first": 4,
+            "X2_vs_ref_a_tp_fp_fn": [8, 0, 10],
+            "X2_vs_ref_b_tp_fp_fn": [7, 1, 10],
+            "status_raw_accuracy": 0.125,
+            "status_normalized_accuracy_including_absent": 0.25,
+        },
     }
-    out = REPO_ROOT / "configs" / "m3.3_frozen_construction_config.json"
-    _write_json(out, payload)
-    print(json.dumps({"wrote": str(out)}, indent=2))
+    versioned = REPO_ROOT / "configs" / "m3.3_frozen_construction_config_1.1.0.json"
+    current = REPO_ROOT / "configs" / "m3.3_frozen_construction_config.json"
+    _write_json(versioned, payload)
+    _write_json(current, payload)
+    print(json.dumps({"wrote": [str(versioned), str(current)]}, indent=2))
     return 0
 
 
@@ -485,7 +535,7 @@ def build_parser() -> argparse.ArgumentParser:
     pr = sub.add_parser("run", help="Run in-memory construction for X0/X1/X2/X3/X4")
     add_common(pr)
     pr.add_argument("--method", choices=["X0", "X1", "X2", "X3", "X4"], required=True)
-    pr.add_argument("--linker", choices=["E3", "E4", "E3-matched", "E4-matched"], default="E4")
+    pr.add_argument("--linker", choices=["E3", "E4", "E3-matched", "E4-matched"], default="E3")
     pr.add_argument("--no-grouping", action="store_true")
     pr.add_argument("--run-name", default=None)
     pr.set_defaults(func=cmd_run)
