@@ -1,0 +1,51 @@
+{
+  "note": "Post-correction offline replay of the original saved P08 Cypher after the bound-variable validator fix (subset 1.0.1). Does NOT recalculate original pilot results; original P08 remains validation_rejected.",
+  "subset_version": "m5.2-cypher-subset-1.0.1",
+  "original_pilot": {
+    "validation_outcome": "rejected_schema",
+    "execution_outcome": "not_executed",
+    "semantic_assessment": "incorrect_result",
+    "main_limitation": "not_executed:rejected_schema"
+  },
+  "independent_expected_customer_count": 39,
+  "attempts": [
+    {
+      "attempt_index": 0,
+      "repair_of_attempt": null,
+      "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+      "parameters": {
+        "country": "Sweden"
+      },
+      "validation_outcome": "accepted",
+      "validation_reasons": [],
+      "explain_query_type": "r",
+      "execution_outcome": "success",
+      "row_count": 3,
+      "customer_ids": [
+        "CUS-001",
+        "CUS-002",
+        "CUS-003"
+      ],
+      "matches_independent_expected": false
+    },
+    {
+      "attempt_index": 1,
+      "repair_of_attempt": 0,
+      "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})<-[:OPERATES]-(s:Supplier)\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+      "parameters": {
+        "country": "Sweden"
+      },
+      "validation_outcome": "accepted",
+      "validation_reasons": [],
+      "explain_query_type": "r",
+      "execution_outcome": "success",
+      "row_count": 3,
+      "customer_ids": [
+        "CUS-001",
+        "CUS-002",
+        "CUS-003"
+      ],
+      "matches_independent_expected": false
+    }
+  ]
+}

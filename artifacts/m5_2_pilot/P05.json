@@ -1,0 +1,248 @@
+{
+  "question_id": "P05",
+  "category": "lexical",
+  "mode": "natural_language",
+  "text": "Which items are produced at Umbra Hamilton Foundry?",
+  "expected_notes": "Unique facility name GFAC-000201",
+  "wall_ms": 2243.369,
+  "new_paid_requests": 1,
+  "result": {
+    "query": {
+      "operation": "text_to_cypher",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": false,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "text_to_cypher",
+      "question": "Which items are produced at Umbra Hamilton Foundry?",
+      "cypher": "MATCH (f:Facility {id: $facility_id})-[:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name, i.category AS category ORDER BY item_id",
+      "parameters": {
+        "facility_id": "GFAC-000201"
+      },
+      "generation_status": "query_generated",
+      "generation_trace": {
+        "question": "Which items are produced at Umbra Hamilton Foundry?",
+        "mode": "natural_language",
+        "known_entities": [],
+        "candidates": [
+          {
+            "entity_id": "GFAC-000201",
+            "entity_type": "Facility",
+            "canonical_name": "Umbra Hamilton Foundry",
+            "description": null,
+            "matched_surface": "Umbra Hamilton Foundry",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          }
+        ],
+        "generation_attempts": [
+          {
+            "attempt_index": 0,
+            "status": "query_generated",
+            "cypher": "MATCH (f:Facility {id: $facility_id})-[:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name, i.category AS category ORDER BY item_id",
+            "parameters": {
+              "facility_id": "GFAC-000201"
+            },
+            "expected_result_type": "records",
+            "selected_entity_ids": [
+              "GFAC-000201"
+            ],
+            "assumptions": [
+              "The provided entity candidate GFAC-000201 refers to Umbra Hamilton Foundry."
+            ],
+            "abstention_reason": null,
+            "unresolved_mentions": [],
+            "raw": {
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility {id: $facility_id})-[:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name, i.category AS category ORDER BY item_id",
+              "parameters": [
+                {
+                  "name": "facility_id",
+                  "value_type": "string",
+                  "string_value": "GFAC-000201",
+                  "int_value": null,
+                  "float_value": null,
+                  "bool_value": null
+                }
+              ],
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GFAC-000201"
+              ],
+              "assumptions": [
+                "The provided entity candidate GFAC-000201 refers to Umbra Hamilton Foundry."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "notes": []
+            },
+            "cache_status": "miss_paid",
+            "repair_of_attempt": null,
+            "error": null
+          }
+        ],
+        "validation": {
+          "outcome": "accepted",
+          "reasons": [],
+          "labels_found": [
+            "Facility",
+            "Item"
+          ],
+          "relationship_types_found": [
+            "PRODUCES"
+          ],
+          "properties_found": [
+            "category",
+            "id",
+            "name"
+          ],
+          "max_variable_length_observed": null,
+          "explain_query_type": "r",
+          "explain_ms": 45.37716599952546
+        },
+        "execution": {
+          "outcome": "success",
+          "columns": [
+            "item_id",
+            "item_name",
+            "category"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0043",
+              "item_name": "Item-0043-raw_material",
+              "category": "raw_material"
+            },
+            {
+              "item_id": "GITM-0166",
+              "item_name": "Item-0166-subassembly",
+              "category": "subassembly"
+            },
+            {
+              "item_id": "GITM-0196",
+              "item_name": "Item-0196-subassembly",
+              "category": "subassembly"
+            }
+          ],
+          "row_count": 3,
+          "truncated": false,
+          "truncation_reason": null,
+          "execution_ms": 8.282833001430845,
+          "serialized_bytes": 275,
+          "error": null,
+          "generated_limit_present": false,
+          "external_row_cap_applied": false
+        },
+        "prompt_configuration_id": "t2c-schema-v1",
+        "schema_version": "m5.2-canonical-schema-1.0.0",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+        "diagnostics": {
+          "candidate_ms": 41.311,
+          "known_entity_errors": [],
+          "validation_ms": 45.696,
+          "execution_ms": 8.308,
+          "enrichment_ms": 0.018,
+          "total_ms": 2243.097
+        }
+      }
+    },
+    "answer": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "payload": {
+        "columns": [
+          "item_id",
+          "item_name",
+          "category"
+        ],
+        "rows": [
+          {
+            "item_id": "GITM-0043",
+            "item_name": "Item-0043-raw_material",
+            "category": "raw_material"
+          },
+          {
+            "item_id": "GITM-0166",
+            "item_name": "Item-0166-subassembly",
+            "category": "subassembly"
+          },
+          {
+            "item_id": "GITM-0196",
+            "item_name": "Item-0196-subassembly",
+            "category": "subassembly"
+          }
+        ],
+        "row_count": 3,
+        "expected_result_type": "records",
+        "assumptions": [
+          "The provided entity candidate GFAC-000201 refers to Umbra Hamilton Foundry."
+        ],
+        "selected_entity_ids": [
+          "GFAC-000201"
+        ]
+      },
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {},
+      "paths": [],
+      "evidence": {},
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 3,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "explain_query_type=r"
+      ],
+      "execution_complete": true,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_established",
+      "validation_outcome": "accepted",
+      "execution_outcome": "success"
+    }
+  },
+  "assessment": {
+    "semantic_assessment": "correct_result",
+    "evidence_coverage": "not_established",
+    "main_limitation": "none",
+    "notes": []
+  },
+  "ledger_spend_usd": 0.015424,
+  "ledger_paid_requests": 6
+}

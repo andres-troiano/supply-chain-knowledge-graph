@@ -1,0 +1,332 @@
+{
+  "question_id": "P08",
+  "category": "compositional",
+  "mode": "natural_language",
+  "text": "Which customers have pending orders that depend on products sourced from facilities located in Sweden (including through USED_IN dependencies up to 10 hops)?",
+  "expected_notes": "Country filter Sweden",
+  "wall_ms": 4724.473,
+  "new_paid_requests": 2,
+  "result": {
+    "query": {
+      "operation": "text_to_cypher",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": false,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "text_to_cypher",
+      "question": "Which customers have pending orders that depend on products sourced from facilities located in Sweden (including through USED_IN dependencies up to 10 hops)?",
+      "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})<-[:OPERATES]-(s:Supplier)\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+      "parameters": {
+        "country": "Sweden"
+      },
+      "generation_status": "query_generated",
+      "generation_trace": {
+        "question": "Which customers have pending orders that depend on products sourced from facilities located in Sweden (including through USED_IN dependencies up to 10 hops)?",
+        "mode": "natural_language",
+        "known_entities": [],
+        "candidates": [
+          {
+            "entity_id": "GCUS-001",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 001 AG",
+            "description": null,
+            "matched_surface": "Customer G 001 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-002",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 002 AG",
+            "description": null,
+            "matched_surface": "Customer G 002 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-003",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 003 AG",
+            "description": null,
+            "matched_surface": "Customer G 003 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-004",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 004 AG",
+            "description": null,
+            "matched_surface": "Customer G 004 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-005",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 005 AG",
+            "description": null,
+            "matched_surface": "Customer G 005 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-006",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 006 AG",
+            "description": null,
+            "matched_surface": "Customer G 006 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-007",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 007 AG",
+            "description": null,
+            "matched_surface": "Customer G 007 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-008",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 008 AG",
+            "description": null,
+            "matched_surface": "Customer G 008 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-009",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 009 AG",
+            "description": null,
+            "matched_surface": "Customer G 009 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-010",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 010 AG",
+            "description": null,
+            "matched_surface": "Customer G 010 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-011",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 011 AG",
+            "description": null,
+            "matched_surface": "Customer G 011 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          },
+          {
+            "entity_id": "GCUS-012",
+            "entity_type": "Customer",
+            "canonical_name": "Customer G 012 AG",
+            "description": null,
+            "matched_surface": "Customer G 012 AG",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          }
+        ],
+        "generation_attempts": [
+          {
+            "attempt_index": 0,
+            "status": "query_generated",
+            "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+            "parameters": {
+              "country": "Sweden"
+            },
+            "expected_result_type": "records",
+            "selected_entity_ids": [],
+            "assumptions": [
+              "A pending order depends on a Sweden-located facility if any item in its supply chain within 0..10 USED_IN hops is produced by a facility in Sweden."
+            ],
+            "abstention_reason": null,
+            "unresolved_mentions": [],
+            "raw": {
+              "status": "query_generated",
+              "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+              "parameters": [
+                {
+                  "name": "country",
+                  "value_type": "string",
+                  "string_value": "Sweden",
+                  "int_value": null,
+                  "float_value": null,
+                  "bool_value": null
+                }
+              ],
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "A pending order depends on a Sweden-located facility if any item in its supply chain within 0..10 USED_IN hops is produced by a facility in Sweden."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "notes": [
+                "Pending-order filter applied per domain semantics.",
+                "DISTINCT customers used to avoid duplicate counting from multiple dependency paths."
+              ]
+            },
+            "cache_status": "miss_paid",
+            "repair_of_attempt": null,
+            "error": null
+          },
+          {
+            "attempt_index": 1,
+            "status": "query_generated",
+            "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})<-[:OPERATES]-(s:Supplier)\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+            "parameters": {
+              "country": "Sweden"
+            },
+            "expected_result_type": "records",
+            "selected_entity_ids": [],
+            "assumptions": [
+              "Treat 'products sourced from facilities located in Sweden' as any order item reachable from an item produced by a Swedish facility via 0..10 USED_IN hops."
+            ],
+            "abstention_reason": null,
+            "unresolved_mentions": [],
+            "raw": {
+              "status": "query_generated",
+              "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})<-[:OPERATES]-(s:Supplier)\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+              "parameters": [
+                {
+                  "name": "country",
+                  "value_type": "string",
+                  "string_value": "Sweden",
+                  "int_value": null,
+                  "float_value": null,
+                  "bool_value": null
+                }
+              ],
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "Treat 'products sourced from facilities located in Sweden' as any order item reachable from an item produced by a Swedish facility via 0..10 USED_IN hops."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "notes": [
+                "Pending-order filter required.",
+                "Use DISTINCT customers because multiple dependency paths may reach the same customer."
+              ]
+            },
+            "cache_status": "miss_paid",
+            "repair_of_attempt": 0,
+            "error": null
+          }
+        ],
+        "validation": {
+          "outcome": "rejected_schema",
+          "reasons": [
+            "unlabeled_node_variable:ordered"
+          ],
+          "labels_found": [
+            "Customer",
+            "Facility",
+            "Item",
+            "Order",
+            "Supplier"
+          ],
+          "relationship_types_found": [
+            "OPERATES",
+            "PLACES",
+            "PRODUCES",
+            "REQUIRED_BY",
+            "USED_IN"
+          ],
+          "properties_found": [],
+          "max_variable_length_observed": null,
+          "explain_query_type": null,
+          "explain_ms": null
+        },
+        "execution": null,
+        "prompt_configuration_id": "t2c-schema-v1",
+        "schema_version": "m5.2-canonical-schema-1.0.0",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+        "diagnostics": {
+          "candidate_ms": 37.033,
+          "known_entity_errors": [],
+          "validation_ms": 0.5
+        }
+      }
+    },
+    "answer": {
+      "operation": "text_to_cypher",
+      "found": false,
+      "payload": {
+        "status": "validation_rejected",
+        "reasons": [
+          "unlabeled_node_variable:ordered"
+        ]
+      },
+      "qualifications": [
+        "Execution success is not assessed until validation passes.",
+        "Semantic correctness is not assessed by the validator."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {},
+      "paths": [],
+      "evidence": {},
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": false,
+      "answer_entities_total": null,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": false,
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "unlabeled_node_variable:ordered"
+      ],
+      "execution_complete": false,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_applicable",
+      "validation_outcome": "rejected_schema",
+      "execution_outcome": "not_executed"
+    }
+  },
+  "assessment": {
+    "semantic_assessment": "incorrect_result",
+    "evidence_coverage": "not_applicable",
+    "main_limitation": "not_executed:rejected_schema",
+    "notes": []
+  },
+  "ledger_spend_usd": 0.029643,
+  "ledger_paid_requests": 11
+}

@@ -20,6 +20,7 @@ class RetrievalOperation(StrEnum):
     ALTERNATIVE_SOURCES = "alternative_sources"  # Q6
     SINGLE_SOURCED_ITEMS = "single_sourced_items"  # Q7
     FACT_EVIDENCE = "fact_evidence"
+    TEXT_TO_CYPHER = "text_to_cypher"
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,13 @@ class RetrievalRequest:
     context: ContextLimits = field(default_factory=ContextLimits)
     # Effective parameters recorded after validation
     effective_max_bom_depth: int | None = None
+    # M5.2 Text-to-Cypher (optional; unused by structured Q1–Q7 callers)
+    strategy: str | None = None
+    question: str | None = None
+    cypher: str | None = None
+    parameters: dict[str, Any] | None = None
+    generation_status: str | None = None
+    generation_trace: dict[str, Any] | None = None
 
 
 @dataclass
@@ -139,6 +147,17 @@ class RetrievalCoverage:
     structural_exposure_only: bool | None = None
     knowledge_scope_qualification: str | None = None
     notes: list[str] = field(default_factory=list)
+    # M5.2 dynamic-query coverage (defaults preserve M5.1 semantics)
+    execution_complete: bool | None = None
+    result_truncated: bool = False
+    semantic_correctness: Literal["not_assessed", "verified_correct", "verified_incorrect"] = (
+        "not_assessed"
+    )
+    supporting_fact_coverage: Literal[
+        "not_established", "partial", "full", "not_applicable"
+    ] = "not_applicable"
+    validation_outcome: str | None = None
+    execution_outcome: str | None = None
 
 
 @dataclass

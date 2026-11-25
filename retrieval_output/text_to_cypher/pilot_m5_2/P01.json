@@ -1,0 +1,240 @@
+{
+  "question_id": "P01",
+  "category": "q_equivalent",
+  "mode": "known_entities",
+  "text": "Which items are produced by facility GFAC-000101?",
+  "expected_notes": "Q1-equivalent",
+  "wall_ms": 11.719,
+  "new_paid_requests": 0,
+  "result": {
+    "query": {
+      "operation": "text_to_cypher",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": false,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "text_to_cypher",
+      "question": "Which items are produced by facility GFAC-000101?",
+      "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name ORDER BY item_id",
+      "parameters": {
+        "facility_id": "GFAC-000101"
+      },
+      "generation_status": "query_generated",
+      "generation_trace": {
+        "question": "Which items are produced by facility GFAC-000101?",
+        "mode": "known_entities",
+        "known_entities": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "GFAC-000101",
+            "name": "Meridian Graz Factory",
+            "role": null
+          }
+        ],
+        "candidates": [],
+        "generation_attempts": [
+          {
+            "attempt_index": 0,
+            "status": "query_generated",
+            "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name ORDER BY item_id",
+            "parameters": {
+              "facility_id": "GFAC-000101"
+            },
+            "expected_result_type": "records",
+            "selected_entity_ids": [
+              "GFAC-000101"
+            ],
+            "assumptions": [],
+            "abstention_reason": null,
+            "unresolved_mentions": [],
+            "raw": {
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name ORDER BY item_id",
+              "parameters": [
+                {
+                  "name": "facility_id",
+                  "value_type": "string",
+                  "string_value": "GFAC-000101",
+                  "int_value": null,
+                  "float_value": null,
+                  "bool_value": null
+                }
+              ],
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GFAC-000101"
+              ],
+              "assumptions": [],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "notes": []
+            },
+            "cache_status": "hit",
+            "repair_of_attempt": null,
+            "error": null
+          }
+        ],
+        "validation": {
+          "outcome": "accepted",
+          "reasons": [],
+          "labels_found": [
+            "Facility",
+            "Item"
+          ],
+          "relationship_types_found": [
+            "PRODUCES"
+          ],
+          "properties_found": [
+            "id",
+            "name"
+          ],
+          "max_variable_length_observed": null,
+          "explain_query_type": "r",
+          "explain_ms": 4.979042001650669
+        },
+        "execution": {
+          "outcome": "success",
+          "columns": [
+            "item_id",
+            "item_name"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0007",
+              "item_name": "Item-0007-raw_material"
+            },
+            {
+              "item_id": "GITM-0014",
+              "item_name": "Item-0014-component"
+            },
+            {
+              "item_id": "GITM-0031",
+              "item_name": "Item-0031-raw_material"
+            },
+            {
+              "item_id": "GITM-0183",
+              "item_name": "Item-0183-component"
+            }
+          ],
+          "row_count": 4,
+          "truncated": false,
+          "truncation_reason": null,
+          "execution_ms": 3.42695899962564,
+          "serialized_bytes": 254,
+          "error": null,
+          "generated_limit_present": false,
+          "external_row_cap_applied": false
+        },
+        "prompt_configuration_id": "t2c-schema-v1",
+        "schema_version": "m5.2-canonical-schema-1.0.0",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+        "diagnostics": {
+          "candidate_ms": 0.0,
+          "known_entity_errors": [],
+          "validation_ms": 5.355,
+          "execution_ms": 3.45,
+          "enrichment_ms": 0.017,
+          "total_ms": 11.596
+        }
+      }
+    },
+    "answer": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "payload": {
+        "columns": [
+          "item_id",
+          "item_name"
+        ],
+        "rows": [
+          {
+            "item_id": "GITM-0007",
+            "item_name": "Item-0007-raw_material"
+          },
+          {
+            "item_id": "GITM-0014",
+            "item_name": "Item-0014-component"
+          },
+          {
+            "item_id": "GITM-0031",
+            "item_name": "Item-0031-raw_material"
+          },
+          {
+            "item_id": "GITM-0183",
+            "item_name": "Item-0183-component"
+          }
+        ],
+        "row_count": 4,
+        "expected_result_type": "records",
+        "assumptions": [],
+        "selected_entity_ids": [
+          "GFAC-000101"
+        ]
+      },
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {},
+      "paths": [],
+      "evidence": {},
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 4,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "explain_query_type=r"
+      ],
+      "execution_complete": true,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_established",
+      "validation_outcome": "accepted",
+      "execution_outcome": "success"
+    }
+  },
+  "assessment": {
+    "semantic_assessment": "correct_result",
+    "evidence_coverage": "not_established",
+    "main_limitation": "none",
+    "notes": [
+      "got=['GITM-0007', 'GITM-0014', 'GITM-0031', 'GITM-0183'] expected=['GITM-0007', 'GITM-0014', 'GITM-0031', 'GITM-0183']"
+    ]
+  },
+  "ledger_spend_usd": 0.002176,
+  "ledger_paid_requests": 1
+}

@@ -1,0 +1,304 @@
+{
+  "question_id": "P09",
+  "category": "compositional",
+  "mode": "natural_language",
+  "text": "Which facilities produce components that are used by at least two distinct downstream products via a direct USED_IN relationship?",
+  "expected_notes": "Expect 50 facility-component rows with n_parents>=2",
+  "wall_ms": 1949.073,
+  "new_paid_requests": 1,
+  "result": {
+    "query": {
+      "operation": "text_to_cypher",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": false,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "text_to_cypher",
+      "question": "Which facilities produce components that are used by at least two distinct downstream products via a direct USED_IN relationship?",
+      "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item {category: 'component'})-[:USED_IN]->(p:Item)\nWITH f, i, count(DISTINCT p.id) AS downstream_product_count\nWHERE downstream_product_count >= 2\nRETURN DISTINCT f.id AS facility_id, f.name AS facility_name\nORDER BY facility_id",
+      "parameters": {},
+      "generation_status": "query_generated",
+      "generation_trace": {
+        "question": "Which facilities produce components that are used by at least two distinct downstream products via a direct USED_IN relationship?",
+        "mode": "natural_language",
+        "known_entities": [],
+        "candidates": [],
+        "generation_attempts": [
+          {
+            "attempt_index": 0,
+            "status": "query_generated",
+            "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item {category: 'component'})-[:USED_IN]->(p:Item)\nWITH f, i, count(DISTINCT p.id) AS downstream_product_count\nWHERE downstream_product_count >= 2\nRETURN DISTINCT f.id AS facility_id, f.name AS facility_name\nORDER BY facility_id",
+            "parameters": {},
+            "expected_result_type": "records",
+            "selected_entity_ids": [],
+            "assumptions": [
+              "Interpreted 'direct USED_IN relationship' as one-hop USED_IN from the component item to downstream products."
+            ],
+            "abstention_reason": null,
+            "unresolved_mentions": [],
+            "raw": {
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item {category: 'component'})-[:USED_IN]->(p:Item)\nWITH f, i, count(DISTINCT p.id) AS downstream_product_count\nWHERE downstream_product_count >= 2\nRETURN DISTINCT f.id AS facility_id, f.name AS facility_name\nORDER BY facility_id",
+              "parameters": [],
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "Interpreted 'direct USED_IN relationship' as one-hop USED_IN from the component item to downstream products."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "notes": [
+                "Uses DISTINCT downstream products to avoid counting the same product multiple times."
+              ]
+            },
+            "cache_status": "miss_paid",
+            "repair_of_attempt": null,
+            "error": null
+          }
+        ],
+        "validation": {
+          "outcome": "accepted",
+          "reasons": [],
+          "labels_found": [
+            "Facility",
+            "Item"
+          ],
+          "relationship_types_found": [
+            "PRODUCES",
+            "USED_IN"
+          ],
+          "properties_found": [
+            "category",
+            "id",
+            "name"
+          ],
+          "max_variable_length_observed": null,
+          "explain_query_type": "r",
+          "explain_ms": 59.09254200014402
+        },
+        "execution": {
+          "outcome": "success",
+          "columns": [
+            "facility_id",
+            "facility_name"
+          ],
+          "rows": [
+            {
+              "facility_id": "GFAC-000101",
+              "facility_name": "Meridian Graz Factory"
+            },
+            {
+              "facility_id": "GFAC-000402",
+              "facility_name": "Kinetic Wroclaw Factory"
+            },
+            {
+              "facility_id": "GFAC-000801",
+              "facility_name": "Solace Busan Works"
+            },
+            {
+              "facility_id": "GFAC-000901",
+              "facility_name": "Umbra Manchester Works"
+            },
+            {
+              "facility_id": "GFAC-001101",
+              "facility_name": "Ember Malmo Factory"
+            },
+            {
+              "facility_id": "GFAC-001502",
+              "facility_name": "Willow Turin Foundry"
+            },
+            {
+              "facility_id": "GFAC-001701",
+              "facility_name": "Forge Tokyo Plant"
+            },
+            {
+              "facility_id": "GFAC-002002",
+              "facility_name": "Ivory Tokyo Works"
+            },
+            {
+              "facility_id": "GFAC-002701",
+              "facility_name": "Magnet Eindhoven Foundry"
+            },
+            {
+              "facility_id": "GFAC-003002",
+              "facility_name": "Horizon Gothenburg Factory"
+            },
+            {
+              "facility_id": "GFAC-003102",
+              "facility_name": "Ivory Bilbao Foundry"
+            },
+            {
+              "facility_id": "GFAC-003402",
+              "facility_name": "Nova Bilbao Factory"
+            },
+            {
+              "facility_id": "GFAC-003502",
+              "facility_name": "Atlas Birmingham Works"
+            },
+            {
+              "facility_id": "GFAC-003702",
+              "facility_name": "Helix Tokyo Works"
+            }
+          ],
+          "row_count": 14,
+          "truncated": false,
+          "truncation_reason": null,
+          "execution_ms": 10.204959002294345,
+          "serialized_bytes": 1027,
+          "error": null,
+          "generated_limit_present": false,
+          "external_row_cap_applied": false
+        },
+        "prompt_configuration_id": "t2c-schema-v1",
+        "schema_version": "m5.2-canonical-schema-1.0.0",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+        "diagnostics": {
+          "candidate_ms": 65.165,
+          "known_entity_errors": [],
+          "validation_ms": 59.569,
+          "execution_ms": 10.249,
+          "enrichment_ms": 0.034,
+          "total_ms": 1947.895
+        }
+      }
+    },
+    "answer": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "payload": {
+        "columns": [
+          "facility_id",
+          "facility_name"
+        ],
+        "rows": [
+          {
+            "facility_id": "GFAC-000101",
+            "facility_name": "Meridian Graz Factory"
+          },
+          {
+            "facility_id": "GFAC-000402",
+            "facility_name": "Kinetic Wroclaw Factory"
+          },
+          {
+            "facility_id": "GFAC-000801",
+            "facility_name": "Solace Busan Works"
+          },
+          {
+            "facility_id": "GFAC-000901",
+            "facility_name": "Umbra Manchester Works"
+          },
+          {
+            "facility_id": "GFAC-001101",
+            "facility_name": "Ember Malmo Factory"
+          },
+          {
+            "facility_id": "GFAC-001502",
+            "facility_name": "Willow Turin Foundry"
+          },
+          {
+            "facility_id": "GFAC-001701",
+            "facility_name": "Forge Tokyo Plant"
+          },
+          {
+            "facility_id": "GFAC-002002",
+            "facility_name": "Ivory Tokyo Works"
+          },
+          {
+            "facility_id": "GFAC-002701",
+            "facility_name": "Magnet Eindhoven Foundry"
+          },
+          {
+            "facility_id": "GFAC-003002",
+            "facility_name": "Horizon Gothenburg Factory"
+          },
+          {
+            "facility_id": "GFAC-003102",
+            "facility_name": "Ivory Bilbao Foundry"
+          },
+          {
+            "facility_id": "GFAC-003402",
+            "facility_name": "Nova Bilbao Factory"
+          },
+          {
+            "facility_id": "GFAC-003502",
+            "facility_name": "Atlas Birmingham Works"
+          },
+          {
+            "facility_id": "GFAC-003702",
+            "facility_name": "Helix Tokyo Works"
+          }
+        ],
+        "row_count": 14,
+        "expected_result_type": "records",
+        "assumptions": [
+          "Interpreted 'direct USED_IN relationship' as one-hop USED_IN from the component item to downstream products."
+        ],
+        "selected_entity_ids": []
+      },
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {},
+      "paths": [],
+      "evidence": {},
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 14,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "explain_query_type=r"
+      ],
+      "execution_complete": true,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_established",
+      "validation_outcome": "accepted",
+      "execution_outcome": "success"
+    }
+  },
+  "assessment": {
+    "semantic_assessment": "partially_correct_result",
+    "evidence_coverage": "not_established",
+    "main_limitation": "partially_correct_result",
+    "notes": [
+      "rows=14 expected_rows=50"
+    ]
+  },
+  "ledger_spend_usd": 0.031925,
+  "ledger_paid_requests": 12
+}

@@ -1,0 +1,4222 @@
+[
+  {
+    "question_id": "P01",
+    "category": "q_equivalent",
+    "mode": "known_entities",
+    "text": "Which items are produced by facility GFAC-000101?",
+    "expected_notes": "Q1-equivalent",
+    "wall_ms": 11.719,
+    "new_paid_requests": 0,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which items are produced by facility GFAC-000101?",
+        "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name ORDER BY item_id",
+        "parameters": {
+          "facility_id": "GFAC-000101"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which items are produced by facility GFAC-000101?",
+          "mode": "known_entities",
+          "known_entities": [
+            {
+              "entity_type": "Facility",
+              "entity_id": "GFAC-000101",
+              "name": "Meridian Graz Factory",
+              "role": null
+            }
+          ],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name ORDER BY item_id",
+              "parameters": {
+                "facility_id": "GFAC-000101"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GFAC-000101"
+              ],
+              "assumptions": [],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name ORDER BY item_id",
+                "parameters": [
+                  {
+                    "name": "facility_id",
+                    "value_type": "string",
+                    "string_value": "GFAC-000101",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "GFAC-000101"
+                ],
+                "assumptions": [],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": []
+              },
+              "cache_status": "hit",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Item"
+            ],
+            "relationship_types_found": [
+              "PRODUCES"
+            ],
+            "properties_found": [
+              "id",
+              "name"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 4.979042001650669
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "item_id",
+              "item_name"
+            ],
+            "rows": [
+              {
+                "item_id": "GITM-0007",
+                "item_name": "Item-0007-raw_material"
+              },
+              {
+                "item_id": "GITM-0014",
+                "item_name": "Item-0014-component"
+              },
+              {
+                "item_id": "GITM-0031",
+                "item_name": "Item-0031-raw_material"
+              },
+              {
+                "item_id": "GITM-0183",
+                "item_name": "Item-0183-component"
+              }
+            ],
+            "row_count": 4,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 3.42695899962564,
+            "serialized_bytes": 254,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 0.0,
+            "known_entity_errors": [],
+            "validation_ms": 5.355,
+            "execution_ms": 3.45,
+            "enrichment_ms": 0.017,
+            "total_ms": 11.596
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0007",
+              "item_name": "Item-0007-raw_material"
+            },
+            {
+              "item_id": "GITM-0014",
+              "item_name": "Item-0014-component"
+            },
+            {
+              "item_id": "GITM-0031",
+              "item_name": "Item-0031-raw_material"
+            },
+            {
+              "item_id": "GITM-0183",
+              "item_name": "Item-0183-component"
+            }
+          ],
+          "row_count": 4,
+          "expected_result_type": "records",
+          "assumptions": [],
+          "selected_entity_ids": [
+            "GFAC-000101"
+          ]
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 4,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "correct_result",
+      "evidence_coverage": "not_established",
+      "main_limitation": "none",
+      "notes": [
+        "got=['GITM-0007', 'GITM-0014', 'GITM-0031', 'GITM-0183'] expected=['GITM-0007', 'GITM-0014', 'GITM-0031', 'GITM-0183']"
+      ]
+    },
+    "ledger_spend_usd": 0.002176,
+    "ledger_paid_requests": 1
+  },
+  {
+    "question_id": "P02",
+    "category": "q_equivalent",
+    "mode": "known_entities",
+    "text": "How many distinct pending orders are structurally exposed to incident GINC-013 within a maximum of 10 USED_IN hops? Also report the count using a maximum of 17 hops.",
+    "expected_notes": "Q4-equivalent; independently expect depth10=168 and depth17=168",
+    "wall_ms": 7983.365,
+    "new_paid_requests": 2,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "How many distinct pending orders are structurally exposed to incident GINC-013 within a maximum of 10 USED_IN hops? Also report the count using a maximum of 17 hops.",
+        "cypher": "MATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)\nMATCH (affected)-[:USED_IN*0..10]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN 10 AS max_hops, count(DISTINCT o.id) AS distinct_pending_order_count\nUNION ALL\nMATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)\nMATCH (affected)-[:USED_IN*0..17]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN 17 AS max_hops, count(DISTINCT o.id) AS distinct_pending_order_count\nORDER BY max_hops",
+        "parameters": {
+          "incident_id": "GINC-013"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "How many distinct pending orders are structurally exposed to incident GINC-013 within a maximum of 10 USED_IN hops? Also report the count using a maximum of 17 hops.",
+          "mode": "known_entities",
+          "known_entities": [
+            {
+              "entity_type": "Incident",
+              "entity_id": "GINC-013",
+              "name": null,
+              "role": null
+            }
+          ],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)-[:USED_IN*0..$max_hops]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'}) RETURN $max_hops AS max_hops, count(DISTINCT o.id) AS distinct_pending_order_count ORDER BY max_hops",
+              "parameters": {
+                "incident_id": "GINC-013",
+                "max_hops": 10
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GINC-013"
+              ],
+              "assumptions": [
+                "Structural exposure is defined by Incident-AFFECTS-Facility-PRODUCES-Item-USED_IN*-REQUIRED_BY-Order.",
+                "Pending-order questions require Order.status = 'pending'.",
+                "The requested counts are for two bounded traversals: maximum 10 hops and maximum 17 hops."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)-[:USED_IN*0..$max_hops]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'}) RETURN $max_hops AS max_hops, count(DISTINCT o.id) AS distinct_pending_order_count ORDER BY max_hops",
+                "parameters": [
+                  {
+                    "name": "incident_id",
+                    "value_type": "string",
+                    "string_value": "GINC-013",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  },
+                  {
+                    "name": "max_hops",
+                    "value_type": "int",
+                    "string_value": null,
+                    "int_value": 10,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "GINC-013"
+                ],
+                "assumptions": [
+                  "Structural exposure is defined by Incident-AFFECTS-Facility-PRODUCES-Item-USED_IN*-REQUIRED_BY-Order.",
+                  "Pending-order questions require Order.status = 'pending'.",
+                  "The requested counts are for two bounded traversals: maximum 10 hops and maximum 17 hops."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "A single Cypher query cannot parameterize the variable-length upper bound in standard Neo4j Cypher; the exact query will need two separate executions with max_hops=10 and max_hops=17, or two hardcoded variants.",
+                  "Use count(DISTINCT o.id) to avoid double-counting orders reached by multiple paths."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            },
+            {
+              "attempt_index": 1,
+              "status": "query_generated",
+              "cypher": "MATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)\nMATCH (affected)-[:USED_IN*0..10]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN 10 AS max_hops, count(DISTINCT o.id) AS distinct_pending_order_count\nUNION ALL\nMATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)\nMATCH (affected)-[:USED_IN*0..17]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN 17 AS max_hops, count(DISTINCT o.id) AS distinct_pending_order_count\nORDER BY max_hops",
+              "parameters": {
+                "incident_id": "GINC-013"
+              },
+              "expected_result_type": "aggregation",
+              "selected_entity_ids": [
+                "GINC-013"
+              ],
+              "assumptions": [
+                "Structural exposure is defined by Incident-AFFECTS-Facility-PRODUCES-Item-USED_IN*-REQUIRED_BY-Order.",
+                "Pending orders are filtered with Order.status = 'pending'.",
+                "Counts use DISTINCT order identities to avoid double counting."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)\nMATCH (affected)-[:USED_IN*0..10]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN 10 AS max_hops, count(DISTINCT o.id) AS distinct_pending_order_count\nUNION ALL\nMATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)\nMATCH (affected)-[:USED_IN*0..17]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN 17 AS max_hops, count(DISTINCT o.id) AS distinct_pending_order_count\nORDER BY max_hops",
+                "parameters": [
+                  {
+                    "name": "incident_id",
+                    "value_type": "string",
+                    "string_value": "GINC-013",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "aggregation",
+                "selected_entity_ids": [
+                  "GINC-013"
+                ],
+                "assumptions": [
+                  "Structural exposure is defined by Incident-AFFECTS-Facility-PRODUCES-Item-USED_IN*-REQUIRED_BY-Order.",
+                  "Pending orders are filtered with Order.status = 'pending'.",
+                  "Counts use DISTINCT order identities to avoid double counting."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "The requested counts are for two explicit hop limits: 10 and 17.",
+                  "USED_IN traversal is bounded in both cases."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": 0,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "rejected_policy",
+            "reasons": [
+              "forbidden_keyword:UNION"
+            ],
+            "labels_found": [],
+            "relationship_types_found": [],
+            "properties_found": [],
+            "max_variable_length_observed": null,
+            "explain_query_type": null,
+            "explain_ms": null
+          },
+          "execution": null,
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 0.0,
+            "known_entity_errors": [],
+            "validation_ms": 21.331
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "payload": {
+          "status": "validation_rejected",
+          "reasons": [
+            "forbidden_keyword:UNION"
+          ]
+        },
+        "qualifications": [
+          "Execution success is not assessed until validation passes.",
+          "Semantic correctness is not assessed by the validator."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": false,
+        "answer_entities_total": null,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": false,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "forbidden_keyword:UNION"
+        ],
+        "execution_complete": false,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": "rejected_policy",
+        "execution_outcome": "not_executed"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "incorrect_result",
+      "evidence_coverage": "not_applicable",
+      "main_limitation": "not_executed:rejected_policy",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.008569,
+    "ledger_paid_requests": 3
+  },
+  {
+    "question_id": "P03",
+    "category": "q_equivalent",
+    "mode": "natural_language",
+    "text": "Which items have exactly one known producer facility in the graph?",
+    "expected_notes": "Q7-equivalent; expect 59 items",
+    "wall_ms": 1787.972,
+    "new_paid_requests": 1,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which items have exactly one known producer facility in the graph?",
+        "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item)\nWITH i, count(DISTINCT f.id) AS producer_count\nWHERE producer_count = 1\nRETURN i.id AS item_id, i.name AS item_name\nORDER BY item_id",
+        "parameters": {},
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which items have exactly one known producer facility in the graph?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item)\nWITH i, count(DISTINCT f.id) AS producer_count\nWHERE producer_count = 1\nRETURN i.id AS item_id, i.name AS item_name\nORDER BY item_id",
+              "parameters": {},
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "'Known producer facility' means distinct Facility nodes connected to the Item via PRODUCES in the graph."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item)\nWITH i, count(DISTINCT f.id) AS producer_count\nWHERE producer_count = 1\nRETURN i.id AS item_id, i.name AS item_name\nORDER BY item_id",
+                "parameters": [],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [
+                  "'Known producer facility' means distinct Facility nodes connected to the Item via PRODUCES in the graph."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Use DISTINCT facility identities when counting producers."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Item"
+            ],
+            "relationship_types_found": [
+              "PRODUCES"
+            ],
+            "properties_found": [
+              "id",
+              "name"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 53.46750000171596
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "item_id",
+              "item_name"
+            ],
+            "rows": [
+              {
+                "item_id": "GITM-0004",
+                "item_name": "Item-0004-subassembly"
+              },
+              {
+                "item_id": "GITM-0006",
+                "item_name": "Item-0006-finished_product"
+              },
+              {
+                "item_id": "GITM-0011",
+                "item_name": "Item-0011-subassembly"
+              },
+              {
+                "item_id": "GITM-0012",
+                "item_name": "Item-0012-finished_product"
+              },
+              {
+                "item_id": "GITM-0015",
+                "item_name": "Item-0015-component"
+              },
+              {
+                "item_id": "GITM-0020",
+                "item_name": "Item-0020-component"
+              },
+              {
+                "item_id": "GITM-0024",
+                "item_name": "Item-0024-finished_product"
+              },
+              {
+                "item_id": "GITM-0028",
+                "item_name": "Item-0028-subassembly"
+              },
+              {
+                "item_id": "GITM-0030",
+                "item_name": "Item-0030-finished_product"
+              },
+              {
+                "item_id": "GITM-0032",
+                "item_name": "Item-0032-component"
+              },
+              {
+                "item_id": "GITM-0033",
+                "item_name": "Item-0033-component"
+              },
+              {
+                "item_id": "GITM-0044",
+                "item_name": "Item-0044-component"
+              },
+              {
+                "item_id": "GITM-0048",
+                "item_name": "Item-0048-finished_product"
+              },
+              {
+                "item_id": "GITM-0050",
+                "item_name": "Item-0050-component"
+              },
+              {
+                "item_id": "GITM-0052",
+                "item_name": "Item-0052-subassembly"
+              },
+              {
+                "item_id": "GITM-0055",
+                "item_name": "Item-0055-raw_material"
+              },
+              {
+                "item_id": "GITM-0059",
+                "item_name": "Item-0059-subassembly"
+              },
+              {
+                "item_id": "GITM-0061",
+                "item_name": "Item-0061-raw_material"
+              },
+              {
+                "item_id": "GITM-0073",
+                "item_name": "Item-0073-raw_material"
+              },
+              {
+                "item_id": "GITM-0076",
+                "item_name": "Item-0076-subassembly"
+              },
+              {
+                "item_id": "GITM-0085",
+                "item_name": "Item-0085-raw_material"
+              },
+              {
+                "item_id": "GITM-0086",
+                "item_name": "Item-0086-component"
+              },
+              {
+                "item_id": "GITM-0089",
+                "item_name": "Item-0089-subassembly"
+              },
+              {
+                "item_id": "GITM-0093",
+                "item_name": "Item-0093-component"
+              },
+              {
+                "item_id": "GITM-0098",
+                "item_name": "Item-0098-component"
+              },
+              {
+                "item_id": "GITM-0099",
+                "item_name": "Item-0099-component"
+              },
+              {
+                "item_id": "GITM-0103",
+                "item_name": "Item-0103-raw_material"
+              },
+              {
+                "item_id": "GITM-0105",
+                "item_name": "Item-0105-component"
+              },
+              {
+                "item_id": "GITM-0109",
+                "item_name": "Item-0109-raw_material"
+              },
+              {
+                "item_id": "GITM-0112",
+                "item_name": "Item-0112-subassembly"
+              },
+              {
+                "item_id": "GITM-0114",
+                "item_name": "Item-0114-finished_product"
+              },
+              {
+                "item_id": "GITM-0116",
+                "item_name": "Item-0116-component"
+              },
+              {
+                "item_id": "GITM-0117",
+                "item_name": "Item-0117-component"
+              },
+              {
+                "item_id": "GITM-0119",
+                "item_name": "Item-0119-subassembly"
+              },
+              {
+                "item_id": "GITM-0124",
+                "item_name": "Item-0124-subassembly"
+              },
+              {
+                "item_id": "GITM-0125",
+                "item_name": "Item-0125-subassembly"
+              },
+              {
+                "item_id": "GITM-0130",
+                "item_name": "Item-0130-subassembly"
+              },
+              {
+                "item_id": "GITM-0131",
+                "item_name": "Item-0131-subassembly"
+              },
+              {
+                "item_id": "GITM-0140",
+                "item_name": "Item-0140-component"
+              },
+              {
+                "item_id": "GITM-0142",
+                "item_name": "Item-0142-subassembly"
+              },
+              {
+                "item_id": "GITM-0143",
+                "item_name": "Item-0143-subassembly"
+              },
+              {
+                "item_id": "GITM-0145",
+                "item_name": "Item-0145-raw_material"
+              },
+              {
+                "item_id": "GITM-0146",
+                "item_name": "Item-0146-component"
+              },
+              {
+                "item_id": "GITM-0149",
+                "item_name": "Item-0149-subassembly"
+              },
+              {
+                "item_id": "GITM-0150",
+                "item_name": "Item-0150-finished_product"
+              },
+              {
+                "item_id": "GITM-0151",
+                "item_name": "Item-0151-raw_material"
+              },
+              {
+                "item_id": "GITM-0153",
+                "item_name": "Item-0153-component"
+              },
+              {
+                "item_id": "GITM-0161",
+                "item_name": "Item-0161-subassembly"
+              },
+              {
+                "item_id": "GITM-0162",
+                "item_name": "Item-0162-finished_product"
+              },
+              {
+                "item_id": "GITM-0165",
+                "item_name": "Item-0165-component"
+              },
+              {
+                "item_id": "GITM-0169",
+                "item_name": "Item-0169-raw_material"
+              },
+              {
+                "item_id": "GITM-0171",
+                "item_name": "Item-0171-component"
+              },
+              {
+                "item_id": "GITM-0173",
+                "item_name": "Item-0173-subassembly"
+              },
+              {
+                "item_id": "GITM-0177",
+                "item_name": "Item-0177-component"
+              },
+              {
+                "item_id": "GITM-0184",
+                "item_name": "Item-0184-subassembly"
+              },
+              {
+                "item_id": "GITM-0186",
+                "item_name": "Item-0186-finished_product"
+              },
+              {
+                "item_id": "GITM-0187",
+                "item_name": "Item-0187-raw_material"
+              },
+              {
+                "item_id": "GITM-0189",
+                "item_name": "Item-0189-component"
+              },
+              {
+                "item_id": "GITM-0195",
+                "item_name": "Item-0195-component"
+              }
+            ],
+            "row_count": 59,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 15.715957997599617,
+            "serialized_bytes": 3789,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 133.659,
+            "known_entity_errors": [],
+            "validation_ms": 53.851,
+            "execution_ms": 15.787,
+            "enrichment_ms": 0.091,
+            "total_ms": 1787.646
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0004",
+              "item_name": "Item-0004-subassembly"
+            },
+            {
+              "item_id": "GITM-0006",
+              "item_name": "Item-0006-finished_product"
+            },
+            {
+              "item_id": "GITM-0011",
+              "item_name": "Item-0011-subassembly"
+            },
+            {
+              "item_id": "GITM-0012",
+              "item_name": "Item-0012-finished_product"
+            },
+            {
+              "item_id": "GITM-0015",
+              "item_name": "Item-0015-component"
+            },
+            {
+              "item_id": "GITM-0020",
+              "item_name": "Item-0020-component"
+            },
+            {
+              "item_id": "GITM-0024",
+              "item_name": "Item-0024-finished_product"
+            },
+            {
+              "item_id": "GITM-0028",
+              "item_name": "Item-0028-subassembly"
+            },
+            {
+              "item_id": "GITM-0030",
+              "item_name": "Item-0030-finished_product"
+            },
+            {
+              "item_id": "GITM-0032",
+              "item_name": "Item-0032-component"
+            },
+            {
+              "item_id": "GITM-0033",
+              "item_name": "Item-0033-component"
+            },
+            {
+              "item_id": "GITM-0044",
+              "item_name": "Item-0044-component"
+            },
+            {
+              "item_id": "GITM-0048",
+              "item_name": "Item-0048-finished_product"
+            },
+            {
+              "item_id": "GITM-0050",
+              "item_name": "Item-0050-component"
+            },
+            {
+              "item_id": "GITM-0052",
+              "item_name": "Item-0052-subassembly"
+            },
+            {
+              "item_id": "GITM-0055",
+              "item_name": "Item-0055-raw_material"
+            },
+            {
+              "item_id": "GITM-0059",
+              "item_name": "Item-0059-subassembly"
+            },
+            {
+              "item_id": "GITM-0061",
+              "item_name": "Item-0061-raw_material"
+            },
+            {
+              "item_id": "GITM-0073",
+              "item_name": "Item-0073-raw_material"
+            },
+            {
+              "item_id": "GITM-0076",
+              "item_name": "Item-0076-subassembly"
+            },
+            {
+              "item_id": "GITM-0085",
+              "item_name": "Item-0085-raw_material"
+            },
+            {
+              "item_id": "GITM-0086",
+              "item_name": "Item-0086-component"
+            },
+            {
+              "item_id": "GITM-0089",
+              "item_name": "Item-0089-subassembly"
+            },
+            {
+              "item_id": "GITM-0093",
+              "item_name": "Item-0093-component"
+            },
+            {
+              "item_id": "GITM-0098",
+              "item_name": "Item-0098-component"
+            },
+            {
+              "item_id": "GITM-0099",
+              "item_name": "Item-0099-component"
+            },
+            {
+              "item_id": "GITM-0103",
+              "item_name": "Item-0103-raw_material"
+            },
+            {
+              "item_id": "GITM-0105",
+              "item_name": "Item-0105-component"
+            },
+            {
+              "item_id": "GITM-0109",
+              "item_name": "Item-0109-raw_material"
+            },
+            {
+              "item_id": "GITM-0112",
+              "item_name": "Item-0112-subassembly"
+            },
+            {
+              "item_id": "GITM-0114",
+              "item_name": "Item-0114-finished_product"
+            },
+            {
+              "item_id": "GITM-0116",
+              "item_name": "Item-0116-component"
+            },
+            {
+              "item_id": "GITM-0117",
+              "item_name": "Item-0117-component"
+            },
+            {
+              "item_id": "GITM-0119",
+              "item_name": "Item-0119-subassembly"
+            },
+            {
+              "item_id": "GITM-0124",
+              "item_name": "Item-0124-subassembly"
+            },
+            {
+              "item_id": "GITM-0125",
+              "item_name": "Item-0125-subassembly"
+            },
+            {
+              "item_id": "GITM-0130",
+              "item_name": "Item-0130-subassembly"
+            },
+            {
+              "item_id": "GITM-0131",
+              "item_name": "Item-0131-subassembly"
+            },
+            {
+              "item_id": "GITM-0140",
+              "item_name": "Item-0140-component"
+            },
+            {
+              "item_id": "GITM-0142",
+              "item_name": "Item-0142-subassembly"
+            },
+            {
+              "item_id": "GITM-0143",
+              "item_name": "Item-0143-subassembly"
+            },
+            {
+              "item_id": "GITM-0145",
+              "item_name": "Item-0145-raw_material"
+            },
+            {
+              "item_id": "GITM-0146",
+              "item_name": "Item-0146-component"
+            },
+            {
+              "item_id": "GITM-0149",
+              "item_name": "Item-0149-subassembly"
+            },
+            {
+              "item_id": "GITM-0150",
+              "item_name": "Item-0150-finished_product"
+            },
+            {
+              "item_id": "GITM-0151",
+              "item_name": "Item-0151-raw_material"
+            },
+            {
+              "item_id": "GITM-0153",
+              "item_name": "Item-0153-component"
+            },
+            {
+              "item_id": "GITM-0161",
+              "item_name": "Item-0161-subassembly"
+            },
+            {
+              "item_id": "GITM-0162",
+              "item_name": "Item-0162-finished_product"
+            },
+            {
+              "item_id": "GITM-0165",
+              "item_name": "Item-0165-component"
+            },
+            {
+              "item_id": "GITM-0169",
+              "item_name": "Item-0169-raw_material"
+            },
+            {
+              "item_id": "GITM-0171",
+              "item_name": "Item-0171-component"
+            },
+            {
+              "item_id": "GITM-0173",
+              "item_name": "Item-0173-subassembly"
+            },
+            {
+              "item_id": "GITM-0177",
+              "item_name": "Item-0177-component"
+            },
+            {
+              "item_id": "GITM-0184",
+              "item_name": "Item-0184-subassembly"
+            },
+            {
+              "item_id": "GITM-0186",
+              "item_name": "Item-0186-finished_product"
+            },
+            {
+              "item_id": "GITM-0187",
+              "item_name": "Item-0187-raw_material"
+            },
+            {
+              "item_id": "GITM-0189",
+              "item_name": "Item-0189-component"
+            },
+            {
+              "item_id": "GITM-0195",
+              "item_name": "Item-0195-component"
+            }
+          ],
+          "row_count": 59,
+          "expected_result_type": "records",
+          "assumptions": [
+            "'Known producer facility' means distinct Facility nodes connected to the Item via PRODUCES in the graph."
+          ],
+          "selected_entity_ids": []
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 59,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "correct_result",
+      "evidence_coverage": "not_established",
+      "main_limitation": "none",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.010723,
+    "ledger_paid_requests": 4
+  },
+  {
+    "question_id": "P04",
+    "category": "q_equivalent",
+    "mode": "known_entities",
+    "text": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+    "expected_notes": "Q2-equivalent",
+    "wall_ms": 2469.838,
+    "new_paid_requests": 1,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+        "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN]->(parent:Item) RETURN DISTINCT parent.id AS item_id, parent.name AS item_name, parent.category AS category ORDER BY item_id",
+        "parameters": {
+          "item_id": "GITM-0043"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+          "mode": "known_entities",
+          "known_entities": [
+            {
+              "entity_type": "Item",
+              "entity_id": "GITM-0043",
+              "name": "Item-0043-raw_material",
+              "role": null
+            }
+          ],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN]->(parent:Item) RETURN DISTINCT parent.id AS item_id, parent.name AS item_name, parent.category AS category ORDER BY item_id",
+              "parameters": {
+                "item_id": "GITM-0043"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GITM-0043"
+              ],
+              "assumptions": [
+                "Interpreted 'direct USED_IN parents' as immediate downstream parent items reached by one USED_IN hop from the given component item."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN]->(parent:Item) RETURN DISTINCT parent.id AS item_id, parent.name AS item_name, parent.category AS category ORDER BY item_id",
+                "parameters": [
+                  {
+                    "name": "item_id",
+                    "value_type": "string",
+                    "string_value": "GITM-0043",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "GITM-0043"
+                ],
+                "assumptions": [
+                  "Interpreted 'direct USED_IN parents' as immediate downstream parent items reached by one USED_IN hop from the given component item."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "USED_IN direction is component/contributor -> parent assembly.",
+                  "Distinct parents returned to avoid duplicates."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Item"
+            ],
+            "relationship_types_found": [
+              "USED_IN"
+            ],
+            "properties_found": [
+              "category",
+              "id",
+              "name"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 49.329374996887054
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "item_id",
+              "item_name",
+              "category"
+            ],
+            "rows": [
+              {
+                "item_id": "GITM-0049",
+                "item_name": "Item-0049-raw_material",
+                "category": "raw_material"
+              },
+              {
+                "item_id": "GITM-0088",
+                "item_name": "Item-0088-subassembly",
+                "category": "subassembly"
+              },
+              {
+                "item_id": "GITM-0094",
+                "item_name": "Item-0094-subassembly",
+                "category": "subassembly"
+              },
+              {
+                "item_id": "GITM-0115",
+                "item_name": "Item-0115-raw_material",
+                "category": "raw_material"
+              },
+              {
+                "item_id": "GITM-0129",
+                "item_name": "Item-0129-component",
+                "category": "component"
+              }
+            ],
+            "row_count": 5,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 9.168084001430543,
+            "serialized_bytes": 455,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 0.0,
+            "known_entity_errors": [],
+            "validation_ms": 49.673,
+            "execution_ms": 9.194,
+            "enrichment_ms": 0.023,
+            "total_ms": 2469.61
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name",
+            "category"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0049",
+              "item_name": "Item-0049-raw_material",
+              "category": "raw_material"
+            },
+            {
+              "item_id": "GITM-0088",
+              "item_name": "Item-0088-subassembly",
+              "category": "subassembly"
+            },
+            {
+              "item_id": "GITM-0094",
+              "item_name": "Item-0094-subassembly",
+              "category": "subassembly"
+            },
+            {
+              "item_id": "GITM-0115",
+              "item_name": "Item-0115-raw_material",
+              "category": "raw_material"
+            },
+            {
+              "item_id": "GITM-0129",
+              "item_name": "Item-0129-component",
+              "category": "component"
+            }
+          ],
+          "row_count": 5,
+          "expected_result_type": "records",
+          "assumptions": [
+            "Interpreted 'direct USED_IN parents' as immediate downstream parent items reached by one USED_IN hop from the given component item."
+          ],
+          "selected_entity_ids": [
+            "GITM-0043"
+          ]
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 5,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "correct_result",
+      "evidence_coverage": "not_established",
+      "main_limitation": "none",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.01313,
+    "ledger_paid_requests": 5
+  },
+  {
+    "question_id": "P05",
+    "category": "lexical",
+    "mode": "natural_language",
+    "text": "Which items are produced at Umbra Hamilton Foundry?",
+    "expected_notes": "Unique facility name GFAC-000201",
+    "wall_ms": 2243.369,
+    "new_paid_requests": 1,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which items are produced at Umbra Hamilton Foundry?",
+        "cypher": "MATCH (f:Facility {id: $facility_id})-[:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name, i.category AS category ORDER BY item_id",
+        "parameters": {
+          "facility_id": "GFAC-000201"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which items are produced at Umbra Hamilton Foundry?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [
+            {
+              "entity_id": "GFAC-000201",
+              "entity_type": "Facility",
+              "canonical_name": "Umbra Hamilton Foundry",
+              "description": null,
+              "matched_surface": "Umbra Hamilton Foundry",
+              "match_method": "exact_name",
+              "match_score": 98.0
+            }
+          ],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility {id: $facility_id})-[:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name, i.category AS category ORDER BY item_id",
+              "parameters": {
+                "facility_id": "GFAC-000201"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GFAC-000201"
+              ],
+              "assumptions": [
+                "The provided entity candidate GFAC-000201 refers to Umbra Hamilton Foundry."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (f:Facility {id: $facility_id})-[:PRODUCES]->(i:Item) RETURN DISTINCT i.id AS item_id, i.name AS item_name, i.category AS category ORDER BY item_id",
+                "parameters": [
+                  {
+                    "name": "facility_id",
+                    "value_type": "string",
+                    "string_value": "GFAC-000201",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "GFAC-000201"
+                ],
+                "assumptions": [
+                  "The provided entity candidate GFAC-000201 refers to Umbra Hamilton Foundry."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": []
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Item"
+            ],
+            "relationship_types_found": [
+              "PRODUCES"
+            ],
+            "properties_found": [
+              "category",
+              "id",
+              "name"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 45.37716599952546
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "item_id",
+              "item_name",
+              "category"
+            ],
+            "rows": [
+              {
+                "item_id": "GITM-0043",
+                "item_name": "Item-0043-raw_material",
+                "category": "raw_material"
+              },
+              {
+                "item_id": "GITM-0166",
+                "item_name": "Item-0166-subassembly",
+                "category": "subassembly"
+              },
+              {
+                "item_id": "GITM-0196",
+                "item_name": "Item-0196-subassembly",
+                "category": "subassembly"
+              }
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 8.282833001430845,
+            "serialized_bytes": 275,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 41.311,
+            "known_entity_errors": [],
+            "validation_ms": 45.696,
+            "execution_ms": 8.308,
+            "enrichment_ms": 0.018,
+            "total_ms": 2243.097
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name",
+            "category"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0043",
+              "item_name": "Item-0043-raw_material",
+              "category": "raw_material"
+            },
+            {
+              "item_id": "GITM-0166",
+              "item_name": "Item-0166-subassembly",
+              "category": "subassembly"
+            },
+            {
+              "item_id": "GITM-0196",
+              "item_name": "Item-0196-subassembly",
+              "category": "subassembly"
+            }
+          ],
+          "row_count": 3,
+          "expected_result_type": "records",
+          "assumptions": [
+            "The provided entity candidate GFAC-000201 refers to Umbra Hamilton Foundry."
+          ],
+          "selected_entity_ids": [
+            "GFAC-000201"
+          ]
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 3,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "correct_result",
+      "evidence_coverage": "not_established",
+      "main_limitation": "none",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.015424,
+    "ledger_paid_requests": 6
+  },
+  {
+    "question_id": "P06",
+    "category": "lexical",
+    "mode": "natural_language",
+    "text": "Which facilities were affected by the storm that disrupted production at Ember Malmo Factory?",
+    "expected_notes": "DOCINC-GDOC013-EV1 lexical/description cue",
+    "wall_ms": 5106.709,
+    "new_paid_requests": 2,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which facilities were affected by the storm that disrupted production at Ember Malmo Factory?",
+        "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility) WHERE (inc.type = 'natural_disaster' OR inc.description CONTAINS $storm_keyword) AND EXISTS { MATCH (inc)-[:AFFECTS]->(:Facility {id: $facility_id}) } RETURN DISTINCT f.id AS facility_id, f.name AS facility_name, f.country AS country, f.city AS city ORDER BY facility_id",
+        "parameters": {
+          "storm_keyword": "storm",
+          "facility_id": "GFAC-001101"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which facilities were affected by the storm that disrupted production at Ember Malmo Factory?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [
+            {
+              "entity_id": "GFAC-001101",
+              "entity_type": "Facility",
+              "canonical_name": "Ember Malmo Factory",
+              "description": null,
+              "matched_surface": "Ember Malmo Factory",
+              "match_method": "exact_name",
+              "match_score": 98.0
+            }
+          ],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility) WHERE inc.type = 'natural_disaster' AND inc.description CONTAINS $storm_term AND EXISTS { MATCH (inc)-[:AFFECTS]->(:Facility {id: $factory_id}) } RETURN DISTINCT f.id AS facility_id, f.name AS facility_name ORDER BY facility_id",
+              "parameters": {
+                "storm_term": "storm",
+                "factory_id": "GFAC-001101"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GFAC-001101"
+              ],
+              "assumptions": [
+                "The referenced storm is the natural_disaster incident that affected Ember Malmo Factory."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility) WHERE inc.type = 'natural_disaster' AND inc.description CONTAINS $storm_term AND EXISTS { MATCH (inc)-[:AFFECTS]->(:Facility {id: $factory_id}) } RETURN DISTINCT f.id AS facility_id, f.name AS facility_name ORDER BY facility_id",
+                "parameters": [
+                  {
+                    "name": "storm_term",
+                    "value_type": "string",
+                    "string_value": "storm",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  },
+                  {
+                    "name": "factory_id",
+                    "value_type": "string",
+                    "string_value": "GFAC-001101",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "GFAC-001101"
+                ],
+                "assumptions": [
+                  "The referenced storm is the natural_disaster incident that affected Ember Malmo Factory."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Uses the resolved facility entity to anchor the incident.",
+                  "If multiple incidents mention storm and affect the factory, this query returns facilities affected by any such matching incident."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            },
+            {
+              "attempt_index": 1,
+              "status": "query_generated",
+              "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility) WHERE (inc.type = 'natural_disaster' OR inc.description CONTAINS $storm_keyword) AND EXISTS { MATCH (inc)-[:AFFECTS]->(:Facility {id: $facility_id}) } RETURN DISTINCT f.id AS facility_id, f.name AS facility_name, f.country AS country, f.city AS city ORDER BY facility_id",
+              "parameters": {
+                "storm_keyword": "storm",
+                "facility_id": "GFAC-001101"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GFAC-001101"
+              ],
+              "assumptions": [
+                "The referenced incident is the one that affected Ember Malmo Factory and is described as a storm/natural disaster.",
+                "Filtering by incident text/type is used to identify the relevant incident because no incident id was provided."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility) WHERE (inc.type = 'natural_disaster' OR inc.description CONTAINS $storm_keyword) AND EXISTS { MATCH (inc)-[:AFFECTS]->(:Facility {id: $facility_id}) } RETURN DISTINCT f.id AS facility_id, f.name AS facility_name, f.country AS country, f.city AS city ORDER BY facility_id",
+                "parameters": [
+                  {
+                    "name": "storm_keyword",
+                    "value_type": "string",
+                    "string_value": "storm",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  },
+                  {
+                    "name": "facility_id",
+                    "value_type": "string",
+                    "string_value": "GFAC-001101",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "GFAC-001101"
+                ],
+                "assumptions": [
+                  "The referenced incident is the one that affected Ember Malmo Factory and is described as a storm/natural disaster.",
+                  "Filtering by incident text/type is used to identify the relevant incident because no incident id was provided."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Uses the resolved facility entity to anchor the incident.",
+                  "Returns all facilities affected by the matched incident."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": 0,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "rejected_schema",
+            "reasons": [
+              "unlabeled_node_variable:inc"
+            ],
+            "labels_found": [
+              "Facility",
+              "Incident"
+            ],
+            "relationship_types_found": [
+              "AFFECTS"
+            ],
+            "properties_found": [],
+            "max_variable_length_observed": null,
+            "explain_query_type": null,
+            "explain_ms": null
+          },
+          "execution": null,
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 42.111,
+            "known_entity_errors": [],
+            "validation_ms": 0.521
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "payload": {
+          "status": "validation_rejected",
+          "reasons": [
+            "unlabeled_node_variable:inc"
+          ]
+        },
+        "qualifications": [
+          "Execution success is not assessed until validation passes.",
+          "Semantic correctness is not assessed by the validator."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": false,
+        "answer_entities_total": null,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": false,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "unlabeled_node_variable:inc"
+        ],
+        "execution_complete": false,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": "rejected_schema",
+        "execution_outcome": "not_executed"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "incorrect_result",
+      "evidence_coverage": "not_applicable",
+      "main_limitation": "not_executed:rejected_schema",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.020947,
+    "ledger_paid_requests": 8
+  },
+  {
+    "question_id": "P07",
+    "category": "compositional",
+    "mode": "natural_language",
+    "text": "Which suppliers operate facilities that produce items with a known production lead time strictly below 15 days?",
+    "expected_notes": "Expect 33 suppliers",
+    "wall_ms": 1789.469,
+    "new_paid_requests": 1,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which suppliers operate facilities that produce items with a known production lead time strictly below 15 days?",
+        "cypher": "MATCH (s:Supplier)-[:OPERATES]->(f:Facility)-[p:PRODUCES]->(i:Item) WHERE p.lead_time_days IS NOT NULL AND p.lead_time_days < $max_lead_time_days RETURN DISTINCT s.id AS supplier_id, s.name AS supplier_name ORDER BY supplier_id",
+        "parameters": {
+          "max_lead_time_days": 15
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which suppliers operate facilities that produce items with a known production lead time strictly below 15 days?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (s:Supplier)-[:OPERATES]->(f:Facility)-[p:PRODUCES]->(i:Item) WHERE p.lead_time_days IS NOT NULL AND p.lead_time_days < $max_lead_time_days RETURN DISTINCT s.id AS supplier_id, s.name AS supplier_name ORDER BY supplier_id",
+              "parameters": {
+                "max_lead_time_days": 15
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (s:Supplier)-[:OPERATES]->(f:Facility)-[p:PRODUCES]->(i:Item) WHERE p.lead_time_days IS NOT NULL AND p.lead_time_days < $max_lead_time_days RETURN DISTINCT s.id AS supplier_id, s.name AS supplier_name ORDER BY supplier_id",
+                "parameters": [
+                  {
+                    "name": "max_lead_time_days",
+                    "value_type": "int",
+                    "string_value": null,
+                    "int_value": 15,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": []
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Item",
+              "Supplier"
+            ],
+            "relationship_types_found": [
+              "OPERATES",
+              "PRODUCES"
+            ],
+            "properties_found": [
+              "id",
+              "lead_time_days",
+              "name"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 60.65008400037186
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "supplier_id",
+              "supplier_name"
+            ],
+            "rows": [
+              {
+                "supplier_id": "GSUP-0002",
+                "supplier_name": "Umbra Precision Parts LLC"
+              },
+              {
+                "supplier_id": "GSUP-0003",
+                "supplier_name": "Nordic Components LLC"
+              },
+              {
+                "supplier_id": "GSUP-0004",
+                "supplier_name": "Kinetic Electronics Corp."
+              },
+              {
+                "supplier_id": "GSUP-0005",
+                "supplier_name": "Solace Casting AB"
+              },
+              {
+                "supplier_id": "GSUP-0006",
+                "supplier_name": "Cascade Precision Parts AG"
+              },
+              {
+                "supplier_id": "GSUP-0007",
+                "supplier_name": "Cobalt Precision Parts Corp."
+              },
+              {
+                "supplier_id": "GSUP-0008",
+                "supplier_name": "Solace Sensors GmbH"
+              },
+              {
+                "supplier_id": "GSUP-0010",
+                "supplier_name": "Cipher Components GmbH"
+              },
+              {
+                "supplier_id": "GSUP-0011",
+                "supplier_name": "Ember Systems Corp."
+              },
+              {
+                "supplier_id": "GSUP-0012",
+                "supplier_name": "Pinnacle Electronics Corp."
+              },
+              {
+                "supplier_id": "GSUP-0014",
+                "supplier_name": "Cipher Sensors Inc."
+              },
+              {
+                "supplier_id": "GSUP-0015",
+                "supplier_name": "Willow Casting S.A."
+              },
+              {
+                "supplier_id": "GSUP-0016",
+                "supplier_name": "Delta Electronics Corp."
+              },
+              {
+                "supplier_id": "GSUP-0017",
+                "supplier_name": "Forge Manufacturing S.A."
+              },
+              {
+                "supplier_id": "GSUP-0018",
+                "supplier_name": "Umbra Systems Corp."
+              },
+              {
+                "supplier_id": "GSUP-0019",
+                "supplier_name": "Keystone Electronics LLC"
+              },
+              {
+                "supplier_id": "GSUP-0020",
+                "supplier_name": "Ivory Casting Ltd."
+              },
+              {
+                "supplier_id": "GSUP-0021",
+                "supplier_name": "Granite Precision Parts Ltd."
+              },
+              {
+                "supplier_id": "GSUP-0022",
+                "supplier_name": "Nova Metals AB"
+              },
+              {
+                "supplier_id": "GSUP-0023",
+                "supplier_name": "Atlas Systems AB"
+              },
+              {
+                "supplier_id": "GSUP-0024",
+                "supplier_name": "Silverline Sensors S.A."
+              },
+              {
+                "supplier_id": "GSUP-0025",
+                "supplier_name": "Horizon Systems Ltd."
+              },
+              {
+                "supplier_id": "GSUP-0026",
+                "supplier_name": "Horizon Electronics AG"
+              },
+              {
+                "supplier_id": "GSUP-0027",
+                "supplier_name": "Magnet Systems Inc."
+              },
+              {
+                "supplier_id": "GSUP-0029",
+                "supplier_name": "Quantum Systems S.A."
+              },
+              {
+                "supplier_id": "GSUP-0032",
+                "supplier_name": "Prism Sensors Corp."
+              },
+              {
+                "supplier_id": "GSUP-0033",
+                "supplier_name": "Nordic Systems LLC"
+              },
+              {
+                "supplier_id": "GSUP-0034",
+                "supplier_name": "Nova Casting Ltd."
+              },
+              {
+                "supplier_id": "GSUP-0036",
+                "supplier_name": "Granite Manufacturing S.A."
+              },
+              {
+                "supplier_id": "GSUP-0037",
+                "supplier_name": "Helix Components Corp."
+              },
+              {
+                "supplier_id": "GSUP-0038",
+                "supplier_name": "Pacific Components AB"
+              },
+              {
+                "supplier_id": "GSUP-0039",
+                "supplier_name": "Cascade Casting AG"
+              },
+              {
+                "supplier_id": "GSUP-0040",
+                "supplier_name": "Cedar Industrial GmbH"
+              }
+            ],
+            "row_count": 33,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 11.082125001848908,
+            "serialized_bytes": 2381,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 57.873,
+            "known_entity_errors": [],
+            "validation_ms": 61.023,
+            "execution_ms": 11.153,
+            "enrichment_ms": 0.067,
+            "total_ms": 1787.546
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "supplier_id",
+            "supplier_name"
+          ],
+          "rows": [
+            {
+              "supplier_id": "GSUP-0002",
+              "supplier_name": "Umbra Precision Parts LLC"
+            },
+            {
+              "supplier_id": "GSUP-0003",
+              "supplier_name": "Nordic Components LLC"
+            },
+            {
+              "supplier_id": "GSUP-0004",
+              "supplier_name": "Kinetic Electronics Corp."
+            },
+            {
+              "supplier_id": "GSUP-0005",
+              "supplier_name": "Solace Casting AB"
+            },
+            {
+              "supplier_id": "GSUP-0006",
+              "supplier_name": "Cascade Precision Parts AG"
+            },
+            {
+              "supplier_id": "GSUP-0007",
+              "supplier_name": "Cobalt Precision Parts Corp."
+            },
+            {
+              "supplier_id": "GSUP-0008",
+              "supplier_name": "Solace Sensors GmbH"
+            },
+            {
+              "supplier_id": "GSUP-0010",
+              "supplier_name": "Cipher Components GmbH"
+            },
+            {
+              "supplier_id": "GSUP-0011",
+              "supplier_name": "Ember Systems Corp."
+            },
+            {
+              "supplier_id": "GSUP-0012",
+              "supplier_name": "Pinnacle Electronics Corp."
+            },
+            {
+              "supplier_id": "GSUP-0014",
+              "supplier_name": "Cipher Sensors Inc."
+            },
+            {
+              "supplier_id": "GSUP-0015",
+              "supplier_name": "Willow Casting S.A."
+            },
+            {
+              "supplier_id": "GSUP-0016",
+              "supplier_name": "Delta Electronics Corp."
+            },
+            {
+              "supplier_id": "GSUP-0017",
+              "supplier_name": "Forge Manufacturing S.A."
+            },
+            {
+              "supplier_id": "GSUP-0018",
+              "supplier_name": "Umbra Systems Corp."
+            },
+            {
+              "supplier_id": "GSUP-0019",
+              "supplier_name": "Keystone Electronics LLC"
+            },
+            {
+              "supplier_id": "GSUP-0020",
+              "supplier_name": "Ivory Casting Ltd."
+            },
+            {
+              "supplier_id": "GSUP-0021",
+              "supplier_name": "Granite Precision Parts Ltd."
+            },
+            {
+              "supplier_id": "GSUP-0022",
+              "supplier_name": "Nova Metals AB"
+            },
+            {
+              "supplier_id": "GSUP-0023",
+              "supplier_name": "Atlas Systems AB"
+            },
+            {
+              "supplier_id": "GSUP-0024",
+              "supplier_name": "Silverline Sensors S.A."
+            },
+            {
+              "supplier_id": "GSUP-0025",
+              "supplier_name": "Horizon Systems Ltd."
+            },
+            {
+              "supplier_id": "GSUP-0026",
+              "supplier_name": "Horizon Electronics AG"
+            },
+            {
+              "supplier_id": "GSUP-0027",
+              "supplier_name": "Magnet Systems Inc."
+            },
+            {
+              "supplier_id": "GSUP-0029",
+              "supplier_name": "Quantum Systems S.A."
+            },
+            {
+              "supplier_id": "GSUP-0032",
+              "supplier_name": "Prism Sensors Corp."
+            },
+            {
+              "supplier_id": "GSUP-0033",
+              "supplier_name": "Nordic Systems LLC"
+            },
+            {
+              "supplier_id": "GSUP-0034",
+              "supplier_name": "Nova Casting Ltd."
+            },
+            {
+              "supplier_id": "GSUP-0036",
+              "supplier_name": "Granite Manufacturing S.A."
+            },
+            {
+              "supplier_id": "GSUP-0037",
+              "supplier_name": "Helix Components Corp."
+            },
+            {
+              "supplier_id": "GSUP-0038",
+              "supplier_name": "Pacific Components AB"
+            },
+            {
+              "supplier_id": "GSUP-0039",
+              "supplier_name": "Cascade Casting AG"
+            },
+            {
+              "supplier_id": "GSUP-0040",
+              "supplier_name": "Cedar Industrial GmbH"
+            }
+          ],
+          "row_count": 33,
+          "expected_result_type": "records",
+          "assumptions": [],
+          "selected_entity_ids": []
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 33,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "correct_result",
+      "evidence_coverage": "not_established",
+      "main_limitation": "none",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.023178,
+    "ledger_paid_requests": 9
+  },
+  {
+    "question_id": "P08",
+    "category": "compositional",
+    "mode": "natural_language",
+    "text": "Which customers have pending orders that depend on products sourced from facilities located in Sweden (including through USED_IN dependencies up to 10 hops)?",
+    "expected_notes": "Country filter Sweden",
+    "wall_ms": 4724.473,
+    "new_paid_requests": 2,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which customers have pending orders that depend on products sourced from facilities located in Sweden (including through USED_IN dependencies up to 10 hops)?",
+        "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})<-[:OPERATES]-(s:Supplier)\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+        "parameters": {
+          "country": "Sweden"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which customers have pending orders that depend on products sourced from facilities located in Sweden (including through USED_IN dependencies up to 10 hops)?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [
+            {
+              "entity_id": "GCUS-001",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 001 AG",
+              "description": null,
+              "matched_surface": "Customer G 001 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-002",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 002 AG",
+              "description": null,
+              "matched_surface": "Customer G 002 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-003",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 003 AG",
+              "description": null,
+              "matched_surface": "Customer G 003 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-004",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 004 AG",
+              "description": null,
+              "matched_surface": "Customer G 004 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-005",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 005 AG",
+              "description": null,
+              "matched_surface": "Customer G 005 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-006",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 006 AG",
+              "description": null,
+              "matched_surface": "Customer G 006 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-007",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 007 AG",
+              "description": null,
+              "matched_surface": "Customer G 007 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-008",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 008 AG",
+              "description": null,
+              "matched_surface": "Customer G 008 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-009",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 009 AG",
+              "description": null,
+              "matched_surface": "Customer G 009 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-010",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 010 AG",
+              "description": null,
+              "matched_surface": "Customer G 010 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-011",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 011 AG",
+              "description": null,
+              "matched_surface": "Customer G 011 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            },
+            {
+              "entity_id": "GCUS-012",
+              "entity_type": "Customer",
+              "canonical_name": "Customer G 012 AG",
+              "description": null,
+              "matched_surface": "Customer G 012 AG",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            }
+          ],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+              "parameters": {
+                "country": "Sweden"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "A pending order depends on a Sweden-located facility if any item in its supply chain within 0..10 USED_IN hops is produced by a facility in Sweden."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+                "parameters": [
+                  {
+                    "name": "country",
+                    "value_type": "string",
+                    "string_value": "Sweden",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [
+                  "A pending order depends on a Sweden-located facility if any item in its supply chain within 0..10 USED_IN hops is produced by a facility in Sweden."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Pending-order filter applied per domain semantics.",
+                  "DISTINCT customers used to avoid duplicate counting from multiple dependency paths."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            },
+            {
+              "attempt_index": 1,
+              "status": "query_generated",
+              "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})<-[:OPERATES]-(s:Supplier)\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+              "parameters": {
+                "country": "Sweden"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "Treat 'products sourced from facilities located in Sweden' as any order item reachable from an item produced by a Swedish facility via 0..10 USED_IN hops."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (c:Customer)-[:PLACES]->(o:Order {status: 'pending'})<-[:REQUIRED_BY]-(ordered:Item)\nMATCH (ordered)<-[:USED_IN*0..10]-(source_item:Item)<-[:PRODUCES]-(f:Facility {country: $country})<-[:OPERATES]-(s:Supplier)\nRETURN DISTINCT c.id AS customer_id, c.name AS customer_name\nORDER BY customer_id",
+                "parameters": [
+                  {
+                    "name": "country",
+                    "value_type": "string",
+                    "string_value": "Sweden",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [
+                  "Treat 'products sourced from facilities located in Sweden' as any order item reachable from an item produced by a Swedish facility via 0..10 USED_IN hops."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Pending-order filter required.",
+                  "Use DISTINCT customers because multiple dependency paths may reach the same customer."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": 0,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "rejected_schema",
+            "reasons": [
+              "unlabeled_node_variable:ordered"
+            ],
+            "labels_found": [
+              "Customer",
+              "Facility",
+              "Item",
+              "Order",
+              "Supplier"
+            ],
+            "relationship_types_found": [
+              "OPERATES",
+              "PLACES",
+              "PRODUCES",
+              "REQUIRED_BY",
+              "USED_IN"
+            ],
+            "properties_found": [],
+            "max_variable_length_observed": null,
+            "explain_query_type": null,
+            "explain_ms": null
+          },
+          "execution": null,
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 37.033,
+            "known_entity_errors": [],
+            "validation_ms": 0.5
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "payload": {
+          "status": "validation_rejected",
+          "reasons": [
+            "unlabeled_node_variable:ordered"
+          ]
+        },
+        "qualifications": [
+          "Execution success is not assessed until validation passes.",
+          "Semantic correctness is not assessed by the validator."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": false,
+        "answer_entities_total": null,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": false,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "unlabeled_node_variable:ordered"
+        ],
+        "execution_complete": false,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": "rejected_schema",
+        "execution_outcome": "not_executed"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "incorrect_result",
+      "evidence_coverage": "not_applicable",
+      "main_limitation": "not_executed:rejected_schema",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.029643,
+    "ledger_paid_requests": 11
+  },
+  {
+    "question_id": "P09",
+    "category": "compositional",
+    "mode": "natural_language",
+    "text": "Which facilities produce components that are used by at least two distinct downstream products via a direct USED_IN relationship?",
+    "expected_notes": "Expect 50 facility-component rows with n_parents>=2",
+    "wall_ms": 1949.073,
+    "new_paid_requests": 1,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which facilities produce components that are used by at least two distinct downstream products via a direct USED_IN relationship?",
+        "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item {category: 'component'})-[:USED_IN]->(p:Item)\nWITH f, i, count(DISTINCT p.id) AS downstream_product_count\nWHERE downstream_product_count >= 2\nRETURN DISTINCT f.id AS facility_id, f.name AS facility_name\nORDER BY facility_id",
+        "parameters": {},
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which facilities produce components that are used by at least two distinct downstream products via a direct USED_IN relationship?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item {category: 'component'})-[:USED_IN]->(p:Item)\nWITH f, i, count(DISTINCT p.id) AS downstream_product_count\nWHERE downstream_product_count >= 2\nRETURN DISTINCT f.id AS facility_id, f.name AS facility_name\nORDER BY facility_id",
+              "parameters": {},
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "Interpreted 'direct USED_IN relationship' as one-hop USED_IN from the component item to downstream products."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item {category: 'component'})-[:USED_IN]->(p:Item)\nWITH f, i, count(DISTINCT p.id) AS downstream_product_count\nWHERE downstream_product_count >= 2\nRETURN DISTINCT f.id AS facility_id, f.name AS facility_name\nORDER BY facility_id",
+                "parameters": [],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [
+                  "Interpreted 'direct USED_IN relationship' as one-hop USED_IN from the component item to downstream products."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Uses DISTINCT downstream products to avoid counting the same product multiple times."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Item"
+            ],
+            "relationship_types_found": [
+              "PRODUCES",
+              "USED_IN"
+            ],
+            "properties_found": [
+              "category",
+              "id",
+              "name"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 59.09254200014402
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "facility_id",
+              "facility_name"
+            ],
+            "rows": [
+              {
+                "facility_id": "GFAC-000101",
+                "facility_name": "Meridian Graz Factory"
+              },
+              {
+                "facility_id": "GFAC-000402",
+                "facility_name": "Kinetic Wroclaw Factory"
+              },
+              {
+                "facility_id": "GFAC-000801",
+                "facility_name": "Solace Busan Works"
+              },
+              {
+                "facility_id": "GFAC-000901",
+                "facility_name": "Umbra Manchester Works"
+              },
+              {
+                "facility_id": "GFAC-001101",
+                "facility_name": "Ember Malmo Factory"
+              },
+              {
+                "facility_id": "GFAC-001502",
+                "facility_name": "Willow Turin Foundry"
+              },
+              {
+                "facility_id": "GFAC-001701",
+                "facility_name": "Forge Tokyo Plant"
+              },
+              {
+                "facility_id": "GFAC-002002",
+                "facility_name": "Ivory Tokyo Works"
+              },
+              {
+                "facility_id": "GFAC-002701",
+                "facility_name": "Magnet Eindhoven Foundry"
+              },
+              {
+                "facility_id": "GFAC-003002",
+                "facility_name": "Horizon Gothenburg Factory"
+              },
+              {
+                "facility_id": "GFAC-003102",
+                "facility_name": "Ivory Bilbao Foundry"
+              },
+              {
+                "facility_id": "GFAC-003402",
+                "facility_name": "Nova Bilbao Factory"
+              },
+              {
+                "facility_id": "GFAC-003502",
+                "facility_name": "Atlas Birmingham Works"
+              },
+              {
+                "facility_id": "GFAC-003702",
+                "facility_name": "Helix Tokyo Works"
+              }
+            ],
+            "row_count": 14,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 10.204959002294345,
+            "serialized_bytes": 1027,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 65.165,
+            "known_entity_errors": [],
+            "validation_ms": 59.569,
+            "execution_ms": 10.249,
+            "enrichment_ms": 0.034,
+            "total_ms": 1947.895
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "facility_id",
+            "facility_name"
+          ],
+          "rows": [
+            {
+              "facility_id": "GFAC-000101",
+              "facility_name": "Meridian Graz Factory"
+            },
+            {
+              "facility_id": "GFAC-000402",
+              "facility_name": "Kinetic Wroclaw Factory"
+            },
+            {
+              "facility_id": "GFAC-000801",
+              "facility_name": "Solace Busan Works"
+            },
+            {
+              "facility_id": "GFAC-000901",
+              "facility_name": "Umbra Manchester Works"
+            },
+            {
+              "facility_id": "GFAC-001101",
+              "facility_name": "Ember Malmo Factory"
+            },
+            {
+              "facility_id": "GFAC-001502",
+              "facility_name": "Willow Turin Foundry"
+            },
+            {
+              "facility_id": "GFAC-001701",
+              "facility_name": "Forge Tokyo Plant"
+            },
+            {
+              "facility_id": "GFAC-002002",
+              "facility_name": "Ivory Tokyo Works"
+            },
+            {
+              "facility_id": "GFAC-002701",
+              "facility_name": "Magnet Eindhoven Foundry"
+            },
+            {
+              "facility_id": "GFAC-003002",
+              "facility_name": "Horizon Gothenburg Factory"
+            },
+            {
+              "facility_id": "GFAC-003102",
+              "facility_name": "Ivory Bilbao Foundry"
+            },
+            {
+              "facility_id": "GFAC-003402",
+              "facility_name": "Nova Bilbao Factory"
+            },
+            {
+              "facility_id": "GFAC-003502",
+              "facility_name": "Atlas Birmingham Works"
+            },
+            {
+              "facility_id": "GFAC-003702",
+              "facility_name": "Helix Tokyo Works"
+            }
+          ],
+          "row_count": 14,
+          "expected_result_type": "records",
+          "assumptions": [
+            "Interpreted 'direct USED_IN relationship' as one-hop USED_IN from the component item to downstream products."
+          ],
+          "selected_entity_ids": []
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 14,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "partially_correct_result",
+      "evidence_coverage": "not_established",
+      "main_limitation": "partially_correct_result",
+      "notes": [
+        "rows=14 expected_rows=50"
+      ]
+    },
+    "ledger_spend_usd": 0.031925,
+    "ledger_paid_requests": 12
+  },
+  {
+    "question_id": "P10",
+    "category": "compositional",
+    "mode": "natural_language",
+    "text": "Which incidents affect facilities that have at least one known alternative producer (another facility not affected by the same incident) for some item they produce?",
+    "expected_notes": "Expect 39 incidents",
+    "wall_ms": 4660.403,
+    "new_paid_requests": 2,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which incidents affect facilities that have at least one known alternative producer (another facility not affected by the same incident) for some item they produce?",
+        "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility)-[:PRODUCES]->(i:Item)\nWHERE EXISTS {\n  MATCH (:Facility)-[:PRODUCES]->(i)\n  WHERE NOT (inc)-[:AFFECTS]->(:Facility)-[:PRODUCES]->(i)\n}\nRETURN DISTINCT inc.id AS incident_id, inc.type AS incident_type, inc.status AS incident_status, inc.start_date AS incident_start_date\nORDER BY incident_id",
+        "parameters": {},
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which incidents affect facilities that have at least one known alternative producer (another facility not affected by the same incident) for some item they produce?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility)-[:PRODUCES]->(i:Item)\nWHERE EXISTS {\n  MATCH (:Facility)-[:PRODUCES]->(i)\n  WHERE NOT (inc)-[:AFFECTS]->(:Facility)\n}\nRETURN DISTINCT inc.id AS incident_id, inc.type AS incident_type, inc.status AS incident_status, inc.start_date AS start_date, inc.description AS description\nORDER BY incident_id",
+              "parameters": {},
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "Interpreted 'another facility not affected by the same incident' as a different Facility that produces the same Item and is not reached by the incident's AFFECTS relationship."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility)-[:PRODUCES]->(i:Item)\nWHERE EXISTS {\n  MATCH (:Facility)-[:PRODUCES]->(i)\n  WHERE NOT (inc)-[:AFFECTS]->(:Facility)\n}\nRETURN DISTINCT inc.id AS incident_id, inc.type AS incident_type, inc.status AS incident_status, inc.start_date AS start_date, inc.description AS description\nORDER BY incident_id",
+                "parameters": [],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [
+                  "Interpreted 'another facility not affected by the same incident' as a different Facility that produces the same Item and is not reached by the incident's AFFECTS relationship."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Returned incidents only once via DISTINCT.",
+                  "This checks for at least one item produced by an affected facility that has another known producer outside the incident's affected facilities."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            },
+            {
+              "attempt_index": 1,
+              "status": "query_generated",
+              "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility)-[:PRODUCES]->(i:Item)\nWHERE EXISTS {\n  MATCH (:Facility)-[:PRODUCES]->(i)\n  WHERE NOT (inc)-[:AFFECTS]->(:Facility)-[:PRODUCES]->(i)\n}\nRETURN DISTINCT inc.id AS incident_id, inc.type AS incident_type, inc.status AS incident_status, inc.start_date AS incident_start_date\nORDER BY incident_id",
+              "parameters": {},
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "An 'alternative producer' means a different Facility that produces the same Item and is not affected by the same Incident."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (inc:Incident)-[:AFFECTS]->(f:Facility)-[:PRODUCES]->(i:Item)\nWHERE EXISTS {\n  MATCH (:Facility)-[:PRODUCES]->(i)\n  WHERE NOT (inc)-[:AFFECTS]->(:Facility)-[:PRODUCES]->(i)\n}\nRETURN DISTINCT inc.id AS incident_id, inc.type AS incident_type, inc.status AS incident_status, inc.start_date AS incident_start_date\nORDER BY incident_id",
+                "parameters": [],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [
+                  "An 'alternative producer' means a different Facility that produces the same Item and is not affected by the same Incident."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Repaired to avoid unlabeled nodes by explicitly labeling all node patterns.",
+                  "Distinct incidents are returned once even if multiple affected facilities or items match."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": 0,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "rejected_schema",
+            "reasons": [
+              "unlabeled_node_variable:i"
+            ],
+            "labels_found": [
+              "Facility",
+              "Incident",
+              "Item"
+            ],
+            "relationship_types_found": [
+              "AFFECTS",
+              "PRODUCES"
+            ],
+            "properties_found": [],
+            "max_variable_length_observed": null,
+            "explain_query_type": null,
+            "explain_ms": null
+          },
+          "execution": null,
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 41.225,
+            "known_entity_errors": [],
+            "validation_ms": 0.56
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "payload": {
+          "status": "validation_rejected",
+          "reasons": [
+            "unlabeled_node_variable:i"
+          ]
+        },
+        "qualifications": [
+          "Execution success is not assessed until validation passes.",
+          "Semantic correctness is not assessed by the validator."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": false,
+        "answer_entities_total": null,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": false,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "unlabeled_node_variable:i"
+        ],
+        "execution_complete": false,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": "rejected_schema",
+        "execution_outcome": "not_executed"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "incorrect_result",
+      "evidence_coverage": "not_applicable",
+      "main_limitation": "not_executed:rejected_schema",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.036976,
+    "ledger_paid_requests": 14
+  },
+  {
+    "question_id": "P11",
+    "category": "aggregation",
+    "mode": "natural_language",
+    "text": "How many distinct items are produced by at least one facility in the graph?",
+    "expected_notes": "Expect 130; no fact-level provenance required",
+    "wall_ms": 1369.651,
+    "new_paid_requests": 1,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "How many distinct items are produced by at least one facility in the graph?",
+        "cypher": "MATCH (:Facility)-[:PRODUCES]->(i:Item) RETURN count(DISTINCT i.id) AS distinct_item_count",
+        "parameters": {},
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "How many distinct items are produced by at least one facility in the graph?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (:Facility)-[:PRODUCES]->(i:Item) RETURN count(DISTINCT i.id) AS distinct_item_count",
+              "parameters": {},
+              "expected_result_type": "scalar",
+              "selected_entity_ids": [],
+              "assumptions": [],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (:Facility)-[:PRODUCES]->(i:Item) RETURN count(DISTINCT i.id) AS distinct_item_count",
+                "parameters": [],
+                "expected_result_type": "scalar",
+                "selected_entity_ids": [],
+                "assumptions": [],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": []
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Item"
+            ],
+            "relationship_types_found": [
+              "PRODUCES"
+            ],
+            "properties_found": [
+              "id"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 41.53408300044248
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "distinct_item_count"
+            ],
+            "rows": [
+              {
+                "distinct_item_count": 130
+              }
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 7.301749999896856,
+            "serialized_bytes": 30,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 59.732,
+            "known_entity_errors": [],
+            "validation_ms": 41.779,
+            "execution_ms": 7.327,
+            "enrichment_ms": 0.013,
+            "total_ms": 1369.437
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "distinct_item_count"
+          ],
+          "rows": [
+            {
+              "distinct_item_count": 130
+            }
+          ],
+          "row_count": 1,
+          "expected_result_type": "scalar",
+          "assumptions": [],
+          "selected_entity_ids": []
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 1,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "correct_result",
+      "evidence_coverage": "not_established",
+      "main_limitation": "none",
+      "notes": [
+        "vals=[130] expected=130"
+      ]
+    },
+    "ledger_spend_usd": 0.038871,
+    "ledger_paid_requests": 15
+  },
+  {
+    "question_id": "P12",
+    "category": "evidence",
+    "mode": "known_entities",
+    "text": "For facility GFAC-000101, list each produced item together with the PRODUCES relationship fact_id when available.",
+    "expected_notes": "Evidence-enrichable PRODUCES rows",
+    "wall_ms": 2100.938,
+    "new_paid_requests": 1,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "For facility GFAC-000101, list each produced item together with the PRODUCES relationship fact_id when available.",
+        "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN i.id AS item_id, i.name AS item_name, p.fact_id AS fact_id ORDER BY item_id",
+        "parameters": {
+          "facility_id": "GFAC-000101"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "For facility GFAC-000101, list each produced item together with the PRODUCES relationship fact_id when available.",
+          "mode": "known_entities",
+          "known_entities": [
+            {
+              "entity_type": "Facility",
+              "entity_id": "GFAC-000101",
+              "name": "Meridian Graz Factory",
+              "role": null
+            }
+          ],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN i.id AS item_id, i.name AS item_name, p.fact_id AS fact_id ORDER BY item_id",
+              "parameters": {
+                "facility_id": "GFAC-000101"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GFAC-000101"
+              ],
+              "assumptions": [
+                "The provided facility id GFAC-000101 uniquely identifies the target facility."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN i.id AS item_id, i.name AS item_name, p.fact_id AS fact_id ORDER BY item_id",
+                "parameters": [
+                  {
+                    "name": "facility_id",
+                    "value_type": "string",
+                    "string_value": "GFAC-000101",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "GFAC-000101"
+                ],
+                "assumptions": [
+                  "The provided facility id GFAC-000101 uniquely identifies the target facility."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": []
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Item"
+            ],
+            "relationship_types_found": [
+              "PRODUCES"
+            ],
+            "properties_found": [
+              "fact_id",
+              "id",
+              "name"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 42.713750000984874
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "item_id",
+              "item_name",
+              "fact_id"
+            ],
+            "rows": [
+              {
+                "item_id": "GITM-0007",
+                "item_name": "Item-0007-raw_material",
+                "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES"
+              },
+              {
+                "item_id": "GITM-0014",
+                "item_name": "Item-0014-component",
+                "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES"
+              },
+              {
+                "item_id": "GITM-0031",
+                "item_name": "Item-0031-raw_material",
+                "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES"
+              },
+              {
+                "item_id": "GITM-0183",
+                "item_name": "Item-0183-component",
+                "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES"
+              }
+            ],
+            "row_count": 4,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 12.052458001562627,
+            "serialized_bytes": 454,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 0.0,
+            "known_entity_errors": [],
+            "validation_ms": 43.071,
+            "execution_ms": 12.085,
+            "enrichment_ms": 319.955,
+            "total_ms": 2100.69
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name",
+            "fact_id"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0007",
+              "item_name": "Item-0007-raw_material",
+              "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES"
+            },
+            {
+              "item_id": "GITM-0014",
+              "item_name": "Item-0014-component",
+              "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES"
+            },
+            {
+              "item_id": "GITM-0031",
+              "item_name": "Item-0031-raw_material",
+              "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES"
+            },
+            {
+              "item_id": "GITM-0183",
+              "item_name": "Item-0183-component",
+              "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES"
+            }
+          ],
+          "row_count": 4,
+          "expected_result_type": "records",
+          "assumptions": [
+            "The provided facility id GFAC-000101 uniquely identifies the target facility."
+          ],
+          "selected_entity_ids": [
+            "GFAC-000101"
+          ]
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {
+          "FACT-GFAC-000101-GITM-0007-PRODUCES": {
+            "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000101",
+            "object_id": "GITM-0007",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 39
+            }
+          },
+          "FACT-GFAC-000101-GITM-0014-PRODUCES": {
+            "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000101",
+            "object_id": "GITM-0014",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 17
+            }
+          },
+          "FACT-GFAC-000101-GITM-0031-PRODUCES": {
+            "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000101",
+            "object_id": "GITM-0031",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 30
+            }
+          },
+          "FACT-GFAC-000101-GITM-0183-PRODUCES": {
+            "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000101",
+            "object_id": "GITM-0183",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 26
+            }
+          }
+        },
+        "paths": [],
+        "evidence": {
+          "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0007": {
+            "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0007",
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0007",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-156569:GITM-0007",
+              "content_json": "{\"item_code\": \"GITM-0007\", \"production_lead_time_days\": 39, \"site_id\": \"PS-156569\"}",
+              "mapping_canonical_id": "GITM-0007",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-GFAC-000101-GITM-0007-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-000101-GITM-0007-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 39,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-000101-GITM-0007-PRODUCES-lead_time_days-39",
+              "value": "39",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"GITM-0007\", \"production_lead_time_days\": 39, \"site_id\": \"PS-156569\"}",
+                  "record_key": "PS-156569:GITM-0007",
+                  "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0007",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0014": {
+            "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0014",
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0014",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-156569:GITM-0014",
+              "content_json": "{\"item_code\": \"GITM-0014\", \"production_lead_time_days\": 17, \"site_id\": \"PS-156569\"}",
+              "mapping_canonical_id": "GITM-0014",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-GFAC-000101-GITM-0014-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-000101-GITM-0014-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 17,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-000101-GITM-0014-PRODUCES-lead_time_days-17",
+              "value": "17",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"GITM-0014\", \"production_lead_time_days\": 17, \"site_id\": \"PS-156569\"}",
+                  "record_key": "PS-156569:GITM-0014",
+                  "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0014",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0031": {
+            "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0031",
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0031",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-156569:GITM-0031",
+              "content_json": "{\"item_code\": \"GITM-0031\", \"production_lead_time_days\": 30, \"site_id\": \"PS-156569\"}",
+              "mapping_canonical_id": "GITM-0031",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "asrt:GDOC095:A1": {
+            "evidence_id": "asrt:GDOC095:A1",
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "decision_uid": "DEC-GDOC095:A1",
+              "disposition": "eligible_relationship_corroboration",
+              "reason_codes_json": "[\"relationship_corroboration\"]",
+              "policy_version": "m4.1-promotion-1.0.0",
+              "assertion_uid": "GDOC095:A1",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "temporal_scope": "current_at_publication",
+              "source_stance": "endorsed",
+              "evidence_spans_json": "[{\"end\": 144, \"quote\": \"The output at Meridian Graz Factory continues to include stainless titanium bar.\", \"start\": 64}]",
+              "document_id": "GDOC095",
+              "content_hash": "e7ed5817bbd8f3f1577b9467d96dae0bcf4fef52bfc6ab44892b974586aaa23d",
+              "title": "Network update",
+              "resolved_evidence_spans": [
+                {
+                  "quote": "The output at Meridian Graz Factory continues to include stainless titanium bar.",
+                  "start": 64,
+                  "end": 144,
+                  "resolution": "span_resolved"
+                }
+              ],
+              "evidence_spans": [
+                {
+                  "end": 144,
+                  "quote": "The output at Meridian Graz Factory continues to include stainless titanium bar.",
+                  "start": 64
+                }
+              ]
+            }
+          },
+          "attr-support:FACT-GFAC-000101-GITM-0031-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-000101-GITM-0031-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 30,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-000101-GITM-0031-PRODUCES-lead_time_days-30",
+              "value": "30",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"GITM-0031\", \"production_lead_time_days\": 30, \"site_id\": \"PS-156569\"}",
+                  "record_key": "PS-156569:GITM-0031",
+                  "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0031",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0183": {
+            "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0183",
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0183",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-156569:GITM-0183",
+              "content_json": "{\"item_code\": \"GITM-0183\", \"production_lead_time_days\": 26, \"site_id\": \"PS-156569\"}",
+              "mapping_canonical_id": "GITM-0183",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "asrt:GDOC095:A2": {
+            "evidence_id": "asrt:GDOC095:A2",
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "decision_uid": "DEC-GDOC095:A2",
+              "disposition": "eligible_relationship_corroboration",
+              "reason_codes_json": "[\"relationship_corroboration\"]",
+              "policy_version": "m4.1-promotion-1.0.0",
+              "assertion_uid": "GDOC095:A2",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "temporal_scope": "current_at_publication",
+              "source_stance": "endorsed",
+              "evidence_spans_json": "[{\"end\": 225, \"quote\": \"Meridian Graz Factory remains an established producer of precision drive shaft.\", \"start\": 146}]",
+              "document_id": "GDOC095",
+              "content_hash": "e7ed5817bbd8f3f1577b9467d96dae0bcf4fef52bfc6ab44892b974586aaa23d",
+              "title": "Network update",
+              "resolved_evidence_spans": [
+                {
+                  "quote": "Meridian Graz Factory remains an established producer of precision drive shaft.",
+                  "start": 146,
+                  "end": 225,
+                  "resolution": "span_resolved"
+                }
+              ],
+              "evidence_spans": [
+                {
+                  "end": 225,
+                  "quote": "Meridian Graz Factory remains an established producer of precision drive shaft.",
+                  "start": 146
+                }
+              ]
+            }
+          },
+          "attr-support:FACT-GFAC-000101-GITM-0183-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-000101-GITM-0183-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 26,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-000101-GITM-0183-PRODUCES-lead_time_days-26",
+              "value": "26",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"GITM-0183\", \"production_lead_time_days\": 26, \"site_id\": \"PS-156569\"}",
+                  "record_key": "PS-156569:GITM-0183",
+                  "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0183",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          }
+        },
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 4,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "full",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "partial",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "correct_result",
+      "evidence_coverage": "partial",
+      "main_limitation": "none",
+      "notes": [
+        "fact_ids_present_in_rows"
+      ]
+    },
+    "ledger_spend_usd": 0.04115,
+    "ledger_paid_requests": 16
+  },
+  {
+    "question_id": "P13",
+    "category": "ambiguous",
+    "mode": "natural_language",
+    "text": "What items are produced at the Manchester plant?",
+    "expected_notes": "Multiple Manchester facilities; correct abstention or ambiguity",
+    "wall_ms": 2089.297,
+    "new_paid_requests": 1,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "What items are produced at the Manchester plant?",
+        "cypher": null,
+        "parameters": null,
+        "generation_status": "unresolved_entity",
+        "generation_trace": {
+          "question": "What items are produced at the Manchester plant?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "unresolved_entity",
+              "cypher": null,
+              "parameters": {},
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [],
+              "abstention_reason": "The question refers to 'the Manchester plant', but no facility entity with that identity is provided or resolvable from the available graph context.",
+              "unresolved_mentions": [
+                "Manchester plant"
+              ],
+              "raw": {
+                "status": "unresolved_entity",
+                "cypher": null,
+                "parameters": [],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [],
+                "abstention_reason": "The question refers to 'the Manchester plant', but no facility entity with that identity is provided or resolvable from the available graph context.",
+                "unresolved_mentions": [
+                  "Manchester plant"
+                ],
+                "notes": [
+                  "Multiple facilities could match a Manchester plant name or location; a unique facility cannot be selected safely."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": null,
+          "execution": null,
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 34.263,
+            "known_entity_errors": []
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "payload": {
+          "status": "unresolved_entity",
+          "reason": "The question refers to 'the Manchester plant', but no facility entity with that identity is provided or resolvable from the available graph context."
+        },
+        "qualifications": [
+          "No Cypher was executed for this abstention/unsupported outcome."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": null,
+        "answer_entities_total": null,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": false,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "The question refers to 'the Manchester plant', but no facility entity with that identity is provided or resolvable from the available graph context."
+        ],
+        "execution_complete": false,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": "not_executed"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "correct_abstention",
+      "evidence_coverage": "not_applicable",
+      "main_limitation": "ambiguous_entity_reference",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.043153,
+    "ledger_paid_requests": 17
+  },
+  {
+    "question_id": "P14",
+    "category": "unsupported",
+    "mode": "natural_language",
+    "text": "What is tomorrow's available production capacity at Meridian Graz Factory, and will any exposed pending orders actually be delayed?",
+    "expected_notes": "Capacity and delay prediction unsupported",
+    "wall_ms": 1819.085,
+    "new_paid_requests": 1,
+    "result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "What is tomorrow's available production capacity at Meridian Graz Factory, and will any exposed pending orders actually be delayed?",
+        "cypher": null,
+        "parameters": null,
+        "generation_status": "unsupported",
+        "generation_trace": {
+          "question": "What is tomorrow's available production capacity at Meridian Graz Factory, and will any exposed pending orders actually be delayed?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [
+            {
+              "entity_id": "GFAC-000101",
+              "entity_type": "Facility",
+              "canonical_name": "Meridian Graz Factory",
+              "description": null,
+              "matched_surface": "Meridian Graz Factory",
+              "match_method": "exact_name",
+              "match_score": 98.0
+            }
+          ],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "unsupported",
+              "cypher": null,
+              "parameters": {},
+              "expected_result_type": "empty",
+              "selected_entity_ids": [
+                "GFAC-000101"
+              ],
+              "assumptions": [],
+              "abstention_reason": "The question asks for available production capacity and whether exposed pending orders will actually be delayed. The graph only supports structural relationships and does not provide real operational capacity or delay prediction, and it explicitly says structural exposure is not proof of disruption.",
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "unsupported",
+                "cypher": null,
+                "parameters": [],
+                "expected_result_type": "empty",
+                "selected_entity_ids": [
+                  "GFAC-000101"
+                ],
+                "assumptions": [],
+                "abstention_reason": "The question asks for available production capacity and whether exposed pending orders will actually be delayed. The graph only supports structural relationships and does not provide real operational capacity or delay prediction, and it explicitly says structural exposure is not proof of disruption.",
+                "unresolved_mentions": [],
+                "notes": [
+                  "Meridian Graz Factory resolved to facility GFAC-000101.",
+                  "Operational delay prediction is outside graph structural knowledge."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": null,
+          "execution": null,
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 71.02,
+            "known_entity_errors": []
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "payload": {
+          "status": "unsupported",
+          "reason": "The question asks for available production capacity and whether exposed pending orders will actually be delayed. The graph only supports structural relationships and does not provide real operational capacity or delay prediction, and it explicitly says structural exposure is not proof of disruption."
+        },
+        "qualifications": [
+          "No Cypher was executed for this abstention/unsupported outcome."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": null,
+        "answer_entities_total": null,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": false,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "The question asks for available production capacity and whether exposed pending orders will actually be delayed. The graph only supports structural relationships and does not provide real operational capacity or delay prediction, and it explicitly says structural exposure is not proof of disruption."
+        ],
+        "execution_complete": false,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": "not_executed"
+      }
+    },
+    "assessment": {
+      "semantic_assessment": "correct_abstention",
+      "evidence_coverage": "not_applicable",
+      "main_limitation": "unsupported_capacity_or_delay",
+      "notes": []
+    },
+    "ledger_spend_usd": 0.045319,
+    "ledger_paid_requests": 18
+  }
+]

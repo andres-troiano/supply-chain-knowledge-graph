@@ -1,0 +1,10 @@
+# Temporary M5.2 pilot overlay — NOT for permanent development use.
+# Enables server-side read-only on neo4j-test after M5.0 materialization.
+# Remove / stop using this file and recreate neo4j-test to restore writable test DB.
+services:
+  neo4j-test:
+    environment:
+      NEO4J_AUTH: neo4j/changeme-test-password
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_databases_default__to__read__only: "true"

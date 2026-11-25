@@ -1,0 +1,543 @@
+{
+  "question_id": "P12",
+  "category": "evidence",
+  "mode": "known_entities",
+  "text": "For facility GFAC-000101, list each produced item together with the PRODUCES relationship fact_id when available.",
+  "expected_notes": "Evidence-enrichable PRODUCES rows",
+  "wall_ms": 2100.938,
+  "new_paid_requests": 1,
+  "result": {
+    "query": {
+      "operation": "text_to_cypher",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": false,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "text_to_cypher",
+      "question": "For facility GFAC-000101, list each produced item together with the PRODUCES relationship fact_id when available.",
+      "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN i.id AS item_id, i.name AS item_name, p.fact_id AS fact_id ORDER BY item_id",
+      "parameters": {
+        "facility_id": "GFAC-000101"
+      },
+      "generation_status": "query_generated",
+      "generation_trace": {
+        "question": "For facility GFAC-000101, list each produced item together with the PRODUCES relationship fact_id when available.",
+        "mode": "known_entities",
+        "known_entities": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "GFAC-000101",
+            "name": "Meridian Graz Factory",
+            "role": null
+          }
+        ],
+        "candidates": [],
+        "generation_attempts": [
+          {
+            "attempt_index": 0,
+            "status": "query_generated",
+            "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN i.id AS item_id, i.name AS item_name, p.fact_id AS fact_id ORDER BY item_id",
+            "parameters": {
+              "facility_id": "GFAC-000101"
+            },
+            "expected_result_type": "records",
+            "selected_entity_ids": [
+              "GFAC-000101"
+            ],
+            "assumptions": [
+              "The provided facility id GFAC-000101 uniquely identifies the target facility."
+            ],
+            "abstention_reason": null,
+            "unresolved_mentions": [],
+            "raw": {
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility {id: $facility_id})-[p:PRODUCES]->(i:Item) RETURN i.id AS item_id, i.name AS item_name, p.fact_id AS fact_id ORDER BY item_id",
+              "parameters": [
+                {
+                  "name": "facility_id",
+                  "value_type": "string",
+                  "string_value": "GFAC-000101",
+                  "int_value": null,
+                  "float_value": null,
+                  "bool_value": null
+                }
+              ],
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GFAC-000101"
+              ],
+              "assumptions": [
+                "The provided facility id GFAC-000101 uniquely identifies the target facility."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "notes": []
+            },
+            "cache_status": "miss_paid",
+            "repair_of_attempt": null,
+            "error": null
+          }
+        ],
+        "validation": {
+          "outcome": "accepted",
+          "reasons": [],
+          "labels_found": [
+            "Facility",
+            "Item"
+          ],
+          "relationship_types_found": [
+            "PRODUCES"
+          ],
+          "properties_found": [
+            "fact_id",
+            "id",
+            "name"
+          ],
+          "max_variable_length_observed": null,
+          "explain_query_type": "r",
+          "explain_ms": 42.713750000984874
+        },
+        "execution": {
+          "outcome": "success",
+          "columns": [
+            "item_id",
+            "item_name",
+            "fact_id"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0007",
+              "item_name": "Item-0007-raw_material",
+              "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES"
+            },
+            {
+              "item_id": "GITM-0014",
+              "item_name": "Item-0014-component",
+              "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES"
+            },
+            {
+              "item_id": "GITM-0031",
+              "item_name": "Item-0031-raw_material",
+              "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES"
+            },
+            {
+              "item_id": "GITM-0183",
+              "item_name": "Item-0183-component",
+              "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES"
+            }
+          ],
+          "row_count": 4,
+          "truncated": false,
+          "truncation_reason": null,
+          "execution_ms": 12.052458001562627,
+          "serialized_bytes": 454,
+          "error": null,
+          "generated_limit_present": false,
+          "external_row_cap_applied": false
+        },
+        "prompt_configuration_id": "t2c-schema-v1",
+        "schema_version": "m5.2-canonical-schema-1.0.0",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+        "diagnostics": {
+          "candidate_ms": 0.0,
+          "known_entity_errors": [],
+          "validation_ms": 43.071,
+          "execution_ms": 12.085,
+          "enrichment_ms": 319.955,
+          "total_ms": 2100.69
+        }
+      }
+    },
+    "answer": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "payload": {
+        "columns": [
+          "item_id",
+          "item_name",
+          "fact_id"
+        ],
+        "rows": [
+          {
+            "item_id": "GITM-0007",
+            "item_name": "Item-0007-raw_material",
+            "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES"
+          },
+          {
+            "item_id": "GITM-0014",
+            "item_name": "Item-0014-component",
+            "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES"
+          },
+          {
+            "item_id": "GITM-0031",
+            "item_name": "Item-0031-raw_material",
+            "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES"
+          },
+          {
+            "item_id": "GITM-0183",
+            "item_name": "Item-0183-component",
+            "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES"
+          }
+        ],
+        "row_count": 4,
+        "expected_result_type": "records",
+        "assumptions": [
+          "The provided facility id GFAC-000101 uniquely identifies the target facility."
+        ],
+        "selected_entity_ids": [
+          "GFAC-000101"
+        ]
+      },
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {
+        "FACT-GFAC-000101-GITM-0007-PRODUCES": {
+          "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-000101",
+          "object_id": "GITM-0007",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 39
+          }
+        },
+        "FACT-GFAC-000101-GITM-0014-PRODUCES": {
+          "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-000101",
+          "object_id": "GITM-0014",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 17
+          }
+        },
+        "FACT-GFAC-000101-GITM-0031-PRODUCES": {
+          "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-000101",
+          "object_id": "GITM-0031",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 30
+          }
+        },
+        "FACT-GFAC-000101-GITM-0183-PRODUCES": {
+          "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-000101",
+          "object_id": "GITM-0183",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 26
+          }
+        }
+      },
+      "paths": [],
+      "evidence": {
+        "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0007": {
+          "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0007",
+          "kind": "structured_source",
+          "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0007",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-156569:GITM-0007",
+            "content_json": "{\"item_code\": \"GITM-0007\", \"production_lead_time_days\": 39, \"site_id\": \"PS-156569\"}",
+            "mapping_canonical_id": "GITM-0007",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-GFAC-000101-GITM-0007-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-GFAC-000101-GITM-0007-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-GFAC-000101-GITM-0007-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 39,
+            "attr_fact_id": "ATTR-fact-FACT-GFAC-000101-GITM-0007-PRODUCES-lead_time_days-39",
+            "value": "39",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"GITM-0007\", \"production_lead_time_days\": 39, \"site_id\": \"PS-156569\"}",
+                "record_key": "PS-156569:GITM-0007",
+                "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0007",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0014": {
+          "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0014",
+          "kind": "structured_source",
+          "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0014",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-156569:GITM-0014",
+            "content_json": "{\"item_code\": \"GITM-0014\", \"production_lead_time_days\": 17, \"site_id\": \"PS-156569\"}",
+            "mapping_canonical_id": "GITM-0014",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-GFAC-000101-GITM-0014-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-GFAC-000101-GITM-0014-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-GFAC-000101-GITM-0014-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 17,
+            "attr_fact_id": "ATTR-fact-FACT-GFAC-000101-GITM-0014-PRODUCES-lead_time_days-17",
+            "value": "17",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"GITM-0014\", \"production_lead_time_days\": 17, \"site_id\": \"PS-156569\"}",
+                "record_key": "PS-156569:GITM-0014",
+                "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0014",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0031": {
+          "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0031",
+          "kind": "structured_source",
+          "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0031",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-156569:GITM-0031",
+            "content_json": "{\"item_code\": \"GITM-0031\", \"production_lead_time_days\": 30, \"site_id\": \"PS-156569\"}",
+            "mapping_canonical_id": "GITM-0031",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "asrt:GDOC095:A1": {
+          "evidence_id": "asrt:GDOC095:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-GDOC095:A1",
+            "disposition": "eligible_relationship_corroboration",
+            "reason_codes_json": "[\"relationship_corroboration\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "GDOC095:A1",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 144, \"quote\": \"The output at Meridian Graz Factory continues to include stainless titanium bar.\", \"start\": 64}]",
+            "document_id": "GDOC095",
+            "content_hash": "e7ed5817bbd8f3f1577b9467d96dae0bcf4fef52bfc6ab44892b974586aaa23d",
+            "title": "Network update",
+            "resolved_evidence_spans": [
+              {
+                "quote": "The output at Meridian Graz Factory continues to include stainless titanium bar.",
+                "start": 64,
+                "end": 144,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 144,
+                "quote": "The output at Meridian Graz Factory continues to include stainless titanium bar.",
+                "start": 64
+              }
+            ]
+          }
+        },
+        "attr-support:FACT-GFAC-000101-GITM-0031-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-GFAC-000101-GITM-0031-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-GFAC-000101-GITM-0031-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 30,
+            "attr_fact_id": "ATTR-fact-FACT-GFAC-000101-GITM-0031-PRODUCES-lead_time_days-30",
+            "value": "30",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"GITM-0031\", \"production_lead_time_days\": 30, \"site_id\": \"PS-156569\"}",
+                "record_key": "PS-156569:GITM-0031",
+                "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0031",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0183": {
+          "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-156569:GITM-0183",
+          "kind": "structured_source",
+          "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0183",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-156569:GITM-0183",
+            "content_json": "{\"item_code\": \"GITM-0183\", \"production_lead_time_days\": 26, \"site_id\": \"PS-156569\"}",
+            "mapping_canonical_id": "GITM-0183",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "asrt:GDOC095:A2": {
+          "evidence_id": "asrt:GDOC095:A2",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-GDOC095:A2",
+            "disposition": "eligible_relationship_corroboration",
+            "reason_codes_json": "[\"relationship_corroboration\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "GDOC095:A2",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 225, \"quote\": \"Meridian Graz Factory remains an established producer of precision drive shaft.\", \"start\": 146}]",
+            "document_id": "GDOC095",
+            "content_hash": "e7ed5817bbd8f3f1577b9467d96dae0bcf4fef52bfc6ab44892b974586aaa23d",
+            "title": "Network update",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Meridian Graz Factory remains an established producer of precision drive shaft.",
+                "start": 146,
+                "end": 225,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 225,
+                "quote": "Meridian Graz Factory remains an established producer of precision drive shaft.",
+                "start": 146
+              }
+            ]
+          }
+        },
+        "attr-support:FACT-GFAC-000101-GITM-0183-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-GFAC-000101-GITM-0183-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-GFAC-000101-GITM-0183-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 26,
+            "attr_fact_id": "ATTR-fact-FACT-GFAC-000101-GITM-0183-PRODUCES-lead_time_days-26",
+            "value": "26",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"GITM-0183\", \"production_lead_time_days\": 26, \"site_id\": \"PS-156569\"}",
+                "record_key": "PS-156569:GITM-0183",
+                "record_uid": "SRC-m5_development-procurement-sourcing-PS-156569:GITM-0183",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        }
+      },
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 4,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "explain_query_type=r"
+      ],
+      "execution_complete": true,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "partial",
+      "validation_outcome": "accepted",
+      "execution_outcome": "success"
+    }
+  },
+  "assessment": {
+    "semantic_assessment": "correct_result",
+    "evidence_coverage": "partial",
+    "main_limitation": "none",
+    "notes": [
+      "fact_ids_present_in_rows"
+    ]
+  },
+  "ledger_spend_usd": 0.04115,
+  "ledger_paid_requests": 16
+}
