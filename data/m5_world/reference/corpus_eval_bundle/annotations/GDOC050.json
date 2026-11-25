@@ -1,0 +1,218 @@
+{
+  "extraction": {
+    "document_id": "GDOC050",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Gothenburg Works",
+        "evidence_spans": [
+          {
+            "quote": "Ivory Gothenburg Works",
+            "start": 25,
+            "end": 47
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Bilbao Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Ivory Bilbao Foundry",
+            "start": 339,
+            "end": 359
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": null,
+        "event_description": "Flood damage at Ivory Gothenburg Works",
+        "occurrence_date": "2026-03-28",
+        "occurrence_date_text": "2026-03-28",
+        "reported_status": "mitigated",
+        "evidence": [
+          {
+            "quote": "Ivory Gothenburg Works has been affected by a storm that began on 2026-03-28.",
+            "start": 25,
+            "end": 102
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a storm",
+              "start": 69,
+              "end": 76
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-03-28",
+              "start": 91,
+              "end": 101
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "mitigated",
+              "start": 131,
+              "end": 140
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC050",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Ivory Gothenburg Works has been affected by a storm that began on 2026-03-28.",
+            "start": 25,
+            "end": 102
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC050",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "There has been no impact on Ivory Bilbao Foundry, which continues to operate as usual.",
+            "start": 311,
+            "end": 397
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Sister facility explicitly stated as unaffected"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects",
+      "negative",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-003101",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-003102",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-GDOC050-EV1",
+      "cross_document_group": "GINC-007",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "negative_assertion",
+      "notes": "Sister facility explicitly stated as unaffected"
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-GDOC050-EV1",
+      "object_canonical_id": "GFAC-003101",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-03-28",
+        "status": "mitigated"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

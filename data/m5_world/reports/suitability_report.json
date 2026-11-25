@@ -1,0 +1,1727 @@
+{
+  "world_version": "m5.0-world-1.0.0",
+  "generated_at": "2026-11-25T21:37:47.687060+00:00",
+  "config": {
+    "partition": "development",
+    "seed": 20261125,
+    "n_suppliers": 40,
+    "facilities_per_supplier_min": 1,
+    "facilities_per_supplier_max": 2,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 40,
+    "n_no_match_suppliers": 6,
+    "n_no_match_facilities": 8,
+    "id_prefix": "G",
+    "multi_facility_incident_rate": 0.25
+  },
+  "topology_extension": {
+    "version": "m5.0-topology-ext-1.0.0",
+    "seed": 20261127,
+    "n_families": 12,
+    "edges_added": 51,
+    "families": [
+      {
+        "family_index": 0,
+        "finished_id": "GITM-0150",
+        "raw": "GITM-0050",
+        "shared": "GITM-0117",
+        "sub_a": "GITM-0136",
+        "sub_b": "GITM-0082",
+        "edges_added": 4
+      },
+      {
+        "family_index": 1,
+        "finished_id": "GITM-0126",
+        "raw": "GITM-0015",
+        "shared": "GITM-0063",
+        "sub_a": "GITM-0119",
+        "sub_b": "GITM-0106",
+        "edges_added": 5
+      },
+      {
+        "family_index": 2,
+        "finished_id": "GITM-0168",
+        "raw": "GITM-0019",
+        "shared": "GITM-0039",
+        "sub_a": "GITM-0035",
+        "sub_b": "GITM-0089",
+        "edges_added": 4
+      },
+      {
+        "family_index": 3,
+        "finished_id": "GITM-0042",
+        "raw": "GITM-0014",
+        "shared": "GITM-0027",
+        "sub_a": "GITM-0028",
+        "sub_b": "GITM-0029",
+        "edges_added": 5
+      },
+      {
+        "family_index": 4,
+        "finished_id": "GITM-0174",
+        "raw": "GITM-0033",
+        "shared": "GITM-0044",
+        "sub_a": "GITM-0005",
+        "sub_b": "GITM-0052",
+        "edges_added": 4
+      },
+      {
+        "family_index": 5,
+        "finished_id": "GITM-0030",
+        "raw": "GITM-0020",
+        "shared": "GITM-0021",
+        "sub_a": "GITM-0011",
+        "sub_b": "GITM-0023",
+        "edges_added": 3
+      },
+      {
+        "family_index": 6,
+        "finished_id": "GITM-0024",
+        "raw": "GITM-0003",
+        "shared": "GITM-0009",
+        "sub_a": "GITM-0004",
+        "sub_b": "GITM-0022",
+        "edges_added": 4
+      },
+      {
+        "family_index": 7,
+        "finished_id": "GITM-0054",
+        "raw": "GITM-0025",
+        "shared": "GITM-0038",
+        "sub_a": "GITM-0016",
+        "sub_b": "GITM-0047",
+        "edges_added": 4
+      },
+      {
+        "family_index": 8,
+        "finished_id": "GITM-0066",
+        "raw": "GITM-0045",
+        "shared": "GITM-0062",
+        "sub_a": "GITM-0065",
+        "sub_b": "GITM-0041",
+        "edges_added": 4
+      },
+      {
+        "family_index": 9,
+        "finished_id": "GITM-0048",
+        "raw": "GITM-0007",
+        "shared": "GITM-0026",
+        "sub_a": "GITM-0040",
+        "sub_b": "GITM-0034",
+        "edges_added": 4
+      },
+      {
+        "family_index": 10,
+        "finished_id": "GITM-0060",
+        "raw": "GITM-0002",
+        "shared": "GITM-0037",
+        "sub_a": "GITM-0053",
+        "sub_b": "GITM-0059",
+        "edges_added": 5
+      },
+      {
+        "family_index": 11,
+        "finished_id": "GITM-0114",
+        "raw": "GITM-0031",
+        "shared": "GITM-0043",
+        "sub_a": "GITM-0088",
+        "sub_b": "GITM-0094",
+        "edges_added": 5
+      }
+    ],
+    "applied": true,
+    "pre_extension_notes": [
+      "few_diamond_bom_patterns",
+      "few_converging_paths_to_orders"
+    ],
+    "pre_extension_multi_path": 0,
+    "pre_extension_diamonds": 5
+  },
+  "reference_topology": {
+    "n_suppliers": 40,
+    "n_facilities": 62,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 40,
+    "n_produces": 235,
+    "n_used_in": 207,
+    "n_order_items": 696,
+    "n_affects": 50,
+    "max_bom_depth": 17,
+    "bom_depth_histogram": {
+      "0": 64,
+      "1": 29,
+      "2": 22,
+      "3": 16,
+      "4": 14,
+      "5": 10,
+      "6": 9,
+      "7": 6,
+      "8": 4,
+      "9": 4,
+      "10": 2,
+      "11": 4,
+      "12": 4,
+      "13": 3,
+      "14": 3,
+      "15": 3,
+      "16": 2,
+      "17": 1
+    },
+    "ordered_products_by_upstream_depth": {
+      "deep_4_plus": 145,
+      "intermediate_2_3": 26,
+      "shallow_0_1": 34
+    },
+    "incident_to_order_path_length_histogram": {
+      "3": 311,
+      "4": 588,
+      "5": 496,
+      "6": 569,
+      "7": 477,
+      "8": 275,
+      "9": 451,
+      "10": 323,
+      "11": 327,
+      "12": 207,
+      "13": 159,
+      "14": 53
+    },
+    "n_parents_with_branching": 56,
+    "n_shared_components": 46,
+    "max_children_per_parent": 5,
+    "max_parents_per_constituent": 5,
+    "n_diamond_pairs": 200,
+    "n_multi_path_item_order_pairs": 100,
+    "n_single_sourced_items": 59,
+    "n_multi_sourced_items": 71,
+    "n_zero_producer_items": 70,
+    "exposure_pending_orders": [
+      0,
+      0,
+      0,
+      10,
+      10,
+      13,
+      13,
+      13,
+      15,
+      15,
+      21,
+      23,
+      23,
+      25,
+      26,
+      27,
+      36,
+      40,
+      49,
+      62,
+      62,
+      62,
+      67,
+      67,
+      71,
+      86,
+      90,
+      102,
+      104,
+      109,
+      115,
+      137,
+      137,
+      137,
+      140,
+      142,
+      153,
+      155,
+      162,
+      168
+    ],
+    "exposure_distinct_cardinalities": 28,
+    "exposure_zero_incidents": 3,
+    "exposure_min": 0,
+    "exposure_max": 168,
+    "n_multi_facility_incidents": 10,
+    "examples": {
+      "zero_exposure_incident": "GINC-020",
+      "low_exposure_incident": "GINC-007",
+      "mid_exposure_incident": "GINC-003",
+      "high_exposure_incident": "GINC-001",
+      "ordered_depth_examples": {
+        "deep_4_plus": "GORD-0001",
+        "intermediate_2_3": "GORD-0016",
+        "shallow_0_1": "GORD-0027"
+      },
+      "single_sourced_item": "GITM-0098",
+      "multi_sourced_item": "GITM-0007",
+      "shared_component": "GITM-0004"
+    },
+    "notes": []
+  },
+  "reference_topology_before_extension": {
+    "n_suppliers": 40,
+    "n_facilities": 62,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 40,
+    "n_produces": 235,
+    "n_used_in": 156,
+    "n_order_items": 696,
+    "n_affects": 50,
+    "max_bom_depth": 12,
+    "bom_depth_histogram": {
+      "0": 73,
+      "1": 37,
+      "2": 24,
+      "3": 19,
+      "4": 13,
+      "5": 10,
+      "6": 8,
+      "7": 5,
+      "8": 3,
+      "9": 3,
+      "10": 3,
+      "11": 1,
+      "12": 1
+    },
+    "ordered_products_by_upstream_depth": {
+      "deep_4_plus": 83,
+      "shallow_0_1": 83,
+      "intermediate_2_3": 39
+    },
+    "incident_to_order_path_length_histogram": {
+      "3": 311,
+      "4": 377,
+      "5": 221,
+      "6": 180,
+      "7": 127,
+      "9": 72,
+      "10": 77,
+      "11": 46,
+      "12": 117,
+      "13": 35,
+      "14": 36,
+      "15": 12
+    },
+    "n_parents_with_branching": 40,
+    "n_shared_components": 21,
+    "max_children_per_parent": 5,
+    "max_parents_per_constituent": 3,
+    "n_diamond_pairs": 5,
+    "n_multi_path_item_order_pairs": 0,
+    "n_single_sourced_items": 59,
+    "n_multi_sourced_items": 71,
+    "n_zero_producer_items": 70,
+    "exposure_pending_orders": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      10,
+      11,
+      13,
+      13,
+      14,
+      15,
+      15,
+      15,
+      21,
+      22,
+      23,
+      23,
+      23,
+      26,
+      26,
+      33,
+      36,
+      37,
+      37,
+      40,
+      42,
+      42,
+      47,
+      57,
+      57,
+      72,
+      77,
+      78,
+      79,
+      79,
+      83,
+      89,
+      92
+    ],
+    "exposure_distinct_cardinalities": 24,
+    "exposure_zero_incidents": 6,
+    "exposure_min": 0,
+    "exposure_max": 92,
+    "n_multi_facility_incidents": 10,
+    "examples": {
+      "zero_exposure_incident": "GINC-004",
+      "low_exposure_incident": "GINC-007",
+      "mid_exposure_incident": "GINC-003",
+      "high_exposure_incident": "GINC-001",
+      "ordered_depth_examples": {
+        "deep_4_plus": "GORD-0001",
+        "shallow_0_1": "GORD-0005",
+        "intermediate_2_3": "GORD-0011"
+      },
+      "single_sourced_item": "GITM-0098",
+      "multi_sourced_item": "GITM-0007",
+      "shared_component": "GITM-0007"
+    },
+    "notes": [
+      "few_diamond_bom_patterns",
+      "few_converging_paths_to_orders"
+    ]
+  },
+  "observable_topology": {
+    "n_suppliers": 40,
+    "n_facilities": 62,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 22,
+    "n_produces": 215,
+    "n_used_in": 207,
+    "n_order_items": 696,
+    "n_affects": 26,
+    "max_bom_depth": 17,
+    "bom_depth_histogram": {
+      "0": 64,
+      "1": 29,
+      "2": 22,
+      "3": 16,
+      "4": 14,
+      "5": 10,
+      "6": 9,
+      "7": 6,
+      "8": 4,
+      "9": 4,
+      "10": 2,
+      "11": 4,
+      "12": 4,
+      "13": 3,
+      "14": 3,
+      "15": 3,
+      "16": 2,
+      "17": 1
+    },
+    "ordered_products_by_upstream_depth": {
+      "deep_4_plus": 145,
+      "intermediate_2_3": 26,
+      "shallow_0_1": 34
+    },
+    "incident_to_order_path_length_histogram": {
+      "3": 151,
+      "4": 223,
+      "5": 162,
+      "6": 187,
+      "7": 109,
+      "8": 116,
+      "9": 141,
+      "10": 102,
+      "11": 83,
+      "12": 119,
+      "13": 96,
+      "14": 38
+    },
+    "n_parents_with_branching": 56,
+    "n_shared_components": 46,
+    "max_children_per_parent": 5,
+    "max_parents_per_constituent": 5,
+    "n_diamond_pairs": 200,
+    "n_multi_path_item_order_pairs": 100,
+    "n_single_sourced_items": 59,
+    "n_multi_sourced_items": 65,
+    "n_zero_producer_items": 76,
+    "exposure_pending_orders": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      13,
+      15,
+      15,
+      21,
+      25,
+      28,
+      62,
+      62,
+      67,
+      67,
+      71,
+      104,
+      153,
+      153,
+      155
+    ],
+    "exposure_distinct_cardinalities": 13,
+    "exposure_zero_incidents": 6,
+    "exposure_min": 0,
+    "exposure_max": 155,
+    "n_multi_facility_incidents": 4,
+    "examples": {
+      "zero_exposure_incident": "GINC-004",
+      "low_exposure_incident": "GINC-033",
+      "mid_exposure_incident": "GINC-003",
+      "high_exposure_incident": "GINC-009",
+      "ordered_depth_examples": {
+        "deep_4_plus": "GORD-0001",
+        "intermediate_2_3": "GORD-0016",
+        "shallow_0_1": "GORD-0027"
+      },
+      "single_sourced_item": "GITM-0007",
+      "multi_sourced_item": "GITM-0183",
+      "shared_component": "GITM-0004"
+    },
+    "notes": []
+  },
+  "reconstructed_topology": {
+    "n_suppliers": 40,
+    "n_facilities": 62,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 22,
+    "n_produces": 215,
+    "n_used_in": 207,
+    "n_order_items": 696,
+    "n_affects": 26,
+    "max_bom_depth": 17,
+    "bom_depth_histogram": {
+      "0": 64,
+      "1": 29,
+      "2": 22,
+      "3": 16,
+      "4": 14,
+      "5": 10,
+      "6": 9,
+      "7": 6,
+      "8": 4,
+      "9": 4,
+      "10": 2,
+      "11": 4,
+      "12": 4,
+      "13": 3,
+      "14": 3,
+      "15": 3,
+      "16": 2,
+      "17": 1
+    },
+    "ordered_products_by_upstream_depth": {
+      "deep_4_plus": 145,
+      "intermediate_2_3": 26,
+      "shallow_0_1": 34
+    },
+    "incident_to_order_path_length_histogram": {
+      "3": 151,
+      "4": 223,
+      "5": 162,
+      "6": 187,
+      "7": 109,
+      "8": 116,
+      "9": 141,
+      "10": 102,
+      "11": 83,
+      "12": 119,
+      "13": 96,
+      "14": 38
+    },
+    "n_parents_with_branching": 56,
+    "n_shared_components": 46,
+    "max_children_per_parent": 5,
+    "max_parents_per_constituent": 5,
+    "n_diamond_pairs": 200,
+    "n_multi_path_item_order_pairs": 100,
+    "n_single_sourced_items": 59,
+    "n_multi_sourced_items": 65,
+    "n_zero_producer_items": 76,
+    "exposure_pending_orders": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      13,
+      15,
+      15,
+      21,
+      25,
+      28,
+      62,
+      62,
+      67,
+      67,
+      71,
+      104,
+      153,
+      153,
+      155
+    ],
+    "exposure_distinct_cardinalities": 13,
+    "exposure_zero_incidents": 6,
+    "exposure_min": 0,
+    "exposure_max": 155,
+    "n_multi_facility_incidents": 4,
+    "examples": {
+      "zero_exposure_incident": "GINC-004",
+      "low_exposure_incident": "GINC-033",
+      "mid_exposure_incident": "GINC-003",
+      "high_exposure_incident": "GINC-009",
+      "ordered_depth_examples": {
+        "deep_4_plus": "GORD-0001",
+        "intermediate_2_3": "GORD-0016",
+        "shallow_0_1": "GORD-0027"
+      },
+      "single_sourced_item": "GITM-0007",
+      "multi_sourced_item": "GITM-0183",
+      "shared_component": "GITM-0004"
+    },
+    "notes": []
+  },
+  "coverage": {
+    "version": "m5.0-coverage-1.0.0",
+    "seed": 20261125,
+    "documentary_only_produces": [
+      [
+        "GFAC-000201",
+        "GITM-0166"
+      ],
+      [
+        "GFAC-000201",
+        "GITM-0196"
+      ],
+      [
+        "GFAC-001001",
+        "GITM-0186"
+      ],
+      [
+        "GFAC-001101",
+        "GITM-0117"
+      ],
+      [
+        "GFAC-001202",
+        "GITM-0099"
+      ],
+      [
+        "GFAC-001501",
+        "GITM-0160"
+      ],
+      [
+        "GFAC-001501",
+        "GITM-0181"
+      ],
+      [
+        "GFAC-001601",
+        "GITM-0126"
+      ],
+      [
+        "GFAC-001701",
+        "GITM-0043"
+      ],
+      [
+        "GFAC-001701",
+        "GITM-0120"
+      ],
+      [
+        "GFAC-002001",
+        "GITM-0011"
+      ],
+      [
+        "GFAC-002102",
+        "GITM-0030"
+      ],
+      [
+        "GFAC-002202",
+        "GITM-0007"
+      ],
+      [
+        "GFAC-002501",
+        "GITM-0074"
+      ],
+      [
+        "GFAC-002601",
+        "GITM-0042"
+      ],
+      [
+        "GFAC-002902",
+        "GITM-0116"
+      ],
+      [
+        "GFAC-003002",
+        "GITM-0014"
+      ],
+      [
+        "GFAC-003002",
+        "GITM-0035"
+      ],
+      [
+        "GFAC-003801",
+        "GITM-0043"
+      ],
+      [
+        "GFAC-004002",
+        "GITM-0185"
+      ]
+    ],
+    "documentary_only_incident_ids": [
+      "GINC-001",
+      "GINC-002",
+      "GINC-006",
+      "GINC-007",
+      "GINC-008",
+      "GINC-011",
+      "GINC-012",
+      "GINC-016",
+      "GINC-017",
+      "GINC-018",
+      "GINC-023",
+      "GINC-026",
+      "GINC-028",
+      "GINC-029",
+      "GINC-030",
+      "GINC-034",
+      "GINC-038",
+      "GINC-039"
+    ],
+    "corroboration_produces": [
+      [
+        "GFAC-000501",
+        "GITM-0071"
+      ],
+      [
+        "GFAC-000601",
+        "GITM-0012"
+      ],
+      [
+        "GFAC-000601",
+        "GITM-0196"
+      ],
+      [
+        "GFAC-000801",
+        "GITM-0135"
+      ],
+      [
+        "GFAC-000901",
+        "GITM-0009"
+      ],
+      [
+        "GFAC-001501",
+        "GITM-0073"
+      ],
+      [
+        "GFAC-001901",
+        "GITM-0181"
+      ],
+      [
+        "GFAC-002201",
+        "GITM-0077"
+      ],
+      [
+        "GFAC-002301",
+        "GITM-0168"
+      ],
+      [
+        "GFAC-002401",
+        "GITM-0059"
+      ],
+      [
+        "GFAC-002401",
+        "GITM-0090"
+      ],
+      [
+        "GFAC-002502",
+        "GITM-0085"
+      ],
+      [
+        "GFAC-002701",
+        "GITM-0197"
+      ],
+      [
+        "GFAC-002801",
+        "GITM-0180"
+      ],
+      [
+        "GFAC-003301",
+        "GITM-0122"
+      ],
+      [
+        "GFAC-003401",
+        "GITM-0160"
+      ],
+      [
+        "GFAC-003702",
+        "GITM-0080"
+      ],
+      [
+        "GFAC-003802",
+        "GITM-0061"
+      ],
+      [
+        "GFAC-003901",
+        "GITM-0068"
+      ],
+      [
+        "GFAC-003902",
+        "GITM-0126"
+      ]
+    ],
+    "structured_only_produces": [
+      [
+        "GFAC-000101",
+        "GITM-0007"
+      ],
+      [
+        "GFAC-000101",
+        "GITM-0014"
+      ],
+      [
+        "GFAC-000101",
+        "GITM-0031"
+      ],
+      [
+        "GFAC-000101",
+        "GITM-0183"
+      ],
+      [
+        "GFAC-000201",
+        "GITM-0043"
+      ],
+      [
+        "GFAC-000301",
+        "GITM-0134"
+      ],
+      [
+        "GFAC-000301",
+        "GITM-0148"
+      ],
+      [
+        "GFAC-000301",
+        "GITM-0154"
+      ],
+      [
+        "GFAC-000401",
+        "GITM-0045"
+      ],
+      [
+        "GFAC-000401",
+        "GITM-0071"
+      ],
+      [
+        "GFAC-000401",
+        "GITM-0182"
+      ],
+      [
+        "GFAC-000401",
+        "GITM-0193"
+      ],
+      [
+        "GFAC-000402",
+        "GITM-0018"
+      ],
+      [
+        "GFAC-000402",
+        "GITM-0031"
+      ],
+      [
+        "GFAC-000402",
+        "GITM-0039"
+      ],
+      [
+        "GFAC-000402",
+        "GITM-0098"
+      ],
+      [
+        "GFAC-000402",
+        "GITM-0185"
+      ],
+      [
+        "GFAC-000501",
+        "GITM-0049"
+      ],
+      [
+        "GFAC-000501",
+        "GITM-0088"
+      ],
+      [
+        "GFAC-000501",
+        "GITM-0106"
+      ],
+      [
+        "GFAC-000501",
+        "GITM-0144"
+      ],
+      [
+        "GFAC-000501",
+        "GITM-0145"
+      ],
+      [
+        "GFAC-000502",
+        "GITM-0036"
+      ],
+      [
+        "GFAC-000502",
+        "GITM-0127"
+      ],
+      [
+        "GFAC-000502",
+        "GITM-0140"
+      ],
+      [
+        "GFAC-000502",
+        "GITM-0160"
+      ],
+      [
+        "GFAC-000601",
+        "GITM-0058"
+      ],
+      [
+        "GFAC-000601",
+        "GITM-0168"
+      ],
+      [
+        "GFAC-000602",
+        "GITM-0106"
+      ],
+      [
+        "GFAC-000602",
+        "GITM-0151"
+      ],
+      [
+        "GFAC-000602",
+        "GITM-0187"
+      ],
+      [
+        "GFAC-000701",
+        "GITM-0079"
+      ],
+      [
+        "GFAC-000701",
+        "GITM-0103"
+      ],
+      [
+        "GFAC-000701",
+        "GITM-0110"
+      ],
+      [
+        "GFAC-000702",
+        "GITM-0048"
+      ],
+      [
+        "GFAC-000702",
+        "GITM-0058"
+      ],
+      [
+        "GFAC-000702",
+        "GITM-0110"
+      ],
+      [
+        "GFAC-000702",
+        "GITM-0150"
+      ],
+      [
+        "GFAC-000702",
+        "GITM-0164"
+      ],
+      [
+        "GFAC-000702",
+        "GITM-0177"
+      ],
+      [
+        "GFAC-000801",
+        "GITM-0013"
+      ],
+      [
+        "GFAC-000801",
+        "GITM-0050"
+      ],
+      [
+        "GFAC-000901",
+        "GITM-0004"
+      ],
+      [
+        "GFAC-000901",
+        "GITM-0036"
+      ],
+      [
+        "GFAC-000901",
+        "GITM-0083"
+      ],
+      [
+        "GFAC-000901",
+        "GITM-0090"
+      ],
+      [
+        "GFAC-000901",
+        "GITM-0126"
+      ],
+      [
+        "GFAC-000901",
+        "GITM-0131"
+      ],
+      [
+        "GFAC-001002",
+        "GITM-0005"
+      ],
+      [
+        "GFAC-001002",
+        "GITM-0032"
+      ],
+      [
+        "GFAC-001002",
+        "GITM-0042"
+      ],
+      [
+        "GFAC-001002",
+        "GITM-0079"
+      ],
+      [
+        "GFAC-001002",
+        "GITM-0121"
+      ],
+      [
+        "GFAC-001101",
+        "GITM-0105"
+      ],
+      [
+        "GFAC-001101",
+        "GITM-0122"
+      ],
+      [
+        "GFAC-001101",
+        "GITM-0129"
+      ],
+      [
+        "GFAC-001101",
+        "GITM-0194"
+      ],
+      [
+        "GFAC-001201",
+        "GITM-0037"
+      ],
+      [
+        "GFAC-001201",
+        "GITM-0136"
+      ],
+      [
+        "GFAC-001201",
+        "GITM-0182"
+      ],
+      [
+        "GFAC-001202",
+        "GITM-0121"
+      ],
+      [
+        "GFAC-001301",
+        "GITM-0017"
+      ],
+      [
+        "GFAC-001401",
+        "GITM-0142"
+      ],
+      [
+        "GFAC-001401",
+        "GITM-0164"
+      ],
+      [
+        "GFAC-001401",
+        "GITM-0200"
+      ],
+      [
+        "GFAC-001402",
+        "GITM-0069"
+      ],
+      [
+        "GFAC-001402",
+        "GITM-0087"
+      ],
+      [
+        "GFAC-001501",
+        "GITM-0045"
+      ],
+      [
+        "GFAC-001501",
+        "GITM-0144"
+      ],
+      [
+        "GFAC-001502",
+        "GITM-0044"
+      ],
+      [
+        "GFAC-001502",
+        "GITM-0091"
+      ],
+      [
+        "GFAC-001502",
+        "GITM-0108"
+      ],
+      [
+        "GFAC-001502",
+        "GITM-0122"
+      ],
+      [
+        "GFAC-001502",
+        "GITM-0148"
+      ],
+      [
+        "GFAC-001502",
+        "GITM-0179"
+      ],
+      [
+        "GFAC-001601",
+        "GITM-0006"
+      ],
+      [
+        "GFAC-001601",
+        "GITM-0028"
+      ],
+      [
+        "GFAC-001601",
+        "GITM-0069"
+      ],
+      [
+        "GFAC-001601",
+        "GITM-0077"
+      ],
+      [
+        "GFAC-001601",
+        "GITM-0118"
+      ],
+      [
+        "GFAC-001701",
+        "GITM-0015"
+      ],
+      [
+        "GFAC-001701",
+        "GITM-0046"
+      ],
+      [
+        "GFAC-001701",
+        "GITM-0195"
+      ],
+      [
+        "GFAC-001801",
+        "GITM-0083"
+      ],
+      [
+        "GFAC-001801",
+        "GITM-0180"
+      ],
+      [
+        "GFAC-001801",
+        "GITM-0200"
+      ],
+      [
+        "GFAC-001901",
+        "GITM-0005"
+      ],
+      [
+        "GFAC-001901",
+        "GITM-0166"
+      ],
+      [
+        "GFAC-002001",
+        "GITM-0139"
+      ],
+      [
+        "GFAC-002002",
+        "GITM-0009"
+      ],
+      [
+        "GFAC-002002",
+        "GITM-0013"
+      ],
+      [
+        "GFAC-002002",
+        "GITM-0029"
+      ],
+      [
+        "GFAC-002002",
+        "GITM-0168"
+      ],
+      [
+        "GFAC-002101",
+        "GITM-0029"
+      ],
+      [
+        "GFAC-002101",
+        "GITM-0066"
+      ],
+      [
+        "GFAC-002102",
+        "GITM-0013"
+      ],
+      [
+        "GFAC-002102",
+        "GITM-0068"
+      ],
+      [
+        "GFAC-002102",
+        "GITM-0194"
+      ],
+      [
+        "GFAC-002202",
+        "GITM-0114"
+      ],
+      [
+        "GFAC-002301",
+        "GITM-0127"
+      ],
+      [
+        "GFAC-002401",
+        "GITM-0076"
+      ],
+      [
+        "GFAC-002401",
+        "GITM-0136"
+      ],
+      [
+        "GFAC-002401",
+        "GITM-0180"
+      ],
+      [
+        "GFAC-002501",
+        "GITM-0036"
+      ],
+      [
+        "GFAC-002501",
+        "GITM-0127"
+      ],
+      [
+        "GFAC-002501",
+        "GITM-0159"
+      ],
+      [
+        "GFAC-002501",
+        "GITM-0193"
+      ],
+      [
+        "GFAC-002502",
+        "GITM-0010"
+      ],
+      [
+        "GFAC-002502",
+        "GITM-0109"
+      ],
+      [
+        "GFAC-002502",
+        "GITM-0149"
+      ],
+      [
+        "GFAC-002502",
+        "GITM-0197"
+      ],
+      [
+        "GFAC-002601",
+        "GITM-0068"
+      ],
+      [
+        "GFAC-002601",
+        "GITM-0088"
+      ],
+      [
+        "GFAC-002601",
+        "GITM-0154"
+      ],
+      [
+        "GFAC-002601",
+        "GITM-0168"
+      ],
+      [
+        "GFAC-002601",
+        "GITM-0181"
+      ],
+      [
+        "GFAC-002601",
+        "GITM-0189"
+      ],
+      [
+        "GFAC-002701",
+        "GITM-0033"
+      ],
+      [
+        "GFAC-002701",
+        "GITM-0108"
+      ],
+      [
+        "GFAC-002701",
+        "GITM-0119"
+      ],
+      [
+        "GFAC-002701",
+        "GITM-0130"
+      ],
+      [
+        "GFAC-002801",
+        "GITM-0017"
+      ],
+      [
+        "GFAC-002801",
+        "GITM-0097"
+      ],
+      [
+        "GFAC-002801",
+        "GITM-0144"
+      ],
+      [
+        "GFAC-002801",
+        "GITM-0184"
+      ],
+      [
+        "GFAC-002802",
+        "GITM-0031"
+      ],
+      [
+        "GFAC-002802",
+        "GITM-0060"
+      ],
+      [
+        "GFAC-002802",
+        "GITM-0074"
+      ],
+      [
+        "GFAC-002802",
+        "GITM-0089"
+      ],
+      [
+        "GFAC-002802",
+        "GITM-0091"
+      ],
+      [
+        "GFAC-002901",
+        "GITM-0037"
+      ],
+      [
+        "GFAC-002901",
+        "GITM-0052"
+      ],
+      [
+        "GFAC-002901",
+        "GITM-0144"
+      ],
+      [
+        "GFAC-002902",
+        "GITM-0148"
+      ],
+      [
+        "GFAC-003001",
+        "GITM-0112"
+      ],
+      [
+        "GFAC-003002",
+        "GITM-0093"
+      ],
+      [
+        "GFAC-003002",
+        "GITM-0166"
+      ],
+      [
+        "GFAC-003101",
+        "GITM-0087"
+      ],
+      [
+        "GFAC-003101",
+        "GITM-0097"
+      ],
+      [
+        "GFAC-003102",
+        "GITM-0009"
+      ],
+      [
+        "GFAC-003201",
+        "GITM-0023"
+      ],
+      [
+        "GFAC-003201",
+        "GITM-0101"
+      ],
+      [
+        "GFAC-003201",
+        "GITM-0108"
+      ],
+      [
+        "GFAC-003201",
+        "GITM-0124"
+      ],
+      [
+        "GFAC-003201",
+        "GITM-0156"
+      ],
+      [
+        "GFAC-003201",
+        "GITM-0179"
+      ],
+      [
+        "GFAC-003301",
+        "GITM-0023"
+      ],
+      [
+        "GFAC-003301",
+        "GITM-0125"
+      ],
+      [
+        "GFAC-003401",
+        "GITM-0066"
+      ],
+      [
+        "GFAC-003401",
+        "GITM-0143"
+      ],
+      [
+        "GFAC-003402",
+        "GITM-0020"
+      ],
+      [
+        "GFAC-003402",
+        "GITM-0035"
+      ],
+      [
+        "GFAC-003402",
+        "GITM-0055"
+      ],
+      [
+        "GFAC-003402",
+        "GITM-0118"
+      ],
+      [
+        "GFAC-003402",
+        "GITM-0136"
+      ],
+      [
+        "GFAC-003501",
+        "GITM-0049"
+      ],
+      [
+        "GFAC-003501",
+        "GITM-0080"
+      ],
+      [
+        "GFAC-003501",
+        "GITM-0135"
+      ],
+      [
+        "GFAC-003501",
+        "GITM-0161"
+      ],
+      [
+        "GFAC-003502",
+        "GITM-0010"
+      ],
+      [
+        "GFAC-003502",
+        "GITM-0014"
+      ],
+      [
+        "GFAC-003502",
+        "GITM-0018"
+      ],
+      [
+        "GFAC-003502",
+        "GITM-0046"
+      ],
+      [
+        "GFAC-003601",
+        "GITM-0101"
+      ],
+      [
+        "GFAC-003601",
+        "GITM-0120"
+      ],
+      [
+        "GFAC-003601",
+        "GITM-0159"
+      ],
+      [
+        "GFAC-003601",
+        "GITM-0179"
+      ],
+      [
+        "GFAC-003701",
+        "GITM-0031"
+      ],
+      [
+        "GFAC-003701",
+        "GITM-0086"
+      ],
+      [
+        "GFAC-003701",
+        "GITM-0129"
+      ],
+      [
+        "GFAC-003701",
+        "GITM-0146"
+      ],
+      [
+        "GFAC-003701",
+        "GITM-0165"
+      ],
+      [
+        "GFAC-003701",
+        "GITM-0173"
+      ],
+      [
+        "GFAC-003702",
+        "GITM-0023"
+      ],
+      [
+        "GFAC-003702",
+        "GITM-0024"
+      ],
+      [
+        "GFAC-003702",
+        "GITM-0039"
+      ],
+      [
+        "GFAC-003702",
+        "GITM-0169"
+      ],
+      [
+        "GFAC-003802",
+        "GITM-0069"
+      ],
+      [
+        "GFAC-003802",
+        "GITM-0185"
+      ],
+      [
+        "GFAC-003802",
+        "GITM-0193"
+      ],
+      [
+        "GFAC-003901",
+        "GITM-0088"
+      ],
+      [
+        "GFAC-003901",
+        "GITM-0164"
+      ],
+      [
+        "GFAC-003902",
+        "GITM-0042"
+      ],
+      [
+        "GFAC-003902",
+        "GITM-0060"
+      ],
+      [
+        "GFAC-003902",
+        "GITM-0083"
+      ],
+      [
+        "GFAC-003902",
+        "GITM-0110"
+      ],
+      [
+        "GFAC-003902",
+        "GITM-0179"
+      ],
+      [
+        "GFAC-003902",
+        "GITM-0183"
+      ],
+      [
+        "GFAC-004001",
+        "GITM-0139"
+      ],
+      [
+        "GFAC-004001",
+        "GITM-0153"
+      ],
+      [
+        "GFAC-004001",
+        "GITM-0156"
+      ],
+      [
+        "GFAC-004001",
+        "GITM-0162"
+      ],
+      [
+        "GFAC-004001",
+        "GITM-0166"
+      ],
+      [
+        "GFAC-004001",
+        "GITM-0171"
+      ],
+      [
+        "GFAC-004002",
+        "GITM-0134"
+      ]
+    ],
+    "notes": {
+      "n_doc_only_produces_requested": 20,
+      "n_doc_only_incidents_requested": 18,
+      "n_corroboration_requested": 20
+    }
+  },
+  "documentary": {
+    "n_documents": 110,
+    "type_counts": {
+      "risk_bulletin": 41,
+      "supplier_announcement": 60,
+      "incident_report": 9
+    },
+    "chars_min": 193,
+    "chars_median": 356,
+    "chars_max": 1578,
+    "words_min": 27,
+    "words_median": 54,
+    "words_max": 230,
+    "stats": {
+      "corpus_id": "m5.0-stage-a-documentary-1.0.0",
+      "n_documents": 110,
+      "n_assertions": 146,
+      "n_multi_assertion_documents": 35,
+      "documents_by_type": {
+        "risk_bulletin": 41,
+        "supplier_announcement": 60,
+        "incident_report": 9
+      },
+      "documents_by_layout": {
+        "bulletin": 41,
+        "announcement": 60,
+        "report": 9
+      },
+      "assertions_by_predicate": {
+        "AFFECTS": 34,
+        "PRODUCES": 97,
+        "OPERATES": 15
+      },
+      "assertions_by_role": {
+        "partial": 14,
+        "corroboration": 68,
+        "ambiguous": 6,
+        "conditional": 8,
+        "novel_produces": 20,
+        "conflict": 6,
+        "negative": 8,
+        "novel_affects": 10,
+        "distractor": 6
+      },
+      "dispositions": {
+        "ambiguous_entity": 4,
+        "attribute_conflict": 6,
+        "eligible_attribute_corroboration": 30,
+        "eligible_novel_fact": 41,
+        "eligible_relationship_corroboration": 38,
+        "historical_not_current": 1,
+        "missing_required_attribute": 3,
+        "negative_assertion": 9,
+        "planned_or_conditional": 8,
+        "possible_only": 2,
+        "rejected_or_unendorsed": 2,
+        "unresolved_entity": 2
+      },
+      "canonical_facts": {
+        "novel": 41,
+        "corroboration": 68
+      },
+      "scenario_tag_counts": {
+        "ambiguous_mention": 4,
+        "attribute_conflict": 6,
+        "corroboration_affects": 5,
+        "corroboration_produces": 35,
+        "distractor": 8,
+        "documentary_only_affects": 17,
+        "documentary_only_produces": 18,
+        "historical_production": 1,
+        "multi_assertion": 35,
+        "multi_event": 1,
+        "multi_facility": 7,
+        "negative": 8,
+        "ownership_context": 15,
+        "partial_knowledge": 10,
+        "planned_or_conditional": 8,
+        "unknown_lead_time": 8,
+        "unresolved_mention": 2
+      },
+      "words": {
+        "min": 27,
+        "max": 230,
+        "mean": 70.0,
+        "by_layout_mean": {
+          "announcement": 67.6,
+          "bulletin": 42.0,
+          "report": 214.2
+        },
+        "report_min": 199,
+        "report_max": 230
+      },
+      "publication_dates": {
+        "first": "2026-02-08",
+        "last": "2026-05-31",
+        "as_of_date": "2026-06-01"
+      },
+      "coverage": {
+        "documentary_only_incidents_covered": 18,
+        "documentary_only_incidents_total": 18,
+        "documentary_only_produces_covered": 20,
+        "documentary_only_produces_total": 20,
+        "corroboration_produces_covered": 20,
+        "corroboration_produces_total": 20
+      },
+      "review_sample_size": 14
+    },
+    "review_sample_ids": [
+      "GDOC009",
+      "GDOC014",
+      "GDOC018",
+      "GDOC029",
+      "GDOC037",
+      "GDOC046",
+      "GDOC062",
+      "GDOC069",
+      "GDOC070",
+      "GDOC085",
+      "GDOC094",
+      "GDOC095",
+      "GDOC098",
+      "GDOC109"
+    ]
+  },
+  "reconstruction": {
+    "configuration_id": "E3_multi_attribute_frozen_dev",
+    "counts": {
+      "suppliers": 40,
+      "facilities": 62,
+      "items": 200,
+      "customers": 40,
+      "orders": 350,
+      "incidents": 22,
+      "produces": 215,
+      "used_in": 207,
+      "order_items": 696,
+      "affects": 26
+    },
+    "quarantined": 0,
+    "incomplete_incidents": [],
+    "lineage_count": 1618
+  },
+  "cross_source_path_candidates": 25,
+  "textual_knowledge_estimate": {
+    "documentary_chars": 52262,
+    "documentary_words": 7703,
+    "n_structured_source_records_approx": 343,
+    "reconstructed_relationship_edges": 1556
+  },
+  "runtime_reference_isolation": {
+    "runtime_contains_annotations": false,
+    "runtime_contains_reference_world": false,
+    "runtime_contains_scenario_labels": false,
+    "reference_dir": "reference"
+  }
+}

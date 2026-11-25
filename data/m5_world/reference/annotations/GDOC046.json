@@ -1,0 +1,125 @@
+{
+  "extraction": {
+    "document_id": "GDOC046",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Cleveland Factory",
+        "evidence_spans": [
+          {
+            "quote": "Granite Cleveland Factory",
+            "start": 112,
+            "end": 137
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "hydraulic press, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "hydraulic press, stainless type",
+            "start": 53,
+            "end": 84
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "hydraulic press, stainless type",
+          "product_code": "GITM-0030"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC046",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": "a few weeks",
+          "lead_time_status": "ambiguous",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Customers can now source hydraulic press, stainless type (item code GITM-0030) from Granite Cleveland Factory, where it is produced in-house.",
+            "start": 28,
+            "end": 169
+          },
+          {
+            "quote": "Lead times are expected to be a few weeks.",
+            "start": 170,
+            "end": 212
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_produces",
+      "unknown_lead_time"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-002102",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "GITM-0030",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "missing_required_attribute",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

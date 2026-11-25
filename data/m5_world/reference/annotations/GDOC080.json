@@ -1,0 +1,235 @@
+{
+  "extraction": {
+    "document_id": "GDOC080",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Keystone Bilbao Plant",
+        "evidence_spans": [
+          {
+            "quote": "Keystone Bilbao Plant",
+            "start": 24,
+            "end": 45
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Helix Manchester Factory",
+        "evidence_spans": [
+          {
+            "quote": "Helix Manchester Factory",
+            "start": 50,
+            "end": 74
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_strike",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": null,
+        "event_description": "Labor action at Keystone Bilbao Plant and Helix Manchester Factory",
+        "occurrence_date": "2026-04-22",
+        "occurrence_date_text": "22 April 2026",
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "start": 24,
+            "end": 134
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a labor strike",
+              "start": 119,
+              "end": 133
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "22 April 2026",
+              "start": 95,
+              "end": 108
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "ongoing",
+              "start": 159,
+              "end": 166
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC080",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "start": 24,
+            "end": 134
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC080",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "start": 24,
+            "end": 134
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects",
+      "multi_facility",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-001901",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-003701",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-GDOC080-EV1",
+      "cross_document_group": "GINC-030",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-GDOC080-EV1",
+      "object_canonical_id": "GFAC-001901",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "labor_strike",
+        "start_date": "2026-04-22",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-GDOC080-EV1",
+      "object_canonical_id": "GFAC-003701",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "labor_strike",
+        "start_date": "2026-04-22",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

@@ -1,0 +1,154 @@
+{
+  "extraction": {
+    "document_id": "GDOC077",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Gothenburg Factory",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Gothenburg Factory",
+            "start": 49,
+            "end": 75
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_strike",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": null,
+        "event_description": "Labor action at Horizon Gothenburg Factory",
+        "occurrence_date": "2026-04-25",
+        "occurrence_date_text": "25 April 2026",
+        "reported_status": "mitigated",
+        "evidence": [
+          {
+            "quote": "Since 25 April 2026, Horizon Gothenburg Factory has been dealing with a workers' strike.",
+            "start": 28,
+            "end": 116
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a workers' strike",
+              "start": 98,
+              "end": 115
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "25 April 2026",
+              "start": 34,
+              "end": 47
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "contained",
+              "start": 141,
+              "end": 150
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC077",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Since 25 April 2026, Horizon Gothenburg Factory has been dealing with a workers' strike.",
+            "start": 28,
+            "end": 116
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-003002",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-GDOC077-EV1",
+      "cross_document_group": "GINC-012",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-GDOC077-EV1",
+      "object_canonical_id": "GFAC-003002",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "labor_strike",
+        "start_date": "2026-04-25",
+        "status": "mitigated"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

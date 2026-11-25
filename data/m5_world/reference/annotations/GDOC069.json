@@ -1,0 +1,154 @@
+{
+  "extraction": {
+    "document_id": "GDOC069",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Graz Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Cipher Graz Foundry",
+            "start": 47,
+            "end": 66
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "quality_issue",
+        "event_type_normalized": "quality_issue",
+        "event_type_normalization": null,
+        "event_description": "Quality problem at Cipher Graz Foundry",
+        "occurrence_date": "2026-04-15",
+        "occurrence_date_text": "15 April 2026",
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "Production at Cipher Graz Foundry has been disrupted by a contamination problem (reported 15 April 2026).",
+            "start": 33,
+            "end": 138
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a contamination problem",
+              "start": 89,
+              "end": 112
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "15 April 2026",
+              "start": 123,
+              "end": 136
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "remains open",
+              "start": 152,
+              "end": 164
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC069",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Production at Cipher Graz Foundry has been disrupted by a contamination problem (reported 15 April 2026).",
+            "start": 33,
+            "end": 138
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Incident already observable in the structured risk source"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "corroboration_affects"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-001401",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-GDOC069-EV1",
+      "cross_document_group": "GINC-040",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_relationship_corroboration",
+      "notes": "Incident already observable in the structured risk source"
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "GINC-040",
+      "object_canonical_id": "GFAC-001401",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "quality_issue",
+        "start_date": "2026-04-15",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": false,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

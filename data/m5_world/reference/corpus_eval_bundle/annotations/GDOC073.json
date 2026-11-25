@@ -1,0 +1,221 @@
+{
+  "extraction": {
+    "document_id": "GDOC073",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Magnet Eindhoven Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Magnet Eindhoven Foundry",
+            "start": 73,
+            "end": 97
+          },
+          {
+            "quote": "Magnet Eindhoven Foundry",
+            "start": 190,
+            "end": 214
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "precision clutch pack",
+        "evidence_spans": [
+          {
+            "quote": "precision clutch pack",
+            "start": 133,
+            "end": 154
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "precision clutch pack"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Magnet Systems Inc.",
+        "evidence_spans": [
+          {
+            "quote": "Magnet Systems Inc.",
+            "start": 230,
+            "end": 249
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC073",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 28,
+          "lead_time_text": "28 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Magnet Eindhoven Foundry remains an established producer of precision clutch pack.",
+            "start": 73,
+            "end": 155
+          },
+          {
+            "quote": "Lead time for this item: 28 days.",
+            "start": 156,
+            "end": 189
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC073",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Magnet Eindhoven Foundry is operated by Magnet Systems Inc.",
+            "start": 190,
+            "end": 249
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Ownership already present in the authoritative ERP catalog"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "corroboration_produces",
+      "ownership_context",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-002701",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "GITM-0197",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "GSUP-0027",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_attribute_corroboration",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_relationship_corroboration",
+      "notes": "Ownership already present in the authoritative ERP catalog"
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "GFAC-002701",
+      "object_canonical_id": "GITM-0197",
+      "relationship_attributes": {
+        "lead_time_days": 28
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": false,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "OPERATES",
+      "subject_canonical_id": "GSUP-0027",
+      "object_canonical_id": "GFAC-002701",
+      "relationship_attributes": {},
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": false,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

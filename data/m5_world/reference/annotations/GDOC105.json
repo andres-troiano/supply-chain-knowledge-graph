@@ -1,0 +1,173 @@
+{
+  "extraction": {
+    "document_id": "GDOC105",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Magnet Eindhoven Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Magnet Eindhoven Foundry",
+            "start": 57,
+            "end": 81
+          },
+          {
+            "quote": "Magnet Eindhoven Foundry",
+            "start": 121,
+            "end": 145
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "thermal sensor, compact type",
+        "evidence_spans": [
+          {
+            "quote": "thermal sensor, compact type",
+            "start": 12,
+            "end": 40
+          },
+          {
+            "quote": "thermal sensor, compact type",
+            "start": 165,
+            "end": 193
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "thermal sensor, compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC105",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2022",
+          "ceased_as_of_precision": "year",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Until 2022, thermal sensor, compact type was produced at Magnet Eindhoven Foundry.",
+            "start": 0,
+            "end": 82
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC105",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "That line has since been retired and Magnet Eindhoven Foundry no longer produces thermal sensor, compact type.",
+            "start": 84,
+            "end": 194
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Production discontinued; current-time denial"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "distractor",
+      "historical_production",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-002701",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "GITM-0074",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "historical_not_current",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "negative_assertion",
+      "notes": "Production discontinued; current-time denial"
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

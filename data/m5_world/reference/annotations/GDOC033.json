@@ -1,0 +1,230 @@
+{
+  "extraction": {
+    "document_id": "GDOC033",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Birmingham Factory",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Birmingham Factory",
+            "start": 36,
+            "end": 61
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nova Bilbao Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nova Bilbao Factory",
+            "start": 66,
+            "end": 85
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "quality_issue",
+        "event_type_normalized": "quality_issue",
+        "event_type_normalization": null,
+        "event_description": "Quality problem at Cobalt Birmingham Factory and Nova Bilbao Factory",
+        "occurrence_date": "2026-03-11",
+        "occurrence_date_text": "11 March 2026",
+        "reported_status": null,
+        "evidence": [
+          {
+            "quote": "Cobalt Birmingham Factory and Nova Bilbao Factory were disrupted from 11 March 2026 following a batch defect.",
+            "start": 36,
+            "end": 145
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a batch defect",
+              "start": 130,
+              "end": 144
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "11 March 2026",
+              "start": 106,
+              "end": 119
+            }
+          ],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC033",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Birmingham Factory and Nova Bilbao Factory were disrupted from 11 March 2026 following a batch defect.",
+            "start": 36,
+            "end": 145
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "descriptive attributes withheld: no_status"
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC033",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Birmingham Factory and Nova Bilbao Factory were disrupted from 11 March 2026 following a batch defect.",
+            "start": 36,
+            "end": 145
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "descriptive attributes withheld: no_status"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects",
+      "partial_knowledge",
+      "multi_facility",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-000701",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-003402",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-GDOC033-EV1",
+      "cross_document_group": "GINC-026",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": "descriptive attributes withheld: no_status"
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": "descriptive attributes withheld: no_status"
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-GDOC033-EV1",
+      "object_canonical_id": "GFAC-000701",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "quality_issue",
+        "start_date": "2026-03-11",
+        "status": null
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-GDOC033-EV1",
+      "object_canonical_id": "GFAC-003402",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "quality_issue",
+        "start_date": "2026-03-11",
+        "status": null
+      },
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

@@ -100,6 +100,13 @@ When a production facility is disrupted, which products, pending customer orders
 - Prior AttributeFacts retained; current support is value-specific
 - Closure: [`docs/m4_3_closure_report.md`](docs/m4_3_closure_report.md)
 
+### M5.0 — Unified GraphRAG Dataset (Stage A complete; Stage B pending)
+
+- Shared development world (`G*` identities) combining M2 structured sources and M3-style documents
+- Source complementarity, topology enrichment for converging paths, ~110 deterministic documents
+- Frozen non-oracle M2 E3 reconstruction + M3/M4 pipeline preparation (no paid extraction in Stage A)
+- Dataset root: `data/m5_world/` · Docs: [`docs/m5_0_dataset.md`](docs/m5_0_dataset.md)
+
 ### Next milestones (reduced scope)
 
 | Milestone | Objective | Status |
@@ -107,6 +114,7 @@ When a production facility is disrupted, which products, pending customer orders
 | **M4.1** | Partial Knowledge (optional descriptive attrs where appropriate) | Complete (pending owner review) |
 | **M4.2** | Persistent Assertions & Provenance | Complete (pending owner review) |
 | **M4.3** | Basic Update & Verification (narrow controlled update) | Complete (pending owner review) |
+| **M5.0** | Unified GraphRAG dataset (compatibility, scale, depth, diversity) | Stage A complete; Stage B pending |
 | **M5** | GraphRAG over canonical knowledge + recoverable evidence | Later |
 | **M6** | Comparative evaluation of GraphRAG vs simpler baselines | Later |
 | **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Later |

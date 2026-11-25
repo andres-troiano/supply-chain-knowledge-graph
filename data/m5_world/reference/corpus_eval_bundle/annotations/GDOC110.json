@@ -1,0 +1,124 @@
+{
+  "extraction": {
+    "document_id": "GDOC110",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Osaka Campus",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Osaka Campus",
+            "start": 56,
+            "end": 76
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": null,
+        "event_description": "Possible flood damage at Horizon Osaka Campus",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": null,
+        "evidence": [
+          {
+            "quote": "There is a risk that Horizon Osaka Campus will experience flooding in the near term.",
+            "start": 35,
+            "end": 119
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "flooding",
+              "start": 93,
+              "end": 101
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC110",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "There is a risk that Horizon Osaka Campus will experience flooding in the near term.",
+            "start": 35,
+            "end": 119
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Possible future disruption without a governing condition"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "distractor"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-002501",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-GDOC110-EV1",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "possible_only",
+      "notes": "Possible future disruption without a governing condition"
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

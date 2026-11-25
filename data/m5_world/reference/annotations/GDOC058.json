@@ -1,0 +1,235 @@
+{
+  "extraction": {
+    "document_id": "GDOC058",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Busan Works",
+        "evidence_spans": [
+          {
+            "quote": "Cipher Busan Works",
+            "start": 20,
+            "end": 38
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Malmo Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Nordic Malmo Foundry",
+            "start": 43,
+            "end": 63
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "outage",
+        "event_type_normalized": "outage",
+        "event_type_normalization": null,
+        "event_description": "Power disruption at Cipher Busan Works and Nordic Malmo Foundry",
+        "occurrence_date": "2026-04-04",
+        "occurrence_date_text": "2026-04-04",
+        "reported_status": "mitigated",
+        "evidence": [
+          {
+            "quote": "Cipher Busan Works and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "start": 20,
+            "end": 134
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "an electrical supply failure",
+              "start": 105,
+              "end": 133
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-04-04",
+              "start": 84,
+              "end": 94
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "contained",
+              "start": 159,
+              "end": 168
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC058",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cipher Busan Works and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "start": 20,
+            "end": 134
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC058",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cipher Busan Works and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "start": 20,
+            "end": 134
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects",
+      "multi_facility",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-001402",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-003301",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-GDOC058-EV1",
+      "cross_document_group": "GINC-023",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-GDOC058-EV1",
+      "object_canonical_id": "GFAC-001402",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "outage",
+        "start_date": "2026-04-04",
+        "status": "mitigated"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-GDOC058-EV1",
+      "object_canonical_id": "GFAC-003301",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "outage",
+        "start_date": "2026-04-04",
+        "status": "mitigated"
+      },
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

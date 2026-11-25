@@ -1,0 +1,130 @@
+{
+  "extraction": {
+    "document_id": "GDOC071",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Dresden Campus",
+        "evidence_spans": [
+          {
+            "quote": "Solace Dresden Campus",
+            "start": 62,
+            "end": 83
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": null,
+        "event_description": "Alleged flood damage at Solace Dresden Campus",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": null,
+        "evidence": [
+          {
+            "quote": "Earlier reports claimed that Solace Dresden Campus had been affected by flooding.",
+            "start": 33,
+            "end": 114
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "flooding",
+              "start": 105,
+              "end": 113
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC071",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "rejected",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Earlier reports claimed that Solace Dresden Campus had been affected by flooding.",
+            "start": 33,
+            "end": 114
+          }
+        ],
+        "stance_evidence_spans": [
+          {
+            "quote": "Plant management said the account is incorrect.",
+            "start": 115,
+            "end": 162
+          }
+        ],
+        "notes": "Rumored disruption explicitly rejected by the document"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "distractor"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-000501",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-GDOC071-EV1",
+      "cross_document_group": null,
+      "notes": null
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "rejected_or_unendorsed",
+      "notes": "Rumored disruption explicitly rejected by the document"
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

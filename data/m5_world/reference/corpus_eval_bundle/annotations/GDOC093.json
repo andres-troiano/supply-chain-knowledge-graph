@@ -1,0 +1,315 @@
+{
+  "extraction": {
+    "document_id": "GDOC093",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Busan Works",
+        "evidence_spans": [
+          {
+            "quote": "Willow Busan Works",
+            "start": 73,
+            "end": 91
+          },
+          {
+            "quote": "Willow Busan Works",
+            "start": 287,
+            "end": 305
+          },
+          {
+            "quote": "Willow Busan Works",
+            "start": 182,
+            "end": 200
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "steel coil, heavy-duty type",
+        "evidence_spans": [
+          {
+            "quote": "steel coil, heavy-duty type",
+            "start": 109,
+            "end": 136
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "steel coil, heavy-duty type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "low-noise power inverter",
+        "evidence_spans": [
+          {
+            "quote": "low-noise power inverter",
+            "start": 257,
+            "end": 281
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "low-noise power inverter"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Supplier",
+        "surface_form": "Willow Casting S.A.",
+        "evidence_spans": [
+          {
+            "quote": "Willow Casting S.A.",
+            "start": 211,
+            "end": 230
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC093",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 43,
+          "lead_time_text": "43 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Willow Busan Works now manufactures steel coil, heavy-duty type.",
+            "start": 73,
+            "end": 137
+          },
+          {
+            "quote": "The quoted production lead time is 43 days.",
+            "start": 138,
+            "end": 181
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC093",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 26,
+          "lead_time_text": "26 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Customers can now source low-noise power inverter from Willow Busan Works, where it is produced in-house.",
+            "start": 232,
+            "end": 337
+          },
+          {
+            "quote": "Production lead time stands at 26 days.",
+            "start": 338,
+            "end": 377
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "GDOC093",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M4"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Willow Busan Works is run by Willow Casting S.A.",
+            "start": 182,
+            "end": 230
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Ownership already present in the authoritative ERP catalog"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_produces",
+      "ownership_context",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-001501",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "GITM-0181",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "GITM-0160",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M4",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "GSUP-0015",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A3",
+      "disposition": "eligible_relationship_corroboration",
+      "notes": "Ownership already present in the authoritative ERP catalog"
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "GFAC-001501",
+      "object_canonical_id": "GITM-0181",
+      "relationship_attributes": {
+        "lead_time_days": 43
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "GFAC-001501",
+      "object_canonical_id": "GITM-0160",
+      "relationship_attributes": {
+        "lead_time_days": 26
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F3",
+      "predicate": "OPERATES",
+      "subject_canonical_id": "GSUP-0015",
+      "object_canonical_id": "GFAC-001501",
+      "relationship_attributes": {},
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A3"
+      ],
+      "is_novel": false,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

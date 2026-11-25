@@ -1,0 +1,154 @@
+{
+  "extraction": {
+    "document_id": "GDOC085",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Umbra Lyon Campus",
+        "evidence_spans": [
+          {
+            "quote": "Umbra Lyon Campus",
+            "start": 34,
+            "end": 51
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": null,
+        "event_description": "Flood damage at Umbra Lyon Campus",
+        "occurrence_date": "2026-04-28",
+        "occurrence_date_text": "April 28, 2026",
+        "reported_status": "mitigated",
+        "evidence": [
+          {
+            "quote": "Production at Umbra Lyon Campus has been disrupted by a flash flood (reported April 28, 2026).",
+            "start": 20,
+            "end": 114
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a flash flood",
+              "start": 74,
+              "end": 87
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "April 28, 2026",
+              "start": 98,
+              "end": 112
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "contained",
+              "start": 139,
+              "end": 148
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC085",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Production at Umbra Lyon Campus has been disrupted by a flash flood (reported April 28, 2026).",
+            "start": 20,
+            "end": 114
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "GFAC-001801",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-GDOC085-EV1",
+      "cross_document_group": "GINC-038",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-GDOC085-EV1",
+      "object_canonical_id": "GFAC-001801",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-04-28",
+        "status": "mitigated"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}
