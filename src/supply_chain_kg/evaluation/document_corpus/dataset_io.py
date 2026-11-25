@@ -60,13 +60,14 @@ def write_dataset(dataset: Dataset, data_dir: Path) -> None:
     )
     _write_rows(
         data_dir / "incidents.csv",
-        ["id", "type", "start_date", "status"],
+        ["id", "type", "start_date", "status", "description"],
         [
             {
                 "id": r.id,
-                "type": r.type.value,
-                "start_date": r.start_date.isoformat(),
-                "status": r.status.value,
+                "type": r.type.value if r.type is not None else "",
+                "start_date": r.start_date.isoformat() if r.start_date is not None else "",
+                "status": r.status.value if r.status is not None else "",
+                "description": r.description or "",
             }
             for r in dataset.incidents
         ],
@@ -78,7 +79,9 @@ def write_dataset(dataset: Dataset, data_dir: Path) -> None:
             {
                 "facility_id": r.facility_id,
                 "item_id": r.item_id,
-                "lead_time_days": r.lead_time_days,
+                "lead_time_days": (
+                    r.lead_time_days if r.lead_time_days is not None else ""
+                ),
             }
             for r in dataset.produces
         ],

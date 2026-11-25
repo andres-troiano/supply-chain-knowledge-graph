@@ -38,14 +38,15 @@ CREATE TABLE orders (
 );
 CREATE TABLE incidents (
     id TEXT PRIMARY KEY,
-    type TEXT NOT NULL,
-    start_date TEXT NOT NULL,
-    status TEXT NOT NULL
+    type TEXT,
+    start_date TEXT,
+    status TEXT,
+    description TEXT
 );
 CREATE TABLE produces (
     facility_id TEXT NOT NULL REFERENCES facilities(id),
     item_id TEXT NOT NULL REFERENCES items(id),
-    lead_time_days INTEGER NOT NULL,
+    lead_time_days INTEGER,
     PRIMARY KEY (facility_id, item_id)
 );
 CREATE TABLE used_in (
@@ -95,9 +96,15 @@ def load_sqlite_from_dataset(dataset: Dataset) -> sqlite3.Connection:
         [(o.id, o.customer_id, o.status.value, o.due_date.isoformat()) for o in dataset.orders],
     )
     conn.executemany(
-        "INSERT INTO incidents(id, type, start_date, status) VALUES (?, ?, ?, ?)",
+        "INSERT INTO incidents(id, type, start_date, status, description) VALUES (?, ?, ?, ?, ?)",
         [
-            (i.id, i.type.value, i.start_date.isoformat(), i.status.value)
+            (
+                i.id,
+                i.type.value if i.type is not None else None,
+                i.start_date.isoformat() if i.start_date is not None else None,
+                i.status.value if i.status is not None else None,
+                i.description,
+            )
             for i in dataset.incidents
         ],
     )

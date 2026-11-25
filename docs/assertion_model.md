@@ -67,12 +67,14 @@ Do not assume indefinite future non-production beyond what the text and benchmar
 
 ### Corroboration
 
-| Case | Eligibility |
-|---|---|
-| Novel PRODUCES missing required LT | `missing_required_attribute` |
-| Existing PRODUCES, LT omitted | `eligible_relationship_corroboration` |
-| Existing PRODUCES, matching LT stated | `eligible_attribute_corroboration` |
-| Existing PRODUCES, conflicting LT | `attribute_conflict` |
+| Case | Eligibility (M3 frozen policy) | M4.1 live default |
+|---|---|---|
+| Novel PRODUCES missing LT | `missing_required_attribute` | eligible novel fact (LT unknown) |
+| Existing PRODUCES, LT omitted | `eligible_relationship_corroboration` | unchanged |
+| Existing PRODUCES, matching LT stated | `eligible_attribute_corroboration` | unchanged |
+| Existing PRODUCES, conflicting LT | `attribute_conflict` | unchanged |
+
+Ambiguous stated lead times remain non-optional under both policies (not converted to unknown).
 
 ### Evidence contract
 

@@ -59,6 +59,19 @@ def test_invalid_incident_status() -> None:
         )
 
 
+def test_optional_incident_descriptive_attributes() -> None:
+    inc = IncidentRecord(id="INC-001", description="Flooding reported")
+    assert inc.type is None
+    assert inc.start_date is None
+    assert inc.status is None
+    assert inc.description == "Flooding reported"
+
+
+def test_optional_produces_lead_time() -> None:
+    prod = ProducesRecord(facility_id="FAC-001", item_id="ITM-001")
+    assert prod.lead_time_days is None
+
+
 def test_invalid_quantity() -> None:
     with pytest.raises(ValidationError):
         OrderItemRecord(order_id="ORD-001", item_id="ITM-001", quantity=0)

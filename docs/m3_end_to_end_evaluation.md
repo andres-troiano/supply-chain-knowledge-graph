@@ -137,4 +137,4 @@ Synthetic corpus; small novel-fact counts; flat taxonomy abstentions (32 raw typ
 
 **Complete.** Owner conclusions and the reduced M4 roadmap are recorded in [`architecture_retrospective_m3.md`](architecture_retrospective_m3.md). Evidence inputs included mandatory descriptive attributes, flat incident taxonomy, stance vs authority, assertion vs materialization, dual-reference A/B design, and relational context in linking (X4 gains modest vs X2).
 
-M4 implementation has **not** started. Human semantic validation of the prepared review packs remains deferred.
+**M4.1 (Partial Knowledge) is implemented** — see [`m4_1_closure_report.md`](m4_1_closure_report.md). Frozen M3.4 artifacts and metrics are unchanged; M4.1 is not a re-run of this benchmark. Human semantic validation of the prepared review packs remains deferred.

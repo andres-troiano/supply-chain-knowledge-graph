@@ -1,7 +1,7 @@
 # Domain constraint implementation matrix (read-only clarification)
 
 **Purpose:** M3.5a §8 clarification; consumed by M3.5b retrospective.  
-**No requirements were modified in M3.5a.** M4.1 may later change optionality per [`docs/architecture_retrospective_m3.md`](../docs/architecture_retrospective_m3.md); that work has not started.
+**No requirements were modified in M3.5a.** This matrix records the **M3-era** constraint surface. **M4.1** subsequently made incident type/start_date/status and PRODUCES lead time optional in the canonical model and live promotion defaults; see [`docs/m4_1_closure_report.md`](../docs/m4_1_closure_report.md). Frozen M3 evaluation still uses `FROZEN_PROMOTION_CONTROLS`.
 
 ## Distinctions
 

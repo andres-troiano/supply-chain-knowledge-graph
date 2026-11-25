@@ -1,6 +1,6 @@
 # M3 Design — Knowledge Extraction from Documents
 
-**Status:** M3.1 v1.1 frozen. **M3.2 frozen** (L2 few-shot; held-out paid extraction archived). **M3.3 frozen** (E3 construction 1.1.0; post-hoc item-link 1.2.0 is remediation-only). **M3.4 complete** (protocol SHA unchanged). **M3.5a complete** (PASS WITH DOCUMENTED LIMITATIONS; human semantic review deferred). **M3.5b complete** (architecture retrospective; M4 not started).
+**Status:** M3.1 v1.1 frozen. **M3.2 frozen** (L2 few-shot; held-out paid extraction archived). **M3.3 frozen** (E3 construction 1.1.0; post-hoc item-link 1.2.0 is remediation-only). **M3.4 complete** (protocol SHA unchanged). **M3.5a complete** (PASS WITH DOCUMENTED LIMITATIONS; human semantic review deferred). **M3.5b complete** (architecture retrospective). **M4.1 complete** (partial knowledge; see [`m4_1_closure_report.md`](m4_1_closure_report.md)).
 
 ## Pipeline
 
@@ -47,7 +47,8 @@ Downstream competency questions               ← M3.4 evaluation (Phase A ready
 | **M3.4** | End-to-end experimental evaluation (incl. held-out) | **Complete** |
 | **M3.5a** | Independent audit + bounded remediation | **Complete** (documented limitations; human review deferred) |
 | **M3.5b** | Architecture retrospective; reduced M4 scope | **Complete** ([`architecture_retrospective_m3.md`](architecture_retrospective_m3.md)) |
-| **M4.1–M4.3** | Partial knowledge; persistent assertions/provenance; basic update | **Not started** (see retrospective §4–§6) |
+| **M4.1** | Partial knowledge | **Complete** ([`m4_1_closure_report.md`](m4_1_closure_report.md); pending owner review) |
+| **M4.2–M4.3** | Persistent assertions/provenance; basic update | **Not started** (see retrospective §4–§6) |
 | **M5–M7** | GraphRAG; comparative eval; bounded semantic ontologies | Later |
 
 ## Central semantic principle

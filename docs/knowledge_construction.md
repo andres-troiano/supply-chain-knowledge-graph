@@ -1,8 +1,10 @@
-# Knowledge Construction (M3.3)
+# Knowledge Construction (M3.3 / M4.1)
 
 Transform grounded document assertions into canonical knowledge while preserving incomplete and conflicting candidates for later reconciliation.
 
 **Closure status:** frozen under `configs/m3.3_frozen_construction_config_1.1.0.json` (E3 selected; primary M3.4 evaluation). Prior E4 freeze retained at `configs/m3.3_frozen_construction_config_1.0.0.json`. Post-hoc F7 remediation config `configs/m3.3_frozen_construction_config_1.2.0.json` (`product_code` item-link alias) is diagnostic only — not a new held-out evaluation.
+
+**M4.1:** Live construction defaults to `M4_1_PROMOTION_CONTROLS` (`m4.1-promotion-1.0.0`): missing incident type/start_date/status and PRODUCES lead time no longer block novel acceptance when other semantic gates pass. Historical M3 evaluation continues to pass `FROZEN_PROMOTION_CONTROLS` (`m3.3-promotion-1.0.0`) explicitly. See [`m4_1_closure_report.md`](m4_1_closure_report.md).
 
 ## Architecture
 
@@ -91,19 +93,37 @@ Matched-policy oracle-extraction comparison favored E3: higher Facility recall, 
 
 `DOCINC-{document_id}-{local_event_id}` with deterministic escaping. Collisions with base incidents block the candidate. **No cross-document event identity merge** (deferred beyond M3.3). Evaluation may align predicted vs gold events without rewriting runtime ids.
 
+Identity does **not** depend on type, start date, or status, so incomplete incidents remain stable within the existing document-local identity scope (M4.1).
+
+## Original event description preservation (M4.1)
+
+| Stage | Where stored |
+|---|---|
+| Extraction | `ExtractedIncident.event_description` |
+| Candidate | `incident_attributes.description` (plus `type_original` / `status_original` / `start_date_text`) |
+| Accepted fact | `AcceptedCanonicalFact.incident_attributes` |
+| Canonical dataset / Neo4j | `IncidentRecord.description` / `Incident.description` |
+
+Limitations: not a persistent assertion store (M4.2); structured historical records without a description do not fabricate one; raw type/status labels on candidates are not separate Neo4j properties beyond `description` and normalized fields when known.
+
 ## Promotion policy
 
-Version: `m3.3-promotion-1.0.0`.
+| Policy | Version | Completeness gates |
+|---|---|---|
+| M3 frozen (evaluation) | `m3.3-promotion-1.0.0` (`FROZEN_PROMOTION_CONTROLS`) | Incident type, start_date, status and PRODUCES lead time required for novel facts |
+| M4.1 default (live) | `m4.1-promotion-1.0.0` (`M4_1_PROMOTION_CONTROLS`) | Those descriptive attributes optional; invalid non-null values still rejected |
 
 **Endorsed-only** novel materialization is preserved. No document-specific exceptions.
 
-Novel facts require: structural validity, evidence refs, resolved endpoints, positive polarity, asserted modality, endorsed stance, temporal eligibility (`as_of=2026-06-01`), complete required attributes (including mandatory incident status), no authority/batch conflict.
+Novel facts require: structural validity, evidence refs, resolved endpoints, positive polarity, asserted modality, endorsed stance, temporal eligibility (`as_of=2026-06-01`), no authority/batch conflict. Under M4.1, missing descriptive attributes alone do not block acceptance.
 
-| Predicate | Materialization |
+| Predicate | Materialization (M4.1) |
 |---|---|
-| AFFECTS | New incidents allowed when type, start_date, status, and ≥1 resolved Facility are valid. Historical incidents eligible. |
-| PRODUCES | Novel edges need resolved Facility+Item and `lead_time_days`. Current-at-publication may persist to as-of under documented assumption. Historical/planned/conditional excluded. |
+| AFFECTS | New incidents allowed with ≥1 resolved Facility; type/start_date/status may be unknown. Historical incidents eligible. Original `event_description` preserved on the incident when available. |
+| PRODUCES | Novel edges need resolved Facility+Item; `lead_time_days` may be unknown. Ambiguous stated lead times are not converted to unknown. Historical/planned/conditional excluded. |
 | OPERATES | ERP authoritative — corroborate or conflict only; never overwrite `supplier_id`. |
+
+**Partial knowledge vs semantic acceptance:** absence of a descriptive attribute is not a general bypass for polarity, modality, stance, linking, evidence, or temporal gates.
 
 Corroboration is distinct from novel promotion. Negative/possible/rejected claims remain as candidates. Batch conflicts withhold disputed novel facts without order dependence.
 

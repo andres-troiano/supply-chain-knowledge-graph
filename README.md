@@ -76,13 +76,19 @@ When a production facility is disrupted, which products, pending customer orders
 ### M3.5b — Architecture Retrospective (complete)
 
 - Owner design conclusions and reduced M4 scope: [`docs/architecture_retrospective_m3.md`](docs/architecture_retrospective_m3.md)
-- Documentation alignment / milestone closure only — **M4 implementation not started**
+
+### M4.1 — Partial Knowledge (complete; pending owner review)
+
+- Optional canonical `Incident.type` / `start_date` / `status` and `PRODUCES.lead_time_days`
+- Descriptive incompleteness separated from semantic acceptance; no fabricated defaults
+- Original extracted event descriptions preserved on document-derived incidents
+- Closure: [`docs/m4_1_closure_report.md`](docs/m4_1_closure_report.md)
 
 ### Next milestones (reduced scope)
 
 | Milestone | Objective | Status |
 |---|---|---|
-| **M4.1** | Partial Knowledge (optional descriptive attrs where appropriate) | Not started |
+| **M4.1** | Partial Knowledge (optional descriptive attrs where appropriate) | Complete (pending owner review) |
 | **M4.2** | Persistent Assertions & Provenance | Not started |
 | **M4.3** | Basic Update & Verification (narrow controlled update) | Not started |
 | **M5** | GraphRAG over canonical knowledge + recoverable evidence | Later |

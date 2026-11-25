@@ -10,6 +10,7 @@ from supply_chain_kg.evaluation.document_corpus.annotations import IntegrationDi
 from supply_chain_kg.knowledge_construction.models import (
     BENCHMARK_AS_OF_DATE,
     CONSTRUCTION_POLICY_VERSION,
+    M3_CONSTRUCTION_POLICY_VERSION,
     CanonicalCandidateAssertion,
     EndpointResolution,
     PromotionDecision,
@@ -28,20 +29,38 @@ from supply_chain_kg.knowledge_extraction.models import (
 
 @dataclass(frozen=True)
 class PromotionControls:
-    """Frozen-policy controls; ablation/counterfactual variants flip one factor."""
+    """Policy controls; ablation/counterfactual variants flip one factor.
+
+    Completeness gates (``require_incident_*`` / ``require_produces_lead_time``)
+    control whether *missing* descriptive attributes block novel acceptance.
+    Invalid non-null values are always rejected regardless of these flags.
+    """
 
     enforce_modality: bool = True
     enforce_stance: bool = True
     enforce_assertion_temporal: bool = True
     enforce_identity_abstention: bool = True
     enforce_polarity: bool = True
+    require_incident_type: bool = True
+    require_incident_start_date: bool = True
     require_incident_status: bool = True
     require_produces_lead_time: bool = True
     # Diagnostic only: never materialize when True without explicit analytical path.
     analytical_partial_knowledge: bool = False
+    policy_version: str = M3_CONSTRUCTION_POLICY_VERSION
 
 
+# Historical M3 frozen policy (completeness required). Used by M3.4 matrix / ablations.
 FROZEN_PROMOTION_CONTROLS = PromotionControls()
+
+# M4.1 default: descriptive incompleteness does not block semantic acceptance.
+M4_1_PROMOTION_CONTROLS = PromotionControls(
+    require_incident_type=False,
+    require_incident_start_date=False,
+    require_incident_status=False,
+    require_produces_lead_time=False,
+    policy_version=CONSTRUCTION_POLICY_VERSION,
+)
 
 
 def _force_accept_top_candidate(ep: EndpointResolution) -> EndpointResolution:
@@ -100,14 +119,19 @@ def _safe_primary(candidates: list[IntegrationDisposition]) -> IntegrationDispos
 def evaluate_candidate(
     candidate: CanonicalCandidateAssertion,
     *,
-    base_produces: dict[tuple[str, str], int],
+    base_produces: dict[tuple[str, str], int | None],
     base_operates: dict[str, str],
     existing_incident_ids: set[str],
     batch_conflict_group_id: str | None = None,
     as_of: date = BENCHMARK_AS_OF_DATE,
     controls: PromotionControls | None = None,
 ) -> PromotionDecision:
-    """Evaluate promotion without accessing gold eligibility labels."""
+    """Evaluate promotion without accessing gold eligibility labels.
+
+    When ``controls`` is omitted, the historical M3 frozen policy is applied so
+    M3 evaluation helpers remain reproducible. Live construction defaults to
+    :data:`M4_1_PROMOTION_CONTROLS` via :class:`ConstructionConfig`.
+    """
     ctrl = controls or FROZEN_PROMOTION_CONTROLS
 
     # V4: optionally force-accept ambiguous endpoints with legitimate candidates.
@@ -246,7 +270,7 @@ def evaluate_candidate(
         reason_codes=list(dict.fromkeys(reasons)),
         eligible_for_materialization=eligible,
         conflict_group_id=batch_conflict_group_id,
-        policy_version=CONSTRUCTION_POLICY_VERSION,
+        policy_version=ctrl.policy_version,
         validation_outcomes=outcomes,
     )
 
@@ -254,7 +278,7 @@ def evaluate_candidate(
 def _evaluate_produces(
     candidate: CanonicalCandidateAssertion,
     *,
-    base_produces: dict[tuple[str, str], int],
+    base_produces: dict[tuple[str, str], int | None],
     reasons: list[str],
     dispositions: list[IntegrationDisposition],
     as_of: date,
@@ -297,6 +321,11 @@ def _evaluate_produces(
         if lt is None or lt_status == "missing":
             reasons.append("relationship_corroboration")
             dispositions.append(IntegrationDisposition.ELIGIBLE_RELATIONSHIP_CORROBORATION)
+        elif existing_lt is None:
+            # Incoming supplies a lead time for a known edge with unknown LT (completion
+            # is not applied by apply_delta; M4.3 covers authorized attribute updates).
+            reasons.append("attribute_corroboration")
+            dispositions.append(IntegrationDisposition.ELIGIBLE_ATTRIBUTE_CORROBORATION)
         elif isinstance(lt, int) and lt == existing_lt:
             reasons.append("attribute_corroboration")
             dispositions.append(IntegrationDisposition.ELIGIBLE_ATTRIBUTE_CORROBORATION)
@@ -305,7 +334,7 @@ def _evaluate_produces(
             dispositions.append(IntegrationDisposition.ATTRIBUTE_CONFLICT)
         return
 
-    # Novel PRODUCES requires lead time under frozen policy / D0/D1.
+    # Novel PRODUCES: lead time optional under M4.1; ambiguous stated values never become unknown.
     lead_time_ok = isinstance(lt, int) and lt >= 0 and lt_status != "ambiguous"
     if controls.require_produces_lead_time and not lead_time_ok:
         reasons.append("missing_required_lead_time")
@@ -316,9 +345,21 @@ def _evaluate_produces(
         reasons.append("ambiguous_lead_time_not_optional")
         dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
         return
+    if lt is not None and not isinstance(lt, int):
+        reasons.append("invalid_lead_time")
+        dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+        return
+    if isinstance(lt, int) and lt < 0:
+        reasons.append("invalid_lead_time")
+        dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+        return
 
     reasons.append("eligible_novel_produces")
     dispositions.append(IntegrationDisposition.ELIGIBLE_NOVEL_FACT)
+
+
+def _outcome_failed(outcomes: list[ValidationOutcome], check_id: str) -> bool:
+    return any(o.check_id == check_id and not o.passed for o in outcomes)
 
 
 def _evaluate_affects(
@@ -339,21 +380,41 @@ def _evaluate_affects(
             reasons.append("unspecified_temporal_scope_info")
 
     attrs = candidate.incident_attributes or {}
-    attr_checks = [
-        ("incident_type_valid", "missing_incident_type"),
-        ("incident_start_date_present", "missing_incident_date"),
-        ("affected_facility_resolved", "unresolved_facility"),
-    ]
-    if controls.require_incident_status:
-        attr_checks.insert(2, ("incident_status_valid", "missing_incident_status"))
-    for check_id, reason in attr_checks:
-        failed = next((o for o in outcomes if o.check_id == check_id and not o.passed), None)
-        if failed:
-            reasons.append(reason)
-            if "unresolved" in reason:
-                dispositions.append(IntegrationDisposition.UNRESOLVED_ENTITY)
-            else:
-                dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+
+    # Invalid known values always block; missing values block only when required.
+    if _outcome_failed(outcomes, "incident_type_valid"):
+        reasons.append(
+            "invalid_incident_type" if attrs.get("type") is not None else "missing_incident_type"
+        )
+        dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+    elif controls.require_incident_type and not attrs.get("type"):
+        reasons.append("missing_incident_type")
+        dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+
+    if _outcome_failed(outcomes, "incident_start_date_present"):
+        # Under M4.1 validation, this check fails only for malformed non-null dates.
+        reasons.append(
+            "invalid_incident_date" if attrs.get("start_date") is not None else "missing_incident_date"
+        )
+        dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+    elif controls.require_incident_start_date and not attrs.get("start_date"):
+        reasons.append("missing_incident_date")
+        dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+
+    if _outcome_failed(outcomes, "incident_status_valid"):
+        reasons.append(
+            "invalid_incident_status"
+            if attrs.get("status") is not None
+            else "missing_incident_status"
+        )
+        dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+    elif controls.require_incident_status and not attrs.get("status"):
+        reasons.append("missing_incident_status")
+        dispositions.append(IntegrationDisposition.MISSING_REQUIRED_ATTRIBUTE)
+
+    if _outcome_failed(outcomes, "affected_facility_resolved"):
+        reasons.append("unresolved_facility")
+        dispositions.append(IntegrationDisposition.UNRESOLVED_ENTITY)
 
     # If no blockers added beyond prior ones, mark eligible
     if not any(
@@ -379,8 +440,10 @@ def _evaluate_affects(
                 ResolutionStatus.ORACLE,
             }
             if fac_ok and candidate.object.canonical_id:
+                type_ok = bool(attrs.get("type")) if controls.require_incident_type else True
+                date_ok = bool(attrs.get("start_date")) if controls.require_incident_start_date else True
                 status_ok = bool(attrs.get("status")) if controls.require_incident_status else True
-                if attrs.get("type") and attrs.get("start_date") and status_ok:
+                if type_ok and date_ok and status_ok:
                     reasons.append("eligible_novel_affects")
                     dispositions.append(IntegrationDisposition.ELIGIBLE_NOVEL_FACT)
 

@@ -58,20 +58,26 @@ def collect_accepted_facts(
 
         if c.predicate == Predicate.AFFECTS:
             subj, obj = c.subject.canonical_id, c.object.canonical_id
-            if not subj or not obj or not c.incident_attributes:
+            if not subj or not obj or c.incident_attributes is None:
                 c.materialization_status = "withheld"
                 continue
             fact_id = f"FACT-{subj}-{obj}"
             if fact_id not in novel:
+                attrs = c.incident_attributes
                 novel[fact_id] = AcceptedCanonicalFact(
                     fact_id=fact_id,
                     predicate=Predicate.AFFECTS,
                     subject_canonical_id=subj,
                     object_canonical_id=obj,
                     incident_attributes={
-                        "type": c.incident_attributes.get("type"),
-                        "start_date": c.incident_attributes.get("start_date"),
-                        "status": c.incident_attributes.get("status"),
+                        "type": attrs.get("type"),
+                        "start_date": attrs.get("start_date"),
+                        "status": attrs.get("status"),
+                        # Preserve original extracted description / raw labels when present.
+                        "description": attrs.get("description"),
+                        "type_original": attrs.get("type_original"),
+                        "status_original": attrs.get("status_original"),
+                        "start_date_text": attrs.get("start_date_text"),
                     },
                     is_novel=True,
                     supporting_candidate_ids=[c.candidate_id],
@@ -80,12 +86,22 @@ def collect_accepted_facts(
             else:
                 novel[fact_id].supporting_candidate_ids.append(c.candidate_id)
                 novel[fact_id].lineage.append(_lineage(c))
+                # Prefer a non-empty description if a later supporting candidate has one.
+                existing = novel[fact_id].incident_attributes or {}
+                incoming_desc = (c.incident_attributes or {}).get("description")
+                if incoming_desc and not existing.get("description"):
+                    existing = dict(existing)
+                    existing["description"] = incoming_desc
+                    novel[fact_id].incident_attributes = existing
             c.materialization_status = "accepted"
 
         elif c.predicate == Predicate.PRODUCES:
             subj, obj = c.subject.canonical_id, c.object.canonical_id
             lt = (c.relationship_attributes or {}).get("lead_time_days")
-            if not subj or not obj or not isinstance(lt, int):
+            if not subj or not obj:
+                c.materialization_status = "withheld"
+                continue
+            if lt is not None and not (isinstance(lt, int) and lt >= 0):
                 c.materialization_status = "withheld"
                 continue
             fact_id = f"FACT-{subj}-{obj}-PRODUCES"
@@ -133,13 +149,13 @@ def apply_delta(base: Dataset, accepted: list[AcceptedCanonicalFact]) -> Dataset
         if fact.predicate == Predicate.PRODUCES:
             key = (fact.subject_canonical_id, fact.object_canonical_id)
             if key in produces_keys:
-                continue  # do not overwrite existing lead times
-            lt = int(fact.relationship_attributes["lead_time_days"])
+                continue  # do not overwrite existing lead times (including known→unknown)
+            lt = fact.relationship_attributes.get("lead_time_days")
             out.produces.append(
                 ProducesRecord(
                     facility_id=fact.subject_canonical_id,
                     item_id=fact.object_canonical_id,
-                    lead_time_days=lt,
+                    lead_time_days=lt if isinstance(lt, int) else None,
                 )
             )
             produces_keys.add(key)
@@ -148,12 +164,19 @@ def apply_delta(base: Dataset, accepted: list[AcceptedCanonicalFact]) -> Dataset
             fac_id = fact.object_canonical_id
             attrs = fact.incident_attributes or {}
             if inc_id not in incident_index:
+                type_raw = attrs.get("type")
+                start_raw = attrs.get("start_date")
+                status_raw = attrs.get("status")
+                desc = attrs.get("description")
                 out.incidents.append(
                     IncidentRecord(
                         id=inc_id,
-                        type=IncidentType(attrs["type"]),
-                        start_date=date.fromisoformat(str(attrs["start_date"])),
-                        status=IncidentStatus(attrs["status"]),
+                        type=IncidentType(type_raw) if type_raw else None,
+                        start_date=(
+                            date.fromisoformat(str(start_raw)) if start_raw else None
+                        ),
+                        status=IncidentStatus(status_raw) if status_raw else None,
+                        description=str(desc) if desc else None,
                     )
                 )
                 incident_index[inc_id] = out.incidents[-1]

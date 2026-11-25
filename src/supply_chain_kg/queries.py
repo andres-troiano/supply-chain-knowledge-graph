@@ -55,6 +55,9 @@ ORDER BY i.id
 def facility_production(session: Session, facility_id: str) -> dict[str, Any]:
     """Q1: Which items are produced by a given facility?
 
+    ``lead_time_days`` may be null when the production relationship is known
+    but the lead time is unknown. Null is not interpreted as zero.
+
     Returns
     -------
     dict with keys:
@@ -186,7 +189,8 @@ def order_exposure(
     Structural exposure only. Existence of alternative producers does not
     exclude an order. Historical/resolved incidents are still queryable; a
     non-open incident status does not filter results — callers must interpret
-    status when assessing current operational risk.
+    status when assessing current operational risk. Unknown (absent) status
+    is not treated as confirmed open or confirmed resolved.
 
     ``USED_IN*0..max_depth`` includes direct order lines (depth 0) and
     transitive BOM exposure up to ``max_depth`` hops from the produced item.
@@ -340,7 +344,8 @@ def alternative_sources(session: Session, incident_id: str) -> dict[str, Any]:
 
     Distinguishes known alternative sources from verified mitigation capacity.
     Alternatives operated by the same supplier are allowed when that facility
-    is not affected by the incident.
+    is not affected by the incident. Alternative PRODUCES edges with unknown
+    lead time remain included; ``lead_time_days`` may be null.
 
     Returns
     -------
@@ -382,6 +387,7 @@ def single_source_items(session: Session) -> dict[str, Any]:
 
     Items with zero PRODUCES relationships are excluded. Missing sourcing
     data is not interpreted as proof that no real-world alternative exists.
+    Unknown lead time does not exclude an item; ``lead_time_days`` may be null.
 
     Returns
     -------

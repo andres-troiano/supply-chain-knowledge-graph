@@ -17,7 +17,10 @@ from supply_chain_kg.knowledge_extraction.models import (
     TemporalScope,
 )
 
-CONSTRUCTION_POLICY_VERSION = "m3.3-promotion-1.0.0"
+# Live construction / M4.1 policy identifier recorded on promotion decisions.
+CONSTRUCTION_POLICY_VERSION = "m4.1-promotion-1.0.0"
+# Historical M3.3 identifier retained for documentation and frozen artifact interpretation.
+M3_CONSTRUCTION_POLICY_VERSION = "m3.3-promotion-1.0.0"
 LOCAL_GROUPING_VERSION = "m3.3-local-grouping-1.0.0"
 ITEM_LINKING_VERSION_1_0_0 = "m3.3-item-link-1.0.0"
 ITEM_LINKING_VERSION_1_1_0 = "m3.3-item-link-1.1.0"

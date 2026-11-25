@@ -104,6 +104,8 @@ def collect_accepted_facts_analytical(
             if not subj or not obj:
                 c.materialization_status = "withheld"
                 continue
+            # Historical D1/D2 analytical path still requires type + start_date;
+            # only status/lead-time optionality varies by counterfactual controls.
             if not attrs.get("type") or not attrs.get("start_date"):
                 c.materialization_status = "withheld"
                 continue
@@ -121,6 +123,7 @@ def collect_accepted_facts_analytical(
                         "type": attrs.get("type"),
                         "start_date": attrs.get("start_date"),
                         "status": attrs.get("status"),
+                        "description": attrs.get("description"),
                     },
                     is_novel=True,
                     supporting_candidate_ids=[c.candidate_id],

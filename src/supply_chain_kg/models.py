@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Any
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -12,6 +12,15 @@ from pydantic import BaseModel, Field, field_validator
 NonEmptyId = Annotated[str, Field(min_length=1, pattern=r"^\S.*\S$|^\S$")]
 PositiveQuantity = Annotated[float, Field(gt=0)]
 NonNegativeLeadTime = Annotated[int, Field(ge=0)]
+
+
+def _empty_to_none(value: Any) -> Any:
+    """Treat blank CSV cells as unknown (None), not as invalid enum/date values."""
+    if value is None:
+        return None
+    if isinstance(value, str) and value.strip() == "":
+        return None
+    return value
 
 
 class ItemCategory(StrEnum):
@@ -72,16 +81,38 @@ class OrderRecord(BaseModel):
 
 
 class IncidentRecord(BaseModel):
+    """Canonical incident.
+
+    Descriptive attributes may be unknown (``None``). Absence is not a default
+    status/type/date. When present, values must still satisfy the controlled
+    vocabularies / date typing. ``description`` preserves the original extracted
+    event description when available (document-derived knowledge); structured
+    historical sources typically leave it unset.
+    """
+
     id: NonEmptyId
-    type: IncidentType
-    start_date: date
-    status: IncidentStatus
+    type: IncidentType | None = None
+    start_date: date | None = None
+    status: IncidentStatus | None = None
+    description: str | None = None
+
+    @field_validator("type", "start_date", "status", "description", mode="before")
+    @classmethod
+    def blank_optional_to_none(cls, value: Any) -> Any:
+        return _empty_to_none(value)
 
 
 class ProducesRecord(BaseModel):
+    """Canonical production edge. ``lead_time_days`` may be unknown (``None``)."""
+
     facility_id: NonEmptyId
     item_id: NonEmptyId
-    lead_time_days: NonNegativeLeadTime
+    lead_time_days: NonNegativeLeadTime | None = None
+
+    @field_validator("lead_time_days", mode="before")
+    @classmethod
+    def blank_lead_time_to_none(cls, value: Any) -> Any:
+        return _empty_to_none(value)
 
 
 class UsedInRecord(BaseModel):

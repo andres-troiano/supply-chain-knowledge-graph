@@ -67,7 +67,7 @@ def load_item_catalog(
     return entries
 
 
-def existing_produces_index(dataset: Dataset) -> dict[tuple[str, str], int]:
+def existing_produces_index(dataset: Dataset) -> dict[tuple[str, str], int | None]:
     return {(p.facility_id, p.item_id): p.lead_time_days for p in dataset.produces}
 
 

@@ -7,9 +7,12 @@ Update semantics
   values are set. No duplicate relationships are created for the same
   endpoint pair of a given type.
 - **Entity property changes**: MERGE + SET updates node properties to the
-  latest source values.
+  latest source values. For optional incident attributes (M4.1), a missing
+  incoming value does **not** erase a previously known graph value
+  (``COALESCE`` / conditional date assignment).
 - **Relationship property changes**: matched relationships are updated
-  (``SET``) to the latest source values.
+  (``SET``) to the latest source values. Missing incoming
+  ``lead_time_days`` does not erase a known lead time.
 - **New entities/relationships**: created on subsequent ingestion.
 - **Disappeared source records**: **not deleted**. Ingestion is additive /
   upsert-only. Full synchronization and deletion reconciliation are out of
@@ -169,15 +172,26 @@ def _ingest_tx(tx, dataset: Dataset) -> IngestionStats:
         )
 
     for incident in dataset.incidents:
+        # Missing incoming attributes must not erase previously known values.
+        # COALESCE keeps existing graph properties when the incoming value is null.
         tx.run(
             """
             MERGE (inc:Incident {id: $id})
-            SET inc.type = $type, inc.start_date = date($start_date), inc.status = $status
+            SET inc.type = COALESCE($type, inc.type),
+                inc.start_date = CASE
+                    WHEN $start_date IS NULL THEN inc.start_date
+                    ELSE date($start_date)
+                END,
+                inc.status = COALESCE($status, inc.status),
+                inc.description = COALESCE($description, inc.description)
             """,
             id=incident.id,
-            type=incident.type.value,
-            start_date=incident.start_date.isoformat(),
-            status=incident.status.value,
+            type=incident.type.value if incident.type is not None else None,
+            start_date=(
+                incident.start_date.isoformat() if incident.start_date is not None else None
+            ),
+            status=incident.status.value if incident.status is not None else None,
+            description=incident.description,
         )
 
     # Relationships — ownership edges check for conflicts before MERGE
@@ -194,12 +208,13 @@ def _ingest_tx(tx, dataset: Dataset) -> IngestionStats:
         )
 
     for row in dataset.produces:
+        # Unknown lead time does not erase a previously known value on upsert.
         tx.run(
             """
             MATCH (f:Facility {id: $facility_id})
             MATCH (i:Item {id: $item_id})
             MERGE (f)-[r:PRODUCES]->(i)
-            SET r.lead_time_days = $lead_time_days
+            SET r.lead_time_days = COALESCE($lead_time_days, r.lead_time_days)
             """,
             facility_id=row.facility_id,
             item_id=row.item_id,

@@ -2,9 +2,10 @@
 
 Validation layers
 -----------------
-1. **Record-level (Pydantic)**: types, required fields, controlled enums,
-   non-empty identifiers, positive quantities, non-negative lead times,
-   and rejection of self-referential USED_IN rows.
+1. **Record-level (Pydantic)**: types, identities, controlled enums when
+   present, non-empty identifiers, positive quantities, non-negative lead
+   times when present, and rejection of self-referential USED_IN rows.
+   Incident type/start_date/status and PRODUCES lead_time may be unknown.
 2. **Dataset-level (this module)**: uniqueness, referential integrity,
    BOM acyclicity, cardinality rules (order ownership/items, incident
    facilities), and conflicting duplicate relationships.
@@ -129,8 +130,8 @@ def validate_dataset(dataset: Dataset) -> ValidationResult:
                 )
             )
 
-    # PRODUCES uniqueness and references
-    produces_keys: dict[tuple[str, str], int] = {}
+    # PRODUCES uniqueness and references (lead_time_days may be None / unknown)
+    produces_keys: dict[tuple[str, str], int | None] = {}
     for row in dataset.produces:
         key = (row.facility_id, row.item_id)
         if key in produces_keys:

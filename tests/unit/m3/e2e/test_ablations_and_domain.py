@@ -124,9 +124,11 @@ def test_ablation_controls_one_factor() -> None:
     assert ABLATION_CONTROLS["V3"].enforce_assertion_temporal is False
     assert ABLATION_CONTROLS["V4"].enforce_identity_abstention is False
     assert ABLATION_CONTROLS["V5"].enforce_polarity is False
-    # Unrelated controls remain enforced
+    # Unrelated controls remain enforced (M3 frozen completeness gates)
     for v in ("V1", "V2", "V3", "V4", "V5"):
         c = ABLATION_CONTROLS[v]
+        assert c.require_incident_type is True
+        assert c.require_incident_start_date is True
         assert c.require_incident_status is True
         assert c.require_produces_lead_time is True
 

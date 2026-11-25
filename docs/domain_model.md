@@ -15,7 +15,7 @@ Out of scope for M1: entity resolution, document extraction, formal OWL ontologi
 | `Item` | `id` | `name`, `category` | Unified type for components, subassemblies, finished products |
 | `Customer` | `id` | `name` | Buying organization |
 | `Order` | `id` | `status`, `due_date` | First-class order lifecycle entity |
-| `Incident` | `id` | `type`, `start_date`, `status` | First-class disruption event |
+| `Incident` | `id` | `type`, `start_date`, `status`, `description` (optional) | First-class disruption event; descriptive attrs may be unknown (M4.1) |
 
 ### Entity identity semantics
 
@@ -43,24 +43,28 @@ An `Item` may be a raw component, subassembly, or finished product. Role is cont
 - `completed` — excluded from pending exposure
 - `cancelled` — excluded from pending exposure
 
-**Incident.type**
+**Incident.type** (optional under M4.1)
 
 - `outage`
 - `quality_issue`
 - `natural_disaster`
 - `labor_strike`
+- absent / `None` — canonical classification unknown (preserve original description / raw label when available)
 
-**Incident.status**
+**Incident.status** (optional under M4.1)
 
 - `open`
 - `resolved`
 - `mitigated`
+- absent / `None` — status unknown (not evidence that the incident remains open)
 
-Exposure queries do **not** filter by incident status. Resolved incidents remain queryable for historical structural analysis. Callers must interpret status when assessing *current* operational risk.
+**Incident.start_date** may also be unknown. **Incident.description** stores the original extracted event description when available; structured historical records typically omit it.
+
+Exposure queries do **not** filter by incident status. Resolved incidents remain queryable for historical structural analysis. Unknown status is not treated as confirmed open or confirmed resolved. Callers must interpret status when assessing *current* operational risk.
 
 **Dates** are ISO calendar dates (`date` in Neo4j / `date` in Python).  
 **Quantities** are strictly positive floats.  
-**Lead times** (`lead_time_days`) are non-negative integers.
+**Lead times** (`lead_time_days`) are non-negative integers when known; under M4.1 they may be absent on an otherwise valid `PRODUCES` edge. Absence is not zero.
 
 ## Relationship semantics
 
@@ -86,8 +90,9 @@ Exposure queries do **not** filter by incident status. Resolved incidents remain
 - Meaning: known production source for an item at a facility.
 - Direction: Facility → Item.
 - Cardinality: many-to-many.
-- Properties: `lead_time_days` (non-negative int).
+- Properties: `lead_time_days` (non-negative int when known; optional under M4.1).
 - Limitation: does not encode capacity, qualification status, or allocation.
+- Structural traversal includes edges with unknown lead time; queries that need a known lead time must require it explicitly.
 
 ### USED_IN
 
@@ -157,9 +162,10 @@ erDiagram
     }
     Incident {
         string id PK
-        string type
-        date start_date
-        string status
+        string type "optional"
+        date start_date "optional"
+        string status "optional"
+        string description "optional"
     }
 ```
 
@@ -172,10 +178,10 @@ erDiagram
 ### Application-level source validation
 
 - Non-empty unique identifiers per entity type.
-- Required properties and types (Pydantic).
-- Controlled enums for statuses/categories/types.
+- Required identities and types (Pydantic); descriptive incident/lead-time fields may be unknown (M4.1).
+- Controlled enums for statuses/categories/types **when present**; invalid non-null values are rejected.
 - Referential integrity for relationship endpoints.
-- Positive quantities; non-negative lead times.
+- Positive quantities; non-negative lead times when present.
 - No self-referential or cyclic BOM edges.
 - Every order has exactly one customer and ≥1 line item.
 - Every incident affects ≥1 facility.

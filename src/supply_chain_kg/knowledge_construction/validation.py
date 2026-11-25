@@ -152,29 +152,63 @@ def _affects_attribute_checks(
     out: list[ValidationOutcome] = []
     attrs = candidate.incident_attributes or {}
     itype = attrs.get("type")
-    type_ok = itype in {t.value for t in IncidentType}
+    # Unknown (None) is valid under partial knowledge; non-null must be in vocabulary.
+    type_ok = itype is None or itype in {t.value for t in IncidentType}
     out.append(
         ValidationOutcome(
             check_id="incident_type_valid",
             passed=type_ok,
+            severity="block" if itype is not None and not type_ok else "info",
             message=f"type={itype}",
         )
     )
+    out.append(
+        ValidationOutcome(
+            check_id="incident_type_present",
+            passed=itype is not None,
+            severity="info",
+            message=f"type_present={itype is not None}",
+        )
+    )
     start = attrs.get("start_date")
+    start_ok = True
+    if start is not None:
+        try:
+            date.fromisoformat(str(start))
+        except ValueError:
+            start_ok = False
     out.append(
         ValidationOutcome(
             check_id="incident_start_date_present",
-            passed=bool(start),
+            passed=start_ok if start is not None else True,
+            severity="block" if start is not None and not start_ok else "info",
             message=f"start_date={start}",
         )
     )
+    out.append(
+        ValidationOutcome(
+            check_id="incident_start_date_known",
+            passed=start is not None and start_ok,
+            severity="info",
+            message=f"start_date_known={start is not None and start_ok}",
+        )
+    )
     status = attrs.get("status")
-    status_ok = status in {s.value for s in IncidentStatus}
+    status_ok = status is None or status in {s.value for s in IncidentStatus}
     out.append(
         ValidationOutcome(
             check_id="incident_status_valid",
             passed=status_ok,
+            severity="block" if status is not None and not status_ok else "info",
             message=f"status={status}",
+        )
+    )
+    out.append(
+        ValidationOutcome(
+            check_id="incident_status_present",
+            passed=status is not None,
+            severity="info",
+            message=f"status_present={status is not None}",
         )
     )
     incident_id = candidate.subject.canonical_id
@@ -214,12 +248,29 @@ def _produces_attribute_checks(candidate: CanonicalCandidateAssertion) -> list[V
     attrs = candidate.relationship_attributes or {}
     lt = attrs.get("lead_time_days")
     status = attrs.get("lead_time_status", "missing")
-    lt_ok = isinstance(lt, int) and lt >= 0
+    # Unknown lead time is informationally incomplete, not structurally invalid.
+    if lt is None:
+        lt_structurally_ok = True
+        lt_known = False
+    elif isinstance(lt, int) and lt >= 0:
+        lt_structurally_ok = True
+        lt_known = True
+    else:
+        lt_structurally_ok = False
+        lt_known = False
     out.append(
         ValidationOutcome(
             check_id="lead_time_for_novel",
-            passed=lt_ok,
+            passed=lt_known,
             severity="info",
+            message=f"lead_time_days={lt} status={status}",
+        )
+    )
+    out.append(
+        ValidationOutcome(
+            check_id="lead_time_structurally_valid",
+            passed=lt_structurally_ok,
+            severity="block" if not lt_structurally_ok else "info",
             message=f"lead_time_days={lt} status={status}",
         )
     )

@@ -36,13 +36,12 @@ from supply_chain_kg.knowledge_construction.local_grouping import (
 )
 from supply_chain_kg.knowledge_construction.models import (
     BENCHMARK_AS_OF_DATE,
-    CONSTRUCTION_POLICY_VERSION,
     ITEM_LINKING_VERSION_1_0_0,
     ConstructionRunResult,
     ResolutionStatus,
 )
 from supply_chain_kg.knowledge_construction.promotion import (
-    FROZEN_PROMOTION_CONTROLS,
+    M4_1_PROMOTION_CONTROLS,
     PromotionControls,
     evaluate_candidate,
 )
@@ -62,7 +61,9 @@ class ConstructionConfig:
     grouping_mode: GroupingMode = "grouped"
     as_of_date: date = BENCHMARK_AS_OF_DATE
     matching_configuration: Any = None  # MatchingConfiguration | None
-    promotion_controls: PromotionControls = field(default_factory=lambda: FROZEN_PROMOTION_CONTROLS)
+    # M4.1 default: descriptive incompleteness does not block acceptance.
+    # M3.4 matrix / ablations continue to pass FROZEN_PROMOTION_CONTROLS explicitly.
+    promotion_controls: PromotionControls = field(default_factory=lambda: M4_1_PROMOTION_CONTROLS)
     # When True, skip M1 validation (analytical partial-knowledge graphs only).
     analytical_mode: bool = False
     # Default preserves construction-config ≤1.1.0 historical item linking.
@@ -89,7 +90,7 @@ def construct_partition(
     incident_ids = existing_incident_ids(base)
 
     match_cfg = config.matching_configuration or M33_E3_CONFIGURATION
-    controls = config.promotion_controls or FROZEN_PROMOTION_CONTROLS
+    controls = config.promotion_controls or M4_1_PROMOTION_CONTROLS
 
     all_groups = []
     all_resolutions = []
@@ -177,7 +178,7 @@ def construct_partition(
         configuration_id=config.configuration_id,
         extraction_method="provided",
         linking_method=config.linking_mode,
-        policy_version=CONSTRUCTION_POLICY_VERSION,
+        policy_version=controls.policy_version,
         as_of_date=config.as_of_date,
         document_ids=[d.document_id for d in documents],
         local_entities=all_groups,
@@ -202,6 +203,8 @@ def construct_partition(
                 "enforce_assertion_temporal": controls.enforce_assertion_temporal,
                 "enforce_identity_abstention": controls.enforce_identity_abstention,
                 "enforce_polarity": controls.enforce_polarity,
+                "require_incident_type": controls.require_incident_type,
+                "require_incident_start_date": controls.require_incident_start_date,
                 "require_incident_status": controls.require_incident_status,
                 "require_produces_lead_time": controls.require_produces_lead_time,
             },
