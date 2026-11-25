@@ -2,7 +2,7 @@
 
 Transform grounded document assertions into canonical knowledge while preserving incomplete and conflicting candidates for later reconciliation.
 
-**Closure status:** frozen under `configs/m3.3_frozen_construction_config_1.1.0.json` (E3 selected). Prior E4 freeze retained at `configs/m3.3_frozen_construction_config_1.0.0.json`.
+**Closure status:** frozen under `configs/m3.3_frozen_construction_config_1.1.0.json` (E3 selected; primary M3.4 evaluation). Prior E4 freeze retained at `configs/m3.3_frozen_construction_config_1.0.0.json`. Post-hoc F7 remediation config `configs/m3.3_frozen_construction_config_1.2.0.json` (`product_code` item-link alias) is diagnostic only — not a new held-out evaluation.
 
 ## Architecture
 

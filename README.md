@@ -66,10 +66,30 @@ When a production facility is disrupted, which products, pending customer orders
 - CLI: `supply-chain-kg-e2e`
 - See [`docs/m3_end_to_end_evaluation.md`](docs/m3_end_to_end_evaluation.md)
 
-### Not implemented (later milestones)
+### M3.5a — Independent Audit & Remediation (complete; documented limitations)
 
-- M3.5 independent audit / architecture retrospective
-- Full provenance (M4); GraphRAG (M5); RDF/OWL/SHACL (M7)
+- Audit verdict: **PASS WITH DOCUMENTED LIMITATIONS** (`m3_5a_audit/report/`)
+- Bounded remediations (F7 construction 1.2.0 post-hoc, F1/F9/F2/F8/F11); original M3.4 results remain primary
+- Human semantic review **deferred** (14-claim sample + supplemental pack prepared; no owner labels)
+- See `m3_5a_remediation/M3_5a_REMEDIATION_CLOSURE_REPORT.md`
+
+### M3.5b — Architecture Retrospective (complete)
+
+- Owner design conclusions and reduced M4 scope: [`docs/architecture_retrospective_m3.md`](docs/architecture_retrospective_m3.md)
+- Documentation alignment / milestone closure only — **M4 implementation not started**
+
+### Next milestones (reduced scope)
+
+| Milestone | Objective | Status |
+|---|---|---|
+| **M4.1** | Partial Knowledge (optional descriptive attrs where appropriate) | Not started |
+| **M4.2** | Persistent Assertions & Provenance | Not started |
+| **M4.3** | Basic Update & Verification (narrow controlled update) | Not started |
+| **M5** | GraphRAG over canonical knowledge + recoverable evidence | Later |
+| **M6** | Comparative evaluation of GraphRAG vs simpler baselines | Later |
+| **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Later |
+
+**M4 required vs deferred:** see the retrospective §4–§6. M4 is **not** a general knowledge-management, event-sourcing, or authority-engine rewrite. Prefer M4.1+M4.2 if scope pressure rises; defer M4.3 only with owner approval.
 
 ## Architecture overview
 
@@ -115,6 +135,7 @@ supply-chain-knowledge-graph/
 ├── docs/
 │   ├── domain_model.md
 │   ├── m3_design.md
+│   ├── architecture_retrospective_m3.md  # M3.5b (reduced M4 roadmap)
 │   ├── assertion_model.md
 │   ├── document_corpus.md
 │   └── ...
@@ -289,8 +310,11 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 
 ## Future milestones
 
-- M3.2–M3.5 — Extractors, linking/promotion, end-to-end evaluation, audit
-- M4 — Provenance, validation, knowledge maintenance
-- M5 — GraphRAG and AI-assisted retrieval
-- M6 — Comparative evaluation & failure analysis (expanded)
-- M7 — RDF / OWL / SHACL / SPARQL (optional)
+Authoritative roadmap: [`docs/architecture_retrospective_m3.md`](docs/architecture_retrospective_m3.md) §7.
+
+- **M4** (reduced): M4.1 Partial Knowledge → M4.2 Persistent Assertions & Provenance → M4.3 Basic Update & Verification
+- **M5** — GraphRAG (canonical knowledge, unknowns, conflicts, evidence)
+- **M6** — Comparative evaluation vs simpler baselines
+- **M7** — Bounded semantic ontologies / standards exploration (not wholesale migration)
+
+Deferred outside M4 commitment: general event resolution, full replay reconstruction, temporal maintenance engine, probabilistic truth discovery, broad longitudinal re-benchmark, owner human semantic review of frozen M3 packs.

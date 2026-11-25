@@ -19,4 +19,4 @@ Exports:
 
 `human_label` is **null** on every case. **Human semantic validation has not been performed** and is not claimed by these artifacts.
 
-Awaiting owner semantic validation before any M3.5b / M4 work.
+Owner semantic validation remains **deferred**. M3.5b (architecture retrospective) is complete; M4 implementation has not started. These packs stay available for separate human review.

@@ -133,6 +133,8 @@ Bulk artifacts: `m3_benchmark_output/` (gitignored). Qualitative cases: `m3_benc
 
 Synthetic corpus; small novel-fact counts; flat taxonomy abstentions (32 raw types abstained); status often missing from documents; reported stance vs endorsement; no independent human semantic validation; cross-document incident identity out of scope.
 
-## Architecture Retrospective evidence inventory
+## Architecture Retrospective (M3.5b)
 
-Prepared for M3.5b (not implemented here): mandatory incident status; mandatory PRODUCES lead time; flat incident taxonomy; stance vs authority; assertion vs materialization; dual-reference A/B design; relational context in linking (X4 gains modest vs X2).
+**Complete.** Owner conclusions and the reduced M4 roadmap are recorded in [`architecture_retrospective_m3.md`](architecture_retrospective_m3.md). Evidence inputs included mandatory descriptive attributes, flat incident taxonomy, stance vs authority, assertion vs materialization, dual-reference A/B design, and relational context in linking (X4 gains modest vs X2).
+
+M4 implementation has **not** started. Human semantic validation of the prepared review packs remains deferred.

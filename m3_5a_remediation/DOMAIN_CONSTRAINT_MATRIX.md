@@ -1,7 +1,7 @@
 # Domain constraint implementation matrix (read-only clarification)
 
-**Purpose:** M3.5a §8 input for M3.5b — not authorization to redesign the schema.  
-**No requirements were modified.**
+**Purpose:** M3.5a §8 clarification; consumed by M3.5b retrospective.  
+**No requirements were modified in M3.5a.** M4.1 may later change optionality per [`docs/architecture_retrospective_m3.md`](../docs/architecture_retrospective_m3.md); that work has not started.
 
 ## Distinctions
 
