@@ -1,0 +1,732 @@
+{
+  "ok": true,
+  "construction_config": {
+    "linking_configuration_id": "M33_E3_multi_attr_doc_v1",
+    "linking_mode": "runtime",
+    "promotion_controls": "m4.1-promotion-1.0.0",
+    "item_linking_version": "m3.3-item-link-1.1.0",
+    "as_of_date": "2026-06-01",
+    "extractor": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+    "m2_er_configuration_id": "E3_multi_attribute_frozen_dev",
+    "note": "M2 E3 and M3 documentary E3 are distinct configurations."
+  },
+  "n_documents": 110,
+  "n_candidates": 139,
+  "n_accepted_facts": 42,
+  "n_corroborations": 57,
+  "n_withheld": 37,
+  "accepted_facts_by_predicate": {
+    "AFFECTS": 23,
+    "PRODUCES": 19
+  },
+  "disposition_counts": {
+    "eligible_attribute_corroboration": 31,
+    "planned_or_conditional": 8,
+    "unresolved_entity": 5,
+    "eligible_novel_fact": 45,
+    "eligible_relationship_corroboration": 26,
+    "attribute_conflict": 8,
+    "negative_assertion": 9,
+    "ambiguous_entity": 1,
+    "possible_only": 3,
+    "rejected_or_unendorsed": 2,
+    "historical_not_current": 1
+  },
+  "predicate_counts": {
+    "PRODUCES": 96,
+    "AFFECTS": 31,
+    "OPERATES": 12
+  },
+  "materialization_counts": {
+    "corroboration_only": 57,
+    "withheld": 37,
+    "accepted": 45
+  },
+  "validation_error_count": 0,
+  "validation_errors_sample": [],
+  "reconstructed_counts": {
+    "suppliers": 40,
+    "facilities": 62,
+    "items": 200,
+    "customers": 40,
+    "orders": 350,
+    "incidents": 39,
+    "produces": 234,
+    "used_in": 207,
+    "order_items": 696,
+    "incident_facilities": 49
+  },
+  "base_counts": {
+    "produces": 215,
+    "incidents": 22,
+    "incident_facilities": 26
+  },
+  "accepted_facts_with_unknown_attributes": [
+    {
+      "fact_id": "FACT-DOCINC-GDOC007-EV1-GFAC-003701",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC007-EV1",
+      "object": "GFAC-003701",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-02-19",
+        "status": null,
+        "description": "Interruption to production at Helix Manchester Factory",
+        "type_original": "production_interruption",
+        "status_original": "reported",
+        "start_date_text": "beginning 19 February 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC013-EV1-GFAC-001101",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC013-EV1",
+      "object": "GFAC-001101",
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-02-24",
+        "status": null,
+        "description": "Storm disrupted production at Ember Malmo Factory",
+        "type_original": "storm",
+        "status_original": "reported",
+        "start_date_text": "24 February 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC014-EV1-GFAC-000301",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC014-EV1",
+      "object": "GFAC-000301",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-02-28",
+        "status": null,
+        "description": "Production disruption affecting Nordic Manchester Foundry and Atlas Tokyo Campus; normal production could not run since 28 February 2026, with mitigation measures in place and operations returning to normal.",
+        "type_original": "operational_disruption",
+        "status_original": "recovering",
+        "start_date_text": "since 28 February 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC014-EV1-GFAC-003501",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC014-EV1",
+      "object": "GFAC-003501",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-02-28",
+        "status": null,
+        "description": "Production disruption affecting Nordic Manchester Foundry and Atlas Tokyo Campus; normal production could not run since 28 February 2026, with mitigation measures in place and operations returning to normal.",
+        "type_original": "operational_disruption",
+        "status_original": "recovering",
+        "start_date_text": "since 28 February 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-GFAC-001001-GITM-0186-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-001001",
+      "object": "GITM-0186",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-GFAC-002001-GITM-0011-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-002001",
+      "object": "GITM-0011",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC033-EV1-GFAC-000701",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC033-EV1",
+      "object": "GFAC-000701",
+      "incident_attributes": {
+        "type": "quality_issue",
+        "start_date": "2026-03-11",
+        "status": null,
+        "description": "Batch defect causing disruption at Cobalt Birmingham Factory and Nova Bilbao Factory",
+        "type_original": "quality_issue",
+        "status_original": "disrupted",
+        "start_date_text": "11 March 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC033-EV1-GFAC-003402",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC033-EV1",
+      "object": "GFAC-003402",
+      "incident_attributes": {
+        "type": "quality_issue",
+        "start_date": "2026-03-11",
+        "status": null,
+        "description": "Batch defect causing disruption at Cobalt Birmingham Factory and Nova Bilbao Factory",
+        "type_original": "quality_issue",
+        "status_original": "disrupted",
+        "start_date_text": "11 March 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC037-EV1-GFAC-003201",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC037-EV1",
+      "object": "GFAC-003201",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-03-12",
+        "status": null,
+        "description": "Quality escape disrupting operations at Prism Bilbao Campus",
+        "type_original": "quality_incident",
+        "status_original": "not yet brought under control",
+        "start_date_text": "12 March 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC037-EV2-GFAC-003002",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC037-EV2",
+      "object": "GFAC-003002",
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-03-13",
+        "status": null,
+        "description": "Earthquake disrupting operations at Horizon Gothenburg Factory",
+        "type_original": "earthquake",
+        "status_original": "unresolved at the time of writing",
+        "start_date_text": "13 March 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-GFAC-001101-GITM-0117-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-001101",
+      "object": "GITM-0117",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-GFAC-002102-GITM-0030-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-002102",
+      "object": "GITM-0030",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-GFAC-002601-GITM-0042-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-002601",
+      "object": "GITM-0042",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC054-EV1-GFAC-001801",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC054-EV1",
+      "object": "GFAC-001801",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-04-02",
+        "status": "open",
+        "description": "Normal production disruption at Umbra Lyon Campus and Horizon Cleveland Campus",
+        "type_original": "operational_disruption",
+        "status_original": "unresolved",
+        "start_date_text": "since April 2, 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC054-EV1-GFAC-003001",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC054-EV1",
+      "object": "GFAC-003001",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-04-02",
+        "status": "open",
+        "description": "Normal production disruption at Umbra Lyon Campus and Horizon Cleveland Campus",
+        "type_original": "operational_disruption",
+        "status_original": "unresolved",
+        "start_date_text": "since April 2, 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC055-EV1-GFAC-000702",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC055-EV1",
+      "object": "GFAC-000702",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-04-02",
+        "status": null,
+        "description": "Operations at Cobalt Manchester Works were disrupted",
+        "type_original": "operational_disruption",
+        "status_original": "reported",
+        "start_date_text": null
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC058-EV1-GFAC-001402",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC058-EV1",
+      "object": "GFAC-001402",
+      "incident_attributes": {
+        "type": "outage",
+        "start_date": "2026-04-04",
+        "status": null,
+        "description": "Electrical supply failure disrupting Cipher Busan Works and Nordic Malmo Foundry.",
+        "type_original": "power_outage",
+        "status_original": "disrupted / contained / recovery not yet complete",
+        "start_date_text": "2026-04-04"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC058-EV1-GFAC-003301",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC058-EV1",
+      "object": "GFAC-003301",
+      "incident_attributes": {
+        "type": "outage",
+        "start_date": "2026-04-04",
+        "status": null,
+        "description": "Electrical supply failure disrupting Cipher Busan Works and Nordic Malmo Foundry.",
+        "type_original": "power_outage",
+        "status_original": "disrupted / contained / recovery not yet complete",
+        "start_date_text": "2026-04-04"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC060-EV1-GFAC-001601",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC060-EV1",
+      "object": "GFAC-001601",
+      "incident_attributes": {
+        "type": "labor_strike",
+        "start_date": "2026-04-04",
+        "status": null,
+        "description": "A labor strike disrupted operations at Delta Osaka Campus.",
+        "type_original": "labor_strike",
+        "status_original": "disrupted operations",
+        "start_date_text": null
+      }
+    },
+    {
+      "fact_id": "FACT-GFAC-001701-GITM-0043-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-001701",
+      "object": "GITM-0043",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC079-EV1-GFAC-001701",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC079-EV1",
+      "object": "GFAC-001701",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-04-23",
+        "status": null,
+        "description": "Industrial action by plant staff struck Forge Tokyo Plant, interrupting production.",
+        "type_original": "industrial_action",
+        "status_original": "not yet brought under control",
+        "start_date_text": "2026-04-23"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC079-EV3-GFAC-001701",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC079-EV3",
+      "object": "GFAC-001701",
+      "incident_attributes": {
+        "type": null,
+        "start_date": null,
+        "status": null,
+        "description": "Outbound shipments were limited to stock already packed.",
+        "type_original": "logistics_disruption",
+        "status_original": "current",
+        "start_date_text": null
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-GDOC085-EV1-GFAC-001801",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-GDOC085-EV1",
+      "object": "GFAC-001801",
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-04-28",
+        "status": null,
+        "description": "Flash flood reported at Umbra Lyon Campus causing production disruption",
+        "type_original": "flood",
+        "status_original": "reported",
+        "start_date_text": "April 28, 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-GFAC-003002-GITM-0014-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-003002",
+      "object": "GITM-0014",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-GFAC-003801-GITM-0043-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-003801",
+      "object": "GITM-0043",
+      "lead_time_days": null,
+      "lead_time_status": null
+    }
+  ],
+  "n_accepted_with_unknown_attributes": 25,
+  "accepted_fact_ids": [
+    "FACT-DOCINC-GDOC007-EV1-GFAC-003701",
+    "FACT-GFAC-001202-GITM-0099-PRODUCES",
+    "FACT-DOCINC-GDOC013-EV1-GFAC-001101",
+    "FACT-DOCINC-GDOC014-EV1-GFAC-000301",
+    "FACT-DOCINC-GDOC014-EV1-GFAC-003501",
+    "FACT-GFAC-001001-GITM-0186-PRODUCES",
+    "FACT-GFAC-002202-GITM-0007-PRODUCES",
+    "FACT-GFAC-002001-GITM-0011-PRODUCES",
+    "FACT-DOCINC-GDOC033-EV1-GFAC-000701",
+    "FACT-DOCINC-GDOC033-EV1-GFAC-003402",
+    "FACT-DOCINC-GDOC035-EV1-GFAC-000801",
+    "FACT-DOCINC-GDOC035-EV1-GFAC-002901",
+    "FACT-DOCINC-GDOC037-EV1-GFAC-003201",
+    "FACT-DOCINC-GDOC037-EV2-GFAC-003002",
+    "FACT-GFAC-001101-GITM-0117-PRODUCES",
+    "FACT-GFAC-001701-GITM-0120-PRODUCES",
+    "FACT-GFAC-002102-GITM-0030-PRODUCES",
+    "FACT-DOCINC-GDOC050-EV1-GFAC-003101",
+    "FACT-GFAC-002601-GITM-0042-PRODUCES",
+    "FACT-DOCINC-GDOC054-EV1-GFAC-001801",
+    "FACT-DOCINC-GDOC054-EV1-GFAC-003001",
+    "FACT-DOCINC-GDOC055-EV1-GFAC-000702",
+    "FACT-DOCINC-GDOC058-EV1-GFAC-001402",
+    "FACT-DOCINC-GDOC058-EV1-GFAC-003301",
+    "FACT-DOCINC-GDOC060-EV1-GFAC-001601",
+    "FACT-GFAC-003002-GITM-0035-PRODUCES",
+    "FACT-GFAC-001701-GITM-0043-PRODUCES",
+    "FACT-DOCINC-GDOC077-EV1-GFAC-003002",
+    "FACT-GFAC-002902-GITM-0116-PRODUCES",
+    "FACT-DOCINC-GDOC079-EV1-GFAC-001701",
+    "FACT-DOCINC-GDOC079-EV3-GFAC-001701",
+    "FACT-DOCINC-GDOC080-EV1-GFAC-001901",
+    "FACT-DOCINC-GDOC080-EV1-GFAC-003701",
+    "FACT-GFAC-002501-GITM-0074-PRODUCES",
+    "FACT-DOCINC-GDOC085-EV1-GFAC-001801",
+    "FACT-GFAC-000201-GITM-0166-PRODUCES",
+    "FACT-GFAC-000201-GITM-0196-PRODUCES",
+    "FACT-GFAC-001501-GITM-0181-PRODUCES",
+    "FACT-GFAC-001501-GITM-0160-PRODUCES",
+    "FACT-GFAC-003002-GITM-0014-PRODUCES",
+    "FACT-GFAC-001601-GITM-0126-PRODUCES",
+    "FACT-GFAC-003801-GITM-0043-PRODUCES"
+  ],
+  "corroboration_samples": [
+    {
+      "candidate_id": "GDOC002:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-003901",
+      "object": "GITM-0068",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC004:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-003401",
+      "object": "GITM-0143",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC005:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000601",
+      "object": "GITM-0196",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC010:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000402",
+      "object": "GITM-0018",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC010:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "OPERATES",
+      "subject": "GSUP-0004",
+      "object": "GFAC-000402",
+      "reason_codes": [
+        "ownership_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC010:A3",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000402",
+      "object": "GITM-0039",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC019:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000201",
+      "object": "GITM-0043",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC022:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "OPERATES",
+      "subject": "GSUP-0022",
+      "object": "GFAC-002202",
+      "reason_codes": [
+        "ownership_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC027:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000501",
+      "object": "GITM-0106",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC027:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000501",
+      "object": "GITM-0088",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC028:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-003402",
+      "object": "GITM-0136",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC032:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "OPERATES",
+      "subject": "GSUP-0020",
+      "object": "GFAC-002001",
+      "reason_codes": [
+        "ownership_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC034:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-003702",
+      "object": "GITM-0080",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC034:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "OPERATES",
+      "subject": "GSUP-0037",
+      "object": "GFAC-003702",
+      "reason_codes": [
+        "ownership_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC036:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-002502",
+      "object": "GITM-0085",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC040:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000602",
+      "object": "GITM-0187",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC040:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000602",
+      "object": "GITM-0151",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC041:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-001901",
+      "object": "GITM-0181",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC043:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-002401",
+      "object": "GITM-0090",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC044:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-001901",
+      "object": "GITM-0005",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC047:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-001101",
+      "object": "GITM-0122",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC047:A2",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-001101",
+      "object": "GITM-0129",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC048:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-001002",
+      "object": "GITM-0079",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC048:A2",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-001002",
+      "object": "GITM-0032",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC053:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "OPERATES",
+      "subject": "GSUP-0009",
+      "object": "GFAC-000901",
+      "reason_codes": [
+        "ownership_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC056:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000701",
+      "object": "GITM-0079",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC056:A2",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000701",
+      "object": "GITM-0103",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC057:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-002801",
+      "object": "GITM-0180",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC064:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-000501",
+      "object": "GITM-0071",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "GDOC065:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-002301",
+      "object": "GITM-0168",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    }
+  ]
+}

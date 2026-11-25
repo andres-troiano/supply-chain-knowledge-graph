@@ -1,0 +1,296 @@
+{
+  "status": "success",
+  "document_id": "GDOC090",
+  "content_hash": "d5e3d15d4890ac914c72d4bea225f68ae723ca77ea1de734b44ca5b77e6c4ddb",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC090",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cascade Busan Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Cascade Busan Factory",
+            "preceding_context": "",
+            "following_context": " continues to produce stainless gate valve.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless gate valve",
+        "evidence_quotes": [
+          {
+            "quote": "stainless gate valve",
+            "preceding_context": "produce ",
+            "following_context": ". Lead time for this item: 40 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Cascade Precision Parts AG",
+        "evidence_quotes": [
+          {
+            "quote": "Cascade Precision Parts AG",
+            "preceding_context": "",
+            "following_context": " operates Cascade Busan Factory.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 40,
+          "lead_time_text": "40 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cascade Busan Factory continues to produce stainless gate valve.",
+            "preceding_context": "",
+            "following_context": " Lead time for this item: 40 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Lead time for this item: 40 days.",
+            "preceding_context": "Cascade Busan Factory continues to produce stainless gate valve. ",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cascade Precision Parts AG operates Cascade Busan Factory.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cascade Busan Factory",
+        "evidence_spans": [
+          {
+            "quote": "Cascade Busan Factory",
+            "start": 73,
+            "end": 94
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless gate valve",
+        "evidence_spans": [
+          {
+            "quote": "stainless gate valve",
+            "start": 116,
+            "end": 136
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Cascade Precision Parts AG",
+        "evidence_spans": [
+          {
+            "quote": "Cascade Precision Parts AG",
+            "start": 172,
+            "end": 198
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC090",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 40,
+          "lead_time_text": "40 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cascade Busan Factory continues to produce stainless gate valve.",
+            "start": 73,
+            "end": 137
+          },
+          {
+            "quote": "Lead time for this item: 40 days.",
+            "start": 138,
+            "end": 171
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC090",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cascade Precision Parts AG operates Cascade Busan Factory.",
+            "start": 172,
+            "end": 230
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6688,
+    "output_tokens": 605,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 4.079387959000087,
+  "normalization_latency_sec": 0.00024937499983934686,
+  "total_latency_sec": 4.095437958001639,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.007738500000000001,
+  "cost_uncertain": false
+}

@@ -1,0 +1,165 @@
+{
+  "document_id": "GDOC001",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC001",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Tokyo Works",
+        "evidence_quotes": [
+          {
+            "quote": "Ivory Tokyo Works",
+            "preceding_context": "On February 2, 2026, an unspecified disruption hit ",
+            "following_context": ". Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "disruption",
+        "event_description": "Unspecified disruption at Ivory Tokyo Works",
+        "occurrence_date": "2026-02-02",
+        "occurrence_date_text": "February 2, 2026",
+        "reported_status": "reported",
+        "evidence_quotes": [
+          {
+            "quote": "On February 2, 2026, an unspecified disruption hit Ivory Tokyo Works.",
+            "preceding_context": "Network update for February 8, 2026. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "an unspecified disruption",
+              "preceding_context": "On February 2, 2026, ",
+              "following_context": " hit Ivory Tokyo Works.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "On February 2, 2026, an unspecified disruption hit Ivory Tokyo Works.",
+              "preceding_context": "Network update for February 8, 2026. ",
+              "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "an unspecified disruption hit Ivory Tokyo Works",
+              "preceding_context": "On February 2, 2026, ",
+              "following_context": ". Regional planners continue to monitor lead-time and allocation updates across the network.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "event_scope": "Operational awareness note; no contractual notice replacement"
+        }
+      }
+    ],
+    "assertions": [],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Tokyo Works",
+        "evidence_spans": [
+          {
+            "quote": "Ivory Tokyo Works",
+            "start": 88,
+            "end": 105
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "disruption",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "disruption",
+          "normalized": null,
+          "status": "abstain_ambiguous",
+          "rule_id": "abstain.ambiguous_generic",
+          "message": "label is too generic or ambiguous for forced M1 mapping",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Unspecified disruption at Ivory Tokyo Works",
+        "occurrence_date": "2026-02-02",
+        "occurrence_date_text": "February 2, 2026",
+        "reported_status": "reported",
+        "evidence": [
+          {
+            "quote": "On February 2, 2026, an unspecified disruption hit Ivory Tokyo Works.",
+            "start": 37,
+            "end": 106
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "an unspecified disruption",
+              "start": 58,
+              "end": 83
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "On February 2, 2026, an unspecified disruption hit Ivory Tokyo Works.",
+              "start": 37,
+              "end": 106
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "an unspecified disruption hit Ivory Tokyo Works",
+              "start": 58,
+              "end": 105
+            }
+          ]
+        },
+        "attribute_notes": {
+          "event_scope": "Operational awareness note; no contractual notice replacement"
+        }
+      }
+    ],
+    "assertions": [],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "cbcc6de571f18bb229458f39f0971223af79a4ad857ed7b96d7c3329230aef44",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6657,
+      "output_tokens": 391,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00675225,
+    "api_latency_sec": 4.180334667000352,
+    "normalization_latency_sec": 0.001178250000521075
+  }
+}

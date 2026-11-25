@@ -1,0 +1,299 @@
+{
+  "document_id": "GDOC066",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC066",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Busan Works",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Busan Works",
+            "preceding_context": "As before, ",
+            "following_context": " manufactures compact flange gasket.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact flange gasket",
+        "evidence_quotes": [
+          {
+            "quote": "compact flange gasket",
+            "preceding_context": "manufactures ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless steel coil",
+        "evidence_quotes": [
+          {
+            "quote": "stainless steel coil",
+            "preceding_context": "an established producer of ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 4,
+          "lead_time_text": "4 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Solace Busan Works manufactures compact flange gasket.",
+            "preceding_context": "As before, ",
+            "following_context": " The quoted production lead time is 4 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "The quoted production lead time is 4 days.",
+            "preceding_context": "Solace Busan Works manufactures compact flange gasket. ",
+            "following_context": " ",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Solace Busan Works remains an established producer of stainless steel coil.",
+            "preceding_context": " ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Busan Works",
+        "evidence_spans": [
+          {
+            "quote": "Solace Busan Works",
+            "start": 45,
+            "end": 63
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact flange gasket",
+        "evidence_spans": [
+          {
+            "quote": "compact flange gasket",
+            "start": 77,
+            "end": 98
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless steel coil",
+        "evidence_spans": [
+          {
+            "quote": "stainless steel coil",
+            "start": 197,
+            "end": 217
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC066",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 4,
+          "lead_time_text": "4 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Solace Busan Works manufactures compact flange gasket.",
+            "start": 45,
+            "end": 99
+          },
+          {
+            "quote": "The quoted production lead time is 4 days.",
+            "start": 100,
+            "end": 142
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC066",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Solace Busan Works remains an established producer of stainless steel coil.",
+            "start": 143,
+            "end": 218
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "1e45b8103709bcb37334ebc058f1f63a2a3d44730fa21b6c24b5c49d1eb058a6",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6662,
+      "output_tokens": 650,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0079215,
+    "api_latency_sec": 4.351812749999226,
+    "normalization_latency_sec": 0.0002356670011067763
+  }
+}

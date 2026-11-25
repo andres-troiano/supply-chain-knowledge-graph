@@ -1,0 +1,196 @@
+{
+  "document_id": "GDOC098",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC098",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Tokyo Works",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Tokyo Works",
+            "preceding_context": "Weekly supply watch, 2026-05-17. As before, ",
+            "following_context": " manufactures valve manifold, stainless type (item code GITM-0023).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "valve manifold, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "valve manifold, stainless type",
+            "preceding_context": "As before, Helix Tokyo Works manufactures ",
+            "following_context": " (item code GITM-0023).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "GITM-0023"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 46,
+          "lead_time_text": "within 46 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Orders are typically fulfilled within 46 days."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Helix Tokyo Works manufactures valve manifold, stainless type (item code GITM-0023).",
+            "preceding_context": "Weekly supply watch, 2026-05-17. As before, ",
+            "following_context": " Orders are typically fulfilled within 46 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Orders are typically fulfilled within 46 days.",
+            "preceding_context": "Helix Tokyo Works manufactures valve manifold, stainless type (item code GITM-0023). ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is described; the document contains production and lead-time information only."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Tokyo Works",
+        "evidence_spans": [
+          {
+            "quote": "Helix Tokyo Works",
+            "start": 44,
+            "end": 61
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "valve manifold, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "valve manifold, stainless type",
+            "start": 75,
+            "end": 105
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "GITM-0023"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC098",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 46,
+          "lead_time_text": "within 46 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Orders are typically fulfilled within 46 days."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Helix Tokyo Works manufactures valve manifold, stainless type (item code GITM-0023).",
+            "start": 44,
+            "end": 128
+          },
+          {
+            "quote": "Orders are typically fulfilled within 46 days.",
+            "start": 129,
+            "end": 175
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "800766d56df41cc392f4829cbed8ed09151f31022321d367bd5f840bd9cd676b",
+    "cache_status": "hit",
+    "cache_replay_latency_sec": 0.00024066699916147627,
+    "original_api_latency_sec": 3.5317425829998683,
+    "original_estimated_cost_usd": 0.007289250000000001,
+    "incremental_replay_cost_usd": 0,
+    "usage": {
+      "input_tokens": 6659,
+      "output_tokens": 510,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "recovered_from_cached_parsed": false
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "status": "success",
+  "document_id": "GDOC100",
+  "content_hash": "2ac62ef287d77a569bc4545494c911a827c3262817a2154031463ac3e54012b2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC100",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Pinnacle Bilbao Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Pinnacle Bilbao Factory",
+            "preceding_context": "Subject to regulatory approval, ",
+            "following_context": " could produce compact aluminium billet from next year.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact aluminium billet",
+        "evidence_quotes": [
+          {
+            "quote": "compact aluminium billet",
+            "preceding_context": "Subject to regulatory approval, Pinnacle Bilbao Factory could produce ",
+            "following_context": " from next year.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": "from next year",
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Conditional on regulatory approval."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Subject to regulatory approval, Pinnacle Bilbao Factory could produce compact aluminium billet from next year.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "Production claim is conditional on regulatory approval."
+      }
+    ],
+    "extractor_notes": "No local incident event is described; the document contains a conditional future production possibility only."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Pinnacle Bilbao Factory",
+        "evidence_spans": [
+          {
+            "quote": "Pinnacle Bilbao Factory",
+            "start": 66,
+            "end": 89
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact aluminium billet",
+        "evidence_spans": [
+          {
+            "quote": "compact aluminium billet",
+            "start": 104,
+            "end": 128
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC100",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": "from next year",
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Conditional on regulatory approval."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Subject to regulatory approval, Pinnacle Bilbao Factory could produce compact aluminium billet from next year.",
+            "start": 34,
+            "end": 144
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Production claim is conditional on regulatory approval."
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6659,
+    "output_tokens": 390,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.09131916700062,
+  "normalization_latency_sec": 0.00020412499907251913,
+  "total_latency_sec": 3.1066880419984955,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.00674925,
+  "cost_uncertain": false
+}

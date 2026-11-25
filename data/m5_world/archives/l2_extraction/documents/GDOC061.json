@@ -1,0 +1,179 @@
+{
+  "document_id": "GDOC061",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC061",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Gothenburg Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Gothenburg Factory",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless coupling assembly",
+        "evidence_quotes": [
+          {
+            "quote": "stainless coupling assembly",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 33,
+          "lead_time_text": "33 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Gothenburg Factory now manufactures stainless coupling assembly. Orders are typically fulfilled within 33 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Only direct supply-chain propositions were extracted. Non-entity operational guidance about procurement, customers, planning teams, logistics partners, and forecast review was omitted as it does not assert supplier/facility/item relations."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Gothenburg Factory",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Gothenburg Factory",
+            "start": 0,
+            "end": 26
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless coupling assembly",
+        "evidence_spans": [
+          {
+            "quote": "stainless coupling assembly",
+            "start": 44,
+            "end": 71
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC061",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 33,
+          "lead_time_text": "33 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Horizon Gothenburg Factory now manufactures stainless coupling assembly. Orders are typically fulfilled within 33 days.",
+            "start": 0,
+            "end": 119
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "5ab612e6f87181418ecc975b193bba568766756c63b2aa59dff4dc0c96735e9e",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6676,
+      "output_tokens": 385,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.006739499999999999,
+    "api_latency_sec": 3.085811916998864,
+    "normalization_latency_sec": 0.00016366700037906412
+  }
+}

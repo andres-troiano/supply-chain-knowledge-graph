@@ -1,0 +1,791 @@
+[
+  {
+    "document_id": "GDOC009",
+    "document_type": "supplier_announcement",
+    "title": "Supply update: heavy-duty drive shaft from Pinnacle Wroclaw Foundry",
+    "publication_date": "2026-02-24",
+    "word_count": 54,
+    "text": "A short update for purchasing and planning teams follows.\n\nCustomers can now source heavy-duty drive shaft from Pinnacle Wroclaw Foundry, where it is produced in-house. The quoted production lead time is 16 days.\n\nOur commercial teams continue to review capacity allocation across the wider network.\n\nQuestions can be directed to the customer service team.",
+    "scenarios": [
+      "documentary_only_produces"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 16,
+          "lead_time_text": "16 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Customers can now source heavy-duty drive shaft from Pinnacle Wroclaw Foundry, where it is produced in-house.",
+          "The quoted production lead time is 16 days."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_novel_fact"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "PRODUCES",
+        "subject_canonical_id": "GFAC-001202",
+        "object_canonical_id": "GITM-0099",
+        "relationship_attributes": {
+          "lead_time_days": 16
+        },
+        "incident_attributes": null,
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": true,
+        "notes": null
+      }
+    ],
+    "content_hash": "93f29277c9bdb13c00637f68babd20ceec7318e2e1df551e59834d4d2da0e768"
+  },
+  {
+    "document_id": "GDOC014",
+    "document_type": "risk_bulletin",
+    "title": "Operations disrupted at Nordic Manchester Foundry and other sites",
+    "publication_date": "2026-03-01",
+    "word_count": 46,
+    "text": "Bulletin issued 1 March 2026. Nordic Manchester Foundry and Atlas Tokyo Campus have been unable to run normal production since 28 February 2026. Mitigation measures are in place and operations are returning to normal. Regional planners continue to monitor lead-time and allocation updates across the network.",
+    "scenarios": [
+      "documentary_only_affects",
+      "partial_knowledge",
+      "multi_facility",
+      "multi_assertion"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Nordic Manchester Foundry and Atlas Tokyo Campus have been unable to run normal production since 28 February 2026."
+        ]
+      },
+      {
+        "assertion_id": "A2",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Nordic Manchester Foundry and Atlas Tokyo Campus have been unable to run normal production since 28 February 2026."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_novel_fact"
+      },
+      {
+        "assertion_id": "A2",
+        "disposition": "eligible_novel_fact"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "AFFECTS",
+        "subject_canonical_id": "DOCINC-GDOC014-EV1",
+        "object_canonical_id": "GFAC-000301",
+        "relationship_attributes": {},
+        "incident_attributes": {
+          "type": null,
+          "start_date": "2026-02-28",
+          "status": "mitigated"
+        },
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": true,
+        "notes": null
+      },
+      {
+        "fact_id": "F2",
+        "predicate": "AFFECTS",
+        "subject_canonical_id": "DOCINC-GDOC014-EV1",
+        "object_canonical_id": "GFAC-003501",
+        "relationship_attributes": {},
+        "incident_attributes": {
+          "type": null,
+          "start_date": "2026-02-28",
+          "status": "mitigated"
+        },
+        "source_assertion_ids": [
+          "A2"
+        ],
+        "is_novel": true,
+        "notes": null
+      }
+    ],
+    "content_hash": "663838c065f843be10817127b6633b3e0a88c6845248d3f9a9a7121de3e29d42"
+  },
+  {
+    "document_id": "GDOC018",
+    "document_type": "risk_bulletin",
+    "title": "Amber Turin Factory product range note",
+    "publication_date": "2026-03-05",
+    "word_count": 40,
+    "text": "Amber Turin Factory continues to produce titanium bar. Lead time for this item: 22 days. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.",
+    "scenarios": [
+      "ambiguous_mention"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 22,
+          "lead_time_text": "22 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Amber Turin Factory continues to produce titanium bar.",
+          "Lead time for this item: 22 days."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "ambiguous_entity"
+      }
+    ],
+    "canonical_facts": [],
+    "content_hash": "58512525061736c06c2e305b401c73f6e29b175a360eeeeeb4485d06ed88d82b"
+  },
+  {
+    "document_id": "GDOC029",
+    "document_type": "risk_bulletin",
+    "title": "Clarification on the Cipher Busan Works product range",
+    "publication_date": "2026-03-10",
+    "word_count": 39,
+    "text": "Bulletin issued March 10, 2026. Cipher Busan Works has never manufactured low-noise gear wheel. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.",
+    "scenarios": [
+      "negative"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "negative",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Cipher Busan Works has never manufactured low-noise gear wheel."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "negative_assertion"
+      }
+    ],
+    "canonical_facts": [],
+    "content_hash": "ed2a279087f3bbaee3a3076bbb21f054b338741a196d37ad237b90fd7652b9c5"
+  },
+  {
+    "document_id": "GDOC037",
+    "document_type": "incident_report",
+    "title": "Multi-site disruption reported",
+    "publication_date": "2026-03-19",
+    "word_count": 212,
+    "text": "Bilbao, 19 March 2026 — On 12 March 2026, a quality escape disrupted operations at Prism Bilbao Campus. The situation has not yet been brought under control. A containment team has been formed to trace the root cause. Customers holding parts from the suspect batches have been advised to quarantine them.\n\nOn 13 March 2026, an earthquake disrupted operations at Horizon Gothenburg Factory. The disruption remains unresolved at the time of writing. Inbound and outbound freight has been rerouted through neighboring depots. Pumping and drying work is under way across the production halls.\n\nManagement has convened a crisis group that meets twice daily. Buffer stock held downstream is expected to cover several days of demand. Customers with open orders are being contacted directly by the commercial team. A cross-functional team is tracking the situation hour by hour. The commercial team is reviewing delivery commitments for the coming weeks.\n\nPlanners are rebalancing the production schedule across the wider network. Safety of personnel remains the first priority throughout the response. Regional authorities have been informed in line with standard procedure. Procurement teams have started to contact alternative sources as a precaution.\n\nA routine safety audit across the region is scheduled for later this year.\n\nA follow-up note will be issued when the situation changes.",
+    "scenarios": [
+      "documentary_only_affects",
+      "multi_facility",
+      "multi_assertion",
+      "multi_event"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "On 12 March 2026, a quality escape disrupted operations at Prism Bilbao Campus."
+        ]
+      },
+      {
+        "assertion_id": "A2",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "On 13 March 2026, an earthquake disrupted operations at Horizon Gothenburg Factory."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_novel_fact"
+      },
+      {
+        "assertion_id": "A2",
+        "disposition": "eligible_novel_fact"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "AFFECTS",
+        "subject_canonical_id": "DOCINC-GDOC037-EV1",
+        "object_canonical_id": "GFAC-003201",
+        "relationship_attributes": {},
+        "incident_attributes": {
+          "type": "quality_issue",
+          "start_date": "2026-03-12",
+          "status": "open"
+        },
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": true,
+        "notes": null
+      },
+      {
+        "fact_id": "F2",
+        "predicate": "AFFECTS",
+        "subject_canonical_id": "DOCINC-GDOC037-EV2",
+        "object_canonical_id": "GFAC-003002",
+        "relationship_attributes": {},
+        "incident_attributes": {
+          "type": "natural_disaster",
+          "start_date": "2026-03-13",
+          "status": "open"
+        },
+        "source_assertion_ids": [
+          "A2"
+        ],
+        "is_novel": true,
+        "notes": null
+      }
+    ],
+    "content_hash": "90a4dee5fe066289943ef32495ed62c37e826f5059942bbd38f91f252f9acb2f"
+  },
+  {
+    "document_id": "GDOC046",
+    "document_type": "supplier_announcement",
+    "title": "New production of stainless hydraulic press",
+    "publication_date": "2026-03-30",
+    "word_count": 65,
+    "text": "This notice informs customers of recent developments in our operations.\n\nCustomers can now source stainless hydraulic press from Granite Cleveland Factory, where it is produced in-house. No lead time has been quoted so far.\n\nTechnical data sheets can be requested through the usual channels. The planning team is coordinating closely with logistics partners on delivery windows.\n\nPlanning teams are encouraged to review their forecasts accordingly.",
+    "scenarios": [
+      "documentary_only_produces",
+      "unknown_lead_time"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Customers can now source stainless hydraulic press from Granite Cleveland Factory, where it is produced in-house."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_novel_fact"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "PRODUCES",
+        "subject_canonical_id": "GFAC-002102",
+        "object_canonical_id": "GITM-0030",
+        "relationship_attributes": {},
+        "incident_attributes": null,
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": true,
+        "notes": null
+      }
+    ],
+    "content_hash": "4d07080c6f1af925dfcf42cb8e442fcfd826a96930c6bce27c691eea47b82742"
+  },
+  {
+    "document_id": "GDOC062",
+    "document_type": "risk_bulletin",
+    "title": "Possible new line at Meridian Lyon Campus",
+    "publication_date": "2026-04-10",
+    "word_count": 43,
+    "text": "If the capacity expansion is approved, Meridian Lyon Campus would begin producing low-noise solenoid coil (item code GITM-0147). Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.",
+    "scenarios": [
+      "planned_or_conditional"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "conditional",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "If the capacity expansion is approved, Meridian Lyon Campus would begin producing low-noise solenoid coil (item code GITM-0147)."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "planned_or_conditional"
+      }
+    ],
+    "canonical_facts": [],
+    "content_hash": "d9efea58e33b4d1d54df6234ed9771186bf26751e4bcf7833ff66db0751f84ff"
+  },
+  {
+    "document_id": "GDOC069",
+    "document_type": "supplier_announcement",
+    "title": "Production update from Ivory Tokyo Works",
+    "publication_date": "2026-04-17",
+    "word_count": 47,
+    "text": "Please find below the latest changes to our supply footprint.\n\nAs before, Ivory Tokyo Works manufactures compact battery charger. Lead time for this item: 20 days.\n\nStandard commercial terms apply and no change to existing contracts is intended.\n\nPlanning teams are encouraged to review their forecasts accordingly.",
+    "scenarios": [
+      "corroboration_produces"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 20,
+          "lead_time_text": "20 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "As before, Ivory Tokyo Works manufactures compact battery charger.",
+          "Lead time for this item: 20 days."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_attribute_corroboration"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "PRODUCES",
+        "subject_canonical_id": "GFAC-002002",
+        "object_canonical_id": "GITM-0168",
+        "relationship_attributes": {
+          "lead_time_days": 20
+        },
+        "incident_attributes": null,
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": false,
+        "notes": null
+      }
+    ],
+    "content_hash": "ffd554f5abbda2f5ff85d05b600f55e52f745194a21b84a42905cc95c47231ba"
+  },
+  {
+    "document_id": "GDOC070",
+    "document_type": "risk_bulletin",
+    "title": "Supply update: graphene-coated spindle from Cascade Busan Factory",
+    "publication_date": "2026-04-17",
+    "word_count": 45,
+    "text": "Weekly supply watch, 17 April 2026. Starting this quarter, Cascade Busan Factory supplies graphene-coated spindle from its own production lines. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.",
+    "scenarios": [
+      "unresolved_mention"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Starting this quarter, Cascade Busan Factory supplies graphene-coated spindle from its own production lines."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "unresolved_entity"
+      }
+    ],
+    "canonical_facts": [],
+    "content_hash": "e5ed1f93bc7de292ad587b58ccb15f7ca7ef9f0f0643a4c45bdcb097e438f945"
+  },
+  {
+    "document_id": "GDOC085",
+    "document_type": "incident_report",
+    "title": "Flood damage reported at Umbra Lyon Campus",
+    "publication_date": "2026-05-02",
+    "word_count": 222,
+    "text": "Lyon, May 2, 2026 — Production at Umbra Lyon Campus has been disrupted by a flash flood (reported April 28, 2026). The disruption has been contained, although recovery is not yet complete. Structural engineers are inspecting the buildings before staff return. Access roads to the site have been closed while crews assess the damage.\n\nProcurement teams have started to contact alternative sources as a precaution. Safety of personnel remains the first priority throughout the response. Customers with open orders are being contacted directly by the commercial team. A cross-functional team is tracking the situation hour by hour. Management has convened a crisis group that meets twice daily.\n\nThe commercial team is reviewing delivery commitments for the coming weeks. Logistics providers have been notified and are rerouting inbound shipments where possible. A detailed assessment of the effect on delivery schedules will follow. Insurance representatives have been briefed on the situation. Internal communication to staff and contractors has been stepped up.\n\nRegional authorities have been informed in line with standard procedure. Planners are rebalancing the production schedule across the wider network. Buffer stock held downstream is expected to cover several days of demand. Freight forwarders have been asked to hold non-urgent consignments.\n\nThe company reiterated its multi-year plan to invest in staff training and tooling.\n\nStakeholders will be informed of any change in outlook.",
+    "scenarios": [
+      "documentary_only_affects"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Production at Umbra Lyon Campus has been disrupted by a flash flood (reported April 28, 2026)."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_novel_fact"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "AFFECTS",
+        "subject_canonical_id": "DOCINC-GDOC085-EV1",
+        "object_canonical_id": "GFAC-001801",
+        "relationship_attributes": {},
+        "incident_attributes": {
+          "type": "natural_disaster",
+          "start_date": "2026-04-28",
+          "status": "mitigated"
+        },
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": true,
+        "notes": null
+      }
+    ],
+    "content_hash": "983595f4c4312ffc2fb3a7f52217f183bdd67b76d739287c593710d9fc5f822a"
+  },
+  {
+    "document_id": "GDOC094",
+    "document_type": "risk_bulletin",
+    "title": "Reports about Cedar Malmo Plant disputed",
+    "publication_date": "2026-05-12",
+    "word_count": 39,
+    "text": "Weekly supply watch, 12 May 2026. Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem. The company dismissed the reports as unfounded. Regional planners continue to monitor lead-time and allocation updates across the network.",
+    "scenarios": [
+      "distractor"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "rejected",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "rejected_or_unendorsed"
+      }
+    ],
+    "canonical_facts": [],
+    "content_hash": "31bfd7a2597adae1ab5436c17868eee3b143c25fe841c9663df3893966aace80"
+  },
+  {
+    "document_id": "GDOC095",
+    "document_type": "supplier_announcement",
+    "title": "Network update",
+    "publication_date": "2026-05-13",
+    "word_count": 73,
+    "text": "We would like to share an update on our manufacturing network.\n\nThe output at Meridian Graz Factory continues to include stainless titanium bar.\n\nMeridian Graz Factory remains an established producer of precision drive shaft.\n\nRegular supplier performance reviews will continue as planned. Technical data sheets can be requested through the usual channels.\n\nA routine safety audit across the region is scheduled for later this year.\n\nPlease contact your account manager for further details.",
+    "scenarios": [
+      "corroboration_produces",
+      "multi_assertion"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "The output at Meridian Graz Factory continues to include stainless titanium bar."
+        ]
+      },
+      {
+        "assertion_id": "A2",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Meridian Graz Factory remains an established producer of precision drive shaft."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_relationship_corroboration"
+      },
+      {
+        "assertion_id": "A2",
+        "disposition": "eligible_relationship_corroboration"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "PRODUCES",
+        "subject_canonical_id": "GFAC-000101",
+        "object_canonical_id": "GITM-0031",
+        "relationship_attributes": {},
+        "incident_attributes": null,
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": false,
+        "notes": null
+      },
+      {
+        "fact_id": "F2",
+        "predicate": "PRODUCES",
+        "subject_canonical_id": "GFAC-000101",
+        "object_canonical_id": "GITM-0183",
+        "relationship_attributes": {},
+        "incident_attributes": null,
+        "source_assertion_ids": [
+          "A2"
+        ],
+        "is_novel": false,
+        "notes": null
+      }
+    ],
+    "content_hash": "e7ed5817bbd8f3f1577b9467d96dae0bcf4fef52bfc6ab44892b974586aaa23d"
+  },
+  {
+    "document_id": "GDOC098",
+    "document_type": "risk_bulletin",
+    "title": "Production update from Helix Tokyo Works",
+    "publication_date": "2026-05-17",
+    "word_count": 36,
+    "text": "Weekly supply watch, 2026-05-17. As before, Helix Tokyo Works manufactures valve manifold, stainless type (item code GITM-0023). Orders are typically fulfilled within 46 days. Regional planners continue to monitor lead-time and allocation updates across the network.",
+    "scenarios": [
+      "attribute_conflict"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 46,
+          "lead_time_text": "46 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "As before, Helix Tokyo Works manufactures valve manifold, stainless type (item code GITM-0023).",
+          "Orders are typically fulfilled within 46 days."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "attribute_conflict"
+      }
+    ],
+    "canonical_facts": [],
+    "content_hash": "2235ad8fbbd984358893f78e1405740f532c23b8c7e54571f52ec843abe8dca1"
+  },
+  {
+    "document_id": "GDOC109",
+    "document_type": "risk_bulletin",
+    "title": "Production update from Cascade Bilbao Plant",
+    "publication_date": "2026-05-31",
+    "word_count": 36,
+    "text": "Supply risk note, May 31, 2026. As before, Cascade Bilbao Plant manufactures cooling module, compact type. The quoted production lead time is 14 days. Regional planners continue to monitor lead-time and allocation updates across the network.",
+    "scenarios": [
+      "corroboration_produces"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 14,
+          "lead_time_text": "14 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "As before, Cascade Bilbao Plant manufactures cooling module, compact type.",
+          "The quoted production lead time is 14 days."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_attribute_corroboration"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "PRODUCES",
+        "subject_canonical_id": "GFAC-003902",
+        "object_canonical_id": "GITM-0126",
+        "relationship_attributes": {
+          "lead_time_days": 14
+        },
+        "incident_attributes": null,
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": false,
+        "notes": null
+      }
+    ],
+    "content_hash": "55d55800d0cc44d3f98ed9f1223952b90a19e331c82c8ffe24a65826663f32d1"
+  }
+]

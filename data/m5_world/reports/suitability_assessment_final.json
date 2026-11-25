@@ -1,0 +1,56 @@
+{
+  "world_version": "m5.0-world-1.0.0",
+  "assessed_at": "2026-11-25T22:32:38.602675+00:00",
+  "basis": "actual_non_oracle_L2_combined_graph",
+  "compatibility": {
+    "shared_identity_namespace": true,
+    "structured_preserved": true,
+    "documentary_delta_applied": true
+  },
+  "structural_scale": {
+    "combined_counts": {
+      "Suppliers": 40,
+      "Facilities": 62,
+      "Items": 200,
+      "Orders": 350,
+      "Customers": 40,
+      "Incidents": 39,
+      "OPERATES": 62,
+      "PRODUCES": 234,
+      "USED_IN": 207,
+      "REQUIRED_BY": 696,
+      "PLACES": 350,
+      "AFFECTS": 49
+    },
+    "topology_max_bom_depth": 17,
+    "multi_path_item_order_pairs": 100
+  },
+  "cross_source": {
+    "documentary_exposure_paths_found": 8,
+    "facts_with_both_structured_and_documentary_support": 46,
+    "novel_produces": 19,
+    "novel_incidents": 17,
+    "note": "Not all Stage A intended reference scenarios survive extraction/linking/promotion; failures preserved."
+  },
+  "extraction_execution": {
+    "n_documents": 110,
+    "n_partial": 18,
+    "cache_hits_pilot": 14,
+    "cumulative_spend_usd": 0.869876,
+    "archive_offline_replay_ok": true
+  },
+  "construction": {
+    "n_candidates": 139,
+    "n_accepted_facts": 42,
+    "n_corroborations": 57
+  },
+  "suitable_for_m5_graphrag_development": true,
+  "blockers": [],
+  "limitations": [
+    "DOCINC-* do not resolve to GINC-*",
+    "Partial/failed extractions remain visible",
+    "Not all intended cross-source reference scenarios materialize",
+    "Historical query default max_depth=10; world needs up to 11 BOM hops for complete shortest exposure",
+    "GraphRAG interfaces not implemented (M5.1+)"
+  ]
+}

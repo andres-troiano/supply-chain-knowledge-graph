@@ -1,0 +1,408 @@
+{
+  "status": "success",
+  "document_id": "GDOC093",
+  "content_hash": "3e1814efcc9202ac056739ce8ba8353fb1fb236baa6532a1c22b529de4a8e2cd",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC093",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Busan Works",
+        "evidence_quotes": [
+          {
+            "quote": "Willow Busan Works now manufactures steel coil, heavy-duty type.",
+            "preceding_context": "",
+            "following_context": " The quoted production lead time is 43 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "steel coil, heavy-duty type",
+        "evidence_quotes": [
+          {
+            "quote": "steel coil, heavy-duty type",
+            "preceding_context": "Willow Busan Works now manufactures ",
+            "following_context": ". The quoted production lead time is 43 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "steel coil",
+          "item_variant": "heavy-duty type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Willow Casting S.A.",
+        "evidence_quotes": [
+          {
+            "quote": "Willow Casting S.A.",
+            "preceding_context": "Willow Busan Works is run by ",
+            "following_context": "\n\nCustomers can now source low-noise power inverter from Willow Busan Works, where it is produced in-house.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "low-noise power inverter",
+        "evidence_quotes": [
+          {
+            "quote": "low-noise power inverter",
+            "preceding_context": "Customers can now source ",
+            "following_context": " from Willow Busan Works, where it is produced in-house.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "low-noise power inverter"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 43,
+          "lead_time_text": "43 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Willow Busan Works now manufactures steel coil, heavy-duty type. The quoted production lead time is 43 days.",
+            "preceding_context": "",
+            "following_context": "\n\nWillow Busan Works is run by Willow Casting S.A.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Willow Busan Works is run by Willow Casting S.A.",
+            "preceding_context": "\n\nWillow Busan Works now manufactures steel coil, heavy-duty type. The quoted production lead time is 43 days.\n\n",
+            "following_context": "\n\nCustomers can now source low-noise power inverter from Willow Busan Works, where it is produced in-house.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 26,
+          "lead_time_text": "26 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Customers can now source low-noise power inverter from Willow Busan Works, where it is produced in-house. Production lead time stands at 26 days.",
+            "preceding_context": "\n\nWillow Busan Works is run by Willow Casting S.A.",
+            "following_context": "\n\nTechnical data sheets can be requested through the usual channels.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Busan Works",
+        "evidence_spans": [
+          {
+            "quote": "Willow Busan Works now manufactures steel coil, heavy-duty type.",
+            "start": 73,
+            "end": 137
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "steel coil, heavy-duty type",
+        "evidence_spans": [
+          {
+            "quote": "steel coil, heavy-duty type",
+            "start": 109,
+            "end": 136
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "steel coil",
+          "item_variant": "heavy-duty type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Willow Casting S.A.",
+        "evidence_spans": [
+          {
+            "quote": "Willow Casting S.A.",
+            "start": 211,
+            "end": 230
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "low-noise power inverter",
+        "evidence_spans": [
+          {
+            "quote": "low-noise power inverter",
+            "start": 257,
+            "end": 281
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "low-noise power inverter"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC093",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 43,
+          "lead_time_text": "43 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Willow Busan Works now manufactures steel coil, heavy-duty type. The quoted production lead time is 43 days.",
+            "start": 73,
+            "end": 181
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC093",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Willow Busan Works is run by Willow Casting S.A.",
+            "start": 182,
+            "end": 230
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "GDOC093",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 26,
+          "lead_time_text": "26 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Customers can now source low-noise power inverter from Willow Busan Works, where it is produced in-house. Production lead time stands at 26 days.",
+            "start": 232,
+            "end": 377
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6684,
+    "output_tokens": 1052,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 6.063694125001348,
+  "normalization_latency_sec": 0.0002949580011772923,
+  "total_latency_sec": 6.07799066699954,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.009747,
+  "cost_uncertain": false
+}

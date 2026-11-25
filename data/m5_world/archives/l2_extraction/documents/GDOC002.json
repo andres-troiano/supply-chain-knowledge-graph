@@ -1,0 +1,344 @@
+{
+  "document_id": "GDOC002",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC002",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cascade Munich Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Cascade Munich Factory",
+            "preceding_context": null,
+            "following_context": "continues to produce compact fuel injector.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact fuel injector",
+        "evidence_quotes": [
+          {
+            "quote": "compact fuel injector",
+            "preceding_context": "continues to produce",
+            "following_context": ". Lead time for this item: 26 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "safety_audit",
+        "event_description": "Routine safety audit across the region scheduled for later this year",
+        "occurrence_date": null,
+        "occurrence_date_text": "later this year",
+        "reported_status": "scheduled",
+        "evidence_quotes": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "routine safety audit",
+              "preceding_context": "A",
+              "following_context": "across the region is scheduled for later this year.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later this year",
+              "preceding_context": "is scheduled for",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "is scheduled",
+              "preceding_context": null,
+              "following_context": "for later this year.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 26,
+          "lead_time_text": "26 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cascade Munich Factory continues to produce compact fuel injector. Lead time for this item: 26 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Routine audit may affect operations, but document does not state disruption."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "No direct facility-specific impact stated; included only as scheduled regional incident."
+      }
+    ],
+    "extractor_notes": "The document does not name a supplier for Cascade Munich Factory. The final sentence was treated as a future scheduled incident; no operational disruption is asserted.; provider_to_raw skipped 1 invalid component(s)"
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cascade Munich Factory",
+        "evidence_spans": [
+          {
+            "quote": "Cascade Munich Factory",
+            "start": 0,
+            "end": 22
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact fuel injector",
+        "evidence_spans": [
+          {
+            "quote": "compact fuel injector",
+            "start": 44,
+            "end": 65
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "safety_audit",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "safety_audit",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Routine safety audit across the region scheduled for later this year",
+        "occurrence_date": null,
+        "occurrence_date_text": "later this year",
+        "reported_status": "scheduled",
+        "evidence": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "start": 257,
+            "end": 331
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "routine safety audit",
+              "start": 259,
+              "end": 279
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later this year",
+              "start": 315,
+              "end": 330
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "is scheduled",
+              "start": 298,
+              "end": 310
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC002",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 26,
+          "lead_time_text": "26 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cascade Munich Factory continues to produce compact fuel injector. Lead time for this item: 26 days.",
+            "start": 0,
+            "end": 100
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "GDOC002",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Routine audit may affect operations, but document does not state disruption."
+        },
+        "evidence_spans": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "start": 257,
+            "end": 331
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "No direct facility-specific impact stated; included only as scheduled regional incident."
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "b921b81cd471023fabb4871e53aa7a28dedd419ff1eb6ea54318e09216ec1c85",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6656,
+      "output_tokens": 928,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.009167999999999999,
+    "api_latency_sec": 6.245049000001018,
+    "normalization_latency_sec": 0.0006340830004774034
+  }
+}

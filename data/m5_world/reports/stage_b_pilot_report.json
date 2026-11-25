@@ -1,0 +1,422 @@
+{
+  "pilot": {
+    "ok": true,
+    "stage": "B_pilot",
+    "world_version": "m5.0-world-1.0.0",
+    "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+    "model_snapshot": "gpt-5.4-mini-2026-03-17",
+    "prompt_id": "L2-few-shot-v1",
+    "started_at": "2026-11-25T22:07:27.918353+00:00",
+    "finished_at": "2026-11-25T22:08:31.733393+00:00",
+    "requested_document_ids": [
+      "GDOC009",
+      "GDOC014",
+      "GDOC018",
+      "GDOC029",
+      "GDOC037",
+      "GDOC046",
+      "GDOC062",
+      "GDOC069",
+      "GDOC070",
+      "GDOC085",
+      "GDOC094",
+      "GDOC095",
+      "GDOC098",
+      "GDOC109"
+    ],
+    "processed_document_ids": [
+      "GDOC009",
+      "GDOC014",
+      "GDOC018",
+      "GDOC029",
+      "GDOC037",
+      "GDOC046",
+      "GDOC062",
+      "GDOC069",
+      "GDOC070",
+      "GDOC085",
+      "GDOC094",
+      "GDOC095",
+      "GDOC098",
+      "GDOC109"
+    ],
+    "n_success": 14,
+    "n_failure": 0,
+    "n_parse_failure": 0,
+    "availability_counts": {
+      "available": 12,
+      "partial": 2
+    },
+    "assertion_counts": {
+      "GDOC009": 1,
+      "GDOC014": 2,
+      "GDOC018": 1,
+      "GDOC029": 1,
+      "GDOC037": 2,
+      "GDOC046": 1,
+      "GDOC062": 1,
+      "GDOC069": 1,
+      "GDOC070": 0,
+      "GDOC085": 2,
+      "GDOC094": 1,
+      "GDOC095": 2,
+      "GDOC098": 1,
+      "GDOC109": 1
+    },
+    "mention_counts": {
+      "GDOC009": 2,
+      "GDOC014": 2,
+      "GDOC018": 2,
+      "GDOC029": 2,
+      "GDOC037": 2,
+      "GDOC046": 2,
+      "GDOC062": 2,
+      "GDOC069": 2,
+      "GDOC070": 2,
+      "GDOC085": 1,
+      "GDOC094": 1,
+      "GDOC095": 3,
+      "GDOC098": 2,
+      "GDOC109": 2
+    },
+    "event_counts": {
+      "GDOC009": 0,
+      "GDOC014": 1,
+      "GDOC018": 0,
+      "GDOC029": 0,
+      "GDOC037": 2,
+      "GDOC046": 0,
+      "GDOC062": 0,
+      "GDOC069": 0,
+      "GDOC070": 0,
+      "GDOC085": 1,
+      "GDOC094": 1,
+      "GDOC095": 1,
+      "GDOC098": 0,
+      "GDOC109": 0
+    },
+    "document_content_hashes": {
+      "GDOC009": "93f29277c9bdb13c00637f68babd20ceec7318e2e1df551e59834d4d2da0e768",
+      "GDOC014": "663838c065f843be10817127b6633b3e0a88c6845248d3f9a9a7121de3e29d42",
+      "GDOC018": "58512525061736c06c2e305b401c73f6e29b175a360eeeeeb4485d06ed88d82b",
+      "GDOC029": "ed2a279087f3bbaee3a3076bbb21f054b338741a196d37ad237b90fd7652b9c5",
+      "GDOC037": "90a4dee5fe066289943ef32495ed62c37e826f5059942bbd38f91f252f9acb2f",
+      "GDOC046": "4d07080c6f1af925dfcf42cb8e442fcfd826a96930c6bce27c691eea47b82742",
+      "GDOC062": "d9efea58e33b4d1d54df6234ed9771186bf26751e4bcf7833ff66db0751f84ff",
+      "GDOC069": "ffd554f5abbda2f5ff85d05b600f55e52f745194a21b84a42905cc95c47231ba",
+      "GDOC070": "e5ed1f93bc7de292ad587b58ccb15f7ca7ef9f0f0643a4c45bdcb097e438f945",
+      "GDOC085": "983595f4c4312ffc2fb3a7f52217f183bdd67b76d739287c593710d9fc5f822a",
+      "GDOC094": "31bfd7a2597adae1ab5436c17868eee3b143c25fe841c9663df3893966aace80",
+      "GDOC095": "e7ed5817bbd8f3f1577b9467d96dae0bcf4fef52bfc6ab44892b974586aaa23d",
+      "GDOC098": "2235ad8fbbd984358893f78e1405740f532c23b8c7e54571f52ec843abe8dca1",
+      "GDOC109": "55d55800d0cc44d3f98ed9f1223952b90a19e331c82c8ffe24a65826663f32d1"
+    },
+    "stop_reason": null,
+    "ledger": {
+      "path": "extraction_output/m5_usage_ledger.json",
+      "estimated_spend_usd": 0.108985,
+      "paid_requests": 14,
+      "uncertain_spend_events": 0,
+      "n_entries": 14
+    },
+    "limits": {
+      "max_cumulative_usd": 1.0,
+      "max_paid_requests": 42,
+      "max_output_tokens": 4096
+    },
+    "out_dir": "extraction_output/m5_pilot"
+  },
+  "offline_replay": {
+    "ok": true,
+    "paid_requests_before": 14,
+    "paid_requests_after": 14,
+    "spend_before": 0.108985,
+    "spend_after": 0.108985,
+    "outcomes": [
+      {
+        "document_id": "GDOC009",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC014",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC018",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC029",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC037",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC046",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC062",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC069",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC070",
+        "ok": true,
+        "availability": "partial",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC085",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC094",
+        "ok": true,
+        "availability": "partial",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC095",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC098",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      },
+      {
+        "document_id": "GDOC109",
+        "ok": true,
+        "availability": "available",
+        "operational_error_code": null,
+        "cache_status": "hit"
+      }
+    ]
+  },
+  "construction": {
+    "ok": true,
+    "n_accepted_facts": 7,
+    "n_candidates": 17,
+    "disposition_counts": {
+      "eligible_novel_fact": 8,
+      "ambiguous_entity": 1,
+      "negative_assertion": 1,
+      "planned_or_conditional": 1,
+      "eligible_attribute_corroboration": 2,
+      "rejected_or_unendorsed": 1,
+      "eligible_relationship_corroboration": 2,
+      "attribute_conflict": 1
+    },
+    "predicate_counts": {
+      "PRODUCES": 10,
+      "AFFECTS": 7
+    },
+    "validation_error_count": 0,
+    "reconstructed_counts": {
+      "produces": 217,
+      "incidents": 26,
+      "incident_facilities": 31
+    },
+    "reference_comparisons": [
+      {
+        "document_id": "GDOC014",
+        "gold_scenarios": [
+          "documentary_only_affects",
+          "partial_knowledge",
+          "multi_facility",
+          "multi_assertion"
+        ],
+        "gold_eligibility": [
+          {
+            "assertion_id": "A1",
+            "disposition": "eligible_novel_fact",
+            "notes": "descriptive attributes withheld: no_type"
+          },
+          {
+            "assertion_id": "A2",
+            "disposition": "eligible_novel_fact",
+            "notes": "descriptive attributes withheld: no_type"
+          }
+        ],
+        "gold_assertion_predicates": [
+          "AFFECTS",
+          "AFFECTS"
+        ],
+        "extracted_availability": "available",
+        "extracted_assertion_predicates": [
+          "AFFECTS",
+          "AFFECTS"
+        ],
+        "extracted_n_mentions": 2,
+        "extracted_n_events": 1,
+        "note": "Comparison is diagnostic only; not an F1 benchmark."
+      },
+      {
+        "document_id": "GDOC037",
+        "gold_scenarios": [
+          "documentary_only_affects",
+          "multi_facility",
+          "multi_assertion",
+          "multi_event"
+        ],
+        "gold_eligibility": [
+          {
+            "assertion_id": "A1",
+            "disposition": "eligible_novel_fact",
+            "notes": null
+          },
+          {
+            "assertion_id": "A2",
+            "disposition": "eligible_novel_fact",
+            "notes": null
+          }
+        ],
+        "gold_assertion_predicates": [
+          "AFFECTS",
+          "AFFECTS"
+        ],
+        "extracted_availability": "available",
+        "extracted_assertion_predicates": [
+          "AFFECTS",
+          "AFFECTS"
+        ],
+        "extracted_n_mentions": 2,
+        "extracted_n_events": 2,
+        "note": "Comparison is diagnostic only; not an F1 benchmark."
+      },
+      {
+        "document_id": "GDOC046",
+        "gold_scenarios": [
+          "documentary_only_produces",
+          "unknown_lead_time"
+        ],
+        "gold_eligibility": [
+          {
+            "assertion_id": "A1",
+            "disposition": "eligible_novel_fact",
+            "notes": null
+          }
+        ],
+        "gold_assertion_predicates": [
+          "PRODUCES"
+        ],
+        "extracted_availability": "available",
+        "extracted_assertion_predicates": [
+          "PRODUCES"
+        ],
+        "extracted_n_mentions": 2,
+        "extracted_n_events": 0,
+        "note": "Comparison is diagnostic only; not an F1 benchmark."
+      },
+      {
+        "document_id": "GDOC069",
+        "gold_scenarios": [
+          "corroboration_produces"
+        ],
+        "gold_eligibility": [
+          {
+            "assertion_id": "A1",
+            "disposition": "eligible_attribute_corroboration",
+            "notes": null
+          }
+        ],
+        "gold_assertion_predicates": [
+          "PRODUCES"
+        ],
+        "extracted_availability": "available",
+        "extracted_assertion_predicates": [
+          "PRODUCES"
+        ],
+        "extracted_n_mentions": 2,
+        "extracted_n_events": 0,
+        "note": "Comparison is diagnostic only; not an F1 benchmark."
+      },
+      {
+        "document_id": "GDOC094",
+        "gold_scenarios": [
+          "distractor"
+        ],
+        "gold_eligibility": [
+          {
+            "assertion_id": "A1",
+            "disposition": "rejected_or_unendorsed",
+            "notes": "Rumored disruption explicitly rejected by the document"
+          }
+        ],
+        "gold_assertion_predicates": [
+          "AFFECTS"
+        ],
+        "extracted_availability": "partial",
+        "extracted_assertion_predicates": [
+          "AFFECTS"
+        ],
+        "extracted_n_mentions": 1,
+        "extracted_n_events": 1,
+        "note": "Comparison is diagnostic only; not an F1 benchmark."
+      },
+      {
+        "document_id": "GDOC098",
+        "gold_scenarios": [
+          "attribute_conflict"
+        ],
+        "gold_eligibility": [
+          {
+            "assertion_id": "A1",
+            "disposition": "attribute_conflict",
+            "notes": null
+          }
+        ],
+        "gold_assertion_predicates": [
+          "PRODUCES"
+        ],
+        "extracted_availability": "available",
+        "extracted_assertion_predicates": [
+          "PRODUCES"
+        ],
+        "extracted_n_mentions": 2,
+        "extracted_n_events": 0,
+        "note": "Comparison is diagnostic only; not an F1 benchmark."
+      }
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "document_id": "GDOC106",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC106",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Malmo Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Malmo Foundry",
+            "preceding_context": "A EUR 60 million upgrade programme has been announced for ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "The document describes a planned upgrade programme for the facility, but does not explicitly state a supplier-to-facility OPERATES relation. No OPERATES assertion extracted."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "A EUR 60 million upgrade programme has been announced for Solace Malmo Foundry.",
+            "preceding_context": "",
+            "following_context": " Construction work is expected to proceed in phases without interrupting daily operations.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "No in-scope supplier/facility/item/incident proposition beyond the facility mention could be conservatively extracted. The document contains planning/operations language but not a clear supplier-to-facility or incident relation."
+      }
+    ],
+    "extractor_notes": "The source contains an announced upgrade programme and operational planning text, but no explicit supplier entity, no clear supplier-to-facility OPERATES relation, no producible item, and no local incident event. I extracted only the facility mention and omitted unsupported relations."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Malmo Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Solace Malmo Foundry",
+            "start": 122,
+            "end": 142
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "OPERATES requires Supplier->Facility, got Facility->Facility",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "OPERATES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "planned",
+          "temporal_scope": "future",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "operates",
+            "notes": "The document describes a planned upgrade programme for the facility, but does not explicitly state a supplier-to-facility OPERATES relation. No OPERATES assertion extracted."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "A EUR 60 million upgrade programme has been announced for Solace Malmo Foundry.",
+              "preceding_context": "",
+              "following_context": " Construction work is expected to proceed in phases without interrupting daily operations.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": "No in-scope supplier/facility/item/incident proposition beyond the facility mention could be conservatively extracted. The document contains planning/operations language but not a clear supplier-to-facility or incident relation."
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "3fd6c43a1caf3df9d02bcc993aa4bb7fdf0230aa06a4b77a0c116126a33475c6",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6677,
+      "output_tokens": 392,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00677175,
+    "api_latency_sec": 3.7664103749993956,
+    "normalization_latency_sec": 0.0001078750010492513
+  }
+}

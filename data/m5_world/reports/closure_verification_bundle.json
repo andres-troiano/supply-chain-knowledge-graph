@@ -1,0 +1,1523 @@
+{
+  "inventory": {
+    "reference_world": {
+      "Suppliers": 40,
+      "Facilities": 62,
+      "Items": 200,
+      "Orders": 350,
+      "Customers": 40,
+      "Incidents": 40,
+      "OPERATES": 62,
+      "PRODUCES": 235,
+      "USED_IN": 207,
+      "REQUIRED_BY": 696,
+      "PLACES": 350,
+      "AFFECTS": 50
+    },
+    "structured_reconstructed": {
+      "Suppliers": 40,
+      "Facilities": 62,
+      "Items": 200,
+      "Orders": 350,
+      "Customers": 40,
+      "Incidents": 22,
+      "OPERATES": 62,
+      "PRODUCES": 215,
+      "USED_IN": 207,
+      "REQUIRED_BY": 696,
+      "PLACES": 350,
+      "AFFECTS": 26
+    },
+    "final_combined": {
+      "Suppliers": 40,
+      "Facilities": 62,
+      "Items": 200,
+      "Orders": 350,
+      "Customers": 40,
+      "Incidents": 39,
+      "OPERATES": 62,
+      "PRODUCES": 234,
+      "USED_IN": 207,
+      "REQUIRED_BY": 696,
+      "PLACES": 350,
+      "AFFECTS": 49
+    },
+    "neo4j_materialized": {
+      "labels": {
+        "Supplier": 40,
+        "Facility": 62,
+        "Item": 200,
+        "Customer": 40,
+        "Order": 350,
+        "Incident": 39,
+        "Document": 0,
+        "Assertion": 0,
+        "Decision": 0,
+        "Fact": 0,
+        "AttributeFact": 1243,
+        "SourceRecord": 0
+      },
+      "relationships": {
+        "OPERATES": 62,
+        "PRODUCES": 234,
+        "USED_IN": 207,
+        "REQUIRED_BY": 696,
+        "PLACES": 350,
+        "AFFECTS": 49,
+        "SUPPORTS": 0,
+        "HAS_ASSERTION": 0,
+        "HAS_DECISION": 0,
+        "DERIVED_FROM": 0,
+        "HAS_ATTRIBUTE_FACT": 0
+      },
+      "produces_support_probe": {
+        "produces_with_fact": 234,
+        "both_support_bindings": 0,
+        "structured_support_bindings": 0,
+        "documentary_support_bindings": 0
+      },
+      "fact_support_overlap": {
+        "facts_both": 0,
+        "facts_structured_only": 0,
+        "facts_documentary_only": 0,
+        "facts_no_support": 0,
+        "facts_total": 0
+      },
+      "decisions_non_accepted": 0,
+      "assertions": 0
+    },
+    "notes": {
+      "OPERATES": "Counted as facilities with supplier_id (1:1 OPERATES edges).",
+      "REQUIRED_BY": "Order-item lines.",
+      "PLACES": "Orders (customer→order).",
+      "Incident IDs": "Combined includes DOCINC-* novel incidents distinct from GINC-*."
+    }
+  },
+  "documentary_examples": {
+    "documentary_only_affects": {
+      "fact": {
+        "fact_id": "FACT-DOCINC-GDOC007-EV1-GFAC-003701",
+        "subject": "DOCINC-GDOC007-EV1",
+        "object": "GFAC-003701",
+        "incident_attributes": {
+          "type": null,
+          "start_date": "2026-02-19",
+          "status": null,
+          "description": "Interruption to production at Helix Manchester Factory",
+          "type_original": "production_interruption",
+          "status_original": "reported",
+          "start_date_text": "beginning 19 February 2026"
+        },
+        "is_novel": true
+      },
+      "construction": {
+        "document_id": "GDOC007",
+        "disposition": "eligible_novel_fact",
+        "evidence_quotes": [
+          "Helix Manchester Factory reported an interruption to production beginning 19 February 2026."
+        ],
+        "reason_codes": [
+          "eligible_novel_affects"
+        ]
+      }
+    },
+    "documentary_only_produces": {
+      "fact": {
+        "fact_id": "FACT-GFAC-001202-GITM-0099-PRODUCES",
+        "subject": "GFAC-001202",
+        "object": "GITM-0099",
+        "relationship_attributes": {
+          "lead_time_days": 16
+        },
+        "is_novel": true
+      },
+      "construction": {
+        "document_id": "GDOC009",
+        "disposition": "eligible_novel_fact",
+        "evidence_quotes": [
+          "Customers can now source heavy-duty drive shaft from Pinnacle Wroclaw Foundry, where it is produced in-house. The quoted production lead time is 16 days."
+        ],
+        "reason_codes": [
+          "eligible_novel_produces"
+        ]
+      }
+    },
+    "structured_produces_corroborated": {
+      "candidate_id": "GDOC002:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "GFAC-003901",
+      "object": "GITM-0068",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    "base_incident_ids_sample": [
+      "GINC-003",
+      "GINC-004",
+      "GINC-005",
+      "GINC-009",
+      "GINC-010"
+    ]
+  },
+  "cross_source_paths": {
+    "n_documentary_exposure_paths_found": 8,
+    "representative_paths": [
+      {
+        "incident_id": "DOCINC-GDOC037-EV1",
+        "facility_id": "GFAC-003201",
+        "produced_item_id": "GITM-0108",
+        "bom_item_path": [
+          "GITM-0108"
+        ],
+        "bom_hops": 0,
+        "ordered_item_id": "GITM-0108",
+        "order_id": "GORD-0056",
+        "path_description": "DOCINC-GDOC037-EV1 -AFFECTS-> GFAC-003201 -PRODUCES-> GITM-0108  -REQUIRED_BY-> GORD-0056",
+        "is_documentary_incident": true,
+        "note": "Structural exposure path; not a claim of operational disruption magnitude.",
+        "q4_order_exposure": {
+          "found": true,
+          "n_orders": 90,
+          "max_depth": 11,
+          "sample_order_ids": [
+            "GORD-0001",
+            "GORD-0003",
+            "GORD-0005",
+            "GORD-0006",
+            "GORD-0012"
+          ]
+        },
+        "produces_provenance": {
+          "fact_id": "FACT-GFAC-003201-GITM-0108-PRODUCES",
+          "source_records": [],
+          "assertions": []
+        }
+      },
+      {
+        "incident_id": "DOCINC-GDOC050-EV1",
+        "facility_id": "GFAC-003101",
+        "produced_item_id": "GITM-0097",
+        "bom_item_path": [
+          "GITM-0097",
+          "GITM-0100",
+          "GITM-0101",
+          "GITM-0102"
+        ],
+        "bom_hops": 3,
+        "ordered_item_id": "GITM-0102",
+        "order_id": "GORD-0018",
+        "path_description": "DOCINC-GDOC050-EV1 -AFFECTS-> GFAC-003101 -PRODUCES-> GITM-0097  -USED_IN-> GITM-0100 -USED_IN-> GITM-0101 -USED_IN-> GITM-0102 -REQUIRED_BY-> GORD-0018",
+        "is_documentary_incident": true,
+        "note": "Structural exposure path; not a claim of operational disruption magnitude.",
+        "q4_order_exposure": {
+          "found": true,
+          "n_orders": 10,
+          "max_depth": 11,
+          "sample_order_ids": [
+            "GORD-0018",
+            "GORD-0054",
+            "GORD-0074",
+            "GORD-0131",
+            "GORD-0149"
+          ]
+        },
+        "produces_provenance": {
+          "fact_id": "FACT-GFAC-003101-GITM-0097-PRODUCES",
+          "source_records": [],
+          "assertions": []
+        }
+      },
+      {
+        "incident_id": "DOCINC-GDOC037-EV2",
+        "facility_id": "GFAC-003002",
+        "produced_item_id": "GITM-0014",
+        "bom_item_path": [
+          "GITM-0014",
+          "GITM-0015",
+          "GITM-0016",
+          "GITM-0054",
+          "GITM-0096",
+          "GITM-0097",
+          "GITM-0100",
+          "GITM-0101",
+          "GITM-0102"
+        ],
+        "bom_hops": 8,
+        "ordered_item_id": "GITM-0102",
+        "order_id": "GORD-0018",
+        "path_description": "DOCINC-GDOC037-EV2 -AFFECTS-> GFAC-003002 -PRODUCES-> GITM-0014  -USED_IN-> GITM-0015 -USED_IN-> GITM-0016 -USED_IN-> GITM-0054 -USED_IN-> GITM-0096 -USED_IN-> GITM-0097 -USED_IN-> GITM-0100 -USED_IN-> GITM-0101 -USED_IN-> GITM-0102 -REQUIRED_BY-> GORD-0018",
+        "is_documentary_incident": true,
+        "note": "Structural exposure path; not a claim of operational disruption magnitude.",
+        "q4_order_exposure": {
+          "found": true,
+          "n_orders": 137,
+          "max_depth": 11,
+          "sample_order_ids": [
+            "GORD-0001",
+            "GORD-0003",
+            "GORD-0005",
+            "GORD-0006",
+            "GORD-0007"
+          ]
+        },
+        "produces_provenance": {
+          "fact_id": "FACT-GFAC-003002-GITM-0014-PRODUCES",
+          "source_records": [],
+          "assertions": []
+        }
+      }
+    ],
+    "converging_example": {
+      "incident_id": "DOCINC-GDOC037-EV1",
+      "facility_id": "GFAC-003201",
+      "produced_item_id": "GITM-0108",
+      "distinct_pending_orders": [
+        "GORD-0056",
+        "GORD-0129",
+        "GORD-0180",
+        "GORD-0220",
+        "GORD-0286",
+        "GORD-0298",
+        "GORD-0304",
+        "GORD-0327",
+        "GORD-0337",
+        "GORD-0338"
+      ],
+      "n_distinct_orders": 11,
+      "note": "Distinct order IDs; exposure cardinality counts unique orders (no double-count)."
+    },
+    "structured_only_incident_note": "Structured GINC-* incidents remain in the base; documentary DOCINC-* add new exposure."
+  },
+  "partial_knowledge": {
+    "accepted_unknown_lead_time": {
+      "n": 9,
+      "samples": [
+        {
+          "document_id": "GDOC017",
+          "subject": "GFAC-001001",
+          "object": "GITM-0186",
+          "attrs": {
+            "lead_time_days": null,
+            "lead_time_text": null,
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        },
+        {
+          "document_id": "GDOC017",
+          "subject": "GFAC-001001",
+          "object": "GITM-0186",
+          "attrs": {
+            "lead_time_days": null,
+            "lead_time_text": "No lead time has been quoted so far.",
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        },
+        {
+          "document_id": "GDOC032",
+          "subject": "GFAC-002001",
+          "object": "GITM-0011",
+          "attrs": {
+            "lead_time_days": null,
+            "lead_time_text": "No lead time has been quoted so far.",
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        },
+        {
+          "document_id": "GDOC039",
+          "subject": "GFAC-001101",
+          "object": "GITM-0117",
+          "attrs": {
+            "lead_time_days": null,
+            "lead_time_text": null,
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        },
+        {
+          "document_id": "GDOC046",
+          "subject": "GFAC-002102",
+          "object": "GITM-0030",
+          "attrs": {
+            "lead_time_days": null,
+            "lead_time_text": null,
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        }
+      ]
+    },
+    "accepted_partial_incident_attrs": {
+      "n": 19,
+      "samples": [
+        {
+          "document_id": "GDOC007",
+          "subject": "DOCINC-GDOC007-EV1",
+          "object": "GFAC-003701",
+          "incident_attributes": {
+            "type": null,
+            "type_original": "production_interruption",
+            "type_normalization": {
+              "original": "production_interruption",
+              "normalized": null,
+              "status": "abstain_unsupported",
+              "rule_id": "abstain.unsupported",
+              "message": "no justified mapping to M1 IncidentType vocabulary",
+              "version": "m3.2-incident-type-norm-1.0.0"
+            },
+            "start_date": "2026-02-19",
+            "start_date_text": "beginning 19 February 2026",
+            "status": null,
+            "status_original": "reported",
+            "status_normalization": {
+              "original": "reported",
+              "normalized": null,
+              "status": "abstain_ambiguous",
+              "rule_id": "abstain.ambiguous_or_facility_state",
+              "message": "label is a reporting verb, occurrence verb, review state, or facility operational phrasing — not a justified incident status",
+              "version": "m3.3-incident-status-norm-1.0.0"
+            },
+            "description": "Interruption to production at Helix Manchester Factory"
+          }
+        },
+        {
+          "document_id": "GDOC013",
+          "subject": "DOCINC-GDOC013-EV1",
+          "object": "GFAC-001101",
+          "incident_attributes": {
+            "type": "natural_disaster",
+            "type_original": "storm",
+            "type_normalization": {
+              "original": "storm",
+              "normalized": "natural_disaster",
+              "status": "mapped",
+              "rule_id": "lex.natural.storm",
+              "message": "lexical variant mapped to natural_disaster",
+              "version": "m3.2-incident-type-norm-1.0.0"
+            },
+            "start_date": "2026-02-24",
+            "start_date_text": "24 February 2026",
+            "status": null,
+            "status_original": "reported",
+            "status_normalization": {
+              "original": "reported",
+              "normalized": null,
+              "status": "abstain_ambiguous",
+              "rule_id": "abstain.ambiguous_or_facility_state",
+              "message": "label is a reporting verb, occurrence verb, review state, or facility operational phrasing — not a justified incident status",
+              "version": "m3.3-incident-status-norm-1.0.0"
+            },
+            "description": "Storm disrupted production at Ember Malmo Factory"
+          }
+        },
+        {
+          "document_id": "GDOC014",
+          "subject": "DOCINC-GDOC014-EV1",
+          "object": "GFAC-000301",
+          "incident_attributes": {
+            "type": null,
+            "type_original": "operational_disruption",
+            "type_normalization": {
+              "original": "operational_disruption",
+              "normalized": null,
+              "status": "abstain_ambiguous",
+              "rule_id": "abstain.ambiguous_generic",
+              "message": "label is too generic or ambiguous for forced M1 mapping",
+              "version": "m3.2-incident-type-norm-1.0.0"
+            },
+            "start_date": "2026-02-28",
+            "start_date_text": "since 28 February 2026",
+            "status": null,
+            "status_original": "recovering",
+            "status_normalization": {
+              "original": "recovering",
+              "normalized": null,
+              "status": "abstain_unsupported",
+              "rule_id": "abstain.unsupported",
+              "message": "no justified mapping to M1 IncidentStatus vocabulary",
+              "version": "m3.3-incident-status-norm-1.0.0"
+            },
+            "description": "Production disruption affecting Nordic Manchester Foundry and Atlas Tokyo Campus; normal production could not run since 28 February 2026, with mitigation measures in place and operations returning to normal."
+          }
+        },
+        {
+          "document_id": "GDOC014",
+          "subject": "DOCINC-GDOC014-EV1",
+          "object": "GFAC-003501",
+          "incident_attributes": {
+            "type": null,
+            "type_original": "operational_disruption",
+            "type_normalization": {
+              "original": "operational_disruption",
+              "normalized": null,
+              "status": "abstain_ambiguous",
+              "rule_id": "abstain.ambiguous_generic",
+              "message": "label is too generic or ambiguous for forced M1 mapping",
+              "version": "m3.2-incident-type-norm-1.0.0"
+            },
+            "start_date": "2026-02-28",
+            "start_date_text": "since 28 February 2026",
+            "status": null,
+            "status_original": "recovering",
+            "status_normalization": {
+              "original": "recovering",
+              "normalized": null,
+              "status": "abstain_unsupported",
+              "rule_id": "abstain.unsupported",
+              "message": "no justified mapping to M1 IncidentStatus vocabulary",
+              "version": "m3.3-incident-status-norm-1.0.0"
+            },
+            "description": "Production disruption affecting Nordic Manchester Foundry and Atlas Tokyo Campus; normal production could not run since 28 February 2026, with mitigation measures in place and operations returning to normal."
+          }
+        },
+        {
+          "document_id": "GDOC033",
+          "subject": "DOCINC-GDOC033-EV1",
+          "object": "GFAC-000701",
+          "incident_attributes": {
+            "type": "quality_issue",
+            "type_original": "quality_issue",
+            "type_normalization": {
+              "original": "quality_issue",
+              "normalized": "quality_issue",
+              "status": "canonical",
+              "rule_id": "exact.m1_canonical",
+              "message": "already an M1 IncidentType value",
+              "version": "m3.2-incident-type-norm-1.0.0"
+            },
+            "start_date": "2026-03-11",
+            "start_date_text": "11 March 2026",
+            "status": null,
+            "status_original": "disrupted",
+            "status_normalization": {
+              "original": "disrupted",
+              "normalized": null,
+              "status": "abstain_unsupported",
+              "rule_id": "abstain.unsupported",
+              "message": "no justified mapping to M1 IncidentStatus vocabulary",
+              "version": "m3.3-incident-status-norm-1.0.0"
+            },
+            "description": "Batch defect causing disruption at Cobalt Birmingham Factory and Nova Bilbao Factory"
+          }
+        }
+      ]
+    },
+    "negative_withheld": {
+      "n": 9,
+      "samples": [
+        {
+          "document_id": "GDOC016",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC023",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC024",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC029",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC031",
+          "status": "withheld"
+        }
+      ]
+    },
+    "conditional_withheld": {
+      "n": 8,
+      "samples": [
+        {
+          "document_id": "GDOC002",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC008",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC012",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC020",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC021",
+          "status": "withheld"
+        }
+      ]
+    },
+    "rejected_stance_withheld": {
+      "n": 2,
+      "samples": [
+        {
+          "document_id": "GDOC071",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC094",
+          "status": "withheld"
+        }
+      ]
+    },
+    "attribute_conflict_withheld": {
+      "n": 8,
+      "samples": [
+        {
+          "document_id": "GDOC011",
+          "status": "withheld",
+          "attrs": {
+            "lead_time_days": 29,
+            "lead_time_text": "29 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        },
+        {
+          "document_id": "GDOC015",
+          "status": "withheld",
+          "attrs": {
+            "lead_time_days": 41,
+            "lead_time_text": "41 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        },
+        {
+          "document_id": "GDOC059",
+          "status": "withheld",
+          "attrs": {
+            "lead_time_days": 36,
+            "lead_time_text": "36 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        },
+        {
+          "document_id": "GDOC084",
+          "status": "withheld",
+          "attrs": {
+            "lead_time_days": 9,
+            "lead_time_text": "9 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        },
+        {
+          "document_id": "GDOC086",
+          "status": "withheld",
+          "attrs": {
+            "lead_time_days": 48,
+            "lead_time_text": "48 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null
+          }
+        }
+      ]
+    },
+    "ambiguous_or_unresolved": {
+      "n": 6,
+      "samples": [
+        {
+          "document_id": "GDOC003",
+          "disposition": "unresolved_entity",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC018",
+          "disposition": "ambiguous_entity",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC038",
+          "disposition": "unresolved_entity",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC049",
+          "disposition": "unresolved_entity",
+          "status": "withheld"
+        },
+        {
+          "document_id": "GDOC053",
+          "disposition": "unresolved_entity",
+          "status": "withheld"
+        }
+      ]
+    },
+    "checks": {
+      "missing_not_defaulted_to_false_values": true,
+      "conflicts_not_used_as_support_for_canonical_value": true,
+      "negatives_not_materialized_as_positive": true
+    }
+  },
+  "q1_q7": {
+    "Q1_facility_production": {
+      "facility_id": "GFAC-000101",
+      "found": true,
+      "items": [
+        {
+          "item_id": "GITM-0007",
+          "item_name": "Item-0007-raw_material",
+          "category": "raw_material",
+          "lead_time_days": 39
+        },
+        {
+          "item_id": "GITM-0014",
+          "item_name": "Item-0014-component",
+          "category": "component",
+          "lead_time_days": 17
+        },
+        {
+          "item_id": "GITM-0031",
+          "item_name": "Item-0031-raw_material",
+          "category": "raw_material",
+          "lead_time_days": 30
+        },
+        {
+          "item_id": "GITM-0183",
+          "item_name": "Item-0183-component",
+          "category": "component",
+          "lead_time_days": 26
+        }
+      ]
+    },
+    "Q3_transitive_depth10": {
+      "item_id": "GITM-0002",
+      "found": true,
+      "max_depth": 10,
+      "dependents": [
+        {
+          "item_id": "GITM-0037",
+          "item_name": "Item-0037-raw_material",
+          "category": "raw_material",
+          "paths": [
+            {
+              "depth": 1,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0039",
+          "item_name": "Item-0039-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0053",
+          "item_name": "Item-0053-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0059",
+          "item_name": "Item-0059-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0060",
+          "item_name": "Item-0060-finished_product",
+          "category": "finished_product",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0060"
+              ]
+            },
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0060"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0089",
+          "item_name": "Item-0089-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039",
+                "GITM-0089"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0116",
+          "item_name": "Item-0116-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 1,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0116"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0123",
+          "item_name": "Item-0123-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0116",
+                "GITM-0123"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0127",
+          "item_name": "Item-0127-raw_material",
+          "category": "raw_material",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0127"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0128",
+          "item_name": "Item-0128-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 4,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0060",
+                "GITM-0128"
+              ]
+            },
+            {
+              "depth": 4,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0060",
+                "GITM-0128"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0130",
+          "item_name": "Item-0130-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 5,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0060",
+                "GITM-0128",
+                "GITM-0130"
+              ]
+            },
+            {
+              "depth": 5,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0060",
+                "GITM-0128",
+                "GITM-0130"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0132",
+          "item_name": "Item-0132-finished_product",
+          "category": "finished_product",
+          "paths": [
+            {
+              "depth": 6,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0060",
+                "GITM-0128",
+                "GITM-0130",
+                "GITM-0132"
+              ]
+            },
+            {
+              "depth": 6,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0060",
+                "GITM-0128",
+                "GITM-0130",
+                "GITM-0132"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0154",
+          "item_name": "Item-0154-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039",
+                "GITM-0154"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0168",
+          "item_name": "Item-0168-finished_product",
+          "category": "finished_product",
+          "paths": [
+            {
+              "depth": 4,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039",
+                "GITM-0089",
+                "GITM-0168"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0169",
+          "item_name": "Item-0169-raw_material",
+          "category": "raw_material",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0169"
+              ]
+            },
+            {
+              "depth": 5,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039",
+                "GITM-0089",
+                "GITM-0168",
+                "GITM-0169"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0190",
+          "item_name": "Item-0190-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 1,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0190"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0191",
+          "item_name": "Item-0191-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0190",
+                "GITM-0191"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0193",
+          "item_name": "Item-0193-raw_material",
+          "category": "raw_material",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0190",
+                "GITM-0191",
+                "GITM-0193"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0195",
+          "item_name": "Item-0195-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 1,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0195"
+              ]
+            },
+            {
+              "depth": 4,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0190",
+                "GITM-0191",
+                "GITM-0193",
+                "GITM-0195"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Q3_transitive_depth11": {
+      "item_id": "GITM-0002",
+      "found": true,
+      "max_depth": 11,
+      "dependents": [
+        {
+          "item_id": "GITM-0037",
+          "item_name": "Item-0037-raw_material",
+          "category": "raw_material",
+          "paths": [
+            {
+              "depth": 1,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0039",
+          "item_name": "Item-0039-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0053",
+          "item_name": "Item-0053-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0059",
+          "item_name": "Item-0059-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0060",
+          "item_name": "Item-0060-finished_product",
+          "category": "finished_product",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0060"
+              ]
+            },
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0060"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0089",
+          "item_name": "Item-0089-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039",
+                "GITM-0089"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0116",
+          "item_name": "Item-0116-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 1,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0116"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0123",
+          "item_name": "Item-0123-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0116",
+                "GITM-0123"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0127",
+          "item_name": "Item-0127-raw_material",
+          "category": "raw_material",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0127"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0128",
+          "item_name": "Item-0128-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 4,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0060",
+                "GITM-0128"
+              ]
+            },
+            {
+              "depth": 4,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0060",
+                "GITM-0128"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0130",
+          "item_name": "Item-0130-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 5,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0060",
+                "GITM-0128",
+                "GITM-0130"
+              ]
+            },
+            {
+              "depth": 5,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0060",
+                "GITM-0128",
+                "GITM-0130"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0132",
+          "item_name": "Item-0132-finished_product",
+          "category": "finished_product",
+          "paths": [
+            {
+              "depth": 6,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0053",
+                "GITM-0060",
+                "GITM-0128",
+                "GITM-0130",
+                "GITM-0132"
+              ]
+            },
+            {
+              "depth": 6,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0060",
+                "GITM-0128",
+                "GITM-0130",
+                "GITM-0132"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0154",
+          "item_name": "Item-0154-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039",
+                "GITM-0154"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0168",
+          "item_name": "Item-0168-finished_product",
+          "category": "finished_product",
+          "paths": [
+            {
+              "depth": 4,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039",
+                "GITM-0089",
+                "GITM-0168"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0169",
+          "item_name": "Item-0169-raw_material",
+          "category": "raw_material",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0059",
+                "GITM-0169"
+              ]
+            },
+            {
+              "depth": 5,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0037",
+                "GITM-0039",
+                "GITM-0089",
+                "GITM-0168",
+                "GITM-0169"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0190",
+          "item_name": "Item-0190-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 1,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0190"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0191",
+          "item_name": "Item-0191-subassembly",
+          "category": "subassembly",
+          "paths": [
+            {
+              "depth": 2,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0190",
+                "GITM-0191"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0193",
+          "item_name": "Item-0193-raw_material",
+          "category": "raw_material",
+          "paths": [
+            {
+              "depth": 3,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0190",
+                "GITM-0191",
+                "GITM-0193"
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "GITM-0195",
+          "item_name": "Item-0195-component",
+          "category": "component",
+          "paths": [
+            {
+              "depth": 1,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0195"
+              ]
+            },
+            {
+              "depth": 4,
+              "item_path": [
+                "GITM-0002",
+                "GITM-0190",
+                "GITM-0191",
+                "GITM-0193",
+                "GITM-0195"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Q4_docinc_depth10": {
+      "incident_id": "DOCINC-GDOC007-EV1",
+      "found": true,
+      "max_depth": 10,
+      "n_orders": 49
+    },
+    "Q4_docinc_depth11": {
+      "incident_id": "DOCINC-GDOC007-EV1",
+      "n_orders": 49
+    },
+    "Q4_ginc_depth11": {
+      "incident_id": "GINC-003",
+      "n_orders": 40
+    },
+    "notes": {
+      "default_historical_max_depth": 10,
+      "world_requires_up_to_11_bom_hops_for_complete_shortest_exposure": true,
+      "bom_depth_12_vs_17": "12 = max USED_IN chain before topology extension; 17 = after extension (reference/observable/reconstructed)."
+    }
+  },
+  "structured_vs_combined": {
+    "structured_produces": 215,
+    "combined_produces": 234,
+    "novel_produces_added": 19,
+    "novel_produces_samples": [
+      [
+        "GFAC-001202",
+        "GITM-0099"
+      ],
+      [
+        "GFAC-001001",
+        "GITM-0186"
+      ],
+      [
+        "GFAC-002202",
+        "GITM-0007"
+      ],
+      [
+        "GFAC-002001",
+        "GITM-0011"
+      ],
+      [
+        "GFAC-001101",
+        "GITM-0117"
+      ],
+      [
+        "GFAC-001701",
+        "GITM-0120"
+      ],
+      [
+        "GFAC-002102",
+        "GITM-0030"
+      ],
+      [
+        "GFAC-002601",
+        "GITM-0042"
+      ],
+      [
+        "GFAC-003002",
+        "GITM-0035"
+      ],
+      [
+        "GFAC-001701",
+        "GITM-0043"
+      ]
+    ],
+    "structured_incidents": 22,
+    "combined_incidents": 39,
+    "novel_incidents_added": 17,
+    "novel_incident_samples": [
+      "DOCINC-GDOC007-EV1",
+      "DOCINC-GDOC013-EV1",
+      "DOCINC-GDOC014-EV1",
+      "DOCINC-GDOC033-EV1",
+      "DOCINC-GDOC035-EV1",
+      "DOCINC-GDOC037-EV1",
+      "DOCINC-GDOC037-EV2",
+      "DOCINC-GDOC050-EV1",
+      "DOCINC-GDOC054-EV1",
+      "DOCINC-GDOC055-EV1"
+    ],
+    "structured_affects": 26,
+    "combined_affects": 49
+  }
+}

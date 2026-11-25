@@ -1,0 +1,787 @@
+{
+  "Q1_facility_production": {
+    "facility_id": "GFAC-000101",
+    "found": true,
+    "items": [
+      {
+        "item_id": "GITM-0007",
+        "item_name": "Item-0007-raw_material",
+        "category": "raw_material",
+        "lead_time_days": 39
+      },
+      {
+        "item_id": "GITM-0014",
+        "item_name": "Item-0014-component",
+        "category": "component",
+        "lead_time_days": 17
+      },
+      {
+        "item_id": "GITM-0031",
+        "item_name": "Item-0031-raw_material",
+        "category": "raw_material",
+        "lead_time_days": 30
+      },
+      {
+        "item_id": "GITM-0183",
+        "item_name": "Item-0183-component",
+        "category": "component",
+        "lead_time_days": 26
+      }
+    ]
+  },
+  "Q3_transitive_depth10": {
+    "item_id": "GITM-0002",
+    "found": true,
+    "max_depth": 10,
+    "dependents": [
+      {
+        "item_id": "GITM-0037",
+        "item_name": "Item-0037-raw_material",
+        "category": "raw_material",
+        "paths": [
+          {
+            "depth": 1,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0039",
+        "item_name": "Item-0039-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0053",
+        "item_name": "Item-0053-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0059",
+        "item_name": "Item-0059-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0060",
+        "item_name": "Item-0060-finished_product",
+        "category": "finished_product",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0060"
+            ]
+          },
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0060"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0089",
+        "item_name": "Item-0089-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039",
+              "GITM-0089"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0116",
+        "item_name": "Item-0116-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 1,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0116"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0123",
+        "item_name": "Item-0123-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0116",
+              "GITM-0123"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0127",
+        "item_name": "Item-0127-raw_material",
+        "category": "raw_material",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0127"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0128",
+        "item_name": "Item-0128-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 4,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0060",
+              "GITM-0128"
+            ]
+          },
+          {
+            "depth": 4,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0060",
+              "GITM-0128"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0130",
+        "item_name": "Item-0130-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 5,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0060",
+              "GITM-0128",
+              "GITM-0130"
+            ]
+          },
+          {
+            "depth": 5,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0060",
+              "GITM-0128",
+              "GITM-0130"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0132",
+        "item_name": "Item-0132-finished_product",
+        "category": "finished_product",
+        "paths": [
+          {
+            "depth": 6,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0060",
+              "GITM-0128",
+              "GITM-0130",
+              "GITM-0132"
+            ]
+          },
+          {
+            "depth": 6,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0060",
+              "GITM-0128",
+              "GITM-0130",
+              "GITM-0132"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0154",
+        "item_name": "Item-0154-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039",
+              "GITM-0154"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0168",
+        "item_name": "Item-0168-finished_product",
+        "category": "finished_product",
+        "paths": [
+          {
+            "depth": 4,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039",
+              "GITM-0089",
+              "GITM-0168"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0169",
+        "item_name": "Item-0169-raw_material",
+        "category": "raw_material",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0169"
+            ]
+          },
+          {
+            "depth": 5,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039",
+              "GITM-0089",
+              "GITM-0168",
+              "GITM-0169"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0190",
+        "item_name": "Item-0190-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 1,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0190"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0191",
+        "item_name": "Item-0191-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0190",
+              "GITM-0191"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0193",
+        "item_name": "Item-0193-raw_material",
+        "category": "raw_material",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0190",
+              "GITM-0191",
+              "GITM-0193"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0195",
+        "item_name": "Item-0195-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 1,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0195"
+            ]
+          },
+          {
+            "depth": 4,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0190",
+              "GITM-0191",
+              "GITM-0193",
+              "GITM-0195"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Q3_transitive_depth11": {
+    "item_id": "GITM-0002",
+    "found": true,
+    "max_depth": 11,
+    "dependents": [
+      {
+        "item_id": "GITM-0037",
+        "item_name": "Item-0037-raw_material",
+        "category": "raw_material",
+        "paths": [
+          {
+            "depth": 1,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0039",
+        "item_name": "Item-0039-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0053",
+        "item_name": "Item-0053-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0059",
+        "item_name": "Item-0059-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0060",
+        "item_name": "Item-0060-finished_product",
+        "category": "finished_product",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0060"
+            ]
+          },
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0060"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0089",
+        "item_name": "Item-0089-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039",
+              "GITM-0089"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0116",
+        "item_name": "Item-0116-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 1,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0116"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0123",
+        "item_name": "Item-0123-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0116",
+              "GITM-0123"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0127",
+        "item_name": "Item-0127-raw_material",
+        "category": "raw_material",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0127"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0128",
+        "item_name": "Item-0128-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 4,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0060",
+              "GITM-0128"
+            ]
+          },
+          {
+            "depth": 4,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0060",
+              "GITM-0128"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0130",
+        "item_name": "Item-0130-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 5,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0060",
+              "GITM-0128",
+              "GITM-0130"
+            ]
+          },
+          {
+            "depth": 5,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0060",
+              "GITM-0128",
+              "GITM-0130"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0132",
+        "item_name": "Item-0132-finished_product",
+        "category": "finished_product",
+        "paths": [
+          {
+            "depth": 6,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0053",
+              "GITM-0060",
+              "GITM-0128",
+              "GITM-0130",
+              "GITM-0132"
+            ]
+          },
+          {
+            "depth": 6,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0060",
+              "GITM-0128",
+              "GITM-0130",
+              "GITM-0132"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0154",
+        "item_name": "Item-0154-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039",
+              "GITM-0154"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0168",
+        "item_name": "Item-0168-finished_product",
+        "category": "finished_product",
+        "paths": [
+          {
+            "depth": 4,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039",
+              "GITM-0089",
+              "GITM-0168"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0169",
+        "item_name": "Item-0169-raw_material",
+        "category": "raw_material",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0059",
+              "GITM-0169"
+            ]
+          },
+          {
+            "depth": 5,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0037",
+              "GITM-0039",
+              "GITM-0089",
+              "GITM-0168",
+              "GITM-0169"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0190",
+        "item_name": "Item-0190-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 1,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0190"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0191",
+        "item_name": "Item-0191-subassembly",
+        "category": "subassembly",
+        "paths": [
+          {
+            "depth": 2,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0190",
+              "GITM-0191"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0193",
+        "item_name": "Item-0193-raw_material",
+        "category": "raw_material",
+        "paths": [
+          {
+            "depth": 3,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0190",
+              "GITM-0191",
+              "GITM-0193"
+            ]
+          }
+        ]
+      },
+      {
+        "item_id": "GITM-0195",
+        "item_name": "Item-0195-component",
+        "category": "component",
+        "paths": [
+          {
+            "depth": 1,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0195"
+            ]
+          },
+          {
+            "depth": 4,
+            "item_path": [
+              "GITM-0002",
+              "GITM-0190",
+              "GITM-0191",
+              "GITM-0193",
+              "GITM-0195"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Q4_docinc_depth10": {
+    "incident_id": "DOCINC-GDOC007-EV1",
+    "found": true,
+    "max_depth": 10,
+    "n_orders": 49
+  },
+  "Q4_docinc_depth11": {
+    "incident_id": "DOCINC-GDOC007-EV1",
+    "n_orders": 49
+  },
+  "Q4_ginc_depth11": {
+    "incident_id": "GINC-003",
+    "n_orders": 40
+  },
+  "notes": {
+    "default_historical_max_depth": 10,
+    "world_requires_up_to_11_bom_hops_for_complete_shortest_exposure": true,
+    "bom_depth_12_vs_17": "12 = max USED_IN chain before topology extension; 17 = after extension (reference/observable/reconstructed)."
+  }
+}

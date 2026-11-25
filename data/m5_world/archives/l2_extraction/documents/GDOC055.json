@@ -1,0 +1,235 @@
+{
+  "document_id": "GDOC055",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC055",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Manchester Works",
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Manchester Works",
+            "preceding_context": "Operations at ",
+            "following_context": " were disrupted on 2026-04-02.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "operational_disruption",
+        "event_description": "Operations at Cobalt Manchester Works were disrupted",
+        "occurrence_date": "2026-04-02",
+        "occurrence_date_text": null,
+        "reported_status": "reported",
+        "evidence_quotes": [
+          {
+            "quote": "Operations at Cobalt Manchester Works were disrupted on 2026-04-02.",
+            "preceding_context": null,
+            "following_context": " Production planning teams are reviewing the schedule.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Operations at Cobalt Manchester Works were disrupted",
+              "preceding_context": null,
+              "following_context": " on 2026-04-02.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-04-02",
+              "preceding_context": "Operations at Cobalt Manchester Works were disrupted on ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "were disrupted",
+              "preceding_context": "Operations at Cobalt Manchester Works ",
+              "following_context": " on 2026-04-02.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "note": "Production planning teams are reviewing the schedule."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Operations at Cobalt Manchester Works were disrupted on 2026-04-02.",
+            "preceding_context": null,
+            "following_context": " Production planning teams are reviewing the schedule.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Operational awareness / contractual disclaimer ignored as non-assertive."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Manchester Works",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Manchester Works",
+            "start": 14,
+            "end": 37
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "operational_disruption",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "operational_disruption",
+          "normalized": null,
+          "status": "abstain_ambiguous",
+          "rule_id": "abstain.ambiguous_generic",
+          "message": "label is too generic or ambiguous for forced M1 mapping",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Operations at Cobalt Manchester Works were disrupted",
+        "occurrence_date": "2026-04-02",
+        "occurrence_date_text": null,
+        "reported_status": "reported",
+        "evidence": [
+          {
+            "quote": "Operations at Cobalt Manchester Works were disrupted on 2026-04-02.",
+            "start": 0,
+            "end": 67
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Operations at Cobalt Manchester Works were disrupted",
+              "start": 0,
+              "end": 52
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-04-02",
+              "start": 56,
+              "end": 66
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "were disrupted",
+              "start": 38,
+              "end": 52
+            }
+          ]
+        },
+        "attribute_notes": {
+          "note": "Production planning teams are reviewing the schedule."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC055",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Operations at Cobalt Manchester Works were disrupted on 2026-04-02.",
+            "start": 0,
+            "end": 67
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "431275ee93a06b5f3894154fe14b632458f9cbcf25fb8e45159282fa2e765fc5",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6655,
+      "output_tokens": 502,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00725025,
+    "api_latency_sec": 3.9696927499990124,
+    "normalization_latency_sec": 0.00021399999968707561
+  }
+}

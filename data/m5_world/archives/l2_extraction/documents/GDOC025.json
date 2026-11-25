@@ -1,0 +1,358 @@
+{
+  "document_id": "GDOC025",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC025",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Solace Busan Works",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Busan Works",
+            "preceding_context": "This notice informs customers of recent developments in our operations.\n\n",
+            "following_context": " continues to produce low-noise pressure valve.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise pressure valve",
+        "evidence_quotes": [
+          {
+            "quote": "low-noise pressure valve",
+            "preceding_context": "Solace Busan Works continues to produce ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "safety_audit",
+        "event_description": "A routine safety audit across the region",
+        "occurrence_date": null,
+        "occurrence_date_text": "later this year",
+        "reported_status": "scheduled",
+        "evidence_quotes": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "preceding_context": "Our commercial teams continue to review capacity allocation across the wider network. Quality documentation and certificates for all affected product families remain available on request. Procurement contacts will be informed directly if delivery schedules need to be adjusted.\n\n",
+            "following_context": "\n\nPlease contact your account manager for further details.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A routine safety audit across the region",
+              "preceding_context": "Our commercial teams continue to review capacity allocation across the wider network. Quality documentation and certificates for all affected product families remain available on request. Procurement contacts will be informed directly if delivery schedules need to be adjusted.\n\n",
+              "following_context": " is scheduled for later this year.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later this year",
+              "preceding_context": "A routine safety audit across the region is scheduled for ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "is scheduled",
+              "preceding_context": "A routine safety audit across the region ",
+              "following_context": " for later this year.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "\"continues to produce\" indicates ongoing production at publication."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Solace Busan Works continues to produce low-noise pressure valve.",
+            "preceding_context": "This notice informs customers of recent developments in our operations.\n\n",
+            "following_context": "\n\nOur commercial teams continue to review capacity allocation across the wider network. Quality documentation and certificates for all affected product families remain available on request. Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Interpreted from the scheduled audit statement; no specific operator named."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "preceding_context": "Our commercial teams continue to review capacity allocation across the wider network. Quality documentation and certificates for all affected product families remain available on request. Procurement contacts will be informed directly if delivery schedules need to be adjusted.\n\n",
+            "following_context": "\n\nPlease contact your account manager for further details.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "Event is local/operational but no explicit facility-level operator is named."
+      }
+    ],
+    "extractor_notes": "No explicit facility mention in the document; the surface form 'Solace Busan Works' was treated as a Supplier mention per available entity types. Sentence about procurement/delivery schedules was not extracted as it lacks a concrete in-scope entity relation."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Solace Busan Works",
+        "evidence_spans": [
+          {
+            "quote": "Solace Busan Works",
+            "start": 73,
+            "end": 91
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise pressure valve",
+        "evidence_spans": [
+          {
+            "quote": "low-noise pressure valve",
+            "start": 113,
+            "end": 137
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "safety_audit",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "safety_audit",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "A routine safety audit across the region",
+        "occurrence_date": null,
+        "occurrence_date_text": "later this year",
+        "reported_status": "scheduled",
+        "evidence": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "start": 419,
+            "end": 493
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A routine safety audit across the region",
+              "start": 419,
+              "end": 459
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later this year",
+              "start": 477,
+              "end": 492
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "is scheduled",
+              "start": 460,
+              "end": 472
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "PRODUCES requires Facility->Item, got Supplier->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": null,
+            "lead_time_text": null,
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "\"continues to produce\" indicates ongoing production at publication."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Solace Busan Works continues to produce low-noise pressure valve.",
+              "preceding_context": "This notice informs customers of recent developments in our operations.\n\n",
+              "following_context": "\n\nOur commercial teams continue to review capacity allocation across the wider network. Quality documentation and certificates for all affected product families remain available on request. Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      },
+      {
+        "component_kind": "assertion",
+        "component_id": "A2",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "OPERATES requires Supplier->Facility, got Incident->Supplier",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A2",
+          "subject": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "mention_id": null,
+            "local_event_id": "EV1"
+          },
+          "predicate": "OPERATES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "planned",
+          "temporal_scope": "future",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "operates",
+            "notes": "Interpreted from the scheduled audit statement; no specific operator named."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "A routine safety audit across the region is scheduled for later this year.",
+              "preceding_context": "Our commercial teams continue to review capacity allocation across the wider network. Quality documentation and certificates for all affected product families remain available on request. Procurement contacts will be informed directly if delivery schedules need to be adjusted.\n\n",
+              "following_context": "\n\nPlease contact your account manager for further details.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": "Event is local/operational but no explicit facility-level operator is named."
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "33cb9250af176deecf7cad242570cc0d46be8473166b70674132eb4e7a1cc08b",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6690,
+      "output_tokens": 1000,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0095175,
+    "api_latency_sec": 6.227313875000618,
+    "normalization_latency_sec": 0.0002720420015975833
+  }
+}

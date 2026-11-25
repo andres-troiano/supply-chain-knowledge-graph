@@ -1,0 +1,263 @@
+{
+  "document_id": "GDOC017",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC017",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Eindhoven Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Eindhoven Campus",
+            "preceding_context": "Cipher ",
+            "following_context": " has added motor controller, heavy-duty type (item code GITM-0186) to the products it manufactures.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "motor controller, heavy-duty type (item code GITM-0186)",
+        "evidence_quotes": [
+          {
+            "quote": "motor controller, heavy-duty type (item code GITM-0186)",
+            "preceding_context": "has added ",
+            "following_context": " to the products it manufactures.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "GITM-0186",
+          "product_name": "motor controller, heavy-duty type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Eindhoven Campus has added motor controller, heavy-duty type (item code GITM-0186) to the products it manufactures.",
+            "preceding_context": "A short update for purchasing and planning teams follows.\n\n",
+            "following_context": "\n\nNo lead time has been quoted so far.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": "No lead time has been quoted so far.",
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "No lead time has been quoted so far.",
+            "preceding_context": "Cipher Eindhoven Campus has added motor controller, heavy-duty type (item code GITM-0186) to the products it manufactures.\n",
+            "following_context": "\n\nTechnical data sheets can be requested through the usual channels.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Eindhoven Campus",
+        "evidence_spans": [
+          {
+            "quote": "Cipher Eindhoven Campus",
+            "start": 59,
+            "end": 82
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "motor controller, heavy-duty type (item code GITM-0186)",
+        "evidence_spans": [
+          {
+            "quote": "motor controller, heavy-duty type (item code GITM-0186)",
+            "start": 93,
+            "end": 148
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "GITM-0186",
+          "product_name": "motor controller, heavy-duty type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC017",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cipher Eindhoven Campus has added motor controller, heavy-duty type (item code GITM-0186) to the products it manufactures.",
+            "start": 59,
+            "end": 181
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC017",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": "No lead time has been quoted so far.",
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "No lead time has been quoted so far.",
+            "start": 182,
+            "end": 218
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "cc80742068d19681fea7100e583d2fe29501f7cb11724ba147c2bed6126ec440",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6672,
+      "output_tokens": 684,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008081999999999999,
+    "api_latency_sec": 4.179642666000291,
+    "normalization_latency_sec": 0.0002354160005779704
+  }
+}

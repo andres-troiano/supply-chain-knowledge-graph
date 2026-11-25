@@ -1,0 +1,396 @@
+{
+  "document_id": "GDOC053",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC053",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Umbra Manchester Works",
+        "evidence_quotes": [
+          {
+            "quote": "Umbra Manchester Works",
+            "preceding_context": "The output at ",
+            "following_context": " continues to include pressure valve, stainless type (item code GITM-0009).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "pressure valve, stainless type (item code GITM-0009)",
+        "evidence_quotes": [
+          {
+            "quote": "pressure valve, stainless type (item code GITM-0009)",
+            "preceding_context": "The output at Umbra Manchester Works continues to include ",
+            "following_context": ". The quoted production lead time is 42 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "pressure valve, stainless type",
+          "product_code": "GITM-0009"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Umbra Manufacturing Corp.",
+        "evidence_quotes": [
+          {
+            "quote": "Umbra Manufacturing Corp.",
+            "preceding_context": "Umbra Manchester Works is operated by ",
+            "following_context": "\n\nQuality documentation and certificates for all affected product families remain available on request.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "organization_name": "Umbra Manufacturing Corp."
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "audit",
+        "event_description": "Routine safety audit across the region scheduled for later this year",
+        "occurrence_date": null,
+        "occurrence_date_text": "later this year",
+        "reported_status": "scheduled",
+        "evidence_quotes": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "preceding_context": "The planning team is coordinating closely with logistics partners on delivery windows.\n\n",
+            "following_context": "\n\nPlease contact your account manager for further details.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A routine safety audit across the region is scheduled for later this year.",
+              "preceding_context": "The planning team is coordinating closely with logistics partners on delivery windows.\n\n",
+              "following_context": "\n\nPlease contact your account manager for further details.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later this year",
+              "preceding_context": "A routine safety audit across the region is scheduled for ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "is scheduled",
+              "preceding_context": "A routine safety audit across the region ",
+              "following_context": " for later this year.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "region_scope": "across the region"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 42,
+          "lead_time_text": "42 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The output at Umbra Manchester Works continues to include pressure valve, stainless type (item code GITM-0009).",
+            "preceding_context": "A short update for purchasing and planning teams follows.\n\n",
+            "following_context": " The quoted production lead time is 42 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "The quoted production lead time is 42 days.",
+            "preceding_context": "The output at Umbra Manchester Works continues to include pressure valve, stainless type (item code GITM-0009).",
+            "following_context": " Umbra Manchester Works is operated by Umbra Manufacturing Corp.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Umbra Manchester Works is operated by Umbra Manufacturing Corp.",
+            "preceding_context": "The quoted production lead time is 42 days. ",
+            "following_context": "\n\nQuality documentation and certificates for all affected product families remain available on request.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Umbra Manchester Works",
+        "evidence_spans": [
+          {
+            "quote": "Umbra Manchester Works",
+            "start": 73,
+            "end": 95
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "pressure valve, stainless type (item code GITM-0009)",
+        "evidence_spans": [
+          {
+            "quote": "pressure valve, stainless type (item code GITM-0009)",
+            "start": 117,
+            "end": 169
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "pressure valve, stainless type",
+          "product_code": "GITM-0009"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Umbra Manufacturing Corp.",
+        "evidence_spans": [
+          {
+            "quote": "Umbra Manufacturing Corp.",
+            "start": 253,
+            "end": 278
+          }
+        ],
+        "extracted_attributes": {
+          "organization_name": "Umbra Manufacturing Corp."
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "audit",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "audit",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Routine safety audit across the region scheduled for later this year",
+        "occurrence_date": null,
+        "occurrence_date_text": "later this year",
+        "reported_status": "scheduled",
+        "evidence": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "start": 470,
+            "end": 544
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A routine safety audit across the region is scheduled for later this year.",
+              "start": 470,
+              "end": 544
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later this year",
+              "start": 528,
+              "end": 543
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "is scheduled",
+              "start": 511,
+              "end": 523
+            }
+          ]
+        },
+        "attribute_notes": {
+          "region_scope": "across the region"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC053",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 42,
+          "lead_time_text": "42 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Umbra Manchester Works continues to include pressure valve, stainless type (item code GITM-0009).",
+            "start": 59,
+            "end": 170
+          },
+          {
+            "quote": "The quoted production lead time is 42 days.",
+            "start": 171,
+            "end": 214
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC053",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Umbra Manchester Works is operated by Umbra Manufacturing Corp.",
+            "start": 215,
+            "end": 278
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "7b6713369b8c89022fb7a062fc417501245fac1fb810e7ec228cc5a0fda5cb7b",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6707,
+      "output_tokens": 1042,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.009719249999999999,
+    "api_latency_sec": 5.921197666999433,
+    "normalization_latency_sec": 0.0003579580006771721
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "document_id": "GDOC104",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC104",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Graz Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Graz Foundry",
+            "preceding_context": null,
+            "following_context": " continues to produce compact coupling assembly.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact coupling assembly",
+        "evidence_quotes": [
+          {
+            "quote": "compact coupling assembly",
+            "preceding_context": "continues to produce ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "inspection",
+        "event_description": "Annual environmental inspection completed without findings",
+        "occurrence_date": "2026-04-24",
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence_quotes": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An annual environmental inspection was completed last month without findings.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "preceding_context": "completed ",
+              "following_context": " without findings.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "completed",
+              "preceding_context": "was ",
+              "following_context": " last month without findings.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "findings": "without findings"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Continuing production stated by 'continues to produce'."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nova Graz Foundry continues to produce compact coupling assembly.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No supplier mention was explicitly named beyond the planning/logistics references; only in-scope entities directly supported by the text were extracted."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Graz Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Nova Graz Foundry",
+            "start": 0,
+            "end": 17
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact coupling assembly",
+        "evidence_spans": [
+          {
+            "quote": "compact coupling assembly",
+            "start": 39,
+            "end": 64
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "inspection",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "inspection",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Annual environmental inspection completed without findings",
+        "occurrence_date": "2026-04-24",
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "start": 155,
+            "end": 232
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An annual environmental inspection was completed last month without findings.",
+              "start": 155,
+              "end": 232
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "start": 204,
+              "end": 214
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "completed",
+              "start": 194,
+              "end": 203
+            }
+          ]
+        },
+        "attribute_notes": {
+          "findings": "without findings"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC104",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Continuing production stated by 'continues to produce'."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nova Graz Foundry continues to produce compact coupling assembly.",
+            "start": 0,
+            "end": 65
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "12e28ce49a2cb50f241c2b0102946d142457f1e710de1224f507344965543d89",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6645,
+      "output_tokens": 549,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.007454250000000001,
+    "api_latency_sec": 3.8783058340013667,
+    "normalization_latency_sec": 0.00033845799953269307
+  }
+}

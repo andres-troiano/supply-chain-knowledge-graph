@@ -1,0 +1,1389 @@
+{
+  "status": "success",
+  "document_id": "GDOC080",
+  "content_hash": "c0e3e214aeb45e17c127e3919382d68b3576feeaa743eba61433a33041ccc8c6",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC080",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Keystone Bilbao Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Keystone Bilbao Plant",
+            "preceding_context": "Bilbao, 26 April 2026 \u2014 ",
+            "following_context": " and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Helix Manchester Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Manchester Factory",
+            "preceding_context": "Bilbao, 26 April 2026 \u2014 Keystone Bilbao Plant and ",
+            "following_context": " were disrupted from 22 April 2026 following a labor strike.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_strike",
+        "event_description": "Labor strike causing disruption at Keystone Bilbao Plant and Helix Manchester Factory",
+        "occurrence_date": "2026-04-22",
+        "occurrence_date_text": "from 22 April 2026",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "preceding_context": "Bilbao, 26 April 2026 \u2014 ",
+            "following_context": " The disruption is still ongoing.",
+            "expected_start": null
+          },
+          {
+            "quote": "The disruption is still ongoing.",
+            "preceding_context": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike. ",
+            "following_context": " Negotiations between site management and worker representatives are continuing.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "following a labor strike",
+              "preceding_context": "Bilbao, 26 April 2026 \u2014 Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "from 22 April 2026",
+              "preceding_context": "Bilbao, 26 April 2026 \u2014 Keystone Bilbao Plant and Helix Manchester Factory were disrupted ",
+              "following_context": " following a labor strike.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The disruption is still ongoing.",
+              "preceding_context": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike. ",
+              "following_context": " Negotiations between site management and worker representatives are continuing.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "effect_scope": "Affects multiple facilities; represented as one local incident occurrence because the text describes one disruption event spanning both sites."
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "operational_disruption",
+        "event_description": "Outbound shipments limited to stock already packed",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Outbound shipments have been limited to stock already packed.",
+            "preceding_context": "The disruption is still ongoing. ",
+            "following_context": " Buffer stock held downstream is expected to cover several days of demand.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Outbound shipments have been limited to stock already packed.",
+              "preceding_context": "The disruption is still ongoing. ",
+              "following_context": " Buffer stock held downstream is expected to cover several days of demand.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been limited",
+              "preceding_context": "Outbound shipments ",
+              "following_context": " to stock already packed.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Shipment limitation related to the ongoing disruption."
+        }
+      },
+      {
+        "local_event_id": "EV3",
+        "event_type": "response_action",
+        "event_description": "Regional authorities informed",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "completed",
+        "evidence_quotes": [
+          {
+            "quote": "Regional authorities have been informed in line with standard procedure.",
+            "preceding_context": "A detailed assessment of the effect on delivery schedules will follow. ",
+            "following_context": " Freight forwarders have been asked to hold non-urgent consignments.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Regional authorities have been informed in line with standard procedure.",
+              "preceding_context": "A detailed assessment of the effect on delivery schedules will follow. ",
+              "following_context": " Freight forwarders have been asked to hold non-urgent consignments.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been informed",
+              "preceding_context": "Regional authorities ",
+              "following_context": " in line with standard procedure.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV4",
+        "event_type": "response_action",
+        "event_description": "Freight forwarders asked to hold non-urgent consignments",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+            "preceding_context": "Regional authorities have been informed in line with standard procedure. ",
+            "following_context": " A cross-functional team is tracking the situation hour by hour.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+              "preceding_context": "Regional authorities have been informed in line with standard procedure. ",
+              "following_context": " A cross-functional team is tracking the situation hour by hour.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been asked",
+              "preceding_context": "Freight forwarders ",
+              "following_context": " to hold non-urgent consignments.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV5",
+        "event_type": "response_action",
+        "event_description": "Cross-functional team tracking the situation hour by hour",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "A cross-functional team is tracking the situation hour by hour.",
+            "preceding_context": "Freight forwarders have been asked to hold non-urgent consignments. ",
+            "following_context": " Insurance representatives have been briefed on the situation.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A cross-functional team is tracking the situation hour by hour.",
+              "preceding_context": "Freight forwarders have been asked to hold non-urgent consignments. ",
+              "following_context": " Insurance representatives have been briefed on the situation.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "is tracking",
+              "preceding_context": "A cross-functional team ",
+              "following_context": " the situation hour by hour.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV6",
+        "event_type": "response_action",
+        "event_description": "Insurance representatives briefed",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "completed",
+        "evidence_quotes": [
+          {
+            "quote": "Insurance representatives have been briefed on the situation.",
+            "preceding_context": "A cross-functional team is tracking the situation hour by hour. ",
+            "following_context": " Safety of personnel remains the first priority throughout the response.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Insurance representatives have been briefed on the situation.",
+              "preceding_context": "A cross-functional team is tracking the situation hour by hour. ",
+              "following_context": " Safety of personnel remains the first priority throughout the response.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been briefed",
+              "preceding_context": "Insurance representatives ",
+              "following_context": " on the situation.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV7",
+        "event_type": "response_action",
+        "event_description": "Logistics providers notified and rerouting inbound shipments where possible",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Logistics providers have been notified and are rerouting inbound shipments where possible.",
+            "preceding_context": "Safety of personnel remains the first priority throughout the response. ",
+            "following_context": " Management has convened a crisis group that meets twice daily.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Logistics providers have been notified and are rerouting inbound shipments where possible.",
+              "preceding_context": "Safety of personnel remains the first priority throughout the response. ",
+              "following_context": " Management has convened a crisis group that meets twice daily.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been notified and are rerouting",
+              "preceding_context": "Logistics providers ",
+              "following_context": " inbound shipments where possible.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV8",
+        "event_type": "response_action",
+        "event_description": "Crisis group convened and meets twice daily",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Management has convened a crisis group that meets twice daily.",
+            "preceding_context": "Logistics providers have been notified and are rerouting inbound shipments where possible. ",
+            "following_context": " Planners are rebalancing the production schedule across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Management has convened a crisis group that meets twice daily.",
+              "preceding_context": "Logistics providers have been notified and are rerouting inbound shipments where possible. ",
+              "following_context": " Planners are rebalancing the production schedule across the wider network.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "has convened",
+              "preceding_context": "Management ",
+              "following_context": " a crisis group that meets twice daily.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV9",
+        "event_type": "response_action",
+        "event_description": "Planners rebalancing the production schedule across the wider network",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Planners are rebalancing the production schedule across the wider network.",
+            "preceding_context": "Management has convened a crisis group that meets twice daily. ",
+            "following_context": " Procurement teams have started to contact alternative sources as a precaution.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Planners are rebalancing the production schedule across the wider network.",
+              "preceding_context": "Management has convened a crisis group that meets twice daily. ",
+              "following_context": " Procurement teams have started to contact alternative sources as a precaution.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "are rebalancing",
+              "preceding_context": "Planners ",
+              "following_context": " the production schedule across the wider network.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV10",
+        "event_type": "response_action",
+        "event_description": "Procurement teams contacting alternative sources as a precaution",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+            "preceding_context": "Planners are rebalancing the production schedule across the wider network. ",
+            "following_context": " The commercial team is reviewing delivery commitments for the coming weeks.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+              "preceding_context": "Planners are rebalancing the production schedule across the wider network. ",
+              "following_context": " The commercial team is reviewing delivery commitments for the coming weeks.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have started to contact",
+              "preceding_context": "Procurement teams ",
+              "following_context": " alternative sources as a precaution.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV11",
+        "event_type": "response_action",
+        "event_description": "Commercial team reviewing delivery commitments for the coming weeks",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+            "preceding_context": "Procurement teams have started to contact alternative sources as a precaution. ",
+            "following_context": " Customers with open orders are being contacted directly by the commercial team.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+              "preceding_context": "Procurement teams have started to contact alternative sources as a precaution. ",
+              "following_context": " Customers with open orders are being contacted directly by the commercial team.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "is reviewing",
+              "preceding_context": "The commercial team ",
+              "following_context": " delivery commitments for the coming weeks.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV12",
+        "event_type": "response_action",
+        "event_description": "Customers with open orders contacted directly by the commercial team",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Customers with open orders are being contacted directly by the commercial team.",
+            "preceding_context": "The commercial team is reviewing delivery commitments for the coming weeks. ",
+            "following_context": " Internal communication to staff and contractors has been stepped up.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Customers with open orders are being contacted directly by the commercial team.",
+              "preceding_context": "The commercial team is reviewing delivery commitments for the coming weeks. ",
+              "following_context": " Internal communication to staff and contractors has been stepped up.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "are being contacted",
+              "preceding_context": "Customers with open orders ",
+              "following_context": " directly by the commercial team.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV13",
+        "event_type": "response_action",
+        "event_description": "Internal communication to staff and contractors stepped up",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Internal communication to staff and contractors has been stepped up.",
+            "preceding_context": "Customers with open orders are being contacted directly by the commercial team. ",
+            "following_context": " A comparable disruption in 2022 was resolved within three weeks and had no lasting effect on deliveries.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Internal communication to staff and contractors has been stepped up.",
+              "preceding_context": "Customers with open orders are being contacted directly by the commercial team. ",
+              "following_context": " A comparable disruption in 2022 was resolved within three weeks and had no lasting effect on deliveries.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "has been stepped up",
+              "preceding_context": "Internal communication to staff and contractors ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV14",
+        "event_type": "historical_incident",
+        "event_description": "Comparable disruption in 2022",
+        "occurrence_date": "2022-01-01",
+        "occurrence_date_text": "in 2022",
+        "reported_status": "resolved",
+        "evidence_quotes": [
+          {
+            "quote": "A comparable disruption in 2022 was resolved within three weeks and had no lasting effect on deliveries.",
+            "preceding_context": "Internal communication to staff and contractors has been stepped up. ",
+            "following_context": " Raw material prices have moved sideways since the start of the quarter.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A comparable disruption in 2022 was resolved within three weeks and had no lasting effect on deliveries.",
+              "preceding_context": "Internal communication to staff and contractors has been stepped up. ",
+              "following_context": " Raw material prices have moved sideways since the start of the quarter.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "in 2022",
+              "preceding_context": "A comparable disruption ",
+              "following_context": " was resolved within three weeks and had no lasting effect on deliveries.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "was resolved",
+              "preceding_context": "A comparable disruption in 2022 ",
+              "following_context": " within three weeks and had no lasting effect on deliveries.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "duration": "within three weeks",
+          "impact": "had no lasting effect on deliveries"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "preceding_context": "Bilbao, 26 April 2026 \u2014 ",
+            "following_context": " The disruption is still ongoing.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "One disruption event spans both facilities."
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "preceding_context": "Bilbao, 26 April 2026 \u2014 ",
+            "following_context": " The disruption is still ongoing.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "One disruption event spans both facilities."
+      }
+    ],
+    "extractor_notes": "Extracted the multi-site disruption as one local incident occurrence and treated the 2022 reference as a separate historical incident. Some response actions were modeled as local events to preserve in-scope incident-related propositions."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Keystone Bilbao Plant",
+        "evidence_spans": [
+          {
+            "quote": "Keystone Bilbao Plant",
+            "start": 24,
+            "end": 45
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Helix Manchester Factory",
+        "evidence_spans": [
+          {
+            "quote": "Helix Manchester Factory",
+            "start": 50,
+            "end": 74
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_strike",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": {
+          "original": "labor_strike",
+          "normalized": "labor_strike",
+          "status": "canonical",
+          "rule_id": "exact.m1_canonical",
+          "message": "already an M1 IncidentType value",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Labor strike causing disruption at Keystone Bilbao Plant and Helix Manchester Factory",
+        "occurrence_date": "2026-04-22",
+        "occurrence_date_text": "from 22 April 2026",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "start": 24,
+            "end": 134
+          },
+          {
+            "quote": "The disruption is still ongoing.",
+            "start": 135,
+            "end": 167
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "following a labor strike",
+              "start": 109,
+              "end": 133
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "from 22 April 2026",
+              "start": 90,
+              "end": 108
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The disruption is still ongoing.",
+              "start": 135,
+              "end": 167
+            }
+          ]
+        },
+        "attribute_notes": {
+          "effect_scope": "Affects multiple facilities; represented as one local incident occurrence because the text describes one disruption event spanning both sites."
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "operational_disruption",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "operational_disruption",
+          "normalized": null,
+          "status": "abstain_ambiguous",
+          "rule_id": "abstain.ambiguous_generic",
+          "message": "label is too generic or ambiguous for forced M1 mapping",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Outbound shipments limited to stock already packed",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Outbound shipments have been limited to stock already packed.",
+            "start": 248,
+            "end": 309
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Outbound shipments have been limited to stock already packed.",
+              "start": 248,
+              "end": 309
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been limited",
+              "start": 267,
+              "end": 284
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Shipment limitation related to the ongoing disruption."
+        }
+      },
+      {
+        "local_event_id": "EV3",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Regional authorities informed",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "completed",
+        "evidence": [
+          {
+            "quote": "Regional authorities have been informed in line with standard procedure.",
+            "start": 456,
+            "end": 528
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Regional authorities have been informed in line with standard procedure.",
+              "start": 456,
+              "end": 528
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been informed",
+              "start": 477,
+              "end": 495
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV4",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Freight forwarders asked to hold non-urgent consignments",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+            "start": 529,
+            "end": 596
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+              "start": 529,
+              "end": 596
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been asked",
+              "start": 548,
+              "end": 563
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV5",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Cross-functional team tracking the situation hour by hour",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "A cross-functional team is tracking the situation hour by hour.",
+            "start": 597,
+            "end": 660
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A cross-functional team is tracking the situation hour by hour.",
+              "start": 597,
+              "end": 660
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "is tracking",
+              "start": 621,
+              "end": 632
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV6",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Insurance representatives briefed",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "completed",
+        "evidence": [
+          {
+            "quote": "Insurance representatives have been briefed on the situation.",
+            "start": 662,
+            "end": 723
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Insurance representatives have been briefed on the situation.",
+              "start": 662,
+              "end": 723
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been briefed",
+              "start": 688,
+              "end": 705
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV7",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Logistics providers notified and rerouting inbound shipments where possible",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Logistics providers have been notified and are rerouting inbound shipments where possible.",
+            "start": 796,
+            "end": 886
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Logistics providers have been notified and are rerouting inbound shipments where possible.",
+              "start": 796,
+              "end": 886
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been notified and are rerouting",
+              "start": 816,
+              "end": 852
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV8",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Crisis group convened and meets twice daily",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Management has convened a crisis group that meets twice daily.",
+            "start": 887,
+            "end": 949
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Management has convened a crisis group that meets twice daily.",
+              "start": 887,
+              "end": 949
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "has convened",
+              "start": 898,
+              "end": 910
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV9",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Planners rebalancing the production schedule across the wider network",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Planners are rebalancing the production schedule across the wider network.",
+            "start": 950,
+            "end": 1024
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Planners are rebalancing the production schedule across the wider network.",
+              "start": 950,
+              "end": 1024
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "are rebalancing",
+              "start": 959,
+              "end": 974
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV10",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Procurement teams contacting alternative sources as a precaution",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+            "start": 1026,
+            "end": 1104
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+              "start": 1026,
+              "end": 1104
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have started to contact",
+              "start": 1044,
+              "end": 1067
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV11",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Commercial team reviewing delivery commitments for the coming weeks",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+            "start": 1105,
+            "end": 1180
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+              "start": 1105,
+              "end": 1180
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "is reviewing",
+              "start": 1125,
+              "end": 1137
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV12",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Customers with open orders contacted directly by the commercial team",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Customers with open orders are being contacted directly by the commercial team.",
+            "start": 1181,
+            "end": 1260
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Customers with open orders are being contacted directly by the commercial team.",
+              "start": 1181,
+              "end": 1260
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "are being contacted",
+              "start": 1208,
+              "end": 1227
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV13",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Internal communication to staff and contractors stepped up",
+        "occurrence_date": "2026-04-26",
+        "occurrence_date_text": "current at publication",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Internal communication to staff and contractors has been stepped up.",
+            "start": 1261,
+            "end": 1329
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Internal communication to staff and contractors has been stepped up.",
+              "start": 1261,
+              "end": 1329
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "has been stepped up",
+              "start": 1309,
+              "end": 1328
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV14",
+        "event_type": "historical_incident",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "historical_incident",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Comparable disruption in 2022",
+        "occurrence_date": "2022-01-01",
+        "occurrence_date_text": "in 2022",
+        "reported_status": "resolved",
+        "evidence": [
+          {
+            "quote": "A comparable disruption in 2022 was resolved within three weeks and had no lasting effect on deliveries.",
+            "start": 1331,
+            "end": 1435
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A comparable disruption in 2022 was resolved within three weeks and had no lasting effect on deliveries.",
+              "start": 1331,
+              "end": 1435
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "in 2022",
+              "start": 1355,
+              "end": 1362
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "was resolved",
+              "start": 1363,
+              "end": 1375
+            }
+          ]
+        },
+        "attribute_notes": {
+          "duration": "within three weeks",
+          "impact": "had no lasting effect on deliveries"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC080",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "start": 24,
+            "end": 134
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "One disruption event spans both facilities."
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC080",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike.",
+            "start": 24,
+            "end": 134
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "One disruption event spans both facilities."
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6872,
+    "output_tokens": 3712,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 18.000662708000164,
+  "normalization_latency_sec": 0.0010026250001828885,
+  "total_latency_sec": 18.01566070899935,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.021858,
+  "cost_uncertain": false
+}

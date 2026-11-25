@@ -1,0 +1,181 @@
+{
+  "document_id": "GDOC029",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC029",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Busan Works",
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Busan Works",
+            "preceding_context": "Bulletin issued March 10, 2026. ",
+            "following_context": " has never manufactured low-noise gear wheel.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise gear wheel",
+        "evidence_quotes": [
+          {
+            "quote": "low-noise gear wheel",
+            "preceding_context": "Cipher Busan Works has never manufactured ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2026-03-10",
+          "ceased_as_of_precision": "date",
+          "notes": "Text states the facility has never manufactured the item; cessation inferred conservatively as historical non-production at publication date."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Busan Works has never manufactured low-noise gear wheel.",
+            "preceding_context": "Bulletin issued March 10, 2026. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is described; the document is a production-clarification bulletin. Lead-time monitoring is mentioned but not as a stated lead time for a specific item."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Busan Works",
+        "evidence_spans": [
+          {
+            "quote": "Cipher Busan Works",
+            "start": 32,
+            "end": 50
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise gear wheel",
+        "evidence_spans": [
+          {
+            "quote": "low-noise gear wheel",
+            "start": 74,
+            "end": 94
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC029",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2026-03-10",
+          "ceased_as_of_precision": "date",
+          "notes": "Text states the facility has never manufactured the item; cessation inferred conservatively as historical non-production at publication date."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cipher Busan Works has never manufactured low-noise gear wheel.",
+            "start": 32,
+            "end": 95
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "112b5b17d610023ededeae409625461859bac2e3bd85aa5a7801beea4acc6b6f",
+    "cache_status": "hit",
+    "cache_replay_latency_sec": 0.00017229099830728956,
+    "original_api_latency_sec": 3.871778417000314,
+    "original_estimated_cost_usd": 0.00697725,
+    "incremental_replay_cost_usd": 0,
+    "usage": {
+      "input_tokens": 6657,
+      "output_tokens": 441,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "recovered_from_cached_parsed": false
+  }
+}

@@ -1,0 +1,714 @@
+{
+  "document_id": "GDOC050",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC050",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Gothenburg Works",
+        "evidence_quotes": [
+          {
+            "quote": "Ivory Gothenburg Works has been affected by a storm that began on 2026-03-28.",
+            "preceding_context": "Gothenburg, 2026-04-01 —",
+            "following_context": "has been affected by a storm that began on 2026-03-28.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Bilbao Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "There has been no impact on Ivory Bilbao Foundry, which continues to operate as usual.",
+            "preceding_context": "There has been no impact on ",
+            "following_context": "which continues to operate as usual.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Incident",
+        "surface_form": "a storm that began on 2026-03-28",
+        "evidence_quotes": [
+          {
+            "quote": "has been affected by a storm that began on 2026-03-28",
+            "preceding_context": "Ivory Gothenburg Works ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": "Local incident mention."
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "storm",
+        "event_description": "Storm affecting Ivory Gothenburg Works with mitigation and recovery underway",
+        "occurrence_date": "2026-03-28",
+        "occurrence_date_text": "2026-03-28",
+        "reported_status": "mitigated",
+        "evidence_quotes": [
+          {
+            "quote": "Ivory Gothenburg Works has been affected by a storm that began on 2026-03-28.",
+            "preceding_context": "Gothenburg, 2026-04-01 —",
+            "following_context": "The incident has since been mitigated and output is recovering.",
+            "expected_start": null
+          },
+          {
+            "quote": "The incident has since been mitigated and output is recovering.",
+            "preceding_context": "Ivory Gothenburg Works has been affected by a storm that began on 2026-03-28. ",
+            "following_context": "Structural engineers are inspecting the buildings before staff return.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "storm",
+              "preceding_context": "has been affected by a ",
+              "following_context": "that began on 2026-03-28.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-03-28",
+              "preceding_context": "began on ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "mitigated",
+              "preceding_context": "has since been ",
+              "following_context": " and output is recovering.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "inspection",
+        "event_description": "Structural inspection of buildings at Ivory Gothenburg Works before staff return",
+        "occurrence_date": null,
+        "occurrence_date_text": "current / ongoing",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Structural engineers are inspecting the buildings before staff return.",
+            "preceding_context": "The incident has since been mitigated and output is recovering. ",
+            "following_context": "Access roads to the site have been closed while crews assess the damage.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "inspecting",
+              "preceding_context": "Structural engineers are ",
+              "following_context": " the buildings before staff return.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "are inspecting",
+              "preceding_context": "Structural engineers ",
+              "following_context": " the buildings before staff return.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV3",
+        "event_type": "access_restriction",
+        "event_description": "Access roads to Ivory Gothenburg Works closed while damage is assessed",
+        "occurrence_date": null,
+        "occurrence_date_text": "current / ongoing",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Access roads to the site have been closed while crews assess the damage.",
+            "preceding_context": "Structural engineers are inspecting the buildings before staff return. ",
+            "following_context": "There has been no impact on Ivory Bilbao Foundry, which continues to operate as usual.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Access roads to the site have been closed",
+              "preceding_context": "",
+              "following_context": " while crews assess the damage.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been closed",
+              "preceding_context": "Access roads to the site ",
+              "following_context": " while crews assess the damage.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV4",
+        "event_type": "stoppage",
+        "event_description": "Unrelated stoppage in 2021 ended after ten days and is considered closed",
+        "occurrence_date": null,
+        "occurrence_date_text": "in 2021",
+        "reported_status": "closed",
+        "evidence_quotes": [
+          {
+            "quote": "An unrelated stoppage in 2021 ended after ten days and is considered closed.",
+            "preceding_context": "Regional authorities have been informed in line with standard procedure. ",
+            "following_context": "An annual environmental inspection was completed last month without findings.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "stoppage",
+              "preceding_context": "An unrelated ",
+              "following_context": " in 2021 ended after ten days and is considered closed.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2021",
+              "preceding_context": "in ",
+              "following_context": " ended after ten days and is considered closed.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "considered closed",
+              "preceding_context": "and is ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV5",
+        "event_type": "inspection",
+        "event_description": "Annual environmental inspection completed last month without findings",
+        "occurrence_date": null,
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence_quotes": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "preceding_context": "An unrelated stoppage in 2021 ended after ten days and is considered closed. ",
+            "following_context": "Further information will be released once the assessment is complete.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "inspection",
+              "preceding_context": "An annual environmental ",
+              "following_context": " was completed last month without findings.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "preceding_context": "completed ",
+              "following_context": " without findings.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "was completed",
+              "preceding_context": "An annual environmental inspection ",
+              "following_context": " last month without findings.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Ivory Gothenburg Works has been affected by a storm that began on 2026-03-28.",
+            "preceding_context": "Gothenburg, 2026-04-01 —",
+            "following_context": "The incident has since been mitigated and output is recovering.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "No impact reported."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "There has been no impact on Ivory Bilbao Foundry, which continues to operate as usual.",
+            "preceding_context": "Access roads to the site have been closed while crews assess the damage. ",
+            "following_context": "Internal communication to staff and contractors has been stepped up.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Extracted only in-scope entities/events/assertions supported by the text. Some operational/support actions were treated as incident-related events where explicitly described; administrative communications and planning steps were not modeled as separate supplier/facility assertions unless directly tied to a local incident."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Gothenburg Works",
+        "evidence_spans": [
+          {
+            "quote": "Ivory Gothenburg Works has been affected by a storm that began on 2026-03-28.",
+            "start": 25,
+            "end": 102
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Bilbao Foundry",
+        "evidence_spans": [
+          {
+            "quote": "There has been no impact on Ivory Bilbao Foundry, which continues to operate as usual.",
+            "start": 311,
+            "end": 397
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Incident",
+        "surface_form": "a storm that began on 2026-03-28",
+        "evidence_spans": [
+          {
+            "quote": "has been affected by a storm that began on 2026-03-28",
+            "start": 48,
+            "end": 101
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": "Local incident mention."
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "storm",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": {
+          "original": "storm",
+          "normalized": "natural_disaster",
+          "status": "mapped",
+          "rule_id": "lex.natural.storm",
+          "message": "lexical variant mapped to natural_disaster",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Storm affecting Ivory Gothenburg Works with mitigation and recovery underway",
+        "occurrence_date": "2026-03-28",
+        "occurrence_date_text": "2026-03-28",
+        "reported_status": "mitigated",
+        "evidence": [
+          {
+            "quote": "Ivory Gothenburg Works has been affected by a storm that began on 2026-03-28.",
+            "start": 25,
+            "end": 102
+          },
+          {
+            "quote": "The incident has since been mitigated and output is recovering.",
+            "start": 103,
+            "end": 166
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "storm",
+              "start": 71,
+              "end": 76
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-03-28",
+              "start": 91,
+              "end": 101
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "mitigated",
+              "start": 131,
+              "end": 140
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "inspection",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "inspection",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Structural inspection of buildings at Ivory Gothenburg Works before staff return",
+        "occurrence_date": null,
+        "occurrence_date_text": "current / ongoing",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Structural engineers are inspecting the buildings before staff return.",
+            "start": 167,
+            "end": 237
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "inspecting",
+              "start": 192,
+              "end": 202
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "are inspecting",
+              "start": 188,
+              "end": 202
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV3",
+        "event_type": "access_restriction",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "access_restriction",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Access roads to Ivory Gothenburg Works closed while damage is assessed",
+        "occurrence_date": null,
+        "occurrence_date_text": "current / ongoing",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Access roads to the site have been closed while crews assess the damage.",
+            "start": 238,
+            "end": 310
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Access roads to the site have been closed",
+              "start": 238,
+              "end": 279
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been closed",
+              "start": 263,
+              "end": 279
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV4",
+        "event_type": "stoppage",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "stoppage",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Unrelated stoppage in 2021 ended after ten days and is considered closed",
+        "occurrence_date": null,
+        "occurrence_date_text": "in 2021",
+        "reported_status": "closed",
+        "evidence": [
+          {
+            "quote": "An unrelated stoppage in 2021 ended after ten days and is considered closed.",
+            "start": 1113,
+            "end": 1189
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "stoppage",
+              "start": 1126,
+              "end": 1134
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2021",
+              "start": 1138,
+              "end": 1142
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "considered closed",
+              "start": 1171,
+              "end": 1188
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV5",
+        "event_type": "inspection",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "inspection",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Annual environmental inspection completed last month without findings",
+        "occurrence_date": null,
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "start": 1190,
+            "end": 1267
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "inspection",
+              "start": 1214,
+              "end": 1224
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "start": 1239,
+              "end": 1249
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "was completed",
+              "start": 1225,
+              "end": 1238
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC050",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Ivory Gothenburg Works has been affected by a storm that began on 2026-03-28.",
+            "start": 25,
+            "end": 102
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC050",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "No impact reported."
+        },
+        "evidence_spans": [
+          {
+            "quote": "There has been no impact on Ivory Bilbao Foundry, which continues to operate as usual.",
+            "start": 311,
+            "end": 397
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "0f452cb7a857b824341230d1c0f129f23d24845ce24ad7f568163f698c103cb5",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6848,
+      "output_tokens": 1770,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.013101,
+    "api_latency_sec": 10.462034540998502,
+    "normalization_latency_sec": 0.0005919169998378493
+  }
+}

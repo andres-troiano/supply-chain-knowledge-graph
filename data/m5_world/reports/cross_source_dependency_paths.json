@@ -1,0 +1,129 @@
+{
+  "n_documentary_exposure_paths_found": 8,
+  "representative_paths": [
+    {
+      "incident_id": "DOCINC-GDOC037-EV1",
+      "facility_id": "GFAC-003201",
+      "produced_item_id": "GITM-0108",
+      "bom_item_path": [
+        "GITM-0108"
+      ],
+      "bom_hops": 0,
+      "ordered_item_id": "GITM-0108",
+      "order_id": "GORD-0056",
+      "path_description": "DOCINC-GDOC037-EV1 -AFFECTS-> GFAC-003201 -PRODUCES-> GITM-0108  -REQUIRED_BY-> GORD-0056",
+      "is_documentary_incident": true,
+      "note": "Structural exposure path; not a claim of operational disruption magnitude.",
+      "q4_order_exposure": {
+        "found": true,
+        "n_orders": 90,
+        "max_depth": 11,
+        "sample_order_ids": [
+          "GORD-0001",
+          "GORD-0003",
+          "GORD-0005",
+          "GORD-0006",
+          "GORD-0012"
+        ]
+      },
+      "produces_provenance": {
+        "fact_id": "FACT-GFAC-003201-GITM-0108-PRODUCES",
+        "source_records": [],
+        "assertions": []
+      }
+    },
+    {
+      "incident_id": "DOCINC-GDOC050-EV1",
+      "facility_id": "GFAC-003101",
+      "produced_item_id": "GITM-0097",
+      "bom_item_path": [
+        "GITM-0097",
+        "GITM-0100",
+        "GITM-0101",
+        "GITM-0102"
+      ],
+      "bom_hops": 3,
+      "ordered_item_id": "GITM-0102",
+      "order_id": "GORD-0018",
+      "path_description": "DOCINC-GDOC050-EV1 -AFFECTS-> GFAC-003101 -PRODUCES-> GITM-0097  -USED_IN-> GITM-0100 -USED_IN-> GITM-0101 -USED_IN-> GITM-0102 -REQUIRED_BY-> GORD-0018",
+      "is_documentary_incident": true,
+      "note": "Structural exposure path; not a claim of operational disruption magnitude.",
+      "q4_order_exposure": {
+        "found": true,
+        "n_orders": 10,
+        "max_depth": 11,
+        "sample_order_ids": [
+          "GORD-0018",
+          "GORD-0054",
+          "GORD-0074",
+          "GORD-0131",
+          "GORD-0149"
+        ]
+      },
+      "produces_provenance": {
+        "fact_id": "FACT-GFAC-003101-GITM-0097-PRODUCES",
+        "source_records": [],
+        "assertions": []
+      }
+    },
+    {
+      "incident_id": "DOCINC-GDOC037-EV2",
+      "facility_id": "GFAC-003002",
+      "produced_item_id": "GITM-0014",
+      "bom_item_path": [
+        "GITM-0014",
+        "GITM-0015",
+        "GITM-0016",
+        "GITM-0054",
+        "GITM-0096",
+        "GITM-0097",
+        "GITM-0100",
+        "GITM-0101",
+        "GITM-0102"
+      ],
+      "bom_hops": 8,
+      "ordered_item_id": "GITM-0102",
+      "order_id": "GORD-0018",
+      "path_description": "DOCINC-GDOC037-EV2 -AFFECTS-> GFAC-003002 -PRODUCES-> GITM-0014  -USED_IN-> GITM-0015 -USED_IN-> GITM-0016 -USED_IN-> GITM-0054 -USED_IN-> GITM-0096 -USED_IN-> GITM-0097 -USED_IN-> GITM-0100 -USED_IN-> GITM-0101 -USED_IN-> GITM-0102 -REQUIRED_BY-> GORD-0018",
+      "is_documentary_incident": true,
+      "note": "Structural exposure path; not a claim of operational disruption magnitude.",
+      "q4_order_exposure": {
+        "found": true,
+        "n_orders": 137,
+        "max_depth": 11,
+        "sample_order_ids": [
+          "GORD-0001",
+          "GORD-0003",
+          "GORD-0005",
+          "GORD-0006",
+          "GORD-0007"
+        ]
+      },
+      "produces_provenance": {
+        "fact_id": "FACT-GFAC-003002-GITM-0014-PRODUCES",
+        "source_records": [],
+        "assertions": []
+      }
+    }
+  ],
+  "converging_example": {
+    "incident_id": "DOCINC-GDOC037-EV1",
+    "facility_id": "GFAC-003201",
+    "produced_item_id": "GITM-0108",
+    "distinct_pending_orders": [
+      "GORD-0056",
+      "GORD-0129",
+      "GORD-0180",
+      "GORD-0220",
+      "GORD-0286",
+      "GORD-0298",
+      "GORD-0304",
+      "GORD-0327",
+      "GORD-0337",
+      "GORD-0338"
+    ],
+    "n_distinct_orders": 11,
+    "note": "Distinct order IDs; exposure cardinality counts unique orders (no double-count)."
+  },
+  "structured_only_incident_note": "Structured GINC-* incidents remain in the base; documentary DOCINC-* add new exposure."
+}

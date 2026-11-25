@@ -1,0 +1,179 @@
+{
+  "document_id": "GDOC065",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC065",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Atlas Birmingham Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Atlas Birmingham Plant",
+            "preceding_context": null,
+            "following_context": " continues to produce compact battery charger.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact battery charger",
+        "evidence_quotes": [
+          {
+            "quote": "compact battery charger",
+            "preceding_context": "continues to produce ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "The verb phrase 'continues to produce' supports ongoing production."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Atlas Birmingham Plant continues to produce compact battery charger.",
+            "preceding_context": null,
+            "following_context": "\n\nCustomers are encouraged to share updated demand forecasts so that planning stays aligned.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Atlas Birmingham Plant",
+        "evidence_spans": [
+          {
+            "quote": "Atlas Birmingham Plant",
+            "start": 64,
+            "end": 86
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact battery charger",
+        "evidence_spans": [
+          {
+            "quote": "compact battery charger",
+            "start": 108,
+            "end": 131
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC065",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "The verb phrase 'continues to produce' supports ongoing production."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Atlas Birmingham Plant continues to produce compact battery charger.",
+            "start": 64,
+            "end": 132
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "8a0db7ca0bf96c91dc1cce50c96a26ecb17d906b67bc91029fc31c7bf1e8fd68",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6644,
+      "output_tokens": 364,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.006621,
+    "api_latency_sec": 2.9508637079998152,
+    "normalization_latency_sec": 0.0001785000004019821
+  }
+}

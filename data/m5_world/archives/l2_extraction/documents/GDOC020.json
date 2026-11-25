@@ -1,0 +1,185 @@
+{
+  "document_id": "GDOC020",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC020",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Umbra Lyon Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Umbra Lyon Campus",
+            "preceding_context": null,
+            "following_context": " would begin producing relay switch, precision type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "relay switch, precision type",
+        "evidence_quotes": [
+          {
+            "quote": "relay switch, precision type",
+            "preceding_context": "would begin producing",
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_type": "relay switch",
+          "variant": "precision type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Conditional future production under approval of capacity expansion."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "If the capacity expansion is approved, Umbra Lyon Campus would begin producing relay switch, precision type.",
+            "preceding_context": null,
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "Capacity expansion approval is a condition; no current production asserted."
+      }
+    ],
+    "extractor_notes": "No local incident event is described. The sentence about operational awareness and contractual notices is meta-commentary, not a supply-chain proposition."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Umbra Lyon Campus",
+        "evidence_spans": [
+          {
+            "quote": "Umbra Lyon Campus",
+            "start": 39,
+            "end": 56
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "relay switch, precision type",
+        "evidence_spans": [
+          {
+            "quote": "relay switch, precision type",
+            "start": 79,
+            "end": 107
+          }
+        ],
+        "extracted_attributes": {
+          "product_type": "relay switch",
+          "variant": "precision type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC020",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Conditional future production under approval of capacity expansion."
+        },
+        "evidence_spans": [
+          {
+            "quote": "If the capacity expansion is approved, Umbra Lyon Campus would begin producing relay switch, precision type.",
+            "start": 0,
+            "end": 108
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Capacity expansion approval is a condition; no current production asserted."
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "1f7063816d84e9b313fdaf8c6dda94f3a80fcac7fb2c1ec17fbf9e2231143879",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6651,
+      "output_tokens": 427,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.006909749999999999,
+    "api_latency_sec": 3.5118214169997373,
+    "normalization_latency_sec": 0.00018466700021235738
+  }
+}

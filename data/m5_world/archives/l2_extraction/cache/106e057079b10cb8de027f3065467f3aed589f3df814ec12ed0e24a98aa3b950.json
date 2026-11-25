@@ -1,0 +1,1377 @@
+{
+  "status": "success",
+  "document_id": "GDOC079",
+  "content_hash": "abd47139eb6322573ed578667deda9fe6db36a45bdb35150f29e102b2291a8f5",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC079",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Forge Tokyo Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Forge Tokyo Plant",
+            "preceding_context": "Industrial action by plant staff struck ",
+            "following_context": " on 2026-04-23, interrupting production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "industrial_action",
+        "event_description": "Industrial action by plant staff struck Forge Tokyo Plant, interrupting production.",
+        "occurrence_date": "2026-04-23",
+        "occurrence_date_text": "2026-04-23",
+        "reported_status": "not yet brought under control",
+        "evidence_quotes": [
+          {
+            "quote": "Industrial action by plant staff struck Forge Tokyo Plant on 2026-04-23, interrupting production.",
+            "preceding_context": "Tokyo, 2026-04-25 \u2014 ",
+            "following_context": " The situation has not yet been brought under control.",
+            "expected_start": null
+          },
+          {
+            "quote": "The situation has not yet been brought under control.",
+            "preceding_context": "interrupting production. ",
+            "following_context": " Mediators have been invited to the next round of talks.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Industrial action",
+              "preceding_context": "Tokyo, 2026-04-25 \u2014 ",
+              "following_context": " by plant staff struck Forge Tokyo Plant on 2026-04-23, interrupting production.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "on 2026-04-23",
+              "preceding_context": "Industrial action by plant staff struck Forge Tokyo Plant ",
+              "following_context": ", interrupting production.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The situation has not yet been brought under control.",
+              "preceding_context": "interrupting production. ",
+              "following_context": " Mediators have been invited to the next round of talks.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "reported_status": "not yet brought under control"
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "mediation",
+        "event_description": "Mediators were invited to the next round of talks.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "planned",
+        "evidence_quotes": [
+          {
+            "quote": "Mediators have been invited to the next round of talks.",
+            "preceding_context": "The situation has not yet been brought under control. ",
+            "following_context": " Outbound shipments have been limited to stock already packed.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Mediators have been invited to the next round of talks.",
+              "preceding_context": "The situation has not yet been brought under control. ",
+              "following_context": " Outbound shipments have been limited to stock already packed.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV3",
+        "event_type": "logistics_disruption",
+        "event_description": "Outbound shipments were limited to stock already packed.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Outbound shipments have been limited to stock already packed.",
+            "preceding_context": "Mediators have been invited to the next round of talks. ",
+            "following_context": "\n\nA cross-functional team is tracking the situation hour by hour.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Outbound shipments have been limited to stock already packed.",
+              "preceding_context": "Mediators have been invited to the next round of talks. ",
+              "following_context": "\n\nA cross-functional team is tracking the situation hour by hour.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Outbound shipments have been limited to stock already packed.",
+              "preceding_context": "Mediators have been invited to the next round of talks. ",
+              "following_context": "\n\nA cross-functional team is tracking the situation hour by hour.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV4",
+        "event_type": "emergency_response",
+        "event_description": "A cross-functional team is tracking the situation hour by hour.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "A cross-functional team is tracking the situation hour by hour.",
+            "preceding_context": "\n\nOutward shipments have been limited to stock already packed.",
+            "following_context": " Internal communication to staff and contractors has been stepped up.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A cross-functional team is tracking the situation hour by hour.",
+              "preceding_context": "\n\nOutward shipments have been limited to stock already packed.",
+              "following_context": " Internal communication to staff and contractors has been stepped up.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "A cross-functional team is tracking the situation hour by hour.",
+              "preceding_context": "\n\nOutward shipments have been limited to stock already packed.",
+              "following_context": " Internal communication to staff and contractors has been stepped up.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV5",
+        "event_type": "communication_action",
+        "event_description": "Internal communication to staff and contractors has been stepped up.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Internal communication to staff and contractors has been stepped up.",
+            "preceding_context": "A cross-functional team is tracking the situation hour by hour. ",
+            "following_context": " Safety of personnel remains the first priority throughout the response.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Internal communication to staff and contractors has been stepped up.",
+              "preceding_context": "A cross-functional team is tracking the situation hour by hour. ",
+              "following_context": " Safety of personnel remains the first priority throughout the response.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Internal communication to staff and contractors has been stepped up.",
+              "preceding_context": "A cross-functional team is tracking the situation hour by hour. ",
+              "following_context": " Safety of personnel remains the first priority throughout the response.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV6",
+        "event_type": "planning_action",
+        "event_description": "The commercial team is reviewing delivery commitments for the coming weeks.",
+        "occurrence_date": null,
+        "occurrence_date_text": "coming weeks",
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+            "preceding_context": "Safety of personnel remains the first priority throughout the response. ",
+            "following_context": " A detailed assessment of the effect on delivery schedules will follow.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+              "preceding_context": "Safety of personnel remains the first priority throughout the response. ",
+              "following_context": " A detailed assessment of the effect on delivery schedules will follow.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+              "preceding_context": "Safety of personnel remains the first priority throughout the response. ",
+              "following_context": " A detailed assessment of the effect on delivery schedules will follow.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV7",
+        "event_type": "assessment_planned",
+        "event_description": "A detailed assessment of the effect on delivery schedules will follow.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "planned",
+        "evidence_quotes": [
+          {
+            "quote": "A detailed assessment of the effect on delivery schedules will follow.",
+            "preceding_context": "The commercial team is reviewing delivery commitments for the coming weeks. ",
+            "following_context": "\n\nManagement has convened a crisis group that meets twice daily.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A detailed assessment of the effect on delivery schedules will follow.",
+              "preceding_context": "The commercial team is reviewing delivery commitments for the coming weeks. ",
+              "following_context": "\n\nManagement has convened a crisis group that meets twice daily.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV8",
+        "event_type": "crisis_management",
+        "event_description": "Management has convened a crisis group that meets twice daily.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Management has convened a crisis group that meets twice daily.",
+            "preceding_context": "A detailed assessment of the effect on delivery schedules will follow. ",
+            "following_context": " Buffer stock held downstream is expected to cover several days of demand.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Management has convened a crisis group that meets twice daily.",
+              "preceding_context": "A detailed assessment of the effect on delivery schedules will follow. ",
+              "following_context": " Buffer stock held downstream is expected to cover several days of demand.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Management has convened a crisis group that meets twice daily.",
+              "preceding_context": "A detailed assessment of the effect on delivery schedules will follow. ",
+              "following_context": " Buffer stock held downstream is expected to cover several days of demand.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV9",
+        "event_type": "supply_contingency",
+        "event_description": "Freight forwarders have been asked to hold non-urgent consignments.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+            "preceding_context": "Buffer stock held downstream is expected to cover several days of demand. ",
+            "following_context": " Regional authorities have been informed in line with standard procedure.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+              "preceding_context": "Buffer stock held downstream is expected to cover several days of demand. ",
+              "following_context": " Regional authorities have been informed in line with standard procedure.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+              "preceding_context": "Buffer stock held downstream is expected to cover several days of demand. ",
+              "following_context": " Regional authorities have been informed in line with standard procedure.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV10",
+        "event_type": "notification",
+        "event_description": "Regional authorities have been informed in line with standard procedure.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Regional authorities have been informed in line with standard procedure.",
+            "preceding_context": "Freight forwarders have been asked to hold non-urgent consignments. ",
+            "following_context": " Customers with open orders are being contacted directly by the commercial team.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Regional authorities have been informed in line with standard procedure.",
+              "preceding_context": "Freight forwarders have been asked to hold non-urgent consignments. ",
+              "following_context": " Customers with open orders are being contacted directly by the commercial team.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Regional authorities have been informed in line with standard procedure.",
+              "preceding_context": "Freight forwarders have been asked to hold non-urgent consignments. ",
+              "following_context": " Customers with open orders are being contacted directly by the commercial team.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV11",
+        "event_type": "customer_communication",
+        "event_description": "Customers with open orders are being contacted directly by the commercial team.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Customers with open orders are being contacted directly by the commercial team.",
+            "preceding_context": "Regional authorities have been informed in line with standard procedure. ",
+            "following_context": "\n\nPlanners are rebalancing the production schedule across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Customers with open orders are being contacted directly by the commercial team.",
+              "preceding_context": "Regional authorities have been informed in line with standard procedure. ",
+              "following_context": "\n\nPlanners are rebalancing the production schedule across the wider network.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Customers with open orders are being contacted directly by the commercial team.",
+              "preceding_context": "Regional authorities have been informed in line with standard procedure. ",
+              "following_context": "\n\nPlanners are rebalancing the production schedule across the wider network.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV12",
+        "event_type": "planning_action",
+        "event_description": "Planners are rebalancing the production schedule across the wider network.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Planners are rebalancing the production schedule across the wider network.",
+            "preceding_context": "Customers with open orders are being contacted directly by the commercial team. ",
+            "following_context": " Procurement teams have started to contact alternative sources as a precaution.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Planners are rebalancing the production schedule across the wider network.",
+              "preceding_context": "Customers with open orders are being contacted directly by the commercial team. ",
+              "following_context": " Procurement teams have started to contact alternative sources as a precaution.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Planners are rebalancing the production schedule across the wider network.",
+              "preceding_context": "Customers with open orders are being contacted directly by the commercial team. ",
+              "following_context": " Procurement teams have started to contact alternative sources as a precaution.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV13",
+        "event_type": "procurement_contingency",
+        "event_description": "Procurement teams have started to contact alternative sources as a precaution.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+            "preceding_context": "Planners are rebalancing the production schedule across the wider network. ",
+            "following_context": " Insurance representatives have been briefed on the situation.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+              "preceding_context": "Planners are rebalancing the production schedule across the wider network. ",
+              "following_context": " Insurance representatives have been briefed on the situation.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+              "preceding_context": "Planners are rebalancing the production schedule across the wider network. ",
+              "following_context": " Insurance representatives have been briefed on the situation.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV14",
+        "event_type": "briefing",
+        "event_description": "Insurance representatives have been briefed on the situation.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Insurance representatives have been briefed on the situation.",
+            "preceding_context": "Procurement teams have started to contact alternative sources as a precaution. ",
+            "following_context": "\n\nThe company rejected suggestions of financial difficulty as speculation.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Insurance representatives have been briefed on the situation.",
+              "preceding_context": "Procurement teams have started to contact alternative sources as a precaution. ",
+              "following_context": "\n\nThe company rejected suggestions of financial difficulty as speculation.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Insurance representatives have been briefed on the situation.",
+              "preceding_context": "Procurement teams have started to contact alternative sources as a precaution. ",
+              "following_context": "\n\nThe company rejected suggestions of financial difficulty as speculation.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Industrial action by plant staff struck Forge Tokyo Plant on 2026-04-23, interrupting production.",
+            "preceding_context": "Tokyo, 2026-04-25 \u2014 ",
+            "following_context": " The situation has not yet been brought under control.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The situation has not yet been brought under control.",
+            "preceding_context": "interrupting production. ",
+            "following_context": " Mediators have been invited to the next round of talks.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "The situation is still unresolved at publication; modeled as an ongoing impact state."
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV3"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Outbound shipments have been limited to stock already packed.",
+            "preceding_context": "Mediators have been invited to the next round of talks. ",
+            "following_context": "\n\nA cross-functional team is tracking the situation hour by hour.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Source contains many operational-response statements without explicit supplier/facility relation beyond the named plant; only in-scope facility mentions and incident-linked assertions were extracted."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Forge Tokyo Plant",
+        "evidence_spans": [
+          {
+            "quote": "Forge Tokyo Plant",
+            "start": 60,
+            "end": 77
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "industrial_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "industrial_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Industrial action by plant staff struck Forge Tokyo Plant, interrupting production.",
+        "occurrence_date": "2026-04-23",
+        "occurrence_date_text": "2026-04-23",
+        "reported_status": "not yet brought under control",
+        "evidence": [
+          {
+            "quote": "Industrial action by plant staff struck Forge Tokyo Plant on 2026-04-23, interrupting production.",
+            "start": 20,
+            "end": 117
+          },
+          {
+            "quote": "The situation has not yet been brought under control.",
+            "start": 118,
+            "end": 171
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Industrial action",
+              "start": 20,
+              "end": 37
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "on 2026-04-23",
+              "start": 78,
+              "end": 91
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The situation has not yet been brought under control.",
+              "start": 118,
+              "end": 171
+            }
+          ]
+        },
+        "attribute_notes": {
+          "reported_status": "not yet brought under control"
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "mediation",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "mediation",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Mediators were invited to the next round of talks.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "planned",
+        "evidence": [
+          {
+            "quote": "Mediators have been invited to the next round of talks.",
+            "start": 172,
+            "end": 227
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Mediators have been invited to the next round of talks.",
+              "start": 172,
+              "end": 227
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV3",
+        "event_type": "logistics_disruption",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "logistics_disruption",
+          "normalized": null,
+          "status": "abstain_ambiguous",
+          "rule_id": "abstain.ambiguous_generic",
+          "message": "label is too generic or ambiguous for forced M1 mapping",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Outbound shipments were limited to stock already packed.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Outbound shipments have been limited to stock already packed.",
+            "start": 228,
+            "end": 289
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Outbound shipments have been limited to stock already packed.",
+              "start": 228,
+              "end": 289
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Outbound shipments have been limited to stock already packed.",
+              "start": 228,
+              "end": 289
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV4",
+        "event_type": "emergency_response",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "emergency_response",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "A cross-functional team is tracking the situation hour by hour.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "A cross-functional team is tracking the situation hour by hour.",
+            "start": 291,
+            "end": 354
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A cross-functional team is tracking the situation hour by hour.",
+              "start": 291,
+              "end": 354
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "A cross-functional team is tracking the situation hour by hour.",
+              "start": 291,
+              "end": 354
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV5",
+        "event_type": "communication_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "communication_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Internal communication to staff and contractors has been stepped up.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Internal communication to staff and contractors has been stepped up.",
+            "start": 355,
+            "end": 423
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Internal communication to staff and contractors has been stepped up.",
+              "start": 355,
+              "end": 423
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Internal communication to staff and contractors has been stepped up.",
+              "start": 355,
+              "end": 423
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV6",
+        "event_type": "planning_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "planning_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "The commercial team is reviewing delivery commitments for the coming weeks.",
+        "occurrence_date": null,
+        "occurrence_date_text": "coming weeks",
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+            "start": 496,
+            "end": 571
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+              "start": 496,
+              "end": 571
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "The commercial team is reviewing delivery commitments for the coming weeks.",
+              "start": 496,
+              "end": 571
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV7",
+        "event_type": "assessment_planned",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "assessment_planned",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "A detailed assessment of the effect on delivery schedules will follow.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "planned",
+        "evidence": [
+          {
+            "quote": "A detailed assessment of the effect on delivery schedules will follow.",
+            "start": 572,
+            "end": 642
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A detailed assessment of the effect on delivery schedules will follow.",
+              "start": 572,
+              "end": 642
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV8",
+        "event_type": "crisis_management",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "crisis_management",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Management has convened a crisis group that meets twice daily.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Management has convened a crisis group that meets twice daily.",
+            "start": 644,
+            "end": 706
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Management has convened a crisis group that meets twice daily.",
+              "start": 644,
+              "end": 706
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Management has convened a crisis group that meets twice daily.",
+              "start": 644,
+              "end": 706
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV9",
+        "event_type": "supply_contingency",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "supply_contingency",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Freight forwarders have been asked to hold non-urgent consignments.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+            "start": 781,
+            "end": 848
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+              "start": 781,
+              "end": 848
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Freight forwarders have been asked to hold non-urgent consignments.",
+              "start": 781,
+              "end": 848
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV10",
+        "event_type": "notification",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "notification",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Regional authorities have been informed in line with standard procedure.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Regional authorities have been informed in line with standard procedure.",
+            "start": 849,
+            "end": 921
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Regional authorities have been informed in line with standard procedure.",
+              "start": 849,
+              "end": 921
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Regional authorities have been informed in line with standard procedure.",
+              "start": 849,
+              "end": 921
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV11",
+        "event_type": "customer_communication",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "customer_communication",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Customers with open orders are being contacted directly by the commercial team.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Customers with open orders are being contacted directly by the commercial team.",
+            "start": 922,
+            "end": 1001
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Customers with open orders are being contacted directly by the commercial team.",
+              "start": 922,
+              "end": 1001
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Customers with open orders are being contacted directly by the commercial team.",
+              "start": 922,
+              "end": 1001
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV12",
+        "event_type": "planning_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "planning_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Planners are rebalancing the production schedule across the wider network.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Planners are rebalancing the production schedule across the wider network.",
+            "start": 1003,
+            "end": 1077
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Planners are rebalancing the production schedule across the wider network.",
+              "start": 1003,
+              "end": 1077
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Planners are rebalancing the production schedule across the wider network.",
+              "start": 1003,
+              "end": 1077
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV13",
+        "event_type": "procurement_contingency",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "procurement_contingency",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Procurement teams have started to contact alternative sources as a precaution.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+            "start": 1078,
+            "end": 1156
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+              "start": 1078,
+              "end": 1156
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Procurement teams have started to contact alternative sources as a precaution.",
+              "start": 1078,
+              "end": 1156
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "EV14",
+        "event_type": "briefing",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "briefing",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Insurance representatives have been briefed on the situation.",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Insurance representatives have been briefed on the situation.",
+            "start": 1157,
+            "end": 1218
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Insurance representatives have been briefed on the situation.",
+              "start": 1157,
+              "end": 1218
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Insurance representatives have been briefed on the situation.",
+              "start": 1157,
+              "end": 1218
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC079",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Industrial action by plant staff struck Forge Tokyo Plant on 2026-04-23, interrupting production.",
+            "start": 20,
+            "end": 117
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC079",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The situation has not yet been brought under control.",
+            "start": 118,
+            "end": 171
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "The situation is still unresolved at publication; modeled as an ongoing impact state."
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "GDOC079",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV3"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Outbound shipments have been limited to stock already packed.",
+            "start": 228,
+            "end": 289
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6856,
+    "output_tokens": 3788,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 18.61428841599991,
+  "normalization_latency_sec": 0.0007692500003031455,
+  "total_latency_sec": 18.62994958300078,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.022188000000000003,
+  "cost_uncertain": false
+}

@@ -1,0 +1,169 @@
+{
+  "document_id": "GDOC049",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC049",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "the company",
+        "evidence_quotes": [
+          {
+            "quote": "The company has approved EUR 60 million for new automation and staff training at Solace Malmo Foundry.",
+            "preceding_context": "The company has approved EUR 60 million for new automation and staff training at Solace Malmo Foundry.",
+            "following_context": "The programme covers new automation equipment and operator training over the next three years.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": "Refers to the unnamed company in the document; treated as a supplier mention."
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Solace Malmo Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Malmo Foundry",
+            "preceding_context": "The company has approved EUR 60 million for new automation and staff training at Solace Malmo Foundry.",
+            "following_context": "The programme covers new automation equipment and operator training over the next three years.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "The document does not explicitly say the company operates the foundry, only that the programme is at the foundry; this is not asserted as an OPERATES relation."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The company has approved EUR 60 million for new automation and staff training at Solace Malmo Foundry.",
+            "preceding_context": "The company has approved EUR 60 million for new automation and staff training at Solace Malmo Foundry.",
+            "following_context": "The programme covers new automation equipment and operator training over the next three years.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "No explicit OPERATES/PRODUCES/AFFECTS proposition is conservatively supported beyond mention of the facility and planned programme."
+      }
+    ],
+    "extractor_notes": "The source contains a planned modernisation programme but no explicit OPERATES, PRODUCES, or AFFECTS assertion meeting the schema's relation requirements. The conditional delivery-schedule statement is not tied to a specific facility or incident, so it is not extracted as an assertion."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "the company",
+        "evidence_spans": [
+          {
+            "quote": "The company has approved EUR 60 million for new automation and staff training at Solace Malmo Foundry.",
+            "start": 59,
+            "end": 161
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": "Refers to the unnamed company in the document; treated as a supplier mention."
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Solace Malmo Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Solace Malmo Foundry",
+            "start": 140,
+            "end": 160
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC049",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "The document does not explicitly say the company operates the foundry, only that the programme is at the foundry; this is not asserted as an OPERATES relation."
+        },
+        "evidence_spans": [
+          {
+            "quote": "The company has approved EUR 60 million for new automation and staff training at Solace Malmo Foundry.",
+            "start": 59,
+            "end": 161
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "No explicit OPERATES/PRODUCES/AFFECTS proposition is conservatively supported beyond mention of the facility and planned programme."
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "8f54fe9409b52230c23459f440383546e5326a255de563779573c4982c3d2437",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6664,
+      "output_tokens": 558,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.007509,
+    "api_latency_sec": 5.692859167000279,
+    "normalization_latency_sec": 0.00014641699999629054
+  }
+}

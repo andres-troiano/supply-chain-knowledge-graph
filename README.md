@@ -100,12 +100,15 @@ When a production facility is disrupted, which products, pending customer orders
 - Prior AttributeFacts retained; current support is value-specific
 - Closure: [`docs/m4_3_closure_report.md`](docs/m4_3_closure_report.md)
 
-### M5.0 — Unified GraphRAG Dataset (Stage A complete; Stage B pending)
+### M5.0 — Unified GraphRAG Dataset (complete)
 
 - Shared development world (`G*` identities) combining M2 structured sources and M3-style documents
-- Source complementarity, topology enrichment for converging paths, ~110 deterministic documents
-- Frozen non-oracle M2 E3 reconstruction + M3/M4 pipeline preparation (no paid extraction in Stage A)
-- Dataset root: `data/m5_world/` · Docs: [`docs/m5_0_dataset.md`](docs/m5_0_dataset.md)
+- Source complementarity, topology enrichment for converging paths, 110 deterministic documents
+- Full L2 extraction (`X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17`), non-oracle construction, combined provenance
+- Frozen offline L2 archive under `data/m5_world/archives/l2_extraction/`
+- Dataset root: `data/m5_world/` · Docs: [`docs/m5_0_dataset.md`](docs/m5_0_dataset.md) · Closure: [`docs/m5_0_closure_report.md`](docs/m5_0_closure_report.md)
+- Offline rematerialization: [`docs/m5_0_offline_materialization.md`](docs/m5_0_offline_materialization.md)
+- **Does not implement GraphRAG** (retrieval / generation deferred to M5)
 
 ### Next milestones (reduced scope)
 
@@ -114,8 +117,8 @@ When a production facility is disrupted, which products, pending customer orders
 | **M4.1** | Partial Knowledge (optional descriptive attrs where appropriate) | Complete (pending owner review) |
 | **M4.2** | Persistent Assertions & Provenance | Complete (pending owner review) |
 | **M4.3** | Basic Update & Verification (narrow controlled update) | Complete (pending owner review) |
-| **M5.0** | Unified GraphRAG dataset (compatibility, scale, depth, diversity) | Stage A complete; Stage B pending |
-| **M5** | GraphRAG over canonical knowledge + recoverable evidence | Later |
+| **M5.0** | Unified GraphRAG dataset (compatibility, scale, depth, diversity) | **Complete** |
+| **M5** | GraphRAG over canonical knowledge + recoverable evidence | Next |
 | **M6** | Comparative evaluation of GraphRAG vs simpler baselines | Later |
 | **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Later |
 

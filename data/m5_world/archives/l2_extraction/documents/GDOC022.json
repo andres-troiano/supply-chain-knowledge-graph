@@ -1,0 +1,289 @@
+{
+  "document_id": "GDOC022",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC022",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Basel Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Basel Plant",
+            "preceding_context": "Newly added to the range at ",
+            "following_context": ": stainless copper rod.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless copper rod",
+        "evidence_quotes": [
+          {
+            "quote": "stainless copper rod",
+            "preceding_context": "Newly added to the range at Nova Basel Plant: ",
+            "following_context": ". Standard lead time is 30 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Nova Metals AB",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Metals AB",
+            "preceding_context": " ",
+            "following_context": " runs Nova Basel Plant as part of its manufacturing network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 30,
+          "lead_time_text": "30 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Newly added to the range at Nova Basel Plant: stainless copper rod. Standard lead time is 30 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          },
+          {
+            "quote": "Newly added to the range at Nova Basel Plant: stainless copper rod.",
+            "preceding_context": null,
+            "following_context": " Standard lead time is 30 days.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Facility is described as part of supplier's manufacturing network."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nova Metals AB runs Nova Basel Plant as part of its manufacturing network.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No in-scope local incident event is described."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Basel Plant",
+        "evidence_spans": [
+          {
+            "quote": "Nova Basel Plant",
+            "start": 101,
+            "end": 117
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless copper rod",
+        "evidence_spans": [
+          {
+            "quote": "stainless copper rod",
+            "start": 119,
+            "end": 139
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Nova Metals AB",
+        "evidence_spans": [
+          {
+            "quote": "Nova Metals AB",
+            "start": 172,
+            "end": 186
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC022",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 30,
+          "lead_time_text": "30 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Newly added to the range at Nova Basel Plant: stainless copper rod. Standard lead time is 30 days.",
+            "start": 73,
+            "end": 171
+          },
+          {
+            "quote": "Newly added to the range at Nova Basel Plant: stainless copper rod.",
+            "start": 73,
+            "end": 140
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC022",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Facility is described as part of supplier's manufacturing network."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nova Metals AB runs Nova Basel Plant as part of its manufacturing network.",
+            "start": 172,
+            "end": 246
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "87fdbfc5c46067782d53ac7eaa25e8ebcc1a3f6c096a065126e2510287fa6299",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6683,
+      "output_tokens": 657,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00796875,
+    "api_latency_sec": 4.261478207999971,
+    "normalization_latency_sec": 0.00024399999892921187
+  }
+}

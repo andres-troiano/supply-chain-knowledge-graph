@@ -1,0 +1,179 @@
+{
+  "document_id": "GDOC063",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC063",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Forge Tokyo Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Forge Tokyo Plant",
+            "preceding_context": "Bulletin issued 10 April 2026. ",
+            "following_context": " has added stainless glass fibre mat to the products it manufactures.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless glass fibre mat",
+        "evidence_quotes": [
+          {
+            "quote": "stainless glass fibre mat",
+            "preceding_context": "Forge Tokyo Plant has added ",
+            "following_context": " to the products it manufactures.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Forge Tokyo Plant has added stainless glass fibre mat to the products it manufactures.",
+            "preceding_context": "Bulletin issued 10 April 2026. ",
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "The document contains no in-scope incident event. The statements about raw material prices and planner monitoring are not extracted as supply-chain facility/item assertions under the given schema."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Forge Tokyo Plant",
+        "evidence_spans": [
+          {
+            "quote": "Forge Tokyo Plant",
+            "start": 31,
+            "end": 48
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless glass fibre mat",
+        "evidence_spans": [
+          {
+            "quote": "stainless glass fibre mat",
+            "start": 59,
+            "end": 84
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC063",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Forge Tokyo Plant has added stainless glass fibre mat to the products it manufactures.",
+            "start": 31,
+            "end": 117
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "41fa4f3870666aa2faa832ccd5ad4f5e5ed29b14a9ae5922f6dd91c2b767d276",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6653,
+      "output_tokens": 407,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.006821250000000001,
+    "api_latency_sec": 3.4519252499994764,
+    "normalization_latency_sec": 0.0001894999986689072
+  }
+}

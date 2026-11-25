@@ -1,0 +1,288 @@
+{
+  "document_id": "GDOC056",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC056",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Birmingham Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Birmingham Factory",
+            "preceding_context": "The output at ",
+            "following_context": " continues to include magnesium plate, stainless type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "magnesium plate, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "magnesium plate, stainless type",
+            "preceding_context": "include ",
+            "following_context": ". Orders are typically fulfilled within 24 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "compact nylon resin",
+        "evidence_quotes": [
+          {
+            "quote": "compact nylon resin",
+            "preceding_context": "producer of ",
+            "following_context": ". Standard lead time is 3 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 24,
+          "lead_time_text": "24 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Orders are typically fulfilled within 24 days."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The output at Cobalt Birmingham Factory continues to include magnesium plate, stainless type. Orders are typically fulfilled within 24 days.",
+            "preceding_context": "Network update for 6 April 2026. ",
+            "following_context": " Cobalt Birmingham Factory remains an established producer of compact nylon resin.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 3,
+          "lead_time_text": "3 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Standard lead time is 3 days."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Birmingham Factory remains an established producer of compact nylon resin. Standard lead time is 3 days.",
+            "preceding_context": "Orders are typically fulfilled within 24 days. ",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Birmingham Factory",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Birmingham Factory",
+            "start": 47,
+            "end": 72
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "magnesium plate, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "magnesium plate, stainless type",
+            "start": 94,
+            "end": 125
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "compact nylon resin",
+        "evidence_spans": [
+          {
+            "quote": "compact nylon resin",
+            "start": 235,
+            "end": 254
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC056",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 24,
+          "lead_time_text": "24 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Orders are typically fulfilled within 24 days."
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Cobalt Birmingham Factory continues to include magnesium plate, stainless type. Orders are typically fulfilled within 24 days.",
+            "start": 33,
+            "end": 173
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC056",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 3,
+          "lead_time_text": "3 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Standard lead time is 3 days."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Birmingham Factory remains an established producer of compact nylon resin. Standard lead time is 3 days.",
+            "start": 174,
+            "end": 285
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "14d364ce16eab8c52d2216afac518138f37b5608ad0eb4c4aec098edb8846b5e",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6654,
+      "output_tokens": 683,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008064,
+    "api_latency_sec": 4.592125625000335,
+    "normalization_latency_sec": 0.00024545800079067703
+  }
+}

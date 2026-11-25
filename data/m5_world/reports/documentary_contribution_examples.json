@@ -1,0 +1,67 @@
+{
+  "documentary_only_affects": {
+    "fact": {
+      "fact_id": "FACT-DOCINC-GDOC007-EV1-GFAC-003701",
+      "subject": "DOCINC-GDOC007-EV1",
+      "object": "GFAC-003701",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-02-19",
+        "status": null,
+        "description": "Interruption to production at Helix Manchester Factory",
+        "type_original": "production_interruption",
+        "status_original": "reported",
+        "start_date_text": "beginning 19 February 2026"
+      },
+      "is_novel": true
+    },
+    "construction": {
+      "document_id": "GDOC007",
+      "disposition": "eligible_novel_fact",
+      "evidence_quotes": [
+        "Helix Manchester Factory reported an interruption to production beginning 19 February 2026."
+      ],
+      "reason_codes": [
+        "eligible_novel_affects"
+      ]
+    }
+  },
+  "documentary_only_produces": {
+    "fact": {
+      "fact_id": "FACT-GFAC-001202-GITM-0099-PRODUCES",
+      "subject": "GFAC-001202",
+      "object": "GITM-0099",
+      "relationship_attributes": {
+        "lead_time_days": 16
+      },
+      "is_novel": true
+    },
+    "construction": {
+      "document_id": "GDOC009",
+      "disposition": "eligible_novel_fact",
+      "evidence_quotes": [
+        "Customers can now source heavy-duty drive shaft from Pinnacle Wroclaw Foundry, where it is produced in-house. The quoted production lead time is 16 days."
+      ],
+      "reason_codes": [
+        "eligible_novel_produces"
+      ]
+    }
+  },
+  "structured_produces_corroborated": {
+    "candidate_id": "GDOC002:A1",
+    "disposition": "eligible_attribute_corroboration",
+    "predicate": "PRODUCES",
+    "subject": "GFAC-003901",
+    "object": "GITM-0068",
+    "reason_codes": [
+      "attribute_corroboration"
+    ]
+  },
+  "base_incident_ids_sample": [
+    "GINC-003",
+    "GINC-004",
+    "GINC-005",
+    "GINC-009",
+    "GINC-010"
+  ]
+}

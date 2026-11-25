@@ -1,0 +1,310 @@
+{
+  "status": "success",
+  "document_id": "GDOC085",
+  "content_hash": "983595f4c4312ffc2fb3a7f52217f183bdd67b76d739287c593710d9fc5f822a",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC085",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Umbra Lyon Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Umbra Lyon Campus",
+            "preceding_context": "Production at ",
+            "following_context": " has been disrupted by a flash flood (reported April 28, 2026).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "flood",
+        "event_description": "Flash flood reported at Umbra Lyon Campus causing production disruption",
+        "occurrence_date": "2026-04-28",
+        "occurrence_date_text": "April 28, 2026",
+        "reported_status": "reported",
+        "evidence_quotes": [
+          {
+            "quote": "Production at Umbra Lyon Campus has been disrupted by a flash flood (reported April 28, 2026).",
+            "preceding_context": "Lyon, May 2, 2026 \u2014 ",
+            "following_context": " The disruption has been contained, although recovery is not yet complete.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "flash flood",
+              "preceding_context": "Production at Umbra Lyon Campus has been disrupted by a ",
+              "following_context": " (reported April 28, 2026).",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "April 28, 2026",
+              "preceding_context": "Production at Umbra Lyon Campus has been disrupted by a flash flood (reported ",
+              "following_context": ").",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "reported",
+              "preceding_context": "Production at Umbra Lyon Campus has been disrupted by a flash flood (",
+              "following_context": " April 28, 2026).",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "severity": "Caused production disruption at the site"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production disrupted by flash flood"
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Production at Umbra Lyon Campus has been disrupted by a flash flood (reported April 28, 2026).",
+            "preceding_context": "Lyon, May 2, 2026 \u2014 ",
+            "following_context": " The disruption has been contained, although recovery is not yet complete.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Access roads closed while damage assessed; linked to the same incident response"
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Access roads to the site have been closed while crews assess the damage.",
+            "preceding_context": "Regional authorities have been informed in line with standard procedure. ",
+            "following_context": "The company reiterated its multi-year plan to invest in staff training and tooling.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Umbra Lyon Campus",
+        "evidence_spans": [
+          {
+            "quote": "Umbra Lyon Campus",
+            "start": 34,
+            "end": 51
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "flood",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": {
+          "original": "flood",
+          "normalized": "natural_disaster",
+          "status": "mapped",
+          "rule_id": "lex.natural.flood",
+          "message": "lexical variant mapped to natural_disaster",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Flash flood reported at Umbra Lyon Campus causing production disruption",
+        "occurrence_date": "2026-04-28",
+        "occurrence_date_text": "April 28, 2026",
+        "reported_status": "reported",
+        "evidence": [
+          {
+            "quote": "Production at Umbra Lyon Campus has been disrupted by a flash flood (reported April 28, 2026).",
+            "start": 20,
+            "end": 114
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "flash flood",
+              "start": 76,
+              "end": 87
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "April 28, 2026",
+              "start": 98,
+              "end": 112
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "reported",
+              "start": 89,
+              "end": 97
+            }
+          ]
+        },
+        "attribute_notes": {
+          "severity": "Caused production disruption at the site"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC085",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production disrupted by flash flood"
+        },
+        "evidence_spans": [
+          {
+            "quote": "Production at Umbra Lyon Campus has been disrupted by a flash flood (reported April 28, 2026).",
+            "start": 20,
+            "end": 114
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC085",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Access roads closed while damage assessed; linked to the same incident response"
+        },
+        "evidence_spans": [
+          {
+            "quote": "Access roads to the site have been closed while crews assess the damage.",
+            "start": 260,
+            "end": 332
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6870,
+    "output_tokens": 766,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 5.321307916998194,
+  "normalization_latency_sec": 0.0004165419995842967,
+  "total_latency_sec": 5.3375264999995125,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.0085995,
+  "cost_uncertain": false
+}

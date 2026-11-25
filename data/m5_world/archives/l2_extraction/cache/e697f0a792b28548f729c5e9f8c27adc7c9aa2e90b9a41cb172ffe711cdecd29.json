@@ -1,0 +1,341 @@
+{
+  "status": "success",
+  "document_id": "GDOC035",
+  "content_hash": "96e909c46e2aaca894804d53b7eaeccfb75ea81be3cd252c36fabeef410c3d87",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC035",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Busan Works",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Busan Works",
+            "preceding_context": "Operations at",
+            "following_context": "and Quantum Osaka Factory have been affected by a walkout by production workers since March 13, 2026.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Quantum Osaka Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Quantum Osaka Factory",
+            "preceding_context": "Operations at Solace Busan Works and",
+            "following_context": "have been affected by a walkout by production workers since March 13, 2026.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_disruption",
+        "event_description": "Walkout by production workers affecting operations at Solace Busan Works and Quantum Osaka Factory.",
+        "occurrence_date": "2026-03-13",
+        "occurrence_date_text": "since March 13, 2026",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "have been affected by a walkout by production workers since March 13, 2026.",
+            "preceding_context": "Operations at Solace Busan Works and Quantum Osaka Factory",
+            "following_context": "Our commercial teams continue to review capacity allocation across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a walkout by production workers",
+              "preceding_context": "have been affected by",
+              "following_context": "since March 13, 2026.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "March 13, 2026",
+              "preceding_context": "since",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "have been affected by",
+              "preceding_context": "Operations at Solace Busan Works and Quantum Osaka Factory",
+              "following_context": "a walkout by production workers since March 13, 2026.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Affects both listed facilities."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Affected by a walkout by production workers since March 13, 2026."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Operations at Solace Busan Works and Quantum Osaka Factory have been affected by a walkout by production workers since March 13, 2026.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Affected by a walkout by production workers since March 13, 2026."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Operations at Solace Busan Works and Quantum Osaka Factory have been affected by a walkout by production workers since March 13, 2026.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No supplier or other named organization is explicitly identified in the text; only facilities and an incident are in-scope."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Busan Works",
+        "evidence_spans": [
+          {
+            "quote": "Solace Busan Works",
+            "start": 78,
+            "end": 96
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Quantum Osaka Factory",
+        "evidence_spans": [
+          {
+            "quote": "Quantum Osaka Factory",
+            "start": 101,
+            "end": 122
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_disruption",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": {
+          "original": "labor_disruption",
+          "normalized": "labor_strike",
+          "status": "mapped",
+          "rule_id": "lex.labor.disruption",
+          "message": "lexical variant mapped to labor_strike",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Walkout by production workers affecting operations at Solace Busan Works and Quantum Osaka Factory.",
+        "occurrence_date": "2026-03-13",
+        "occurrence_date_text": "since March 13, 2026",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "have been affected by a walkout by production workers since March 13, 2026.",
+            "start": 123,
+            "end": 198
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a walkout by production workers",
+              "start": 145,
+              "end": 176
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "March 13, 2026",
+              "start": 183,
+              "end": 197
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "have been affected by",
+              "start": 123,
+              "end": 144
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Affects both listed facilities."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC035",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Affected by a walkout by production workers since March 13, 2026."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Operations at Solace Busan Works and Quantum Osaka Factory have been affected by a walkout by production workers since March 13, 2026.",
+            "start": 64,
+            "end": 198
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC035",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Affected by a walkout by production workers since March 13, 2026."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Operations at Solace Busan Works and Quantum Osaka Factory have been affected by a walkout by production workers since March 13, 2026.",
+            "start": 64,
+            "end": 198
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6663,
+    "output_tokens": 860,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 4.980186041999332,
+  "normalization_latency_sec": 0.0003315839985589264,
+  "total_latency_sec": 4.996196083000541,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.00886725,
+  "cost_uncertain": false
+}

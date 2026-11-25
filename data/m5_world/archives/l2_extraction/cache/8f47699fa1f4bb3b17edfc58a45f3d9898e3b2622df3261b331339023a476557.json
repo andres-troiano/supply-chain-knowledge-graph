@@ -1,0 +1,192 @@
+{
+  "status": "success",
+  "document_id": "GDOC004",
+  "content_hash": "f8140bb676303c07a4acd69e94f19aba3a278cc6edce85169ee8245174367458",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC004",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Malmo Works",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Malmo Works",
+            "preceding_context": "The output at ",
+            "following_context": " continues to include low-noise heat exchanger (item code GITM-0143).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise heat exchanger (item code GITM-0143)",
+        "evidence_quotes": [
+          {
+            "quote": "low-noise heat exchanger (item code GITM-0143)",
+            "preceding_context": "The output at Nova Malmo Works continues to include ",
+            "following_context": ". Standard lead time is 39 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "low-noise heat exchanger",
+          "item_code": "GITM-0143"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 39,
+          "lead_time_text": "39 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The output at Nova Malmo Works continues to include low-noise heat exchanger (item code GITM-0143). Standard lead time is 39 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events were stated. The sentence about procurement contacts being informed directly if delivery schedules need to be adjusted is conditional/process-oriented and not extracted as an assertion under conservative entailment. The raw material price statement is market commentary, not a supplier/facility/item proposition."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Malmo Works",
+        "evidence_spans": [
+          {
+            "quote": "Nova Malmo Works",
+            "start": 14,
+            "end": 30
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise heat exchanger (item code GITM-0143)",
+        "evidence_spans": [
+          {
+            "quote": "low-noise heat exchanger (item code GITM-0143)",
+            "start": 52,
+            "end": 98
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "low-noise heat exchanger",
+          "item_code": "GITM-0143"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC004",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 39,
+          "lead_time_text": "39 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Nova Malmo Works continues to include low-noise heat exchanger (item code GITM-0143). Standard lead time is 39 days.",
+            "start": 0,
+            "end": 130
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6661,
+    "output_tokens": 496,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.7698939579986472,
+  "normalization_latency_sec": 0.0002341660001548007,
+  "total_latency_sec": 3.7869146250013728,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.00722775,
+  "cost_uncertain": false
+}

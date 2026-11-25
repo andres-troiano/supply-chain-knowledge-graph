@@ -1,0 +1,340 @@
+{
+  "document_id": "GDOC043",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC043",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Silverline Dresden Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Silverline Dresden Foundry",
+            "preceding_context": "As before, ",
+            "following_context": " manufactures centrifugal pump, compact type (item code GITM-0090).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "centrifugal pump, compact type (item code GITM-0090)",
+        "evidence_quotes": [
+          {
+            "quote": "centrifugal pump, compact type (item code GITM-0090)",
+            "preceding_context": "manufactures ",
+            "following_context": ". Lead time for this item: 40 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "GITM-0090",
+          "item_name": "centrifugal pump, compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Silverline Sensors S.A.",
+        "evidence_quotes": [
+          {
+            "quote": "Silverline Sensors S.A.",
+            "preceding_context": "is run by ",
+            "following_context": "\n\nRegular supplier performance reviews will continue as planned.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "this item",
+        "evidence_quotes": [
+          {
+            "quote": "this item",
+            "preceding_context": "Lead time for ",
+            "following_context": ": 40 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M2"
+        ],
+        "notes": "Corefers to M2."
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 40,
+          "lead_time_text": "40 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "As before, Silverline Dresden Foundry manufactures centrifugal pump, compact type (item code GITM-0090).",
+            "preceding_context": "",
+            "following_context": " Lead time for this item: 40 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Lead time for this item: 40 days.",
+            "preceding_context": "As before, Silverline Dresden Foundry manufactures centrifugal pump, compact type (item code GITM-0090). ",
+            "following_context": " Silverline Dresden Foundry is run by Silverline Sensors S.A.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "No change in production stated; extracted as current production."
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Silverline Dresden Foundry is run by Silverline Sensors S.A.",
+            "preceding_context": "Lead time for this item: 40 days. ",
+            "following_context": "\n\nRegular supplier performance reviews will continue as planned.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "The document contains no local incident event. The sentence about reviews and commercial terms expresses non-supply-chain-change statements and was not extracted as a supply-chain assertion."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Silverline Dresden Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Silverline Dresden Foundry",
+            "start": 74,
+            "end": 100
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "centrifugal pump, compact type (item code GITM-0090)",
+        "evidence_spans": [
+          {
+            "quote": "centrifugal pump, compact type (item code GITM-0090)",
+            "start": 114,
+            "end": 166
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "GITM-0090",
+          "item_name": "centrifugal pump, compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Silverline Sensors S.A.",
+        "evidence_spans": [
+          {
+            "quote": "Silverline Sensors S.A.",
+            "start": 239,
+            "end": 262
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "this item",
+        "evidence_spans": [
+          {
+            "quote": "this item",
+            "start": 182,
+            "end": 191
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M2"
+        ],
+        "notes": "Corefers to M2."
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC043",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 40,
+          "lead_time_text": "40 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "As before, Silverline Dresden Foundry manufactures centrifugal pump, compact type (item code GITM-0090).",
+            "start": 63,
+            "end": 167
+          },
+          {
+            "quote": "Lead time for this item: 40 days.",
+            "start": 168,
+            "end": 201
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "No change in production stated; extracted as current production."
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A2",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "OPERATES requires Supplier->Facility, got Facility->Supplier",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A2",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "OPERATES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M3",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "operates",
+            "notes": null
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Silverline Dresden Foundry is run by Silverline Sensors S.A.",
+              "preceding_context": "Lead time for this item: 40 days. ",
+              "following_context": "\n\nRegular supplier performance reviews will continue as planned.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "1b09159a6016719c3fa9646a093ead605e8e3e0a9bbf372e4d3f22d241372331",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6692,
+      "output_tokens": 862,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008898,
+    "api_latency_sec": 5.209670750000441,
+    "normalization_latency_sec": 0.00025254200045310427
+  }
+}

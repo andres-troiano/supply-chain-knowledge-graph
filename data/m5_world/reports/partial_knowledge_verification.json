@@ -1,0 +1,380 @@
+{
+  "accepted_unknown_lead_time": {
+    "n": 9,
+    "samples": [
+      {
+        "document_id": "GDOC017",
+        "subject": "GFAC-001001",
+        "object": "GITM-0186",
+        "attrs": {
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      },
+      {
+        "document_id": "GDOC017",
+        "subject": "GFAC-001001",
+        "object": "GITM-0186",
+        "attrs": {
+          "lead_time_days": null,
+          "lead_time_text": "No lead time has been quoted so far.",
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      },
+      {
+        "document_id": "GDOC032",
+        "subject": "GFAC-002001",
+        "object": "GITM-0011",
+        "attrs": {
+          "lead_time_days": null,
+          "lead_time_text": "No lead time has been quoted so far.",
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      },
+      {
+        "document_id": "GDOC039",
+        "subject": "GFAC-001101",
+        "object": "GITM-0117",
+        "attrs": {
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      },
+      {
+        "document_id": "GDOC046",
+        "subject": "GFAC-002102",
+        "object": "GITM-0030",
+        "attrs": {
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      }
+    ]
+  },
+  "accepted_partial_incident_attrs": {
+    "n": 19,
+    "samples": [
+      {
+        "document_id": "GDOC007",
+        "subject": "DOCINC-GDOC007-EV1",
+        "object": "GFAC-003701",
+        "incident_attributes": {
+          "type": null,
+          "type_original": "production_interruption",
+          "type_normalization": {
+            "original": "production_interruption",
+            "normalized": null,
+            "status": "abstain_unsupported",
+            "rule_id": "abstain.unsupported",
+            "message": "no justified mapping to M1 IncidentType vocabulary",
+            "version": "m3.2-incident-type-norm-1.0.0"
+          },
+          "start_date": "2026-02-19",
+          "start_date_text": "beginning 19 February 2026",
+          "status": null,
+          "status_original": "reported",
+          "status_normalization": {
+            "original": "reported",
+            "normalized": null,
+            "status": "abstain_ambiguous",
+            "rule_id": "abstain.ambiguous_or_facility_state",
+            "message": "label is a reporting verb, occurrence verb, review state, or facility operational phrasing — not a justified incident status",
+            "version": "m3.3-incident-status-norm-1.0.0"
+          },
+          "description": "Interruption to production at Helix Manchester Factory"
+        }
+      },
+      {
+        "document_id": "GDOC013",
+        "subject": "DOCINC-GDOC013-EV1",
+        "object": "GFAC-001101",
+        "incident_attributes": {
+          "type": "natural_disaster",
+          "type_original": "storm",
+          "type_normalization": {
+            "original": "storm",
+            "normalized": "natural_disaster",
+            "status": "mapped",
+            "rule_id": "lex.natural.storm",
+            "message": "lexical variant mapped to natural_disaster",
+            "version": "m3.2-incident-type-norm-1.0.0"
+          },
+          "start_date": "2026-02-24",
+          "start_date_text": "24 February 2026",
+          "status": null,
+          "status_original": "reported",
+          "status_normalization": {
+            "original": "reported",
+            "normalized": null,
+            "status": "abstain_ambiguous",
+            "rule_id": "abstain.ambiguous_or_facility_state",
+            "message": "label is a reporting verb, occurrence verb, review state, or facility operational phrasing — not a justified incident status",
+            "version": "m3.3-incident-status-norm-1.0.0"
+          },
+          "description": "Storm disrupted production at Ember Malmo Factory"
+        }
+      },
+      {
+        "document_id": "GDOC014",
+        "subject": "DOCINC-GDOC014-EV1",
+        "object": "GFAC-000301",
+        "incident_attributes": {
+          "type": null,
+          "type_original": "operational_disruption",
+          "type_normalization": {
+            "original": "operational_disruption",
+            "normalized": null,
+            "status": "abstain_ambiguous",
+            "rule_id": "abstain.ambiguous_generic",
+            "message": "label is too generic or ambiguous for forced M1 mapping",
+            "version": "m3.2-incident-type-norm-1.0.0"
+          },
+          "start_date": "2026-02-28",
+          "start_date_text": "since 28 February 2026",
+          "status": null,
+          "status_original": "recovering",
+          "status_normalization": {
+            "original": "recovering",
+            "normalized": null,
+            "status": "abstain_unsupported",
+            "rule_id": "abstain.unsupported",
+            "message": "no justified mapping to M1 IncidentStatus vocabulary",
+            "version": "m3.3-incident-status-norm-1.0.0"
+          },
+          "description": "Production disruption affecting Nordic Manchester Foundry and Atlas Tokyo Campus; normal production could not run since 28 February 2026, with mitigation measures in place and operations returning to normal."
+        }
+      },
+      {
+        "document_id": "GDOC014",
+        "subject": "DOCINC-GDOC014-EV1",
+        "object": "GFAC-003501",
+        "incident_attributes": {
+          "type": null,
+          "type_original": "operational_disruption",
+          "type_normalization": {
+            "original": "operational_disruption",
+            "normalized": null,
+            "status": "abstain_ambiguous",
+            "rule_id": "abstain.ambiguous_generic",
+            "message": "label is too generic or ambiguous for forced M1 mapping",
+            "version": "m3.2-incident-type-norm-1.0.0"
+          },
+          "start_date": "2026-02-28",
+          "start_date_text": "since 28 February 2026",
+          "status": null,
+          "status_original": "recovering",
+          "status_normalization": {
+            "original": "recovering",
+            "normalized": null,
+            "status": "abstain_unsupported",
+            "rule_id": "abstain.unsupported",
+            "message": "no justified mapping to M1 IncidentStatus vocabulary",
+            "version": "m3.3-incident-status-norm-1.0.0"
+          },
+          "description": "Production disruption affecting Nordic Manchester Foundry and Atlas Tokyo Campus; normal production could not run since 28 February 2026, with mitigation measures in place and operations returning to normal."
+        }
+      },
+      {
+        "document_id": "GDOC033",
+        "subject": "DOCINC-GDOC033-EV1",
+        "object": "GFAC-000701",
+        "incident_attributes": {
+          "type": "quality_issue",
+          "type_original": "quality_issue",
+          "type_normalization": {
+            "original": "quality_issue",
+            "normalized": "quality_issue",
+            "status": "canonical",
+            "rule_id": "exact.m1_canonical",
+            "message": "already an M1 IncidentType value",
+            "version": "m3.2-incident-type-norm-1.0.0"
+          },
+          "start_date": "2026-03-11",
+          "start_date_text": "11 March 2026",
+          "status": null,
+          "status_original": "disrupted",
+          "status_normalization": {
+            "original": "disrupted",
+            "normalized": null,
+            "status": "abstain_unsupported",
+            "rule_id": "abstain.unsupported",
+            "message": "no justified mapping to M1 IncidentStatus vocabulary",
+            "version": "m3.3-incident-status-norm-1.0.0"
+          },
+          "description": "Batch defect causing disruption at Cobalt Birmingham Factory and Nova Bilbao Factory"
+        }
+      }
+    ]
+  },
+  "negative_withheld": {
+    "n": 9,
+    "samples": [
+      {
+        "document_id": "GDOC016",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC023",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC024",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC029",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC031",
+        "status": "withheld"
+      }
+    ]
+  },
+  "conditional_withheld": {
+    "n": 8,
+    "samples": [
+      {
+        "document_id": "GDOC002",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC008",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC012",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC020",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC021",
+        "status": "withheld"
+      }
+    ]
+  },
+  "rejected_stance_withheld": {
+    "n": 2,
+    "samples": [
+      {
+        "document_id": "GDOC071",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC094",
+        "status": "withheld"
+      }
+    ]
+  },
+  "attribute_conflict_withheld": {
+    "n": 8,
+    "samples": [
+      {
+        "document_id": "GDOC011",
+        "status": "withheld",
+        "attrs": {
+          "lead_time_days": 29,
+          "lead_time_text": "29 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      },
+      {
+        "document_id": "GDOC015",
+        "status": "withheld",
+        "attrs": {
+          "lead_time_days": 41,
+          "lead_time_text": "41 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      },
+      {
+        "document_id": "GDOC059",
+        "status": "withheld",
+        "attrs": {
+          "lead_time_days": 36,
+          "lead_time_text": "36 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      },
+      {
+        "document_id": "GDOC084",
+        "status": "withheld",
+        "attrs": {
+          "lead_time_days": 9,
+          "lead_time_text": "9 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      },
+      {
+        "document_id": "GDOC086",
+        "status": "withheld",
+        "attrs": {
+          "lead_time_days": 48,
+          "lead_time_text": "48 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null
+        }
+      }
+    ]
+  },
+  "ambiguous_or_unresolved": {
+    "n": 6,
+    "samples": [
+      {
+        "document_id": "GDOC003",
+        "disposition": "unresolved_entity",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC018",
+        "disposition": "ambiguous_entity",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC038",
+        "disposition": "unresolved_entity",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC049",
+        "disposition": "unresolved_entity",
+        "status": "withheld"
+      },
+      {
+        "document_id": "GDOC053",
+        "disposition": "unresolved_entity",
+        "status": "withheld"
+      }
+    ]
+  },
+  "checks": {
+    "missing_not_defaulted_to_false_values": true,
+    "conflicts_not_used_as_support_for_canonical_value": true,
+    "negatives_not_materialized_as_positive": true
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "document_id": "GDOC045",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC045",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Pacific Basel Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Pacific Basel Foundry remains an established producer of stainless carbon fibre roll (item code GITM-0061).",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+            "following_context": " Standard lead time is 45 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless carbon fibre roll (item code GITM-0061)",
+        "evidence_quotes": [
+          {
+            "quote": "stainless carbon fibre roll (item code GITM-0061)",
+            "preceding_context": "Pacific Basel Foundry remains an established producer of ",
+            "following_context": ". Standard lead time is 45 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "GITM-0061",
+          "product_type": "stainless carbon fibre roll"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Pacific Components AB",
+        "evidence_quotes": [
+          {
+            "quote": "Pacific Components AB",
+            "preceding_context": "Pacific Basel Foundry remains an established producer of stainless carbon fibre roll (item code GITM-0061). Standard lead time is 45 days. ",
+            "following_context": " operates Pacific Basel Foundry.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Pacific Components AB operates Pacific Basel Foundry.",
+            "preceding_context": "Pacific Basel Foundry remains an established producer of stainless carbon fibre roll (item code GITM-0061). Standard lead time is 45 days. ",
+            "following_context": "\n\nQuality documentation and certificates for all affected product families remain available on request.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 45,
+          "lead_time_text": "45 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Pacific Basel Foundry remains an established producer of stainless carbon fibre roll (item code GITM-0061).",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+            "following_context": " Standard lead time is 45 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Standard lead time is 45 days.",
+            "preceding_context": "Pacific Basel Foundry remains an established producer of stainless carbon fibre roll (item code GITM-0061). ",
+            "following_context": " Pacific Components AB operates Pacific Basel Foundry.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is explicitly described in the document; investment, planning, and service statements were not modeled as incidents."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Pacific Basel Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Pacific Basel Foundry remains an established producer of stainless carbon fibre roll (item code GITM-0061).",
+            "start": 63,
+            "end": 170
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless carbon fibre roll (item code GITM-0061)",
+        "evidence_spans": [
+          {
+            "quote": "stainless carbon fibre roll (item code GITM-0061)",
+            "start": 120,
+            "end": 169
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "GITM-0061",
+          "product_type": "stainless carbon fibre roll"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Pacific Components AB",
+        "evidence_spans": [
+          {
+            "quote": "Pacific Components AB",
+            "start": 202,
+            "end": 223
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "OPERATES requires Supplier->Facility, got Supplier->Supplier",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M3",
+            "local_event_id": null
+          },
+          "predicate": "OPERATES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "operates",
+            "notes": null
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Pacific Components AB operates Pacific Basel Foundry.",
+              "preceding_context": "Pacific Basel Foundry remains an established producer of stainless carbon fibre roll (item code GITM-0061). Standard lead time is 45 days. ",
+              "following_context": "\n\nQuality documentation and certificates for all affected product families remain available on request.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      },
+      {
+        "component_kind": "assertion",
+        "component_id": "A2",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "PRODUCES requires Facility->Item, got Supplier->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A2",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": 45,
+            "lead_time_text": "45 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": null
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Pacific Basel Foundry remains an established producer of stainless carbon fibre roll (item code GITM-0061).",
+              "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+              "following_context": " Standard lead time is 45 days.",
+              "expected_start": null
+            },
+            {
+              "quote": "Standard lead time is 45 days.",
+              "preceding_context": "Pacific Basel Foundry remains an established producer of stainless carbon fibre roll (item code GITM-0061). ",
+              "following_context": " Pacific Components AB operates Pacific Basel Foundry.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "ddbcb9b6763c78aa661c9672b8676415ba37bf6d64984de569ec1d8532ca9a51",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6727,
+      "output_tokens": 837,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00881175,
+    "api_latency_sec": 5.826310749998811,
+    "normalization_latency_sec": 0.00013250000120024197
+  }
+}

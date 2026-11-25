@@ -1,0 +1,387 @@
+{
+  "document_id": "GDOC095",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC095",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Meridian Graz Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Meridian Graz Factory",
+            "preceding_context": "The output at ",
+            "following_context": " continues to include stainless titanium bar.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless titanium bar",
+        "evidence_quotes": [
+          {
+            "quote": "stainless titanium bar",
+            "preceding_context": "continues to include ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "precision drive shaft",
+        "evidence_quotes": [
+          {
+            "quote": "precision drive shaft",
+            "preceding_context": "producer of ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "audit",
+        "event_description": "Routine safety audit across the region",
+        "occurrence_date": null,
+        "occurrence_date_text": "later this year",
+        "reported_status": "scheduled",
+        "evidence_quotes": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A routine safety audit across the region is scheduled for later this year.",
+              "preceding_context": "",
+              "following_context": "",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later this year",
+              "preceding_context": "is scheduled for ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "is scheduled",
+              "preceding_context": "across the region ",
+              "following_context": " for later this year.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "across the region"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Output at facility includes the item."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The output at Meridian Graz Factory continues to include stainless titanium bar.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Established producer of the item."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Meridian Graz Factory remains an established producer of precision drive shaft.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Meridian Graz Factory",
+        "evidence_spans": [
+          {
+            "quote": "Meridian Graz Factory",
+            "start": 78,
+            "end": 99
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless titanium bar",
+        "evidence_spans": [
+          {
+            "quote": "stainless titanium bar",
+            "start": 121,
+            "end": 143
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "precision drive shaft",
+        "evidence_spans": [
+          {
+            "quote": "precision drive shaft",
+            "start": 203,
+            "end": 224
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "audit",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "audit",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Routine safety audit across the region",
+        "occurrence_date": null,
+        "occurrence_date_text": "later this year",
+        "reported_status": "scheduled",
+        "evidence": [
+          {
+            "quote": "A routine safety audit across the region is scheduled for later this year.",
+            "start": 358,
+            "end": 432
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A routine safety audit across the region is scheduled for later this year.",
+              "start": 358,
+              "end": 432
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later this year",
+              "start": 416,
+              "end": 431
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "is scheduled",
+              "start": 399,
+              "end": 411
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "across the region"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC095",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Output at facility includes the item."
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Meridian Graz Factory continues to include stainless titanium bar.",
+            "start": 64,
+            "end": 144
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC095",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Established producer of the item."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Meridian Graz Factory remains an established producer of precision drive shaft.",
+            "start": 146,
+            "end": 225
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "43c35ae94c83d28d4bca9bfca61c45d833991d3adc06a288dc9f41395f2bdf46",
+    "cache_status": "hit",
+    "cache_replay_latency_sec": 0.00026645900106814224,
+    "original_api_latency_sec": 5.0697241660000145,
+    "original_estimated_cost_usd": 0.008525999999999999,
+    "incremental_replay_cost_usd": 0,
+    "usage": {
+      "input_tokens": 6676,
+      "output_tokens": 782,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "recovered_from_cached_parsed": false
+  }
+}

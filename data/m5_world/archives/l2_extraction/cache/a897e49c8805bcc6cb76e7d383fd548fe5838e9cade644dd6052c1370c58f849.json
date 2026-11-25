@@ -1,0 +1,75 @@
+{
+  "status": "success",
+  "document_id": "GDOC068",
+  "content_hash": "c2aa938697204afba04da18579e932362bc03ef88219112e4bc062040a3071d2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC068",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Silverline Dresden Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Silverline Dresden Foundry",
+            "preceding_context": "Supply risk note, April 15, 2026. ",
+            "following_context": " passed its annual safety audit with no findings.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "extractor_notes": "The document contains an audit outcome and monitoring disclaimer, but no in-scope supplier/facility/item/incident propositions beyond the facility mention itself."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Silverline Dresden Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Silverline Dresden Foundry",
+            "start": 34,
+            "end": 60
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6663,
+    "output_tokens": 133,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 2.0403475830007665,
+  "normalization_latency_sec": 3.9833999835536815e-05,
+  "total_latency_sec": 2.0563000830006786,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.00559575,
+  "cost_uncertain": false
+}

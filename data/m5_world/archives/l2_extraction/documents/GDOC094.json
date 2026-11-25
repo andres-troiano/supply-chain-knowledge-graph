@@ -1,0 +1,342 @@
+{
+  "document_id": "GDOC094",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC094",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cedar Malmo Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Cedar Malmo Plant",
+            "preceding_context": "Earlier reports claimed that ",
+            "following_context": " had been affected by a contamination problem.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "contamination",
+        "event_description": "Contamination problem affecting Cedar Malmo Plant",
+        "occurrence_date": "2026-05-12",
+        "occurrence_date_text": "12 May 2026",
+        "reported_status": "disputed",
+        "evidence_quotes": [
+          {
+            "quote": "Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem.",
+            "preceding_context": "Weekly supply watch, 12 May 2026. ",
+            "following_context": " The company dismissed the reports as unfounded.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "contamination problem",
+              "preceding_context": "had been affected by a ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "12 May 2026",
+              "preceding_context": "Weekly supply watch, ",
+              "following_context": " Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The company dismissed the reports as unfounded.",
+              "preceding_context": " Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem. ",
+              "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "reported_status": "Claim is explicitly dismissed as unfounded."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "reported",
+        "attributed_to": "earlier reports",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Claimed contamination problem affecting the plant."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem.",
+            "preceding_context": "Weekly supply watch, 12 May 2026. ",
+            "following_context": " The company dismissed the reports as unfounded.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [
+          {
+            "quote": "The company dismissed the reports as unfounded.",
+            "preceding_context": " Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "notes": "The source reports and rejects the earlier claim; not endorsed as fact."
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "historical",
+        "source_stance": "rejected",
+        "attributed_to": "earlier reports",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Reported by others but rejected by the company."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem.",
+            "preceding_context": "Weekly supply watch, 12 May 2026. ",
+            "following_context": " The company dismissed the reports as unfounded.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [
+          {
+            "quote": "The company dismissed the reports as unfounded.",
+            "preceding_context": " Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "notes": "Alternative phrasing of the reported claim, marked as rejected."
+      }
+    ],
+    "extractor_notes": "No mention extracted for the company because it is referred to only as 'The company' without a recoverable named entity in the document."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cedar Malmo Plant",
+        "evidence_spans": [
+          {
+            "quote": "Cedar Malmo Plant",
+            "start": 63,
+            "end": 80
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "contamination",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "contamination",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Contamination problem affecting Cedar Malmo Plant",
+        "occurrence_date": "2026-05-12",
+        "occurrence_date_text": "12 May 2026",
+        "reported_status": "disputed",
+        "evidence": [
+          {
+            "quote": "Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem.",
+            "start": 34,
+            "end": 126
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "contamination problem",
+              "start": 104,
+              "end": 125
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "12 May 2026",
+              "start": 21,
+              "end": 32
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The company dismissed the reports as unfounded.",
+              "start": 127,
+              "end": 174
+            }
+          ]
+        },
+        "attribute_notes": {
+          "reported_status": "Claim is explicitly dismissed as unfounded."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC094",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "historical",
+        "source_stance": "rejected",
+        "attributed_to": "earlier reports",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Reported by others but rejected by the company."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem.",
+            "start": 34,
+            "end": 126
+          }
+        ],
+        "stance_evidence_spans": [
+          {
+            "quote": "The company dismissed the reports as unfounded.",
+            "start": 127,
+            "end": 174
+          }
+        ],
+        "notes": "Alternative phrasing of the reported claim, marked as rejected."
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "AFFECTS requires Incident->Facility, got Facility->Incident",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "AFFECTS",
+          "object": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "mention_id": null,
+            "local_event_id": "EV1"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "reported",
+          "attributed_to": "earlier reports",
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "Claimed contamination problem affecting the plant."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem.",
+              "preceding_context": "Weekly supply watch, 12 May 2026. ",
+              "following_context": " The company dismissed the reports as unfounded.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [
+            {
+              "quote": "The company dismissed the reports as unfounded.",
+              "preceding_context": " Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem. ",
+              "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+              "expected_start": null
+            }
+          ],
+          "notes": "The source reports and rejects the earlier claim; not endorsed as fact."
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "d4beae2eafd20255324921ce0d2abafaa8015a45f74af77c01cf7acf0be0b89e",
+    "cache_status": "hit",
+    "cache_replay_latency_sec": 0.00039220899998326786,
+    "original_api_latency_sec": 5.887146540999311,
+    "original_estimated_cost_usd": 0.008976000000000001,
+    "incremental_replay_cost_usd": 0,
+    "usage": {
+      "input_tokens": 6652,
+      "output_tokens": 886,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "recovered_from_cached_parsed": false
+  }
+}

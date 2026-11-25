@@ -1,0 +1,300 @@
+{
+  "document_id": "GDOC099",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC099",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Manchester Works",
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Manchester Works",
+            "preceding_context": null,
+            "following_context": " continues to produce transmission kit, stainless type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "transmission kit, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "transmission kit, stainless type",
+            "preceding_context": "continues to produce",
+            "following_context": ". Orders are typically fulfilled within 33 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "transmission kit",
+          "product_variant": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "turbine blade set, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "turbine blade set, compact type",
+            "preceding_context": "remains an established producer of",
+            "following_context": ". The quoted production lead time is 30 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "turbine blade set",
+          "product_variant": "compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 33,
+          "lead_time_text": "33 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Manchester Works continues to produce transmission kit, stainless type. Orders are typically fulfilled within 33 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 30,
+          "lead_time_text": "30 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Manchester Works remains an established producer of turbine blade set, compact type. The quoted production lead time is 30 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Manchester Works",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Manchester Works",
+            "start": 0,
+            "end": 23
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "transmission kit, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "transmission kit, stainless type",
+            "start": 45,
+            "end": 77
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "transmission kit",
+          "product_variant": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "turbine blade set, compact type",
+        "evidence_spans": [
+          {
+            "quote": "turbine blade set, compact type",
+            "start": 185,
+            "end": 216
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "turbine blade set",
+          "product_variant": "compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC099",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 33,
+          "lead_time_text": "33 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Manchester Works continues to produce transmission kit, stainless type. Orders are typically fulfilled within 33 days.",
+            "start": 0,
+            "end": 125
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC099",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 30,
+          "lead_time_text": "30 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Manchester Works remains an established producer of turbine blade set, compact type. The quoted production lead time is 30 days.",
+            "start": 126,
+            "end": 261
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "9ab40b3fdb95dca1ab63b7aa44586a0621f5a39b169c26865045df7ea9175501",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6646,
+      "output_tokens": 705,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008157000000000001,
+    "api_latency_sec": 4.466706291001174,
+    "normalization_latency_sec": 0.00021816699882037938
+  }
+}

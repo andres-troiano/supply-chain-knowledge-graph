@@ -1,0 +1,479 @@
+{
+  "document_id": "GDOC101",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC101",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Malmo Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Malmo Foundry",
+            "preceding_context": "As before, ",
+            "following_context": " manufactures relay switch, low-noise type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "relay switch, low-noise type",
+        "evidence_quotes": [
+          {
+            "quote": "relay switch, low-noise type",
+            "preceding_context": "manufactures ",
+            "following_context": ". Standard lead time is 6 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "relay switch",
+          "product_variant": "low-noise type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Solace Casting AB",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Casting AB",
+            "preceding_context": "Solace Malmo Foundry is run by ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "low-noise power inverter",
+        "evidence_quotes": [
+          {
+            "quote": "low-noise power inverter",
+            "preceding_context": "Solace Malmo Foundry keeps ",
+            "following_context": " in regular production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_variant": "low-noise"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 6,
+          "lead_time_text": "6 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Standard lead time stated."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "As before, Solace Malmo Foundry manufactures relay switch, low-noise type. Standard lead time is 6 days.",
+            "preceding_context": "",
+            "following_context": " Solace Malmo Foundry is run by Solace Casting AB.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Solace Malmo Foundry is run by Solace Casting AB.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Regular production stated; no lead time stated."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Solace Malmo Foundry keeps low-noise power inverter in regular production.",
+            "preceding_context": "",
+            "following_context": "The planning team is coordinating closely with logistics partners on delivery windows.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A4",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Applies to delivery schedules if adjustment is needed."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "No specific facility incident described; included as a conditional sourcing/delivery proposition."
+      }
+    ],
+    "extractor_notes": "No local incident events were explicitly described in the source."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Malmo Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Solace Malmo Foundry",
+            "start": 84,
+            "end": 104
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "relay switch, low-noise type",
+        "evidence_spans": [
+          {
+            "quote": "relay switch, low-noise type",
+            "start": 118,
+            "end": 146
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "relay switch",
+          "product_variant": "low-noise type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Solace Casting AB",
+        "evidence_spans": [
+          {
+            "quote": "Solace Casting AB",
+            "start": 209,
+            "end": 226
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "low-noise power inverter",
+        "evidence_spans": [
+          {
+            "quote": "low-noise power inverter",
+            "start": 256,
+            "end": 280
+          }
+        ],
+        "extracted_attributes": {
+          "product_variant": "low-noise"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC101",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 6,
+          "lead_time_text": "6 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Standard lead time stated."
+        },
+        "evidence_spans": [
+          {
+            "quote": "As before, Solace Malmo Foundry manufactures relay switch, low-noise type. Standard lead time is 6 days.",
+            "start": 73,
+            "end": 177
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC101",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Solace Malmo Foundry is run by Solace Casting AB.",
+            "start": 178,
+            "end": 227
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "GDOC101",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Regular production stated; no lead time stated."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Solace Malmo Foundry keeps low-noise power inverter in regular production.",
+            "start": 229,
+            "end": 303
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A4",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "AFFECTS requires Incident->Facility, got Supplier->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A4",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M3",
+            "local_event_id": null
+          },
+          "predicate": "AFFECTS",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "conditional",
+          "temporal_scope": "future",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "Applies to delivery schedules if adjustment is needed."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+              "preceding_context": "",
+              "following_context": "",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": "No specific facility incident described; included as a conditional sourcing/delivery proposition."
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "fa51207b316c47534095f0e17a77e144b39dbdfa5c1ada3ed69010fed01deab3",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6734,
+      "output_tokens": 1125,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.010113,
+    "api_latency_sec": 6.537204333000773,
+    "normalization_latency_sec": 0.00023266599964699708
+  }
+}

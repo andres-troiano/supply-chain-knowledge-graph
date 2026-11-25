@@ -1,0 +1,181 @@
+{
+  "document_id": "GDOC009",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC009",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Pinnacle Wroclaw Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Pinnacle Wroclaw Foundry",
+            "preceding_context": "Customers can now source heavy-duty drive shaft from ",
+            "following_context": ", where it is produced in-house.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty drive shaft",
+        "evidence_quotes": [
+          {
+            "quote": "heavy-duty drive shaft",
+            "preceding_context": "Customers can now source ",
+            "following_context": " from Pinnacle Wroclaw Foundry, where it is produced in-house.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 16,
+          "lead_time_text": "16 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time quoted in source."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Customers can now source heavy-duty drive shaft from Pinnacle Wroclaw Foundry, where it is produced in-house. The quoted production lead time is 16 days.",
+            "preceding_context": "A short update for purchasing and planning teams follows.\n\n",
+            "following_context": "\n\nOur commercial teams continue to review capacity allocation across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Pinnacle Wroclaw Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Pinnacle Wroclaw Foundry",
+            "start": 112,
+            "end": 136
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty drive shaft",
+        "evidence_spans": [
+          {
+            "quote": "heavy-duty drive shaft",
+            "start": 84,
+            "end": 106
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC009",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 16,
+          "lead_time_text": "16 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time quoted in source."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Customers can now source heavy-duty drive shaft from Pinnacle Wroclaw Foundry, where it is produced in-house. The quoted production lead time is 16 days.",
+            "start": 59,
+            "end": 212
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "bc2647f3c93721948f4937774ea81ee0b1919c9d431794f0fa48d8e5e9338ffa",
+    "cache_status": "hit",
+    "cache_replay_latency_sec": 0.000240542000028654,
+    "original_api_latency_sec": 5.293076625001049,
+    "original_estimated_cost_usd": 0.00696075,
+    "incremental_replay_cost_usd": 0,
+    "usage": {
+      "input_tokens": 6677,
+      "output_tokens": 434,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "recovered_from_cached_parsed": false
+  }
+}

@@ -1,0 +1,372 @@
+[
+  {
+    "document_id": "GDOC014",
+    "document_type": "risk_bulletin",
+    "title": "Operations disrupted at Nordic Manchester Foundry and other sites",
+    "publication_date": "2026-03-01",
+    "word_count": 46,
+    "text": "Bulletin issued 1 March 2026. Nordic Manchester Foundry and Atlas Tokyo Campus have been unable to run normal production since 28 February 2026. Mitigation measures are in place and operations are returning to normal. Regional planners continue to monitor lead-time and allocation updates across the network.",
+    "scenarios": [
+      "documentary_only_affects",
+      "partial_knowledge",
+      "multi_facility",
+      "multi_assertion"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Nordic Manchester Foundry and Atlas Tokyo Campus have been unable to run normal production since 28 February 2026."
+        ]
+      },
+      {
+        "assertion_id": "A2",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Nordic Manchester Foundry and Atlas Tokyo Campus have been unable to run normal production since 28 February 2026."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_novel_fact"
+      },
+      {
+        "assertion_id": "A2",
+        "disposition": "eligible_novel_fact"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "AFFECTS",
+        "subject_canonical_id": "DOCINC-GDOC014-EV1",
+        "object_canonical_id": "GFAC-000301",
+        "relationship_attributes": {},
+        "incident_attributes": {
+          "type": null,
+          "start_date": "2026-02-28",
+          "status": "mitigated"
+        },
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": true,
+        "notes": null
+      },
+      {
+        "fact_id": "F2",
+        "predicate": "AFFECTS",
+        "subject_canonical_id": "DOCINC-GDOC014-EV1",
+        "object_canonical_id": "GFAC-003501",
+        "relationship_attributes": {},
+        "incident_attributes": {
+          "type": null,
+          "start_date": "2026-02-28",
+          "status": "mitigated"
+        },
+        "source_assertion_ids": [
+          "A2"
+        ],
+        "is_novel": true,
+        "notes": null
+      }
+    ],
+    "content_hash": "663838c065f843be10817127b6633b3e0a88c6845248d3f9a9a7121de3e29d42"
+  },
+  {
+    "document_id": "GDOC037",
+    "document_type": "incident_report",
+    "title": "Multi-site disruption reported",
+    "publication_date": "2026-03-19",
+    "word_count": 212,
+    "text": "Bilbao, 19 March 2026 — On 12 March 2026, a quality escape disrupted operations at Prism Bilbao Campus. The situation has not yet been brought under control. A containment team has been formed to trace the root cause. Customers holding parts from the suspect batches have been advised to quarantine them.\n\nOn 13 March 2026, an earthquake disrupted operations at Horizon Gothenburg Factory. The disruption remains unresolved at the time of writing. Inbound and outbound freight has been rerouted through neighboring depots. Pumping and drying work is under way across the production halls.\n\nManagement has convened a crisis group that meets twice daily. Buffer stock held downstream is expected to cover several days of demand. Customers with open orders are being contacted directly by the commercial team. A cross-functional team is tracking the situation hour by hour. The commercial team is reviewing delivery commitments for the coming weeks.\n\nPlanners are rebalancing the production schedule across the wider network. Safety of personnel remains the first priority throughout the response. Regional authorities have been informed in line with standard procedure. Procurement teams have started to contact alternative sources as a precaution.\n\nA routine safety audit across the region is scheduled for later this year.\n\nA follow-up note will be issued when the situation changes.",
+    "scenarios": [
+      "documentary_only_affects",
+      "multi_facility",
+      "multi_assertion",
+      "multi_event"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "On 12 March 2026, a quality escape disrupted operations at Prism Bilbao Campus."
+        ]
+      },
+      {
+        "assertion_id": "A2",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "On 13 March 2026, an earthquake disrupted operations at Horizon Gothenburg Factory."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_novel_fact"
+      },
+      {
+        "assertion_id": "A2",
+        "disposition": "eligible_novel_fact"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "AFFECTS",
+        "subject_canonical_id": "DOCINC-GDOC037-EV1",
+        "object_canonical_id": "GFAC-003201",
+        "relationship_attributes": {},
+        "incident_attributes": {
+          "type": "quality_issue",
+          "start_date": "2026-03-12",
+          "status": "open"
+        },
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": true,
+        "notes": null
+      },
+      {
+        "fact_id": "F2",
+        "predicate": "AFFECTS",
+        "subject_canonical_id": "DOCINC-GDOC037-EV2",
+        "object_canonical_id": "GFAC-003002",
+        "relationship_attributes": {},
+        "incident_attributes": {
+          "type": "natural_disaster",
+          "start_date": "2026-03-13",
+          "status": "open"
+        },
+        "source_assertion_ids": [
+          "A2"
+        ],
+        "is_novel": true,
+        "notes": null
+      }
+    ],
+    "content_hash": "90a4dee5fe066289943ef32495ed62c37e826f5059942bbd38f91f252f9acb2f"
+  },
+  {
+    "document_id": "GDOC046",
+    "document_type": "supplier_announcement",
+    "title": "New production of stainless hydraulic press",
+    "publication_date": "2026-03-30",
+    "word_count": 65,
+    "text": "This notice informs customers of recent developments in our operations.\n\nCustomers can now source stainless hydraulic press from Granite Cleveland Factory, where it is produced in-house. No lead time has been quoted so far.\n\nTechnical data sheets can be requested through the usual channels. The planning team is coordinating closely with logistics partners on delivery windows.\n\nPlanning teams are encouraged to review their forecasts accordingly.",
+    "scenarios": [
+      "documentary_only_produces",
+      "unknown_lead_time"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Customers can now source stainless hydraulic press from Granite Cleveland Factory, where it is produced in-house."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_novel_fact"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "PRODUCES",
+        "subject_canonical_id": "GFAC-002102",
+        "object_canonical_id": "GITM-0030",
+        "relationship_attributes": {},
+        "incident_attributes": null,
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": true,
+        "notes": null
+      }
+    ],
+    "content_hash": "4d07080c6f1af925dfcf42cb8e442fcfd826a96930c6bce27c691eea47b82742"
+  },
+  {
+    "document_id": "GDOC069",
+    "document_type": "supplier_announcement",
+    "title": "Production update from Ivory Tokyo Works",
+    "publication_date": "2026-04-17",
+    "word_count": 47,
+    "text": "Please find below the latest changes to our supply footprint.\n\nAs before, Ivory Tokyo Works manufactures compact battery charger. Lead time for this item: 20 days.\n\nStandard commercial terms apply and no change to existing contracts is intended.\n\nPlanning teams are encouraged to review their forecasts accordingly.",
+    "scenarios": [
+      "corroboration_produces"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 20,
+          "lead_time_text": "20 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "As before, Ivory Tokyo Works manufactures compact battery charger.",
+          "Lead time for this item: 20 days."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "eligible_attribute_corroboration"
+      }
+    ],
+    "canonical_facts": [
+      {
+        "fact_id": "F1",
+        "predicate": "PRODUCES",
+        "subject_canonical_id": "GFAC-002002",
+        "object_canonical_id": "GITM-0168",
+        "relationship_attributes": {
+          "lead_time_days": 20
+        },
+        "incident_attributes": null,
+        "source_assertion_ids": [
+          "A1"
+        ],
+        "is_novel": false,
+        "notes": null
+      }
+    ],
+    "content_hash": "ffd554f5abbda2f5ff85d05b600f55e52f745194a21b84a42905cc95c47231ba"
+  },
+  {
+    "document_id": "GDOC094",
+    "document_type": "risk_bulletin",
+    "title": "Reports about Cedar Malmo Plant disputed",
+    "publication_date": "2026-05-12",
+    "word_count": 39,
+    "text": "Weekly supply watch, 12 May 2026. Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem. The company dismissed the reports as unfounded. Regional planners continue to monitor lead-time and allocation updates across the network.",
+    "scenarios": [
+      "distractor"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "rejected",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          "Earlier reports claimed that Cedar Malmo Plant had been affected by a contamination problem."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "rejected_or_unendorsed"
+      }
+    ],
+    "canonical_facts": [],
+    "content_hash": "31bfd7a2597adae1ab5436c17868eee3b143c25fe841c9663df3893966aace80"
+  },
+  {
+    "document_id": "GDOC098",
+    "document_type": "risk_bulletin",
+    "title": "Production update from Helix Tokyo Works",
+    "publication_date": "2026-05-17",
+    "word_count": 36,
+    "text": "Weekly supply watch, 2026-05-17. As before, Helix Tokyo Works manufactures valve manifold, stainless type (item code GITM-0023). Orders are typically fulfilled within 46 days. Regional planners continue to monitor lead-time and allocation updates across the network.",
+    "scenarios": [
+      "attribute_conflict"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "predicate": "PRODUCES",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 46,
+          "lead_time_text": "46 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          "As before, Helix Tokyo Works manufactures valve manifold, stainless type (item code GITM-0023).",
+          "Orders are typically fulfilled within 46 days."
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "assertion_id": "A1",
+        "disposition": "attribute_conflict"
+      }
+    ],
+    "canonical_facts": [],
+    "content_hash": "2235ad8fbbd984358893f78e1405740f532c23b8c7e54571f52ec843abe8dca1"
+  }
+]

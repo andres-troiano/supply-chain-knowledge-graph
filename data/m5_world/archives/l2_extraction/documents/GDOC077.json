@@ -1,0 +1,336 @@
+{
+  "document_id": "GDOC077",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC077",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Gothenburg Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Gothenburg Factory",
+            "preceding_context": "Since 25 April 2026, ",
+            "following_context": " has been dealing with a workers' strike.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Gothenburg"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_disruption",
+        "event_description": "Workers' strike at Horizon Gothenburg Factory",
+        "occurrence_date": "2026-04-25",
+        "occurrence_date_text": "25 April 2026",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Since 25 April 2026, Horizon Gothenburg Factory has been dealing with a workers' strike.",
+            "preceding_context": "Gothenburg, 25 April 2026 — ",
+            "following_context": " The disruption has been contained, although recovery is not yet complete.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "workers' strike",
+              "preceding_context": "has been dealing with a ",
+              "following_context": " The disruption has been contained, although recovery is not yet complete.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "Since 25 April 2026",
+              "preceding_context": "Gothenburg, ",
+              "following_context": " Horizon Gothenburg Factory has been dealing with a workers' strike.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The disruption has been contained, although recovery is not yet complete.",
+              "preceding_context": "has been dealing with a workers' strike. ",
+              "following_context": " Mediators have been invited to the next round of talks.",
+              "expected_start": null
+            },
+            {
+              "quote": "recovery is not yet complete",
+              "preceding_context": "The disruption has been contained, although ",
+              "following_context": " Mediators have been invited to the next round of talks.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "containment": "The disruption has been contained.",
+          "recovery": "Recovery is not yet complete."
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "response_action",
+        "event_description": "Mediators invited to next round of talks",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "planned",
+        "evidence_quotes": [
+          {
+            "quote": "Mediators have been invited to the next round of talks.",
+            "preceding_context": "Recovery is not yet complete. ",
+            "following_context": " Outbound shipments have been limited to stock already packed.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Mediators have been invited to the next round of talks.",
+              "preceding_context": "Recovery is not yet complete. ",
+              "following_context": " Outbound shipments have been limited to stock already packed.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been invited",
+              "preceding_context": "Mediators ",
+              "following_context": " to the next round of talks.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "actor": "Mediators",
+          "action": "invited to the next round of talks"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Workers' strike affects Horizon Gothenburg Factory."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Since 25 April 2026, Horizon Gothenburg Factory has been dealing with a workers' strike.",
+            "preceding_context": "Gothenburg, 25 April 2026 — ",
+            "following_context": " The disruption has been contained, although recovery is not yet complete.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Only the core in-scope facility, incident event, and direct affect assertion were extracted conservatively; operational response details were not modeled as separate in-scope entities."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Gothenburg Factory",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Gothenburg Factory",
+            "start": 49,
+            "end": 75
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Gothenburg"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_disruption",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": {
+          "original": "labor_disruption",
+          "normalized": "labor_strike",
+          "status": "mapped",
+          "rule_id": "lex.labor.disruption",
+          "message": "lexical variant mapped to labor_strike",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Workers' strike at Horizon Gothenburg Factory",
+        "occurrence_date": "2026-04-25",
+        "occurrence_date_text": "25 April 2026",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Since 25 April 2026, Horizon Gothenburg Factory has been dealing with a workers' strike.",
+            "start": 28,
+            "end": 116
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "workers' strike",
+              "start": 100,
+              "end": 115
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "Since 25 April 2026",
+              "start": 28,
+              "end": 47
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The disruption has been contained, although recovery is not yet complete.",
+              "start": 117,
+              "end": 190
+            },
+            {
+              "quote": "recovery is not yet complete",
+              "start": 161,
+              "end": 189
+            }
+          ]
+        },
+        "attribute_notes": {
+          "containment": "The disruption has been contained.",
+          "recovery": "Recovery is not yet complete."
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "response_action",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "response_action",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Mediators invited to next round of talks",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "planned",
+        "evidence": [
+          {
+            "quote": "Mediators have been invited to the next round of talks.",
+            "start": 191,
+            "end": 246
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Mediators have been invited to the next round of talks.",
+              "start": 191,
+              "end": 246
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "have been invited",
+              "start": 201,
+              "end": 218
+            }
+          ]
+        },
+        "attribute_notes": {
+          "actor": "Mediators",
+          "action": "invited to the next round of talks"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC077",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Workers' strike affects Horizon Gothenburg Factory."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Since 25 April 2026, Horizon Gothenburg Factory has been dealing with a workers' strike.",
+            "start": 28,
+            "end": 116
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "e16e03aafe687b06f6db041cfe6fe3fa8fc0a0f0a496c732cfaba2a804c5396d",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6867,
+      "output_tokens": 875,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00908775,
+    "api_latency_sec": 5.693419540999457,
+    "normalization_latency_sec": 0.00026745799914351664
+  }
+}

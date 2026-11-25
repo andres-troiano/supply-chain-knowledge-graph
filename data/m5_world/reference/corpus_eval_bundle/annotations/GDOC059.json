@@ -5,76 +5,51 @@
       {
         "mention_id": "M1",
         "entity_type": "Facility",
-        "surface_form": "Nordic Malmo Foundry",
+        "surface_form": "Kinetic Stuttgart Foundry",
         "evidence_spans": [
           {
-            "quote": "Nordic Malmo Foundry",
-            "start": 34,
-            "end": 54
+            "quote": "Kinetic Stuttgart Foundry",
+            "start": 63,
+            "end": 88
           }
         ],
         "extracted_attributes": {},
         "contextual_references": [],
         "notes": null
-      }
-    ],
-    "events": [
+      },
       {
-        "local_event_id": "EV1",
-        "event_type": "labor_strike",
-        "event_type_normalized": "labor_strike",
-        "event_type_normalization": null,
-        "event_description": "Labor action at Nordic Malmo Foundry",
-        "occurrence_date": "2026-04-02",
-        "occurrence_date_text": "April 2, 2026",
-        "reported_status": "mitigated",
-        "evidence": [
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "rubber compound, heavy-duty type",
+        "evidence_spans": [
           {
-            "quote": "Nordic Malmo Foundry has been affected by a labor stoppage that began on April 2, 2026.",
-            "start": 34,
-            "end": 121
+            "quote": "rubber compound, heavy-duty type",
+            "start": 95,
+            "end": 127
           }
         ],
-        "attribute_evidence": {
-          "event_type": [
-            {
-              "quote": "a labor stoppage",
-              "start": 76,
-              "end": 92
-            }
-          ],
-          "occurrence_date": [
-            {
-              "quote": "April 2, 2026",
-              "start": 107,
-              "end": 120
-            }
-          ],
-          "reported_status": [
-            {
-              "quote": "Mitigation measures",
-              "start": 122,
-              "end": 141
-            }
-          ]
+        "extracted_attributes": {
+          "product_name": "rubber compound, heavy-duty type"
         },
-        "attribute_notes": {}
+        "contextual_references": [],
+        "notes": null
       }
     ],
+    "events": [],
     "assertions": [
       {
         "assertion_id": "A1",
         "document_id": "GDOC059",
         "subject_reference": {
-          "kind": "local_event",
-          "entity_type": "Incident",
-          "local_event_id": "EV1"
-        },
-        "predicate": "AFFECTS",
-        "object_reference": {
           "kind": "mention",
           "entity_type": "Facility",
           "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
         },
         "polarity": "positive",
         "modality": "asserted",
@@ -82,18 +57,28 @@
         "source_stance": "endorsed",
         "attributed_to": null,
         "relationship_attributes": {
-          "attribute_kind": "affects",
+          "attribute_kind": "produces",
+          "lead_time_days": 36,
+          "lead_time_text": "36 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
           "notes": null
         },
         "evidence_spans": [
           {
-            "quote": "Nordic Malmo Foundry has been affected by a labor stoppage that began on April 2, 2026.",
-            "start": 34,
-            "end": 121
+            "quote": "Kinetic Stuttgart Foundry keeps rubber compound, heavy-duty type in regular production.",
+            "start": 63,
+            "end": 150
+          },
+          {
+            "quote": "Standard lead time is 36 days.",
+            "start": 151,
+            "end": 181
           }
         ],
         "stance_evidence_spans": [],
-        "notes": "Incident already observable in the structured risk source"
+        "notes": null
       }
     ],
     "provenance": {
@@ -102,7 +87,7 @@
       "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
     },
     "scenarios": [
-      "corroboration_affects"
+      "corroboration_produces"
     ]
   },
   "identities": [
@@ -110,39 +95,39 @@
       "mention_id": "M1",
       "entity_type": "Facility",
       "identity_status": "match",
-      "canonical_id": "GFAC-003301",
+      "canonical_id": "GFAC-000401",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "GITM-0193",
       "candidate_canonical_ids": [],
       "underlying_identity": null,
       "notes": null
     }
   ],
-  "event_identities": [
-    {
-      "local_event_id": "EV1",
-      "planned_canonical_incident_id": "DOCINC-GDOC059-EV1",
-      "cross_document_group": "GINC-014",
-      "notes": "reports a reference incident"
-    }
-  ],
+  "event_identities": [],
   "eligibility": [
     {
       "assertion_id": "A1",
-      "disposition": "eligible_relationship_corroboration",
-      "notes": "Incident already observable in the structured risk source"
+      "disposition": "eligible_attribute_corroboration",
+      "notes": null
     }
   ],
   "canonical_facts": [
     {
       "fact_id": "F1",
-      "predicate": "AFFECTS",
-      "subject_canonical_id": "GINC-014",
-      "object_canonical_id": "GFAC-003301",
-      "relationship_attributes": {},
-      "incident_attributes": {
-        "type": "labor_strike",
-        "start_date": "2026-04-02",
-        "status": "mitigated"
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "GFAC-000401",
+      "object_canonical_id": "GITM-0193",
+      "relationship_attributes": {
+        "lead_time_days": 36
       },
+      "incident_attributes": null,
       "source_assertion_ids": [
         "A1"
       ],

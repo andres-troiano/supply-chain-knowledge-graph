@@ -1,0 +1,200 @@
+{
+  "document_id": "GDOC006",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC006",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Horizon Gothenburg Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Gothenburg Factory continues to produce filter housing.",
+            "preceding_context": "",
+            "following_context": "The quoted production lead time is 32 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "filter housing",
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Gothenburg Factory continues to produce filter housing.",
+            "preceding_context": "",
+            "following_context": "The quoted production lead time is 32 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 32,
+          "lead_time_text": "32 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Gothenburg Factory continues to produce filter housing.",
+            "preceding_context": "",
+            "following_context": "The quoted production lead time is 32 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "The quoted production lead time is 32 days.",
+            "preceding_context": "Horizon Gothenburg Factory continues to produce filter housing.",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Horizon Gothenburg Factory",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Gothenburg Factory continues to produce filter housing.",
+            "start": 63,
+            "end": 126
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "filter housing",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Gothenburg Factory continues to produce filter housing.",
+            "start": 63,
+            "end": 126
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "PRODUCES requires Facility->Item, got Supplier->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": 32,
+            "lead_time_text": "32 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": null
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Horizon Gothenburg Factory continues to produce filter housing.",
+              "preceding_context": "",
+              "following_context": "The quoted production lead time is 32 days.",
+              "expected_start": null
+            },
+            {
+              "quote": "The quoted production lead time is 32 days.",
+              "preceding_context": "Horizon Gothenburg Factory continues to produce filter housing.",
+              "following_context": "",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "54d7586150b1d67b880a738ba563077c363dff223126ba26cb2424a3772e509c",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6666,
+      "output_tokens": 404,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.006817500000000001,
+    "api_latency_sec": 3.4669956249999814,
+    "normalization_latency_sec": 0.00015691599946876522
+  }
+}

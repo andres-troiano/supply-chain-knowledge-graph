@@ -1,0 +1,229 @@
+{
+  "status": "success",
+  "document_id": "GDOC110",
+  "content_hash": "24d47aa0da040414d01ebf30cc718eb76a1efb816c1d28f4aee81cc59e83413c",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC110",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Osaka Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Osaka Campus",
+            "preceding_context": "There is a risk that ",
+            "following_context": " will experience flooding in the near term.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_description": "Possible near-term flooding at Horizon Osaka Campus",
+        "occurrence_date": null,
+        "occurrence_date_text": "in the near term",
+        "reported_status": null,
+        "evidence_quotes": [
+          {
+            "quote": "There is a risk that Horizon Osaka Campus will experience flooding in the near term.",
+            "preceding_context": "Weekly supply watch, May 31, 2026. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "flooding",
+              "preceding_context": "There is a risk that Horizon Osaka Campus will experience ",
+              "following_context": " in the near term.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "in the near term",
+              "preceding_context": "There is a risk that Horizon Osaka Campus will experience flooding ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": []
+        },
+        "attribute_notes": {
+          "status": "risk/possible; not confirmed"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "There is a risk that Horizon Osaka Campus will experience flooding in the near term.",
+            "preceding_context": "Weekly supply watch, May 31, 2026. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "Risk statement only; no confirmed incident."
+      }
+    ],
+    "extractor_notes": "No supplier mention or operational/production assertion was explicitly stated in the document."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Osaka Campus",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Osaka Campus",
+            "start": 56,
+            "end": 76
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": {
+          "original": "natural_disaster",
+          "normalized": "natural_disaster",
+          "status": "canonical",
+          "rule_id": "exact.m1_canonical",
+          "message": "already an M1 IncidentType value",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Possible near-term flooding at Horizon Osaka Campus",
+        "occurrence_date": null,
+        "occurrence_date_text": "in the near term",
+        "reported_status": null,
+        "evidence": [
+          {
+            "quote": "There is a risk that Horizon Osaka Campus will experience flooding in the near term.",
+            "start": 35,
+            "end": 119
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "flooding",
+              "start": 93,
+              "end": 101
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "in the near term",
+              "start": 102,
+              "end": 118
+            }
+          ],
+          "reported_status": []
+        },
+        "attribute_notes": {
+          "status": "risk/possible; not confirmed"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC110",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "There is a risk that Horizon Osaka Campus will experience flooding in the near term.",
+            "start": 35,
+            "end": 119
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Risk statement only; no confirmed incident."
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6657,
+    "output_tokens": 507,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.6610659579982894,
+  "normalization_latency_sec": 0.0002977090007334482,
+  "total_latency_sec": 3.673646541999915,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.0072742499999999995,
+  "cost_uncertain": false
+}

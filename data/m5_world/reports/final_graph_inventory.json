@@ -1,0 +1,148 @@
+{
+  "reference_world": {
+    "Suppliers": 40,
+    "Facilities": 62,
+    "Items": 200,
+    "Orders": 350,
+    "Customers": 40,
+    "Incidents": 40,
+    "OPERATES": 62,
+    "PRODUCES": 235,
+    "USED_IN": 207,
+    "REQUIRED_BY": 696,
+    "PLACES": 350,
+    "AFFECTS": 50
+  },
+  "structured_reconstructed": {
+    "Suppliers": 40,
+    "Facilities": 62,
+    "Items": 200,
+    "Orders": 350,
+    "Customers": 40,
+    "Incidents": 22,
+    "OPERATES": 62,
+    "PRODUCES": 215,
+    "USED_IN": 207,
+    "REQUIRED_BY": 696,
+    "PLACES": 350,
+    "AFFECTS": 26
+  },
+  "final_combined": {
+    "Suppliers": 40,
+    "Facilities": 62,
+    "Items": 200,
+    "Orders": 350,
+    "Customers": 40,
+    "Incidents": 39,
+    "OPERATES": 62,
+    "PRODUCES": 234,
+    "USED_IN": 207,
+    "REQUIRED_BY": 696,
+    "PLACES": 350,
+    "AFFECTS": 49
+  },
+  "neo4j_materialized": {
+    "labels": {
+      "Supplier": 40,
+      "Facility": 62,
+      "Item": 200,
+      "Customer": 40,
+      "Order": 350,
+      "Incident": 39,
+      "ProvDocument": 100,
+      "ProvAssertion": 139,
+      "ProvDecision": 139,
+      "CanonicalFact": 1620,
+      "AttributeFact": 1243,
+      "ProvSourceRecord": 1578
+    },
+    "relationships": {
+      "OPERATES": 62,
+      "PRODUCES": 234,
+      "USED_IN": 207,
+      "REQUIRED_BY": 696,
+      "PLACES": 350,
+      "AFFECTS": 49,
+      "PROV_HAS_ASSERTION": 139,
+      "PROV_HAS_DECISION": 139,
+      "PROV_SUPPORTS_FACT": 1647,
+      "PROV_SUPPORTS_ATTRIBUTE": 1298,
+      "PROV_HAS_ATTRIBUTE": 1129,
+      "PROV_RELATES_TO_FACT": 22,
+      "PROV_NEGATES_FACT": 9
+    },
+    "fact_support_overlap": {
+      "facts_both": 46,
+      "facts_structured_only": 1510,
+      "facts_documentary_only": 42,
+      "facts_no_support": 22,
+      "facts_total": 1620
+    },
+    "produces_with_both_support_samples": [
+      {
+        "fid": "FACT-GFAC-000101-GITM-0183-PRODUCES",
+        "facility_id": "GFAC-000101",
+        "item_id": "GITM-0183"
+      },
+      {
+        "fid": "FACT-GFAC-000101-GITM-0031-PRODUCES",
+        "facility_id": "GFAC-000101",
+        "item_id": "GITM-0031"
+      },
+      {
+        "fid": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+        "facility_id": "GFAC-000201",
+        "item_id": "GITM-0043"
+      },
+      {
+        "fid": "FACT-GFAC-000301-GITM-0148-PRODUCES",
+        "facility_id": "GFAC-000301",
+        "item_id": "GITM-0148"
+      },
+      {
+        "fid": "FACT-GFAC-000401-GITM-0045-PRODUCES",
+        "facility_id": "GFAC-000401",
+        "item_id": "GITM-0045"
+      }
+    ],
+    "documentary_only_fact_samples": [
+      {
+        "fact_id": "FACT-DOCINC-GDOC007-EV1-GFAC-003701",
+        "predicate": "AFFECTS",
+        "subject": "DOCINC-GDOC007-EV1",
+        "object": "GFAC-003701"
+      },
+      {
+        "fact_id": "FACT-GFAC-001202-GITM-0099-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject": "GFAC-001202",
+        "object": "GITM-0099"
+      },
+      {
+        "fact_id": "FACT-DOCINC-GDOC013-EV1-GFAC-001101",
+        "predicate": "AFFECTS",
+        "subject": "DOCINC-GDOC013-EV1",
+        "object": "GFAC-001101"
+      },
+      {
+        "fact_id": "FACT-DOCINC-GDOC014-EV1-GFAC-000301",
+        "predicate": "AFFECTS",
+        "subject": "DOCINC-GDOC014-EV1",
+        "object": "GFAC-000301"
+      },
+      {
+        "fact_id": "FACT-DOCINC-GDOC014-EV1-GFAC-003501",
+        "predicate": "AFFECTS",
+        "subject": "DOCINC-GDOC014-EV1",
+        "object": "GFAC-003501"
+      }
+    ],
+    "decisions_non_accepted": 94
+  },
+  "notes": {
+    "OPERATES": "Counted as facilities with supplier_id (1:1 OPERATES edges).",
+    "REQUIRED_BY": "Order-item lines.",
+    "PLACES": "Orders (customer→order).",
+    "Incident IDs": "Combined includes DOCINC-* novel incidents distinct from GINC-*."
+  }
+}

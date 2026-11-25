@@ -1,0 +1,188 @@
+{
+  "document_id": "GDOC026",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC026",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Quantum Basel Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Quantum Basel Foundry",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+            "following_context": " is scheduled to begin manufacturing compact copper rod in the autumn.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact copper rod",
+        "evidence_quotes": [
+          {
+            "quote": "compact copper rod",
+            "preceding_context": "Quantum Basel Foundry is scheduled to begin manufacturing ",
+            "following_context": " in the autumn.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": "in the autumn",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Quantum Basel Foundry is scheduled to begin manufacturing compact copper rod in the autumn.",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+            "following_context": "\n\nStandard commercial terms apply and no change to existing contracts is intended.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events are described; the text contains a planned production announcement only."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Quantum Basel Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Quantum Basel Foundry",
+            "start": 63,
+            "end": 84
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact copper rod",
+        "evidence_spans": [
+          {
+            "quote": "compact copper rod",
+            "start": 121,
+            "end": 139
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "invalid_relationship_attributes",
+        "message": "1 validation error for ProducesAttributes\n  Value error, stated lead time requires lead_time_days [type=value_error, input_value={'lead_time_days': None, ...n': None, 'notes': None}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "planned",
+          "temporal_scope": "future",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": null,
+            "lead_time_text": "in the autumn",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": null
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Quantum Basel Foundry is scheduled to begin manufacturing compact copper rod in the autumn.",
+              "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+              "following_context": "\n\nStandard commercial terms apply and no change to existing contracts is intended.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "85048ed22963582d969df8e1b98dec2ba88b7a144464ed7a160b686bbdda03bd",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6681,
+      "output_tokens": 411,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00686025,
+    "api_latency_sec": 3.0610839580003812,
+    "normalization_latency_sec": 0.0013387919989327202
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "document_id": "GDOC069",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC069",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Tokyo Works",
+        "evidence_quotes": [
+          {
+            "quote": "Ivory Tokyo Works",
+            "preceding_context": "As before, ",
+            "following_context": " manufactures compact battery charger.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact battery charger",
+        "evidence_quotes": [
+          {
+            "quote": "compact battery charger",
+            "preceding_context": "Ivory Tokyo Works manufactures ",
+            "following_context": ". Lead time for this item: 20 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "compact battery charger"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 20,
+          "lead_time_text": "20 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "As before, Ivory Tokyo Works manufactures compact battery charger. Lead time for this item: 20 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ivory Tokyo Works",
+        "evidence_spans": [
+          {
+            "quote": "Ivory Tokyo Works",
+            "start": 74,
+            "end": 91
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact battery charger",
+        "evidence_spans": [
+          {
+            "quote": "compact battery charger",
+            "start": 105,
+            "end": 128
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "compact battery charger"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC069",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 20,
+          "lead_time_text": "20 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "As before, Ivory Tokyo Works manufactures compact battery charger. Lead time for this item: 20 days.",
+            "start": 63,
+            "end": 163
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "f263a74f9e99ced5f111c5ceb7aa8bb9e3c12ce008bc7f454bc5de1e9c4bf346",
+    "cache_status": "hit",
+    "cache_replay_latency_sec": 0.00021829199977219105,
+    "original_api_latency_sec": 3.3739320839995344,
+    "original_estimated_cost_usd": 0.00668325,
+    "incremental_replay_cost_usd": 0,
+    "usage": {
+      "input_tokens": 6655,
+      "output_tokens": 376,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "recovered_from_cached_parsed": false
+  }
+}

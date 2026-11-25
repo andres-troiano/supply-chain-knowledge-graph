@@ -1,0 +1,179 @@
+{
+  "document_id": "GDOC008",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC008",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Atlas Tokyo Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Atlas Tokyo Campus",
+            "preceding_context": "",
+            "following_context": " will start making compact rubber compound by the end of the year, according to the current plan.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact rubber compound",
+        "evidence_quotes": [
+          {
+            "quote": "compact rubber compound",
+            "preceding_context": "Atlas Tokyo Campus will start making ",
+            "following_context": " by the end of the year, according to the current plan.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Planned start of production by end of year."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Atlas Tokyo Campus will start making compact rubber compound by the end of the year, according to the current plan.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Atlas Tokyo Campus",
+        "evidence_spans": [
+          {
+            "quote": "Atlas Tokyo Campus",
+            "start": 64,
+            "end": 82
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact rubber compound",
+        "evidence_spans": [
+          {
+            "quote": "compact rubber compound",
+            "start": 101,
+            "end": 124
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC008",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Planned start of production by end of year."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Atlas Tokyo Campus will start making compact rubber compound by the end of the year, according to the current plan.",
+            "start": 64,
+            "end": 179
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "e513c949dbcb2439a2a2b41e5a423d1aab4e817840301bfbbafef5815ff53fc2",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6661,
+      "output_tokens": 382,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00671475,
+    "api_latency_sec": 3.867947290998927,
+    "normalization_latency_sec": 0.00016799999866634607
+  }
+}

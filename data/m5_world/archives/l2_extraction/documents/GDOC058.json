@@ -1,0 +1,436 @@
+{
+  "document_id": "GDOC058",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC058",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Busan Works",
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Busan Works",
+            "preceding_context": "Busan, 2026-04-07 —",
+            "following_context": "and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Malmo Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Nordic Malmo Foundry",
+            "preceding_context": "Cipher Busan Works and",
+            "following_context": "were disrupted from 2026-04-04 following an electrical supply failure.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "power_outage",
+        "event_description": "Electrical supply failure disrupting Cipher Busan Works and Nordic Malmo Foundry.",
+        "occurrence_date": "2026-04-04",
+        "occurrence_date_text": "2026-04-04",
+        "reported_status": "disrupted / contained / recovery not yet complete",
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Busan Works and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "preceding_context": "Busan, 2026-04-07 —",
+            "following_context": "The disruption has been contained, although recovery is not yet complete.",
+            "expected_start": null
+          },
+          {
+            "quote": "The disruption has been contained, although recovery is not yet complete.",
+            "preceding_context": "following an electrical supply failure.",
+            "following_context": "Production lines were shut down in a controlled sequence to protect equipment.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "electrical supply failure",
+              "preceding_context": "following an",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-04-04",
+              "preceding_context": "disrupted from",
+              "following_context": "following an electrical supply failure.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The disruption has been contained, although recovery is not yet complete.",
+              "preceding_context": "following an electrical supply failure.",
+              "following_context": "Production lines were shut down in a controlled sequence to protect equipment.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "notes": "Multiple operational-response statements are present but not modeled as event attributes."
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "weather_forecast",
+        "event_description": "Forecast of heavy rainfall in several parts of the region later in the season.",
+        "occurrence_date": null,
+        "occurrence_date_text": "later in the season",
+        "reported_status": "forecast",
+        "evidence_quotes": [
+          {
+            "quote": "Forecasters expect heavy rainfall in several parts of the region later in the season.",
+            "preceding_context": "Freight forwarders have been asked to hold non-urgent consignments.",
+            "following_context": "The next status update is expected within the week.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Forecasters expect heavy rainfall in several parts of the region later in the season.",
+              "preceding_context": "Freight forwarders have been asked to hold non-urgent consignments.",
+              "following_context": "The next status update is expected within the week.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later in the season",
+              "preceding_context": "several parts of the region",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "Forecasters expect heavy rainfall in several parts of the region later in the season.",
+              "preceding_context": "Freight forwarders have been asked to hold non-urgent consignments.",
+              "following_context": "The next status update is expected within the week.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Busan Works and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "preceding_context": "Busan, 2026-04-07 —",
+            "following_context": "The disruption has been contained, although recovery is not yet complete.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Busan Works and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "preceding_context": "Busan, 2026-04-07 —",
+            "following_context": "The disruption has been contained, although recovery is not yet complete.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Only explicit in-scope mentions and incident events were extracted; operational-response details not modeled as assertions because the schema only supports OPERATES/PRODUCES/AFFECTS and the prompt prioritizes local incident events."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Busan Works",
+        "evidence_spans": [
+          {
+            "quote": "Cipher Busan Works",
+            "start": 20,
+            "end": 38
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Malmo Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Nordic Malmo Foundry",
+            "start": 43,
+            "end": 63
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "power_outage",
+        "event_type_normalized": "outage",
+        "event_type_normalization": {
+          "original": "power_outage",
+          "normalized": "outage",
+          "status": "mapped",
+          "rule_id": "lex.outage.power",
+          "message": "lexical variant mapped to outage",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Electrical supply failure disrupting Cipher Busan Works and Nordic Malmo Foundry.",
+        "occurrence_date": "2026-04-04",
+        "occurrence_date_text": "2026-04-04",
+        "reported_status": "disrupted / contained / recovery not yet complete",
+        "evidence": [
+          {
+            "quote": "Cipher Busan Works and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "start": 20,
+            "end": 134
+          },
+          {
+            "quote": "The disruption has been contained, although recovery is not yet complete.",
+            "start": 135,
+            "end": 208
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "electrical supply failure",
+              "start": 108,
+              "end": 133
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-04-04",
+              "start": 84,
+              "end": 94
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The disruption has been contained, although recovery is not yet complete.",
+              "start": 135,
+              "end": 208
+            }
+          ]
+        },
+        "attribute_notes": {
+          "notes": "Multiple operational-response statements are present but not modeled as event attributes."
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "weather_forecast",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "weather_forecast",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Forecast of heavy rainfall in several parts of the region later in the season.",
+        "occurrence_date": null,
+        "occurrence_date_text": "later in the season",
+        "reported_status": "forecast",
+        "evidence": [
+          {
+            "quote": "Forecasters expect heavy rainfall in several parts of the region later in the season.",
+            "start": 1387,
+            "end": 1472
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Forecasters expect heavy rainfall in several parts of the region later in the season.",
+              "start": 1387,
+              "end": 1472
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "later in the season",
+              "start": 1452,
+              "end": 1471
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "Forecasters expect heavy rainfall in several parts of the region later in the season.",
+              "start": 1387,
+              "end": 1472
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC058",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cipher Busan Works and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "start": 20,
+            "end": 134
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC058",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cipher Busan Works and Nordic Malmo Foundry were disrupted from 2026-04-04 following an electrical supply failure.",
+            "start": 20,
+            "end": 134
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "29b093aa7b0fe172f5244733e58de1fe39cb2ba0ea2f83c36a789a79a43b9170",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6872,
+      "output_tokens": 1204,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.010572,
+    "api_latency_sec": 7.482419625001057,
+    "normalization_latency_sec": 0.00039524999920104165
+  }
+}

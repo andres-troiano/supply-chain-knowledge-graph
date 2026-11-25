@@ -678,10 +678,11 @@ def _plan_doc_only_produces(ctx: _Ctx, q) -> list[DocumentScenario]:
     stated = [p for p in pool if p not in unknown][:n_stated]
 
     docs: list[DocumentScenario] = []
-    for i, pair in enumerate(unknown):
-        mode = "ambiguous" if i % 8 in (1, 4, 6) else "missing"
+    for pair in unknown:
+        # M4.1: missing lead time alone does not block novel PRODUCES promotion.
+        # Explicitly ambiguous stated values are a separate case (conflict / invalid).
         ctx.used_pairs.add(pair)
-        spec = _produces_assertion(ctx, "a1", pair[0], pair[1], lead_time=mode)
+        spec = _produces_assertion(ctx, "a1", pair[0], pair[1], lead_time="missing")
         docs.append(_produces_doc(ctx, [spec], fid=pair[0]))
     for group in _group_by_facility(stated):
         specs = []
@@ -1000,39 +1001,17 @@ def _plan_distractor_docs(ctx: _Ctx, q) -> list[DocumentScenario]:
 
 
 def _plan_filler(ctx: _Ctx, needed: int, spare_incidents: list[str]) -> list[DocumentScenario]:
-    """Extra valid-assertion documents (corroboration PRODUCES / structured AFFECTS)."""
+    """Extra valid-assertion documents using supported PRODUCES corroboration only.
+
+    Structured AFFECTS filler is intentionally omitted: the architecture creates
+    DOCINC-* identities and does not resolve them to structured GINC-* incidents,
+    so AFFECTS "corroboration" would be a false expectation.
+    ``spare_incidents`` is retained for signature stability / future use.
+    """
+    del spare_incidents  # unused under current event-partition policy
     docs: list[DocumentScenario] = []
     pairs = _unused_structured(ctx)
     groups = _group_by_facility(pairs)
-    n_aff = min(len(spare_incidents), needed // 4)
-    for inc_id in spare_incidents[:n_aff]:
-        inc = ctx.inc[inc_id]
-        fids = sorted(ctx.inc_facilities[inc_id])[:1]
-        ref = ctx.fac_ref(fids[0])
-        spec = AssertionSpec(
-            key="a1",
-            predicate=Predicate.AFFECTS,
-            role=ScenarioRole.CORROBORATION,
-            disposition=_finalize(D.ELIGIBLE_RELATIONSHIP_CORROBORATION, ref),
-            surface_kind="affects_reported",
-            event_key="ev1",
-            obj=ref,
-            notes="Incident already observable in the structured risk source",
-        )
-        ev = EventSpec("ev1", inc.type, inc.status, inc.start_date, reference_incident_id=inc_id)
-        layout = "report" if ctx.rng.random() < 0.5 else "bulletin"
-        docs.append(
-            _make_doc(
-                ctx,
-                layout=layout,
-                pub=inc.start_date + timedelta(days=ctx.rng.randint(0, 6)),
-                assertions=[spec],
-                events=[ev],
-                distractors=_distractors(ctx, 1) if layout == "report" else [],
-            )
-        )
-        if len(docs) >= needed:
-            return docs
     for group in groups:
         if len(docs) >= needed:
             break

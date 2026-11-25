@@ -1,0 +1,201 @@
+{
+  "affects_corroboration_documents": [
+    {
+      "document_id": "GDOC004",
+      "disposition": "eligible_relationship_corroboration",
+      "scenarios": [
+        "corroboration_affects"
+      ],
+      "reference_incident_hint": "GINC-005",
+      "can_create_duplicate_docinc": true,
+      "intended_as_successful_corroboration": true
+    },
+    {
+      "document_id": "GDOC028",
+      "disposition": "eligible_relationship_corroboration",
+      "scenarios": [
+        "corroboration_affects"
+      ],
+      "reference_incident_hint": "GINC-035",
+      "can_create_duplicate_docinc": true,
+      "intended_as_successful_corroboration": true
+    },
+    {
+      "document_id": "GDOC044",
+      "disposition": "eligible_relationship_corroboration",
+      "scenarios": [
+        "corroboration_affects"
+      ],
+      "reference_incident_hint": "GINC-027",
+      "can_create_duplicate_docinc": true,
+      "intended_as_successful_corroboration": true
+    },
+    {
+      "document_id": "GDOC059",
+      "disposition": "eligible_relationship_corroboration",
+      "scenarios": [
+        "corroboration_affects"
+      ],
+      "reference_incident_hint": "GINC-014",
+      "can_create_duplicate_docinc": true,
+      "intended_as_successful_corroboration": true
+    },
+    {
+      "document_id": "GDOC069",
+      "disposition": "eligible_relationship_corroboration",
+      "scenarios": [
+        "corroboration_affects"
+      ],
+      "reference_incident_hint": "GINC-040",
+      "can_create_duplicate_docinc": true,
+      "intended_as_successful_corroboration": true
+    }
+  ],
+  "n_affects_corroboration_documents": 5,
+  "n_reference_incidents_involved": 5,
+  "duplicate_representation_risk": true,
+  "incorrect_corroboration_expectation": true,
+  "ambiguous_lead_time_documents_before": [
+    {
+      "document_id": "GDOC017",
+      "lead_time_status": "ambiguous",
+      "lead_time_days": null,
+      "disposition": "missing_required_attribute",
+      "note": "Ambiguous stated lead time correctly blocks under M4.1; scenario was labeled unknown_lead_time but used ambiguous values."
+    },
+    {
+      "document_id": "GDOC046",
+      "lead_time_status": "ambiguous",
+      "lead_time_days": null,
+      "disposition": "missing_required_attribute",
+      "note": "Ambiguous stated lead time correctly blocks under M4.1; scenario was labeled unknown_lead_time but used ambiguous values."
+    },
+    {
+      "document_id": "GDOC051",
+      "lead_time_status": "ambiguous",
+      "lead_time_days": null,
+      "disposition": "missing_required_attribute",
+      "note": "Ambiguous stated lead time correctly blocks under M4.1; scenario was labeled unknown_lead_time but used ambiguous values."
+    }
+  ],
+  "replaced": [
+    {
+      "document_id": "GDOC004",
+      "from": "corroboration_affects",
+      "to": [
+        "corroboration_produces"
+      ],
+      "pair": [
+        "GFAC-003401",
+        "GITM-0143"
+      ],
+      "disposition": "eligible_attribute_corroboration"
+    },
+    {
+      "document_id": "GDOC028",
+      "from": "corroboration_affects",
+      "to": [
+        "corroboration_produces"
+      ],
+      "pair": [
+        "GFAC-003402",
+        "GITM-0136"
+      ],
+      "disposition": "eligible_attribute_corroboration"
+    },
+    {
+      "document_id": "GDOC044",
+      "from": "corroboration_affects",
+      "to": [
+        "corroboration_produces"
+      ],
+      "pair": [
+        "GFAC-001901",
+        "GITM-0005"
+      ],
+      "disposition": "eligible_attribute_corroboration"
+    },
+    {
+      "document_id": "GDOC059",
+      "from": "corroboration_affects",
+      "to": [
+        "corroboration_produces"
+      ],
+      "pair": [
+        "GFAC-000401",
+        "GITM-0193"
+      ],
+      "disposition": "eligible_attribute_corroboration"
+    },
+    {
+      "document_id": "GDOC069",
+      "from": "corroboration_affects",
+      "to": [
+        "corroboration_produces"
+      ],
+      "pair": [
+        "GFAC-002002",
+        "GITM-0168"
+      ],
+      "disposition": "eligible_attribute_corroboration"
+    },
+    {
+      "document_id": "GDOC017",
+      "from": "unknown_lead_time_ambiguous",
+      "to": [
+        "documentary_only_produces",
+        "unknown_lead_time"
+      ],
+      "pair": [
+        "GFAC-001001",
+        "GITM-0186"
+      ],
+      "disposition": "eligible_novel_fact"
+    },
+    {
+      "document_id": "GDOC046",
+      "from": "unknown_lead_time_ambiguous",
+      "to": [
+        "documentary_only_produces",
+        "unknown_lead_time"
+      ],
+      "pair": [
+        "GFAC-002102",
+        "GITM-0030"
+      ],
+      "disposition": "eligible_novel_fact"
+    },
+    {
+      "document_id": "GDOC051",
+      "from": "unknown_lead_time_ambiguous",
+      "to": [
+        "documentary_only_produces",
+        "unknown_lead_time"
+      ],
+      "pair": [
+        "GFAC-002601",
+        "GITM-0042"
+      ],
+      "disposition": "eligible_novel_fact"
+    }
+  ],
+  "remaining_affects_corroboration": [],
+  "aggregate_sha256": "7a52fa18179c42786ac669a113bad3d70e006afeb97a832dd997624db6e94521",
+  "pilot_document_ids": [
+    "GDOC009",
+    "GDOC014",
+    "GDOC018",
+    "GDOC029",
+    "GDOC037",
+    "GDOC046",
+    "GDOC062",
+    "GDOC069",
+    "GDOC070",
+    "GDOC085",
+    "GDOC094",
+    "GDOC095",
+    "GDOC098",
+    "GDOC109"
+  ],
+  "corrected_at": "2026-11-25T22:05:11.509814+00:00"
+}

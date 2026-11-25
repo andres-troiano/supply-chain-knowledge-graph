@@ -1,0 +1,255 @@
+{
+  "document_id": "GDOC030",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC030",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Cleveland Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Granite Cleveland Factory",
+            "preceding_context": "Supply risk note, March 14, 2026. ",
+            "following_context": " reported an interruption to production beginning March 14, 2026.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "production_interruption",
+        "event_description": "Interruption to production at Granite Cleveland Factory",
+        "occurrence_date": "2026-03-14",
+        "occurrence_date_text": "March 14, 2026",
+        "reported_status": "open",
+        "evidence_quotes": [
+          {
+            "quote": "Granite Cleveland Factory reported an interruption to production beginning March 14, 2026.",
+            "preceding_context": "Supply risk note, March 14, 2026. ",
+            "following_context": " The incident remains open and no restart date has been set.",
+            "expected_start": null
+          },
+          {
+            "quote": "The incident remains open and no restart date has been set.",
+            "preceding_context": "Granite Cleveland Factory reported an interruption to production beginning March 14, 2026. ",
+            "following_context": " Customers with open orders are being contacted directly.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "interruption to production",
+              "preceding_context": "Granite Cleveland Factory reported an ",
+              "following_context": " beginning March 14, 2026.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "March 14, 2026",
+              "preceding_context": "beginning ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The incident remains open",
+              "preceding_context": "Granite Cleveland Factory reported an interruption to production beginning March 14, 2026. ",
+              "following_context": " and no restart date has been set.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "restart_date": "no restart date has been set"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production interruption at the facility."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Granite Cleveland Factory reported an interruption to production beginning March 14, 2026.",
+            "preceding_context": "Supply risk note, March 14, 2026. ",
+            "following_context": " The incident remains open and no restart date has been set.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Ignored the freight-rate sentence as out of scope for supply-chain facility/event/assertion extraction."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Cleveland Factory",
+        "evidence_spans": [
+          {
+            "quote": "Granite Cleveland Factory",
+            "start": 34,
+            "end": 59
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "production_interruption",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "production_interruption",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Interruption to production at Granite Cleveland Factory",
+        "occurrence_date": "2026-03-14",
+        "occurrence_date_text": "March 14, 2026",
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "Granite Cleveland Factory reported an interruption to production beginning March 14, 2026.",
+            "start": 34,
+            "end": 124
+          },
+          {
+            "quote": "The incident remains open and no restart date has been set.",
+            "start": 125,
+            "end": 184
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "interruption to production",
+              "start": 72,
+              "end": 98
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "March 14, 2026",
+              "start": 109,
+              "end": 123
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The incident remains open",
+              "start": 125,
+              "end": 150
+            }
+          ]
+        },
+        "attribute_notes": {
+          "restart_date": "no restart date has been set"
+        }
+      }
+    ],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "AFFECTS requires Incident->Facility, got Facility->Incident",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "AFFECTS",
+          "object": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "mention_id": null,
+            "local_event_id": "EV1"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "Production interruption at the facility."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Granite Cleveland Factory reported an interruption to production beginning March 14, 2026.",
+              "preceding_context": "Supply risk note, March 14, 2026. ",
+              "following_context": " The incident remains open and no restart date has been set.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "1b12c8bf5596fb9283bf8ee0d73bc5ffe627563dfa72bb7894dc7b4310edd7bb",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6666,
+      "output_tokens": 622,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.007798500000000001,
+    "api_latency_sec": 3.8996939999997267,
+    "normalization_latency_sec": 0.00025716700110933743
+  }
+}

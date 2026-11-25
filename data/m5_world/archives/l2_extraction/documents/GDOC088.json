@@ -1,0 +1,292 @@
+{
+  "document_id": "GDOC088",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC088",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Silverline Dresden Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Silverline Dresden Foundry",
+            "preceding_context": "remains an established producer of",
+            "following_context": "Production lead time stands at 37 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heat exchanger, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "heat exchanger, compact type",
+            "preceding_context": "remains an established producer of",
+            "following_context": "Production lead time stands at 37 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "heat exchanger",
+          "product_variant": "compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Silverline Sensors S.A.",
+        "evidence_quotes": [
+          {
+            "quote": "Silverline Sensors S.A.",
+            "preceding_context": "is run by",
+            "following_context": "Technical data sheets can be requested through the usual channels.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 37,
+          "lead_time_text": "37 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Silverline Dresden Foundry remains an established producer of heat exchanger, compact type. Production lead time stands at 37 days.",
+            "preceding_context": "We would like to share an update on our manufacturing network.\n\n",
+            "following_context": "Silverline Dresden Foundry is run by Silverline Sensors S.A.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Silverline Dresden Foundry is run by Silverline Sensors S.A.",
+            "preceding_context": "Production lead time stands at 37 days.",
+            "following_context": "Technical data sheets can be requested through the usual channels.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events are described in the document. Statements about technical data sheets, commercial terms, and future updates were not extracted as supply-chain assertions."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Silverline Dresden Foundry",
+        "evidence_spans": [],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heat exchanger, compact type",
+        "evidence_spans": [
+          {
+            "quote": "heat exchanger, compact type",
+            "start": 126,
+            "end": 154
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "heat exchanger",
+          "product_variant": "compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Silverline Sensors S.A.",
+        "evidence_spans": [
+          {
+            "quote": "Silverline Sensors S.A.",
+            "start": 233,
+            "end": 256
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC088",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 37,
+          "lead_time_text": "37 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Silverline Dresden Foundry remains an established producer of heat exchanger, compact type. Production lead time stands at 37 days.",
+            "start": 64,
+            "end": 195
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC088",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Silverline Dresden Foundry is run by Silverline Sensors S.A.",
+            "start": 196,
+            "end": 256
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M1",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M1: candidates=[64, 196]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "Silverline Dresden Foundry",
+          "preceding_context": "remains an established producer of",
+          "following_context": "Production lead time stands at 37 days.",
+          "expected_start": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "010aa1408cbee837cbdf6f37bdfba9e7d8a48a6087c402c6a5f989e327d584c3",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6686,
+      "output_tokens": 704,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008182499999999999,
+    "api_latency_sec": 4.342321875001289,
+    "normalization_latency_sec": 0.0002739160008786712
+  }
+}

@@ -5,76 +5,51 @@
       {
         "mention_id": "M1",
         "entity_type": "Facility",
-        "surface_form": "Cipher Graz Foundry",
+        "surface_form": "Ivory Tokyo Works",
         "evidence_spans": [
           {
-            "quote": "Cipher Graz Foundry",
-            "start": 47,
-            "end": 66
+            "quote": "Ivory Tokyo Works",
+            "start": 74,
+            "end": 91
           }
         ],
         "extracted_attributes": {},
         "contextual_references": [],
         "notes": null
-      }
-    ],
-    "events": [
+      },
       {
-        "local_event_id": "EV1",
-        "event_type": "quality_issue",
-        "event_type_normalized": "quality_issue",
-        "event_type_normalization": null,
-        "event_description": "Quality problem at Cipher Graz Foundry",
-        "occurrence_date": "2026-04-15",
-        "occurrence_date_text": "15 April 2026",
-        "reported_status": "open",
-        "evidence": [
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact battery charger",
+        "evidence_spans": [
           {
-            "quote": "Production at Cipher Graz Foundry has been disrupted by a contamination problem (reported 15 April 2026).",
-            "start": 33,
-            "end": 138
+            "quote": "compact battery charger",
+            "start": 105,
+            "end": 128
           }
         ],
-        "attribute_evidence": {
-          "event_type": [
-            {
-              "quote": "a contamination problem",
-              "start": 89,
-              "end": 112
-            }
-          ],
-          "occurrence_date": [
-            {
-              "quote": "15 April 2026",
-              "start": 123,
-              "end": 136
-            }
-          ],
-          "reported_status": [
-            {
-              "quote": "remains open",
-              "start": 152,
-              "end": 164
-            }
-          ]
+        "extracted_attributes": {
+          "product_name": "compact battery charger"
         },
-        "attribute_notes": {}
+        "contextual_references": [],
+        "notes": null
       }
     ],
+    "events": [],
     "assertions": [
       {
         "assertion_id": "A1",
         "document_id": "GDOC069",
         "subject_reference": {
-          "kind": "local_event",
-          "entity_type": "Incident",
-          "local_event_id": "EV1"
-        },
-        "predicate": "AFFECTS",
-        "object_reference": {
           "kind": "mention",
           "entity_type": "Facility",
           "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
         },
         "polarity": "positive",
         "modality": "asserted",
@@ -82,18 +57,28 @@
         "source_stance": "endorsed",
         "attributed_to": null,
         "relationship_attributes": {
-          "attribute_kind": "affects",
+          "attribute_kind": "produces",
+          "lead_time_days": 20,
+          "lead_time_text": "20 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
           "notes": null
         },
         "evidence_spans": [
           {
-            "quote": "Production at Cipher Graz Foundry has been disrupted by a contamination problem (reported 15 April 2026).",
-            "start": 33,
-            "end": 138
+            "quote": "As before, Ivory Tokyo Works manufactures compact battery charger.",
+            "start": 63,
+            "end": 129
+          },
+          {
+            "quote": "Lead time for this item: 20 days.",
+            "start": 130,
+            "end": 163
           }
         ],
         "stance_evidence_spans": [],
-        "notes": "Incident already observable in the structured risk source"
+        "notes": null
       }
     ],
     "provenance": {
@@ -102,7 +87,7 @@
       "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
     },
     "scenarios": [
-      "corroboration_affects"
+      "corroboration_produces"
     ]
   },
   "identities": [
@@ -110,39 +95,39 @@
       "mention_id": "M1",
       "entity_type": "Facility",
       "identity_status": "match",
-      "canonical_id": "GFAC-001401",
+      "canonical_id": "GFAC-002002",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "GITM-0168",
       "candidate_canonical_ids": [],
       "underlying_identity": null,
       "notes": null
     }
   ],
-  "event_identities": [
-    {
-      "local_event_id": "EV1",
-      "planned_canonical_incident_id": "DOCINC-GDOC069-EV1",
-      "cross_document_group": "GINC-040",
-      "notes": "reports a reference incident"
-    }
-  ],
+  "event_identities": [],
   "eligibility": [
     {
       "assertion_id": "A1",
-      "disposition": "eligible_relationship_corroboration",
-      "notes": "Incident already observable in the structured risk source"
+      "disposition": "eligible_attribute_corroboration",
+      "notes": null
     }
   ],
   "canonical_facts": [
     {
       "fact_id": "F1",
-      "predicate": "AFFECTS",
-      "subject_canonical_id": "GINC-040",
-      "object_canonical_id": "GFAC-001401",
-      "relationship_attributes": {},
-      "incident_attributes": {
-        "type": "quality_issue",
-        "start_date": "2026-04-15",
-        "status": "open"
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "GFAC-002002",
+      "object_canonical_id": "GITM-0168",
+      "relationship_attributes": {
+        "lead_time_days": 20
       },
+      "incident_attributes": null,
       "source_assertion_ids": [
         "A1"
       ],

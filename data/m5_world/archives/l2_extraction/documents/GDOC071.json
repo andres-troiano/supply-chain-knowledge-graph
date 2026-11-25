@@ -1,0 +1,222 @@
+{
+  "document_id": "GDOC071",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC071",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Dresden Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Dresden Campus had been affected by flooding.",
+            "preceding_context": "Earlier reports claimed that ",
+            "following_context": " Plant management said the account is incorrect.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_description": "Reported flooding affecting Solace Dresden Campus",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "rejected",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Dresden Campus had been affected by flooding.",
+            "preceding_context": "Earlier reports claimed that ",
+            "following_context": " Plant management said the account is incorrect.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Plant management said the account is incorrect.",
+              "preceding_context": "Earlier reports claimed that ",
+              "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "rejection_basis": "Plant management said the account is incorrect."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "rejected",
+        "attributed_to": "earlier reports",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Claim is explicitly rejected by plant management."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Earlier reports claimed that Solace Dresden Campus had been affected by flooding.",
+            "preceding_context": "Weekly supply watch, 2026-04-21. ",
+            "following_context": " Plant management said the account is incorrect.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [
+          {
+            "quote": "Plant management said the account is incorrect.",
+            "preceding_context": "Earlier reports claimed that ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "The document contains a rejected third-party claim about a flooding incident; extracted conservatively as a local event with source stance rejected."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Dresden Campus",
+        "evidence_spans": [
+          {
+            "quote": "Solace Dresden Campus had been affected by flooding.",
+            "start": 62,
+            "end": 114
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": {
+          "original": "natural_disaster",
+          "normalized": "natural_disaster",
+          "status": "canonical",
+          "rule_id": "exact.m1_canonical",
+          "message": "already an M1 IncidentType value",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Reported flooding affecting Solace Dresden Campus",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "rejected",
+        "evidence": [
+          {
+            "quote": "Solace Dresden Campus had been affected by flooding.",
+            "start": 62,
+            "end": 114
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Plant management said the account is incorrect.",
+              "start": 115,
+              "end": 162
+            }
+          ]
+        },
+        "attribute_notes": {
+          "rejection_basis": "Plant management said the account is incorrect."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC071",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "rejected",
+        "attributed_to": "earlier reports",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Claim is explicitly rejected by plant management."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Earlier reports claimed that Solace Dresden Campus had been affected by flooding.",
+            "start": 33,
+            "end": 114
+          }
+        ],
+        "stance_evidence_spans": [
+          {
+            "quote": "Plant management said the account is incorrect.",
+            "start": 115,
+            "end": 162
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "57aadb1ddbe8ad958f77f971499d394399c00fb8ff728f4bb0476232cee10345",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6650,
+      "output_tokens": 514,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0073005,
+    "api_latency_sec": 3.8607770420003362,
+    "normalization_latency_sec": 0.0001952500006154878
+  }
+}

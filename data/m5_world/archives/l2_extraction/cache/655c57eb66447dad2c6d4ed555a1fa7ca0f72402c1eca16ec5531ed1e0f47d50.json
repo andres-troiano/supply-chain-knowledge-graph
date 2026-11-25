@@ -1,0 +1,207 @@
+{
+  "status": "success",
+  "document_id": "GDOC107",
+  "content_hash": "761e02b71d99ab1cd8232e38ef1a3521f59fd68f37bdee34345e98f26e628308",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC107",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Turin Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Willow Turin Foundry",
+            "preceding_context": null,
+            "following_context": " continues to produce actuator module, precision type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "actuator module, precision type",
+        "evidence_quotes": [
+          {
+            "quote": "actuator module, precision type",
+            "preceding_context": "continues to produce",
+            "following_context": " Lead time for this item: 51 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_type": "actuator module",
+          "product_variant": "precision type"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 51,
+          "lead_time_text": "51 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Willow Turin Foundry continues to produce actuator module, precision type.",
+            "preceding_context": null,
+            "following_context": " Lead time for this item: 51 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Lead time for this item: 51 days.",
+            "preceding_context": "Willow Turin Foundry continues to produce actuator module, precision type. ",
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Turin Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Willow Turin Foundry",
+            "start": 59,
+            "end": 79
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "actuator module, precision type",
+        "evidence_spans": [
+          {
+            "quote": "actuator module, precision type",
+            "start": 101,
+            "end": 132
+          }
+        ],
+        "extracted_attributes": {
+          "item_type": "actuator module",
+          "product_variant": "precision type"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC107",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 51,
+          "lead_time_text": "51 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Willow Turin Foundry continues to produce actuator module, precision type.",
+            "start": 59,
+            "end": 133
+          },
+          {
+            "quote": "Lead time for this item: 51 days.",
+            "start": 134,
+            "end": 167
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6685,
+    "output_tokens": 433,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.1549397079998016,
+  "normalization_latency_sec": 0.00020358300025691278,
+  "total_latency_sec": 3.169476291999672,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.00696225,
+  "cost_uncertain": false
+}

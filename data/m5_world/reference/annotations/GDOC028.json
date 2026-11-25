@@ -5,76 +5,51 @@
       {
         "mention_id": "M1",
         "entity_type": "Facility",
-        "surface_form": "Horizon Gothenburg Factory",
+        "surface_form": "Nova Bilbao Factory",
         "evidence_spans": [
           {
-            "quote": "Horizon Gothenburg Factory",
-            "start": 46,
-            "end": 72
+            "quote": "Nova Bilbao Factory",
+            "start": 64,
+            "end": 83
           }
         ],
         "extracted_attributes": {},
         "contextual_references": [],
         "notes": null
-      }
-    ],
-    "events": [
+      },
       {
-        "local_event_id": "EV1",
-        "event_type": "natural_disaster",
-        "event_type_normalized": "natural_disaster",
-        "event_type_normalization": null,
-        "event_description": "Flood damage at Horizon Gothenburg Factory",
-        "occurrence_date": "2026-03-08",
-        "occurrence_date_text": "March 8, 2026",
-        "reported_status": "open",
-        "evidence": [
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "pump cartridge, low-noise type",
+        "evidence_spans": [
           {
-            "quote": "Operations at Horizon Gothenburg Factory were disrupted from March 8, 2026 after flooding.",
-            "start": 32,
-            "end": 122
+            "quote": "pump cartridge, low-noise type",
+            "start": 105,
+            "end": 135
           }
         ],
-        "attribute_evidence": {
-          "event_type": [
-            {
-              "quote": "flooding",
-              "start": 113,
-              "end": 121
-            }
-          ],
-          "occurrence_date": [
-            {
-              "quote": "March 8, 2026",
-              "start": 93,
-              "end": 106
-            }
-          ],
-          "reported_status": [
-            {
-              "quote": "ongoing",
-              "start": 147,
-              "end": 154
-            }
-          ]
+        "extracted_attributes": {
+          "product_name": "pump cartridge, low-noise type"
         },
-        "attribute_notes": {}
+        "contextual_references": [],
+        "notes": null
       }
     ],
+    "events": [],
     "assertions": [
       {
         "assertion_id": "A1",
         "document_id": "GDOC028",
         "subject_reference": {
-          "kind": "local_event",
-          "entity_type": "Incident",
-          "local_event_id": "EV1"
-        },
-        "predicate": "AFFECTS",
-        "object_reference": {
           "kind": "mention",
           "entity_type": "Facility",
           "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
         },
         "polarity": "positive",
         "modality": "asserted",
@@ -82,18 +57,28 @@
         "source_stance": "endorsed",
         "attributed_to": null,
         "relationship_attributes": {
-          "attribute_kind": "affects",
+          "attribute_kind": "produces",
+          "lead_time_days": 23,
+          "lead_time_text": "23 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
           "notes": null
         },
         "evidence_spans": [
           {
-            "quote": "Operations at Horizon Gothenburg Factory were disrupted from March 8, 2026 after flooding.",
-            "start": 32,
-            "end": 122
+            "quote": "Nova Bilbao Factory continues to produce pump cartridge, low-noise type.",
+            "start": 64,
+            "end": 136
+          },
+          {
+            "quote": "The quoted production lead time is 23 days.",
+            "start": 137,
+            "end": 180
           }
         ],
         "stance_evidence_spans": [],
-        "notes": "Incident already observable in the structured risk source"
+        "notes": null
       }
     ],
     "provenance": {
@@ -102,7 +87,7 @@
       "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
     },
     "scenarios": [
-      "corroboration_affects"
+      "corroboration_produces"
     ]
   },
   "identities": [
@@ -110,39 +95,39 @@
       "mention_id": "M1",
       "entity_type": "Facility",
       "identity_status": "match",
-      "canonical_id": "GFAC-003002",
+      "canonical_id": "GFAC-003402",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "GITM-0136",
       "candidate_canonical_ids": [],
       "underlying_identity": null,
       "notes": null
     }
   ],
-  "event_identities": [
-    {
-      "local_event_id": "EV1",
-      "planned_canonical_incident_id": "DOCINC-GDOC028-EV1",
-      "cross_document_group": "GINC-035",
-      "notes": "reports a reference incident"
-    }
-  ],
+  "event_identities": [],
   "eligibility": [
     {
       "assertion_id": "A1",
-      "disposition": "eligible_relationship_corroboration",
-      "notes": "Incident already observable in the structured risk source"
+      "disposition": "eligible_attribute_corroboration",
+      "notes": null
     }
   ],
   "canonical_facts": [
     {
       "fact_id": "F1",
-      "predicate": "AFFECTS",
-      "subject_canonical_id": "GINC-035",
-      "object_canonical_id": "GFAC-003002",
-      "relationship_attributes": {},
-      "incident_attributes": {
-        "type": "natural_disaster",
-        "start_date": "2026-03-08",
-        "status": "open"
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "GFAC-003402",
+      "object_canonical_id": "GITM-0136",
+      "relationship_attributes": {
+        "lead_time_days": 23
       },
+      "incident_attributes": null,
       "source_assertion_ids": [
         "A1"
       ],

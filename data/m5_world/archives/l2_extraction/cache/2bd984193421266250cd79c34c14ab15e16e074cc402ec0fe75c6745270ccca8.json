@@ -1,0 +1,448 @@
+{
+  "status": "success",
+  "document_id": "GDOC010",
+  "content_hash": "523121a2994ad25b22778406779f1b4065d3b70463f15f623b5bf6c4aac96dd0",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC010",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Kinetic Wroclaw Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Kinetic Wroclaw Factory",
+            "preceding_context": "As before, ",
+            "following_context": " manufactures stainless motor controller.",
+            "expected_start": null
+          },
+          {
+            "quote": "Kinetic Wroclaw Factory",
+            "preceding_context": "Kinetic Electronics Corp. runs ",
+            "following_context": " as part of its manufacturing network.",
+            "expected_start": null
+          },
+          {
+            "quote": "Kinetic Wroclaw Factory",
+            "preceding_context": "Kinetic Wroclaw Factory keeps gear wheel, stainless type in regular production. ",
+            "following_context": "Lead time for this item: 13 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless motor controller",
+        "evidence_quotes": [
+          {
+            "quote": "stainless motor controller",
+            "preceding_context": "Kinetic Wroclaw Factory manufactures ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Kinetic Electronics Corp.",
+        "evidence_quotes": [
+          {
+            "quote": "Kinetic Electronics Corp.",
+            "preceding_context": "Kinetic Electronics Corp. runs ",
+            "following_context": " Kinetic Wroclaw Factory as part of its manufacturing network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "gear wheel, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "gear wheel, stainless type",
+            "preceding_context": "Kinetic Wroclaw Factory keeps ",
+            "following_context": " in regular production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Statement of current manufacture."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "As before, Kinetic Wroclaw Factory manufactures stainless motor controller.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Facility is part of the supplier's manufacturing network."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Kinetic Electronics Corp. runs Kinetic Wroclaw Factory as part of its manufacturing network.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 13,
+          "lead_time_text": "13 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time explicitly stated for this item."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Kinetic Wroclaw Factory keeps gear wheel, stainless type in regular production.",
+            "preceding_context": "",
+            "following_context": " Lead time for this item: 13 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Lead time for this item: 13 days.",
+            "preceding_context": "Kinetic Wroclaw Factory keeps gear wheel, stainless type in regular production. ",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Kinetic Wroclaw Factory",
+        "evidence_spans": [
+          {
+            "quote": "Kinetic Wroclaw Factory",
+            "start": 75,
+            "end": 98
+          },
+          {
+            "quote": "Kinetic Wroclaw Factory",
+            "start": 171,
+            "end": 194
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless motor controller",
+        "evidence_spans": [
+          {
+            "quote": "stainless motor controller",
+            "start": 112,
+            "end": 138
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Kinetic Electronics Corp.",
+        "evidence_spans": [
+          {
+            "quote": "Kinetic Electronics Corp.",
+            "start": 140,
+            "end": 165
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "gear wheel, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "gear wheel, stainless type",
+            "start": 264,
+            "end": 290
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC010",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Statement of current manufacture."
+        },
+        "evidence_spans": [
+          {
+            "quote": "As before, Kinetic Wroclaw Factory manufactures stainless motor controller.",
+            "start": 64,
+            "end": 139
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "GDOC010",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Facility is part of the supplier's manufacturing network."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Kinetic Electronics Corp. runs Kinetic Wroclaw Factory as part of its manufacturing network.",
+            "start": 140,
+            "end": 232
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "GDOC010",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 13,
+          "lead_time_text": "13 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time explicitly stated for this item."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Kinetic Wroclaw Factory keeps gear wheel, stainless type in regular production.",
+            "start": 234,
+            "end": 313
+          },
+          {
+            "quote": "Lead time for this item: 13 days.",
+            "start": 314,
+            "end": 347
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M1",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M1: candidates=[75, 171, 234]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "Kinetic Wroclaw Factory",
+          "preceding_context": "Kinetic Wroclaw Factory keeps gear wheel, stainless type in regular production. ",
+          "following_context": "Lead time for this item: 13 days.",
+          "expected_start": null
+        }
+      }
+    ],
+    "ambiguities": [
+      {
+        "component_kind": "mention",
+        "component_id": "M1",
+        "quote": "Kinetic Wroclaw Factory",
+        "candidate_starts": [
+          75,
+          171,
+          234
+        ],
+        "message": "quotation occurs multiple times; alignment unresolved"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 6720,
+    "output_tokens": 1005,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 6.11134950000087,
+  "normalization_latency_sec": 0.00032191599893849343,
+  "total_latency_sec": 6.130360541999835,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.009562500000000002,
+  "cost_uncertain": false
+}

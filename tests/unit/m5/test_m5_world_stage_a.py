@@ -107,8 +107,7 @@ def test_frozen_dataset_artifacts_if_present():
     if not (root / "FREEZE.json").exists():
         pytest.skip("M5 world not built")
     freeze = json.loads((root / "FREEZE.json").read_text(encoding="utf-8"))
-    assert freeze.get("paid_extraction_executed") is False
-    assert freeze.get("stage") == "A"
+    assert freeze.get("stage") in {"A", "A+B_preflight", "B_pilot", "B_full", "M5.0_closed"}
     runtime_ann = root / "development" / "annotations"
     assert not runtime_ann.exists()
     docs = list((root / "development" / "documents").glob("*.json"))
@@ -116,3 +115,32 @@ def test_frozen_dataset_artifacts_if_present():
     assert (root / "development" / "base_graph" / "suppliers.csv").exists()
     assert (root / "reference" / "annotations").exists()
     assert (root / "structured" / "reconstruction_report.json").exists()
+    # No unsupported AFFECTS corroboration gold after Stage B preflight
+    for path in (root / "reference" / "annotations").glob("*.json"):
+        bundle = json.loads(path.read_text(encoding="utf-8"))
+        assert "corroboration_affects" not in bundle["extraction"].get("scenarios", [])
+
+
+def test_planner_omits_affects_corroboration_and_uses_missing_lead_time(small_world):
+    from supply_chain_kg.evaluation.m5_world.documents.scenarios import plan_scenarios
+
+    world = small_world
+    before = analyze_topology(world.canonical)
+    if needs_topology_extension(before):
+        world, _ = enrich_topology(world, seed=99, n_families=8)
+    coverage = build_source_coverage(world, seed=2, n_doc_only_produces=8, n_doc_only_incidents=6)
+    aliases = build_item_aliases(world.canonical, Random(3))
+    scenarios = plan_scenarios(
+        reference=world.canonical,
+        coverage=coverage,
+        rng=Random(4),
+        target_documents=40,
+        item_aliases=aliases,
+    )
+    assert not any("corroboration_affects" in sc.scenarios for sc in scenarios)
+    for sc in scenarios:
+        if "unknown_lead_time" not in sc.scenarios:
+            continue
+        for assertion in sc.assertions:
+            if assertion.predicate.value == "PRODUCES":
+                assert assertion.attributes.get("lead_time_status") == "missing"

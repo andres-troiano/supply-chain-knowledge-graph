@@ -1,0 +1,190 @@
+{
+  "document_id": "GDOC091",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC091",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Tokyo plant",
+        "evidence_quotes": [
+          {
+            "quote": "Tokyo plant",
+            "preceding_context": "Supply of clutch pack, stainless type continues to come from the ",
+            "following_context": ". Lead time for this item: 19 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "clutch pack, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "clutch pack, stainless type",
+            "preceding_context": "Supply of ",
+            "following_context": " continues to come from the Tokyo plant.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 19,
+          "lead_time_text": "19 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of clutch pack, stainless type continues to come from the Tokyo plant.",
+            "preceding_context": "Bulletin issued May 7, 2026. ",
+            "following_context": " Lead time for this item: 19 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Lead time for this item: 19 days.",
+            "preceding_context": "Supply of clutch pack, stainless type continues to come from the Tokyo plant. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Tokyo plant",
+        "evidence_spans": [
+          {
+            "quote": "Tokyo plant",
+            "start": 94,
+            "end": 105
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "clutch pack, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "clutch pack, stainless type",
+            "start": 39,
+            "end": 66
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC091",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 19,
+          "lead_time_text": "19 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of clutch pack, stainless type continues to come from the Tokyo plant.",
+            "start": 29,
+            "end": 106
+          },
+          {
+            "quote": "Lead time for this item: 19 days.",
+            "start": 107,
+            "end": 140
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "ba898aa81071c10d8fb8129504b583b202fcdb21f591aa4fa95a2491dadb94d7",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6651,
+      "output_tokens": 437,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.006954749999999999,
+    "api_latency_sec": 3.3542258749985194,
+    "normalization_latency_sec": 0.00017529100114188623
+  }
+}

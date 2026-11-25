@@ -1,0 +1,68 @@
+{
+  "document_id": "GDOC068",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC068",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Silverline Dresden Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Silverline Dresden Foundry",
+            "preceding_context": "Supply risk note, April 15, 2026. ",
+            "following_context": " passed its annual safety audit with no findings.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "extractor_notes": "The document contains an audit outcome and monitoring disclaimer, but no in-scope supplier/facility/item/incident propositions beyond the facility mention itself."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Silverline Dresden Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Silverline Dresden Foundry",
+            "start": 34,
+            "end": 60
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "a897e49c8805bcc6cb76e7d383fd548fe5838e9cade644dd6052c1370c58f849",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6663,
+      "output_tokens": 133,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00559575,
+    "api_latency_sec": 2.0403475830007665,
+    "normalization_latency_sec": 3.9833999835536815e-05
+  }
+}

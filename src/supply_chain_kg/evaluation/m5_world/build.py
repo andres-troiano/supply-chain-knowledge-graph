@@ -612,16 +612,56 @@ def verify_reproducibility(*, root: Path) -> dict[str, Any]:
 
 
 def check_historical_integrity() -> dict[str, Any]:
-    hist = REPO_ROOT / "data" / "documents" / "FREEZE.json"
-    if not hist.exists():
-        return {"ok": False, "reason": "historical_freeze_missing"}
-    data = json.loads(hist.read_text(encoding="utf-8"))
-    return {
+    """Distinguish FREEZE presence from actual file-hash integrity verification."""
+    hist_root = REPO_ROOT / "data" / "documents"
+    freeze_path = hist_root / "FREEZE.json"
+    if not freeze_path.exists():
+        return {
+            "ok": False,
+            "check_kind": "freeze_manifest_presence",
+            "reason": "historical_freeze_missing",
+        }
+    data = json.loads(freeze_path.read_text(encoding="utf-8"))
+    result: dict[str, Any] = {
         "ok": True,
+        "check_kind": "freeze_manifest_presence",
         "historical_freeze_present": True,
         "corpus_version": data.get("corpus_version") or data.get("version"),
-        "path": str(hist),
+        "freeze_integrity_aggregate": data.get("integrity_aggregate_sha256")
+        or data.get("aggregate_sha256"),
+        "path": str(freeze_path),
+        "file_hash_verification": None,
     }
+    integrity_path = hist_root / "integrity_manifest.json"
+    if integrity_path.exists():
+        try:
+            from supply_chain_kg.evaluation.document_corpus.integrity import (
+                verify_integrity_manifest,
+            )
+
+            errors = verify_integrity_manifest(hist_root)
+            result["file_hash_verification"] = {
+                "check_kind": "file_hash_verification",
+                "ok": len(errors) == 0,
+                "n_errors": len(errors),
+                "errors_sample": errors[:10],
+            }
+            if errors:
+                result["ok"] = False
+        except Exception as exc:  # noqa: BLE001
+            result["file_hash_verification"] = {
+                "check_kind": "file_hash_verification",
+                "ok": False,
+                "error": str(exc),
+            }
+            result["ok"] = False
+    else:
+        result["file_hash_verification"] = {
+            "check_kind": "file_hash_verification",
+            "ok": None,
+            "reason": "historical_integrity_manifest_missing_freeze_only_check",
+        }
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:

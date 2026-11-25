@@ -1,8 +1,10 @@
-# M5.0 — Unified GraphRAG Dataset (Stage A)
+# M5.0 — Unified GraphRAG Dataset
 
-**Status:** Stage A complete (offline). Stage B (L2 extraction + combined materialization) pending owner authorization.  
+**Status:** **Closed.** Dataset preparation and integrated knowledge construction complete. GraphRAG retrieval is **not** implemented (M5).  
 **Dataset version:** `m5.0-world-1.0.0`  
-**Root:** `data/m5_world/`
+**Root:** `data/m5_world/`  
+**Closure report:** [`docs/m5_0_closure_report.md`](m5_0_closure_report.md)  
+**Offline materialization:** [`docs/m5_0_offline_materialization.md`](m5_0_offline_materialization.md)
 
 M5.0 creates a moderately sized, reproducible development world in which structured sources and documents describe the **same** reference identities, enabling end-to-end GraphRAG work without reopening M1–M4 algorithm decisions.
 
@@ -23,82 +25,67 @@ Historical M2 and M3 worlds used incompatible identity namespaces. The M3 corpus
 | Generator | Existing M2 `generate_world` (unchanged historical behaviour) |
 | Config | `M5_DEV_CONFIG` in `evaluation/m5_world/config.py` |
 | Seed | `20261125` |
-| Identity prefix | `G` (independent of `D`/`T`/`M3D`/`M3T`) |
+| Identity prefix | `G` |
 | Suppliers / facilities / items | 40 / 62 / 200 |
-| Customers / orders / incidents | 40 / 350 / 40 |
-| Topology extension | `m5.0-topology-ext-1.0.0` (diamond BOM families into ordered products) |
+| Customers / orders / incidents (reference) | 40 / 350 / 40 |
+| Topology extension | `m5.0-topology-ext-1.0.0` |
 
-## Topology extension
+## BOM depth (clarified)
 
-**Deficiency:** The initial Option B world had deep chains and exposure diversity, but **zero** multi-path component→order pairs (few diamonds reached ordered products).
+| Statistic | Value | Meaning |
+|---|---|---|
+| Before topology extension `max_bom_depth` | **12** | Longest USED_IN chain pre-enrichment |
+| After extension `max_bom_depth` | **17** | Longest USED_IN chain in reference / reconstructed world |
 
-**Change:** Deterministic diamond families (`raw → shared → {sub_a, sub_b} → finished`) attached to pending ordered finished products; ERP BOM and ground-truth USED_IN updated consistently. Historical `DEV_CONFIG` / `TEST_CONFIG` paths are untouched.
-
-**After extension (reference):** USED_IN 207; multi-path item–order pairs ≥100; diamond patterns abundant; ordered deep dependencies increased.
+These are item→item BOM chain lengths, not Q3–Q5 hop budgets. Historical query defaults (`max_depth=10`) are unchanged. This world needs **up to 11 BOM hops** for complete shortest-path incident→pending-order exposure; supporting-path enumeration may need more.
 
 ## Source complementarity
 
-`SourceCoverageManifest` withholds selected observations from structured sources while retaining them in evaluation-only reference data:
+Incident coverage is partitioned at the **reference-event** level (no cross-document / cross-source incident resolution). Documents mint `DOCINC-*` identities distinct from structured `GINC-*`.
 
-- Documentary-only PRODUCES (default 20): removed from procurement `sourcing`
-- Documentary-only incidents (default 18): entire risk incident + impacts removed
-- Corroboration PRODUCES (default 20): remain in structured sources and are also documented
+Stage B preflight replaced unsupported AFFECTS “corroboration” filler with PRODUCES corroboration and aligned unknown-lead-time gold with M4.1 (missing ≠ ambiguous).
 
-Incident coverage is partitioned at the **reference-event** level (no cross-document incident resolution).
+## Extraction and construction (executed)
 
-## Documentary corpus
-
-- ~110 documents under `data/m5_world/development/documents/`
-- Types: `risk_bulletin`, `supplier_announcement`, `incident_report`
-- Deterministic templates + paraphrase families (no LLM generation)
-- Gold annotations under `data/m5_world/reference/annotations/` only
+| Item | Value |
+|---|---|
+| Configuration | `X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17` |
+| Documents | 110 (14 pilot cache reuse + 96 new paid) |
+| Partial outcomes | 18 (preserved) |
+| Cumulative estimated cost | ~USD 0.87 (ceiling USD 5) |
+| Construction | `M33_E3_CONFIGURATION` + `M4_1_PROMOTION_CONTROLS` |
+| Combined graph | `development/combined_graph/` |
+| L2 archive | `archives/l2_extraction/` (offline replay verified) |
 
 ## Runtime vs reference isolation
 
 | Location | Contents |
 |---|---|
-| `development/` | Reconstructed `base_graph`, `item_catalog.json`, documents, runtime manifest |
-| `reference/` | Full reference world, coverage manifest, annotations, eval bundle |
-| `structured/` | Reconstruction report, lineage, coverage, provenance summary |
-| `reports/` | Suitability, cross-source path candidates, extraction plan, review sample |
+| `development/` | base_graph, combined_graph, documents, catalogs, provenance, construction_run |
+| `reference/` | Full reference world + gold annotations |
+| `structured/` | Reconstruction lineage / coverage |
+| `archives/l2_extraction/` | Frozen L2 outputs + cache for offline clone |
+| `reports/` | Suitability, inventory, verification, closure artifacts |
 
-Non-oracle runtime must **not** receive: reference world CSVs, annotations, scenario labels, oracle mappings, expected final graphs, or documentary-only manifests as construction inputs.
+Non-oracle runtime must **not** receive gold annotations or reference-world facts as construction inputs.
 
-## Pipeline preparation
-
-- **M2 ER:** frozen `E3_multi_attribute_frozen_dev` (`benchmark_output/frozen_configurations.json`)
-- **M3 linker:** `M33_E3_CONFIGURATION` (distinct from M2 E3)
-- **Promotion:** `M4_1_PROMOTION_CONTROLS` (live default)
-- **Extraction:** L2 few-shot frozen config; fixture demos unchanged; separate ledger `extraction_output/m5_usage_ledger.json`
-- **Provenance:** `build_structured_provenance` + (Stage B) `build_documentary_provenance` + `merge_provenance_bundles`
-
-## Rebuild
+## Rebuild / rematerialize (offline)
 
 ```bash
-uv run --locked python -m supply_chain_kg.evaluation.m5_world.build --force
-uv run --locked python -m supply_chain_kg.evaluation.m5_world.build --verify-repro
+uv run --locked python -m supply_chain_kg.evaluation.m5_world.closure --verify-archive-replay
+uv run --locked python -m supply_chain_kg.evaluation.m5_world.closure --construct --provenance --materialize
 ```
 
-Do **not** run historical `supply-chain-kg-corpus-build` against `data/documents`.
-
-## Stage B (not executed in Stage A)
-
-1. Owner-authorized L2 pilot (~14 stratified docs)
-2. Full L2 run on 110 documents (offline replay thereafter)
-3. Non-oracle construction with M4.1 controls
-4. Combined provenance materialization on test Neo4j (7688)
-5. Representative Q1–Q7 + provenance smoke checks
-
-**No paid extraction or embedding calls were made during Stage A.**
-
-## Future evaluation world (M6)
-
-Reuse the same generator, coverage, and template machinery with a new seed and prefix. Shared templates limit full linguistic independence; this is an accepted limitation, not a distribution-shift research programme.
+See [`m5_0_offline_materialization.md`](m5_0_offline_materialization.md). Test Neo4j only (`7688`).
 
 ## Known limitations
 
-- Documents create `DOCINC-*` identities; they do not resolve to structured `GINC-*` incidents
-- OPERATES documentary assertions are not fact-bound in current provenance builders
-- Attribute corroboration does not auto-update existing structured attributes
-- No M4.3 status-update vignette in this dataset
-- Stage A cross-source paths are **intended**; recovery depends on Stage B extraction/construction
+- `DOCINC-*` ≠ `GINC-*` (no event resolution)
+- Partial/failed extractions remain visible
+- Not all Stage A *intended* cross-source scenarios survive extraction/linking/promotion
+- Default query depth 10 vs world exposure needing 11 BOM hops
+- GraphRAG interfaces, embeddings, and answer generation are **out of scope** for M5.0
+
+## M5.1 starting point
+
+Use the combined graph + provenance as the primary development substrate for GraphRAG retrieval design (entity selection, path context, evidence packing)—without reopening M1–M4 or regenerating the world.

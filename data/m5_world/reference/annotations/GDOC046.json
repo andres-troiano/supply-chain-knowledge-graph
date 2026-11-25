@@ -9,8 +9,8 @@
         "evidence_spans": [
           {
             "quote": "Granite Cleveland Factory",
-            "start": 112,
-            "end": 137
+            "start": 129,
+            "end": 154
           }
         ],
         "extracted_attributes": {},
@@ -20,17 +20,16 @@
       {
         "mention_id": "M2",
         "entity_type": "Item",
-        "surface_form": "hydraulic press, stainless type",
+        "surface_form": "stainless hydraulic press",
         "evidence_spans": [
           {
-            "quote": "hydraulic press, stainless type",
-            "start": 53,
-            "end": 84
+            "quote": "stainless hydraulic press",
+            "start": 98,
+            "end": 123
           }
         ],
         "extracted_attributes": {
-          "product_name": "hydraulic press, stainless type",
-          "product_code": "GITM-0030"
+          "product_name": "stainless hydraulic press"
         },
         "contextual_references": [],
         "notes": null
@@ -60,22 +59,17 @@
         "relationship_attributes": {
           "attribute_kind": "produces",
           "lead_time_days": null,
-          "lead_time_text": "a few weeks",
-          "lead_time_status": "ambiguous",
+          "lead_time_text": null,
+          "lead_time_status": "missing",
           "ceased_as_of": null,
           "ceased_as_of_precision": null,
           "notes": null
         },
         "evidence_spans": [
           {
-            "quote": "Customers can now source hydraulic press, stainless type (item code GITM-0030) from Granite Cleveland Factory, where it is produced in-house.",
-            "start": 28,
-            "end": 169
-          },
-          {
-            "quote": "Lead times are expected to be a few weeks.",
-            "start": 170,
-            "end": 212
+            "quote": "Customers can now source stainless hydraulic press from Granite Cleveland Factory, where it is produced in-house.",
+            "start": 73,
+            "end": 186
           }
         ],
         "stance_evidence_spans": [],
@@ -116,10 +110,24 @@
   "eligibility": [
     {
       "assertion_id": "A1",
-      "disposition": "missing_required_attribute",
+      "disposition": "eligible_novel_fact",
       "notes": null
     }
   ],
-  "canonical_facts": [],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "GFAC-002102",
+      "object_canonical_id": "GITM-0030",
+      "relationship_attributes": {},
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
   "negative_candidates": []
 }

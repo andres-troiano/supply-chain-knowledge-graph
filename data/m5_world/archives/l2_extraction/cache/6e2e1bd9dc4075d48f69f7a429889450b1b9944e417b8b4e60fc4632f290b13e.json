@@ -1,0 +1,229 @@
+{
+  "status": "success",
+  "document_id": "GDOC067",
+  "content_hash": "18d9e3ce1d1f307d818d23b6bebf725073fdae7d81a0bd82850c762690a9563c",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "GDOC067",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Atlas Birmingham Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Atlas Birmingham Plant",
+            "preceding_context": "There is a risk that ",
+            "following_context": " will experience a substation fault in the near term.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "infrastructure_failure",
+        "event_description": "Possible substation fault at Atlas Birmingham Plant",
+        "occurrence_date": null,
+        "occurrence_date_text": "in the near term",
+        "reported_status": null,
+        "evidence_quotes": [
+          {
+            "quote": "There is a risk that Atlas Birmingham Plant will experience a substation fault in the near term.",
+            "preceding_context": "There is a risk that ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "substation fault",
+              "preceding_context": "a ",
+              "following_context": " in the near term.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "in the near term",
+              "preceding_context": "will experience a substation fault ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": []
+        },
+        "attribute_notes": {
+          "modality": "risk/possible; not confirmed"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "There is a risk that Atlas Birmingham Plant will experience a substation fault in the near term.",
+            "preceding_context": "There is a risk that ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Atlas Birmingham Plant",
+        "evidence_spans": [
+          {
+            "quote": "Atlas Birmingham Plant",
+            "start": 49,
+            "end": 71
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "infrastructure_failure",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "infrastructure_failure",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Possible substation fault at Atlas Birmingham Plant",
+        "occurrence_date": null,
+        "occurrence_date_text": "in the near term",
+        "reported_status": null,
+        "evidence": [
+          {
+            "quote": "There is a risk that Atlas Birmingham Plant will experience a substation fault in the near term.",
+            "start": 28,
+            "end": 124
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "substation fault",
+              "start": 90,
+              "end": 106
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "in the near term",
+              "start": 107,
+              "end": 123
+            }
+          ],
+          "reported_status": []
+        },
+        "attribute_notes": {
+          "modality": "risk/possible; not confirmed"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC067",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "There is a risk that Atlas Birmingham Plant will experience a substation fault in the near term.",
+            "start": 28,
+            "end": 124
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6658,
+    "output_tokens": 440,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.3900996669999586,
+  "normalization_latency_sec": 0.00024133300030371174,
+  "total_latency_sec": 3.4059465829996043,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.0069735,
+  "cost_uncertain": false
+}

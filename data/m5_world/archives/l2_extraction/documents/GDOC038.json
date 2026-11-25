@@ -1,0 +1,198 @@
+{
+  "document_id": "GDOC038",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "GDOC038",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "The Birmingham facility",
+        "evidence_quotes": [
+          {
+            "quote": "The Birmingham facility keeps compact glass fibre mat in regular production.",
+            "preceding_context": null,
+            "following_context": "Customers can expect a lead time of 9 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact glass fibre mat",
+        "evidence_quotes": [
+          {
+            "quote": "The Birmingham facility keeps compact glass fibre mat in regular production.",
+            "preceding_context": "The Birmingham facility keeps ",
+            "following_context": ". Customers can expect a lead time of 9 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "compact glass fibre mat"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 9,
+          "lead_time_text": "9 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The Birmingham facility keeps compact glass fibre mat in regular production.",
+            "preceding_context": null,
+            "following_context": "Customers can expect a lead time of 9 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Customers can expect a lead time of 9 days.",
+            "preceding_context": "The Birmingham facility keeps compact glass fibre mat in regular production.",
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "The Birmingham facility",
+        "evidence_spans": [
+          {
+            "quote": "The Birmingham facility keeps compact glass fibre mat in regular production.",
+            "start": 73,
+            "end": 149
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact glass fibre mat",
+        "evidence_spans": [
+          {
+            "quote": "The Birmingham facility keeps compact glass fibre mat in regular production.",
+            "start": 73,
+            "end": 149
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "compact glass fibre mat"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "GDOC038",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 9,
+          "lead_time_text": "9 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The Birmingham facility keeps compact glass fibre mat in regular production.",
+            "start": 73,
+            "end": 149
+          },
+          {
+            "quote": "Customers can expect a lead time of 9 days.",
+            "start": 150,
+            "end": 193
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "224e640f13a90410cbf7b2ef7b1a1447325433b623a757e2bca3e2e4b8427f38",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6671,
+      "output_tokens": 434,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00695625,
+    "api_latency_sec": 3.043544333000682,
+    "normalization_latency_sec": 0.00020324999968579505
+  }
+}
