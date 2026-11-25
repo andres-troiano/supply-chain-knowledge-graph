@@ -43,6 +43,8 @@ def decision_uid(candidate_id: str) -> str:
     the same candidate_id without changing content are treated as the same
     decision for idempotent upsert; incompatible content under the same id is
     rejected at write time.
+
+    Authorized M4.3 status updates use ``status_update_decision_uid`` instead.
     """
     return f"DEC-{candidate_id}"
 

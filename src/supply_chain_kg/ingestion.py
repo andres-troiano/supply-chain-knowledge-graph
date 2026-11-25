@@ -9,7 +9,10 @@ Update semantics
 - **Entity property changes**: MERGE + SET updates node properties to the
   latest source values. For optional incident attributes (M4.1), a missing
   incoming value does **not** erase a previously known graph value
-  (``COALESCE`` / conditional date assignment).
+  (``COALESCE`` / conditional date assignment). For incident ``status`` (M4.3),
+  ordinary ingestion rejects incompatible known→known changes; use
+  ``update_incident_status`` for authorized enrichment/revision. Unknown→known
+  and identical re-ingest remain allowed.
 - **Relationship property changes**: matched relationships are updated
   (``SET``) to the latest source values. Missing incoming
   ``lead_time_days`` does not erase a known lead time.
@@ -57,6 +60,15 @@ from supply_chain_kg.validation import validate_dataset
 
 class OwnershipConflictError(ValueError):
     """Raised when incoming ownership conflicts with existing graph edges."""
+
+
+class IncidentStatusMutationError(ValueError):
+    """Raised when ordinary ingestion attempts a known→known incident status change.
+
+    M4.3: incompatible non-null status changes must use
+    ``provenance.update.update_incident_status``. Unknown→known enrichment and
+    identical re-ingest remain allowed through ordinary ingestion.
+    """
 
 
 @dataclass(frozen=True)
@@ -172,6 +184,30 @@ def _ingest_tx(tx, dataset: Dataset) -> IngestionStats:
         )
 
     for incident in dataset.incidents:
+        # M4.3: reject known→known status changes via ordinary ingestion.
+        # Unknown→known, identical values, and missing incoming (preserve) remain allowed.
+        incoming_status = (
+            incident.status.value if incident.status is not None else None
+        )
+        if incoming_status is not None:
+            existing = tx.run(
+                """
+                MATCH (inc:Incident {id: $id})
+                RETURN inc.status AS status
+                """,
+                id=incident.id,
+            ).single()
+            if (
+                existing is not None
+                and existing["status"] is not None
+                and str(existing["status"]) != incoming_status
+            ):
+                raise IncidentStatusMutationError(
+                    f"Incident {incident.id} already has status "
+                    f"{existing['status']!r}; ordinary ingestion refuses to "
+                    f"overwrite with {incoming_status!r}. Use "
+                    "update_incident_status for authorized enrichment/revision."
+                )
         # Missing incoming attributes must not erase previously known values.
         # COALESCE keeps existing graph properties when the incoming value is null.
         tx.run(
@@ -190,7 +226,7 @@ def _ingest_tx(tx, dataset: Dataset) -> IngestionStats:
             start_date=(
                 incident.start_date.isoformat() if incident.start_date is not None else None
             ),
-            status=incident.status.value if incident.status is not None else None,
+            status=incoming_status,
             description=incident.description,
         )
 

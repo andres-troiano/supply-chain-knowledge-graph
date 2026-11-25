@@ -60,6 +60,11 @@ class ProvDecisionRecord:
     support_role: SupportRole = "unresolved"
     fact_id: str | None = None
     extraction_configuration_id: str | None = None
+    # M4.3 authorized attribute update metadata (optional; absent for ordinary construction).
+    update_attribute: str | None = None
+    previous_value: str | None = None
+    new_value: str | None = None
+    authorization_json: str | None = None
 
 
 @dataclass

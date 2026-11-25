@@ -1,4 +1,4 @@
-"""M4.2 persistent assertions and provenance."""
+"""Persistent assertions, provenance, and authorized attribute updates (M4.2 / M4.3)."""
 
 from supply_chain_kg.provenance.documentary import (
     build_documentary_provenance,
@@ -18,6 +18,13 @@ from supply_chain_kg.provenance.retrieve import (
     get_relationship_provenance,
 )
 from supply_chain_kg.provenance.structured import build_structured_provenance
+from supply_chain_kg.provenance.update import (
+    IncidentStatusUpdateError,
+    StatusUpdateEvidence,
+    UpdateAuthorization,
+    get_update_decision,
+    update_incident_status,
+)
 from supply_chain_kg.provenance.write import (
     ProvenanceIngestionStats,
     ingest_dataset_with_provenance,
@@ -33,9 +40,14 @@ __all__ = [
     "get_non_accepted_assertions",
     "get_path_provenance",
     "get_relationship_provenance",
+    "get_update_decision",
+    "IncidentStatusUpdateError",
     "ingest_dataset_with_provenance",
     "merge_provenance_bundles",
     "ProvenanceIngestionStats",
     "relational_fact_id",
     "source_record_uid",
+    "StatusUpdateEvidence",
+    "UpdateAuthorization",
+    "update_incident_status",
 ]

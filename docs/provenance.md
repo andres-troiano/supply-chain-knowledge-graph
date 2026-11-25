@@ -1,10 +1,12 @@
-# Provenance Architecture (M4.2)
+# Provenance Architecture (M4.2 / M4.3)
 
 **Status:** Implemented  
-**Closure:** [`m4_2_closure_report.md`](m4_2_closure_report.md)  
+**Closure:** [`m4_2_closure_report.md`](m4_2_closure_report.md), [`m4_3_closure_report.md`](m4_3_closure_report.md)  
 **Primary package:** `supply_chain_kg.provenance`
 
 M4.2 adds a hybrid provenance layer on top of the existing canonical Neo4j graph. Direct domain relationships remain the primary traversal surface (Q1–Q7). Selectively reified facts, documentary assertions, construction decisions, and structured source records are persisted so evidence is recoverable for future GraphRAG without replacing the M1–M3 construction pipelines.
+
+M4.3 adds a **narrowly scoped authorized incident-status update** on top of that layer (enrichment and revision), distinct from ordinary Dataset upserts.
 
 ---
 
@@ -251,3 +253,54 @@ RETURN r.fact_id AS fact_id, fac.id AS facility_id
 - Documentary construction currently materializes AFFECTS/PRODUCES facts; other predicates are not documentary construction targets today.
 - AttributeFact identity encodes the value string; conflicting claimed values coexist as separate AttributeFact nodes without automatic reconciliation.
 - Unprovenanced M1 edges remain valid; absence of `fact_id` means provenance unavailable, not “false.”
+
+---
+
+## 11. Authorized incident-status update (M4.3)
+
+Elementary knowledge maintenance for one attribute: `Incident.status`.
+
+### Operation
+
+```python
+from supply_chain_kg.provenance import (
+    update_incident_status,
+    UpdateAuthorization,
+    StatusUpdateEvidence,
+)
+
+update_incident_status(
+    session,
+    incident_id=...,
+    expected_status=...,   # None = unknown; else IncidentStatus
+    new_status=...,
+    evidence=StatusUpdateEvidence(...),
+    authorization=UpdateAuthorization(...),
+)
+```
+
+**Preconditions:** existing canonical incident; valid target status; explicit authorization; positive endorsed asserted evidence whose `asserted_status` and `incident_id` match the target; current graph status equals `expected_status`.
+
+**Enrichment vs revision:** unknown→known (e.g. `None`→`open`) and known→known (e.g. `open`→`resolved`) both require this path when authorization and evidence are needed. Construction still does **not** apply attribute updates to existing incidents.
+
+**Decision metadata:** `ProvDecision` with disposition `authorized_attribute_update`, plus `update_attribute`, `previous_value`, `new_value`, `authorization_json`. Stable decision uid via `status_update_decision_uid`.
+
+**Atomicity / idempotence:** validation + provenance + status SET in one write transaction. Identical successful updates are no-ops (decision already present) and will **not** revert a later status. Wrong expected-status fails with no writes. Assumption: single-writer / sequential processing.
+
+**Retrieval after revision:** `get_attribute_provenance` — `canonical_value` / `canonical_support` for the current status; prior values remain under `alternate_claims` with their original decisions. This is retained evidence, not a full acceptance timeline.
+
+**Historical AFFECTS:** resolving status does not delete AFFECTS; Q4/Q5 remain structural exposure queries (not confirmed current operational impact).
+
+### Ordinary ingestion safeguard
+
+Ordinary `ingest_dataset` **rejects** incompatible known→known incident-status overwrites (`IncidentStatusMutationError`) and directs callers to `update_incident_status`.
+
+Still allowed without the update API:
+
+- Initial incident creation
+- Unknown→known status via Dataset upsert
+- Identical status re-ingest
+- Missing incoming status (preserves known via COALESCE)
+- Other attributes / relationship types (unchanged)
+
+Other attributes can still be overwritten by Dataset ingest where applicable; only incident `status` has this narrow gate.

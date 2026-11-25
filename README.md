@@ -92,18 +92,26 @@ When a production facility is disrupted, which products, pending customer orders
 - Retrieval helpers for future GraphRAG (no answer generation in M4.2)
 - Architecture: [`docs/provenance.md`](docs/provenance.md) · Closure: [`docs/m4_2_closure_report.md`](docs/m4_2_closure_report.md)
 
+### M4.3 — Basic Update & Verification (complete; pending owner review)
+
+- Authorized `update_incident_status` for enrichment (unknown→known) and revision (known→known)
+- Explicit identity, evidence, authorization, and expected-status precondition
+- Ordinary ingest rejects incompatible known→known status overwrites
+- Prior AttributeFacts retained; current support is value-specific
+- Closure: [`docs/m4_3_closure_report.md`](docs/m4_3_closure_report.md)
+
 ### Next milestones (reduced scope)
 
 | Milestone | Objective | Status |
 |---|---|---|
 | **M4.1** | Partial Knowledge (optional descriptive attrs where appropriate) | Complete (pending owner review) |
 | **M4.2** | Persistent Assertions & Provenance | Complete (pending owner review) |
-| **M4.3** | Basic Update & Verification (narrow controlled update) | Not started |
+| **M4.3** | Basic Update & Verification (narrow controlled update) | Complete (pending owner review) |
 | **M5** | GraphRAG over canonical knowledge + recoverable evidence | Later |
 | **M6** | Comparative evaluation of GraphRAG vs simpler baselines | Later |
 | **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Later |
 
-**M4 required vs deferred:** see the retrospective §4–§6. M4 is **not** a general knowledge-management, event-sourcing, or authority-engine rewrite. Defer M4.3 only with owner approval.
+**M4 required vs deferred:** see the retrospective §4–§6. M4 is **not** a general knowledge-management, event-sourcing, or authority-engine rewrite.
 
 ## Architecture overview
 
@@ -122,6 +130,8 @@ M3.3: grounded assertions → linking / promotion → validated canonical delta
 M4.2: ProvenanceBundle → atomic Neo4j write with Dataset
        → ProvDocument / ProvAssertion / ProvDecision / CanonicalFact / AttributeFact / ProvSourceRecord
        → retrieval helpers (relationship / attribute / non-accepted / path)
+M4.3: update_incident_status → authorized enrichment/revision of Incident.status
+       → expected-status precondition; AttributeFact + update decision metadata
 Parallel: SQLite recursive CTE baseline for Q4 comparison
 M2 benchmark: generator → frozen configs → ER / graph / downstream metrics
 ```
@@ -318,8 +328,8 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 - Document corpus: [`docs/document_corpus.md`](docs/document_corpus.md)
 - Knowledge extraction (M3.2): [`docs/knowledge_extraction.md`](docs/knowledge_extraction.md)
 - Knowledge construction (M3.3 / M4.1): [`docs/knowledge_construction.md`](docs/knowledge_construction.md)
-- Provenance (M4.2): [`docs/provenance.md`](docs/provenance.md)
-- M4.1 / M4.2 closure: [`docs/m4_1_closure_report.md`](docs/m4_1_closure_report.md), [`docs/m4_2_closure_report.md`](docs/m4_2_closure_report.md)
+- Provenance (M4.2 / M4.3): [`docs/provenance.md`](docs/provenance.md)
+- M4.1 / M4.2 / M4.3 closure: [`docs/m4_1_closure_report.md`](docs/m4_1_closure_report.md), [`docs/m4_2_closure_report.md`](docs/m4_2_closure_report.md), [`docs/m4_3_closure_report.md`](docs/m4_3_closure_report.md)
 
 ## Current limitations
 

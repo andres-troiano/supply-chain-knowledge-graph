@@ -146,7 +146,11 @@ def _write_provenance_tx(tx, bundle: ProvenanceBundle) -> dict[str, int]:
               dec.evidence_refs_json = $evidence_refs_json,
               dec.support_role = $support_role,
               dec.fact_id = $fact_id,
-              dec.extraction_configuration_id = $extraction_configuration_id
+              dec.extraction_configuration_id = $extraction_configuration_id,
+              dec.update_attribute = $update_attribute,
+              dec.previous_value = $previous_value,
+              dec.new_value = $new_value,
+              dec.authorization_json = $authorization_json
             WITH dec
             MATCH (a:ProvAssertion {assertion_uid: $assertion_uid})
             MERGE (a)-[:PROV_HAS_DECISION]->(dec)
