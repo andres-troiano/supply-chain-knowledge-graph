@@ -482,6 +482,7 @@ def cmd_materialize(args: argparse.Namespace) -> int:
     from supply_chain_kg.database import neo4j_session
     from supply_chain_kg.dataset import load_dataset
     from supply_chain_kg.ingestion import ingest_dataset
+    from supply_chain_kg.provenance.write import ingest_dataset_with_provenance
     from supply_chain_kg.safety import assert_approved_test_settings, clear_test_graph
     from supply_chain_kg.queries import facility_production, entity_exists
 
@@ -501,17 +502,44 @@ def cmd_materialize(args: argparse.Namespace) -> int:
     except Exception as exc:
         raise SystemExit(f"test database identity check failed: {exc}") from exc
 
+    # Optional construction-run JSON for documentary provenance (M4.2).
+    provenance = None
+    run_path = getattr(args, "construction_run", None)
+    if run_path:
+        from supply_chain_kg.knowledge_construction.models import ConstructionRunResult
+        from supply_chain_kg.knowledge_extraction.corpus import load_partition_documents
+        from supply_chain_kg.provenance.documentary import build_documentary_provenance
+
+        run = ConstructionRunResult.model_validate_json(Path(run_path).read_text(encoding="utf-8"))
+        docs = load_partition_documents(args.partition)
+        provenance = build_documentary_provenance(run, docs)
+
     report: dict[str, Any] = {"uri": settings.neo4j_uri, "steps": []}
     try:
         with neo4j_session(settings) as session:
             if args.reset:
                 clear_test_graph(session, settings)
                 report["steps"].append("cleared_test_graph")
-            stats = ingest_dataset(session, dataset)
-            report["steps"].append({"ingest": stats.__dict__ if hasattr(stats, "__dict__") else str(stats)})
-            # idempotent re-ingest
-            stats2 = ingest_dataset(session, dataset)
-            report["steps"].append({"reingest": str(stats2)})
+            if provenance is not None:
+                stats = ingest_dataset_with_provenance(session, dataset, provenance)
+                report["steps"].append(
+                    {
+                        "ingest_with_provenance": {
+                            "canonical": stats.canonical.__dict__,
+                            "facts": stats.facts,
+                            "assertions": stats.assertions,
+                            "decisions": stats.decisions,
+                        }
+                    }
+                )
+                stats2 = ingest_dataset_with_provenance(session, dataset, provenance)
+                report["steps"].append({"reingest_with_provenance": str(stats2)})
+            else:
+                stats = ingest_dataset(session, dataset)
+                report["steps"].append({"ingest": stats.__dict__ if hasattr(stats, "__dict__") else str(stats)})
+                # idempotent re-ingest
+                stats2 = ingest_dataset(session, dataset)
+                report["steps"].append({"reingest": str(stats2)})
             # smoke: count nodes roughly via a known entity if any
             if dataset.facilities:
                 fid = dataset.facilities[0].id
@@ -566,6 +594,11 @@ def build_parser() -> argparse.ArgumentParser:
     add_common(pm)
     pm.add_argument("--dataset", required=True, help="Path to reconstructed_dataset directory")
     pm.add_argument("--reset", action="store_true", help="Clear test graph before ingest")
+    pm.add_argument(
+        "--construction-run",
+        default=None,
+        help="Optional ConstructionRunResult JSON for M4.2 documentary provenance",
+    )
     pm.set_defaults(func=cmd_materialize)
 
     return p

@@ -53,7 +53,7 @@ Incidents with **no** accepted facility mappings are not persisted (M1 invariant
 
 ## Minimal lineage
 
-Reconstruction records lightweight lineage from accepted source records to canonical entities/relationships for debugging. Persistent assertions and richer provenance are planned for **M4.2** under the reduced M4 scope ([`architecture_retrospective_m3.md`](architecture_retrospective_m3.md)); not a general event-sourced rewrite.
+Reconstruction records lightweight lineage from accepted source records to canonical entities/relationships. **M4.2** persists that lineage into Neo4j as `ProvSourceRecord` nodes linked to shared `CanonicalFact` / `AttributeFact` identities (complete natural keys for PRODUCES and AFFECTS; see [`provenance.md`](provenance.md)). Quarantined records are not treated as accepted support. Not a general event-sourced rewrite.
 
 ## Database safety
 

@@ -44,11 +44,22 @@ class QuarantinedRelationship:
 
 @dataclass
 class LineageEntry:
+    """Lightweight accepted-contribution lineage for M2 reconstruction.
+
+    ``source_record_id`` is the stable natural/composite key for the contributing
+    source row (e.g. ``site_id:item_code`` for procurement sourcing,
+    ``incident_ref:location_id`` for risk impacts). Optional fields carry the
+    relationship object endpoint and attribute contributions when applicable.
+    """
+
     source_system: str
     source_record_id: str
     entity_type: str
     canonical_id: str
     relationship_type: str | None = None
+    object_canonical_id: str | None = None
+    record_type: str | None = None
+    attribute_contributions: dict[str, str] | None = None
 
 
 @dataclass
@@ -140,11 +151,64 @@ def reconstruct_canonical_dataset(
 
     for s in erp.suppliers:
         lineage.append(
-            LineageEntry("erp", s.supplier_code, "supplier", s.supplier_code)
+            LineageEntry(
+                source_system="erp",
+                source_record_id=s.supplier_code,
+                entity_type="supplier",
+                canonical_id=s.supplier_code,
+                record_type="supplier",
+            )
         )
     for f in erp.facilities:
+        operator = affiliation.get(f.plant_code, f.operator_supplier_code)
         lineage.append(
-            LineageEntry("erp", f.plant_code, "facility", f.plant_code, "OPERATES")
+            LineageEntry(
+                source_system="erp",
+                source_record_id=f"{operator}:{f.plant_code}",
+                entity_type="supplier",
+                canonical_id=operator,
+                relationship_type="OPERATES",
+                object_canonical_id=f.plant_code,
+                record_type="affiliation",
+            )
+        )
+    for b in erp.bom:
+        lineage.append(
+            LineageEntry(
+                source_system="erp",
+                source_record_id=f"{b.constituent_item_code}:{b.parent_item_code}",
+                entity_type="item",
+                canonical_id=b.constituent_item_code,
+                relationship_type="USED_IN",
+                object_canonical_id=b.parent_item_code,
+                record_type="bom",
+                attribute_contributions={"quantity": str(b.quantity)},
+            )
+        )
+    for o in erp.orders:
+        lineage.append(
+            LineageEntry(
+                source_system="erp",
+                source_record_id=o.order_number,
+                entity_type="customer",
+                canonical_id=o.customer_code,
+                relationship_type="PLACES",
+                object_canonical_id=o.order_number,
+                record_type="order",
+            )
+        )
+    for line in erp.order_lines:
+        lineage.append(
+            LineageEntry(
+                source_system="erp",
+                source_record_id=f"{line.order_number}:{line.item_code}",
+                entity_type="item",
+                canonical_id=line.item_code,
+                relationship_type="REQUIRED_BY",
+                object_canonical_id=line.order_number,
+                record_type="order_line",
+                attribute_contributions={"quantity": str(line.quantity)},
+            )
         )
 
     # --- Validate external ownership assertions (do not overwrite OPERATES) ---
@@ -239,11 +303,16 @@ def reconstruct_canonical_dataset(
         )
         lineage.append(
             LineageEntry(
-                "procurement",
-                row.site_id,
-                "facility",
-                facility_id,
-                "PRODUCES",
+                source_system="procurement",
+                source_record_id=f"{row.site_id}:{row.item_code}",
+                entity_type="facility",
+                canonical_id=facility_id,
+                relationship_type="PRODUCES",
+                object_canonical_id=row.item_code,
+                record_type="sourcing",
+                attribute_contributions={
+                    "lead_time_days": str(row.production_lead_time_days),
+                },
             )
         )
 
@@ -323,6 +392,20 @@ def reconstruct_canonical_dataset(
                 status=src_incident.status,
             )
         )
+        lineage.append(
+            LineageEntry(
+                source_system="risk",
+                source_record_id=src_incident.incident_ref,
+                entity_type="incident",
+                canonical_id=src_incident.incident_ref,
+                record_type="incident",
+                attribute_contributions={
+                    "type": src_incident.incident_type.value,
+                    "start_date": src_incident.reported_date.isoformat(),
+                    "status": src_incident.status.value,
+                },
+            )
+        )
         for facility_id in resolved_facilities:
             key = (src_incident.incident_ref, facility_id)
             if key in affects_seen:
@@ -334,13 +417,29 @@ def reconstruct_canonical_dataset(
                     facility_id=facility_id,
                 )
             )
+            # Resolve which location_id mapped to this facility for complete keys.
+            location_for_facility = next(
+                (
+                    loc
+                    for loc in location_ids
+                    if facility_map.get((SourceSystem.RISK.value, loc)) == facility_id
+                ),
+                None,
+            )
+            loc_key = (
+                f"{src_incident.incident_ref}:{location_for_facility}"
+                if location_for_facility
+                else src_incident.incident_ref
+            )
             lineage.append(
                 LineageEntry(
-                    "risk",
-                    src_incident.incident_ref,
-                    "incident",
-                    src_incident.incident_ref,
-                    "AFFECTS",
+                    source_system="risk",
+                    source_record_id=loc_key,
+                    entity_type="incident",
+                    canonical_id=src_incident.incident_ref,
+                    relationship_type="AFFECTS",
+                    object_canonical_id=facility_id,
+                    record_type="impact",
                 )
             )
 

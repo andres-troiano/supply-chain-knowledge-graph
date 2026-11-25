@@ -84,18 +84,26 @@ When a production facility is disrupted, which products, pending customer orders
 - Original extracted event descriptions preserved on document-derived incidents
 - Closure: [`docs/m4_1_closure_report.md`](docs/m4_1_closure_report.md)
 
+### M4.2 — Persistent Assertions & Provenance (complete; pending owner review)
+
+- Hybrid Neo4j layer: direct canonical relationships + selectively reified `CanonicalFact` / `AttributeFact`
+- Documentary assertions, construction decisions, and structured M2 source-record lineage
+- Attribute-level vs relationship-level evidence; atomic idempotent ingest
+- Retrieval helpers for future GraphRAG (no answer generation in M4.2)
+- Architecture: [`docs/provenance.md`](docs/provenance.md) · Closure: [`docs/m4_2_closure_report.md`](docs/m4_2_closure_report.md)
+
 ### Next milestones (reduced scope)
 
 | Milestone | Objective | Status |
 |---|---|---|
 | **M4.1** | Partial Knowledge (optional descriptive attrs where appropriate) | Complete (pending owner review) |
-| **M4.2** | Persistent Assertions & Provenance | Not started |
+| **M4.2** | Persistent Assertions & Provenance | Complete (pending owner review) |
 | **M4.3** | Basic Update & Verification (narrow controlled update) | Not started |
 | **M5** | GraphRAG over canonical knowledge + recoverable evidence | Later |
 | **M6** | Comparative evaluation of GraphRAG vs simpler baselines | Later |
 | **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Later |
 
-**M4 required vs deferred:** see the retrospective §4–§6. M4 is **not** a general knowledge-management, event-sourcing, or authority-engine rewrite. Prefer M4.1+M4.2 if scope pressure rises; defer M4.3 only with owner approval.
+**M4 required vs deferred:** see the retrospective §4–§6. M4 is **not** a general knowledge-management, event-sourcing, or authority-engine rewrite. Defer M4.3 only with owner approval.
 
 ## Architecture overview
 
@@ -111,6 +119,9 @@ Heterogeneous structured sources (ERP / Procurement / Risk)
 M3.2: documents → rule/LLM/oracle extraction → grounded assertions → extraction metrics
 M3.3: grounded assertions → linking / promotion → validated canonical delta
        → optional test-DB Neo4j materialization (dev graph untouched)
+M4.2: ProvenanceBundle → atomic Neo4j write with Dataset
+       → ProvDocument / ProvAssertion / ProvDecision / CanonicalFact / AttributeFact / ProvSourceRecord
+       → retrieval helpers (relationship / attribute / non-accepted / path)
 Parallel: SQLite recursive CTE baseline for Q4 comparison
 M2 benchmark: generator → frozen configs → ER / graph / downstream metrics
 ```
@@ -147,6 +158,8 @@ supply-chain-knowledge-graph/
 │   └── ...
 ├── src/supply_chain_kg/
 │   ├── knowledge_extraction/       # M3 models, grounding, rules, LLM
+│   ├── knowledge_construction/     # M3.3 linking / promotion / materialization
+│   ├── provenance/                 # M4.2 hybrid assertions & lineage
 │   ├── integration/                # M2 source schemas, adapters, reconstruction
 │   ├── entity_resolution/          # M2 matching
 │   └── evaluation/
@@ -304,6 +317,9 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 - Assertion model: [`docs/assertion_model.md`](docs/assertion_model.md)
 - Document corpus: [`docs/document_corpus.md`](docs/document_corpus.md)
 - Knowledge extraction (M3.2): [`docs/knowledge_extraction.md`](docs/knowledge_extraction.md)
+- Knowledge construction (M3.3 / M4.1): [`docs/knowledge_construction.md`](docs/knowledge_construction.md)
+- Provenance (M4.2): [`docs/provenance.md`](docs/provenance.md)
+- M4.1 / M4.2 closure: [`docs/m4_1_closure_report.md`](docs/m4_1_closure_report.md), [`docs/m4_2_closure_report.md`](docs/m4_2_closure_report.md)
 
 ## Current limitations
 

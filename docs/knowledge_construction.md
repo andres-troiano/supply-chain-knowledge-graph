@@ -104,7 +104,7 @@ Identity does **not** depend on type, start date, or status, so incomplete incid
 | Accepted fact | `AcceptedCanonicalFact.incident_attributes` |
 | Canonical dataset / Neo4j | `IncidentRecord.description` / `Incident.description` |
 
-Limitations: not a persistent assertion store (M4.2); structured historical records without a description do not fabricate one; raw type/status labels on candidates are not separate Neo4j properties beyond `description` and normalized fields when known.
+Limitations: structured historical records without a description do not fabricate one; raw type/status labels on candidates are not separate Neo4j properties beyond `description` and normalized fields when known. **M4.2** persists assertions, decisions, and value-specific attribute evidence in Neo4j when materializing with `--construction-run` (see [`provenance.md`](provenance.md)).
 
 ## Promotion policy
 

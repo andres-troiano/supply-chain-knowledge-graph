@@ -86,7 +86,8 @@ def cmd_integrate_fixture(settings: Settings, args: argparse.Namespace) -> int:
         load_heterogeneous_sources,
     )
     from supply_chain_kg.integration.reconstruction import reconstruct_canonical_dataset
-    from supply_chain_kg.ingestion import ingest_dataset
+    from supply_chain_kg.provenance.structured import build_structured_provenance
+    from supply_chain_kg.provenance.write import ingest_dataset_with_provenance
 
     write_m1_fixture(FIXTURE_ROOT)
     sources = (
@@ -119,9 +120,20 @@ def cmd_integrate_fixture(settings: Settings, args: argparse.Namespace) -> int:
         "dataset_produces": len(result.dataset.produces),
     }
     if args.ingest:
+        prov = build_structured_provenance(
+            result, sources, resolution=bundle, dataset_id="m2_fixture"
+        )
         with neo4j_session(settings) as session:
-            stats = ingest_dataset(session, result.dataset)
-        payload["ingestion"] = stats.__dict__
+            stats = ingest_dataset_with_provenance(session, result.dataset, prov)
+        payload["ingestion"] = {
+            "canonical": stats.canonical.__dict__,
+            "provenance": {
+                "facts": stats.facts,
+                "source_records": stats.source_records,
+                "support_links": stats.support_links,
+                "attribute_facts": stats.attribute_facts,
+            },
+        }
     _json_print(payload)
     return 0
 
@@ -140,7 +152,8 @@ def cmd_evaluate_oracle_fixture(settings: Settings, args: argparse.Namespace) ->
         load_heterogeneous_sources,
     )
     from supply_chain_kg.integration.reconstruction import reconstruct_canonical_dataset
-    from supply_chain_kg.ingestion import ingest_dataset
+    from supply_chain_kg.provenance.structured import build_structured_provenance
+    from supply_chain_kg.provenance.write import ingest_dataset_with_provenance
 
     write_m1_fixture(FIXTURE_ROOT)
     sources = (
@@ -162,9 +175,19 @@ def cmd_evaluate_oracle_fixture(settings: Settings, args: argparse.Namespace) ->
         "dataset_produces": len(result.dataset.produces),
     }
     if args.ingest:
+        prov = build_structured_provenance(
+            result, sources, resolution=bundle, dataset_id="m2_oracle_fixture"
+        )
         with neo4j_session(settings) as session:
-            stats = ingest_dataset(session, result.dataset)
-        payload["ingestion"] = stats.__dict__
+            stats = ingest_dataset_with_provenance(session, result.dataset, prov)
+        payload["ingestion"] = {
+            "canonical": stats.canonical.__dict__,
+            "provenance": {
+                "facts": stats.facts,
+                "source_records": stats.source_records,
+                "support_links": stats.support_links,
+            },
+        }
     _json_print(payload)
     return 0
 
