@@ -110,6 +110,15 @@ When a production facility is disrupted, which products, pending customer orders
 - Offline rematerialization: [`docs/m5_0_offline_materialization.md`](docs/m5_0_offline_materialization.md)
 - **Does not implement GraphRAG** (retrieval / generation deferred to M5)
 
+### M5.1 — Graph Retrieval Foundation (complete; pending owner review)
+
+- Deterministic structured retrieval over the frozen M5.0 graph (entity-by-ID + Q1–Q7)
+- Typed `RetrievalResult` contract: request / answer / context / coverage
+- Answer computation independent of explanatory context limits
+- Bounded multi-source BOM BFS for explanatory paths; provenance enrichment reused from M4.2
+- Docs: [`docs/m5_1_graph_retrieval.md`](docs/m5_1_graph_retrieval.md) · Closure: [`docs/m5_1_closure_report.md`](docs/m5_1_closure_report.md)
+- **Does not implement** NL query interpretation, embeddings, Text-to-Cypher, or LLM generation
+
 ### Next milestones (reduced scope)
 
 | Milestone | Objective | Status |
@@ -118,7 +127,8 @@ When a production facility is disrupted, which products, pending customer orders
 | **M4.2** | Persistent Assertions & Provenance | Complete (pending owner review) |
 | **M4.3** | Basic Update & Verification (narrow controlled update) | Complete (pending owner review) |
 | **M5.0** | Unified GraphRAG dataset (compatibility, scale, depth, diversity) | **Complete** |
-| **M5** | GraphRAG over canonical knowledge + recoverable evidence | Next |
+| **M5.1** | Graph retrieval foundation (deterministic structured retrieval) | **Complete** (pending owner review) |
+| **M5.2+** | Text-to-Cypher / semantic retrieval / grounded generation (reuse M5.1 contract) | Next |
 | **M6** | Comparative evaluation of GraphRAG vs simpler baselines | Later |
 | **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Later |
 
@@ -181,6 +191,7 @@ supply-chain-knowledge-graph/
 │   ├── knowledge_extraction/       # M3 models, grounding, rules, LLM
 │   ├── knowledge_construction/     # M3.3 linking / promotion / materialization
 │   ├── provenance/                 # M4.2 hybrid assertions & lineage
+│   ├── retrieval/                  # M5.1 structured retrieval foundation
 │   ├── integration/                # M2 source schemas, adapters, reconstruction
 │   ├── entity_resolution/          # M2 matching
 │   └── evaluation/
@@ -341,6 +352,8 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 - Knowledge construction (M3.3 / M4.1): [`docs/knowledge_construction.md`](docs/knowledge_construction.md)
 - Provenance (M4.2 / M4.3): [`docs/provenance.md`](docs/provenance.md)
 - M4.1 / M4.2 / M4.3 closure: [`docs/m4_1_closure_report.md`](docs/m4_1_closure_report.md), [`docs/m4_2_closure_report.md`](docs/m4_2_closure_report.md), [`docs/m4_3_closure_report.md`](docs/m4_3_closure_report.md)
+- M5.0 dataset / offline materialization / closure: [`docs/m5_0_dataset.md`](docs/m5_0_dataset.md), [`docs/m5_0_offline_materialization.md`](docs/m5_0_offline_materialization.md), [`docs/m5_0_closure_report.md`](docs/m5_0_closure_report.md)
+- M5.1 graph retrieval / closure: [`docs/m5_1_graph_retrieval.md`](docs/m5_1_graph_retrieval.md), [`docs/m5_1_closure_report.md`](docs/m5_1_closure_report.md)
 
 ## Current limitations
 
@@ -356,7 +369,9 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 Authoritative roadmap: [`docs/architecture_retrospective_m3.md`](docs/architecture_retrospective_m3.md) §7.
 
 - **M4** (reduced): M4.1 Partial Knowledge → M4.2 Persistent Assertions & Provenance → M4.3 Basic Update & Verification
-- **M5** — GraphRAG (canonical knowledge, unknowns, conflicts, evidence)
+- **M5.0** — Unified GraphRAG dataset (complete)
+- **M5.1** — Deterministic graph retrieval foundation (complete; pending owner review)
+- **M5.2+** — Text-to-Cypher / semantic retrieval / grounded generation on the M5.1 contract
 - **M6** — Comparative evaluation vs simpler baselines
 - **M7** — Bounded semantic ontologies / standards exploration (not wholesale migration)
 
