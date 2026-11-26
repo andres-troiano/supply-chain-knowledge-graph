@@ -1,0 +1,296 @@
+{
+  "document_id": "EDOC105",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC105",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Basel Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Basel Campus",
+            "preceding_context": "Helix ",
+            "following_context": " remains an established producer of compact motor controller.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact motor controller",
+        "evidence_quotes": [
+          {
+            "quote": "compact motor controller",
+            "preceding_context": "producer of ",
+            "following_context": ". Production lead time stands at 40 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "compact cooling fan",
+        "evidence_quotes": [
+          {
+            "quote": "compact cooling fan",
+            "preceding_context": "Supply of ",
+            "following_context": " continues to come from Helix Basel Campus.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 40,
+          "lead_time_text": "40 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days.",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+            "following_context": "\n\nSupply of compact cooling fan continues to come from Helix Basel Campus.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 21,
+          "lead_time_text": "21 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days.",
+            "preceding_context": "Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days.\n\n",
+            "following_context": "\n\nOur commercial teams continue to review capacity allocation across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Basel Campus",
+        "evidence_spans": [],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact motor controller",
+        "evidence_spans": [
+          {
+            "quote": "compact motor controller",
+            "start": 117,
+            "end": 141
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "compact cooling fan",
+        "evidence_spans": [
+          {
+            "quote": "compact cooling fan",
+            "start": 194,
+            "end": 213
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC105",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 40,
+          "lead_time_text": "40 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days.",
+            "start": 63,
+            "end": 182
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC105",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 21,
+          "lead_time_text": "21 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days.",
+            "start": 184,
+            "end": 300
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M1",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M1: candidates=[63, 237]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "Helix Basel Campus",
+          "preceding_context": "Helix ",
+          "following_context": " remains an established producer of compact motor controller.",
+          "expected_start": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "cac7b6aa0b051750c472476b8302eec5f443d5967627c87fd68e4d8afbcc9561",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6692,
+      "output_tokens": 699,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0081645,
+    "api_latency_sec": 4.150797458998568,
+    "normalization_latency_sec": 0.0004352079995442182
+  }
+}

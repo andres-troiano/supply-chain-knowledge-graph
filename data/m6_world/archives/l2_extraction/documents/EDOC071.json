@@ -1,0 +1,179 @@
+{
+  "document_id": "EDOC071",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC071",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orbit Malmo Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Orbit Malmo Campus",
+            "preceding_context": "We would like to share an update on our manufacturing network.\n\n",
+            "following_context": " remains an established producer of compressor unit. The quoted production lead time is 15 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compressor unit",
+        "evidence_quotes": [
+          {
+            "quote": "compressor unit",
+            "preceding_context": "Orbit Malmo Campus remains an established producer of ",
+            "following_context": ". The quoted production lead time is 15 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 15,
+          "lead_time_text": "15 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Orbit Malmo Campus remains an established producer of compressor unit. The quoted production lead time is 15 days.",
+            "preceding_context": "We would like to share an update on our manufacturing network.\n\n",
+            "following_context": "\n\nQuality documentation and certificates for all affected product families remain available on request.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orbit Malmo Campus",
+        "evidence_spans": [
+          {
+            "quote": "Orbit Malmo Campus",
+            "start": 64,
+            "end": 82
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compressor unit",
+        "evidence_spans": [
+          {
+            "quote": "compressor unit",
+            "start": 118,
+            "end": 133
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC071",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 15,
+          "lead_time_text": "15 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Orbit Malmo Campus remains an established producer of compressor unit. The quoted production lead time is 15 days.",
+            "start": 64,
+            "end": 178
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "74527ca26a29a8a31c7a759688c5a89262fd449460df094454ebaf18def8410f",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6658,
+      "output_tokens": 421,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.006888,
+    "api_latency_sec": 2.793050749998656,
+    "normalization_latency_sec": 0.0001720000000204891
+  }
+}

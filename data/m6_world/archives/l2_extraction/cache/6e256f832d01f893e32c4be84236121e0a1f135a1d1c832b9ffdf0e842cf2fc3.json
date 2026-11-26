@@ -1,0 +1,186 @@
+{
+  "status": "success",
+  "document_id": "EDOC085",
+  "content_hash": "7d8c131409dc87487f844282546b77b6b75c27bbb397be1b3616c1af81866f9b",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC085",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Marlowe Harrowgate Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Marlowe Harrowgate Plant",
+            "preceding_context": "Starting this quarter, ",
+            "following_context": " supplies gate valve, stainless type from its own production lines.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "gate valve, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "gate valve, stainless type",
+            "preceding_context": "Starting this quarter, Marlowe Harrowgate Plant supplies ",
+            "following_context": " from its own production lines.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 17,
+          "lead_time_text": "17 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "The phrase 'Starting this quarter' indicates planned/future production as of publication."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Starting this quarter, Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. The quoted production lead time is 17 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Marlowe Harrowgate Plant",
+        "evidence_spans": [
+          {
+            "quote": "Marlowe Harrowgate Plant",
+            "start": 86,
+            "end": 110
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "gate valve, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "gate valve, stainless type",
+            "start": 120,
+            "end": 146
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC085",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 17,
+          "lead_time_text": "17 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "The phrase 'Starting this quarter' indicates planned/future production as of publication."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Starting this quarter, Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. The quoted production lead time is 17 days.",
+            "start": 63,
+            "end": 221
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6687,
+    "output_tokens": 406,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 2.9508634170051664,
+  "normalization_latency_sec": 0.00016891700215637684,
+  "total_latency_sec": 2.9648103340005036,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.006842250000000001,
+  "cost_uncertain": false
+}

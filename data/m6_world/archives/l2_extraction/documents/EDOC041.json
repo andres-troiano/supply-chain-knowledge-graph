@@ -1,0 +1,235 @@
+{
+  "document_id": "EDOC041",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC041",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Manchester Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Manchester Plant",
+            "preceding_context": null,
+            "following_context": " reported an interruption to production beginning 2026-03-19.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "production_interruption",
+        "event_description": "Interruption to production at Cipher Manchester Plant",
+        "occurrence_date": "2026-03-19",
+        "occurrence_date_text": "beginning 2026-03-19",
+        "reported_status": "reported",
+        "evidence_quotes": [
+          {
+            "quote": "reported an interruption to production beginning 2026-03-19",
+            "preceding_context": "Cipher Manchester Plant ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "interruption to production",
+              "preceding_context": "reported an ",
+              "following_context": " beginning 2026-03-19",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-03-19",
+              "preceding_context": "beginning ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "reported",
+              "preceding_context": "Cipher Manchester Plant ",
+              "following_context": " an interruption to production beginning 2026-03-19.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Operational awareness note does not replace contractual notices."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cipher Manchester Plant reported an interruption to production beginning 2026-03-19.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Manchester Plant",
+        "evidence_spans": [
+          {
+            "quote": "Cipher Manchester Plant",
+            "start": 0,
+            "end": 23
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "production_interruption",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "production_interruption",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Interruption to production at Cipher Manchester Plant",
+        "occurrence_date": "2026-03-19",
+        "occurrence_date_text": "beginning 2026-03-19",
+        "reported_status": "reported",
+        "evidence": [
+          {
+            "quote": "reported an interruption to production beginning 2026-03-19",
+            "start": 24,
+            "end": 83
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "interruption to production",
+              "start": 36,
+              "end": 62
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-03-19",
+              "start": 73,
+              "end": 83
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "reported",
+              "start": 24,
+              "end": 32
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Operational awareness note does not replace contractual notices."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC041",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cipher Manchester Plant reported an interruption to production beginning 2026-03-19.",
+            "start": 0,
+            "end": 84
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "f3583b5cc900fefeb1521ce6f8ea7f814f8e4cb42b5386ea728492610dc801d6",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6646,
+      "output_tokens": 473,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.007113,
+    "api_latency_sec": 3.2560439580047387,
+    "normalization_latency_sec": 0.0002684999999473803
+  }
+}

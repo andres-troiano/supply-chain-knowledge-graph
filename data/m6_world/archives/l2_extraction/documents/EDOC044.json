@@ -1,0 +1,235 @@
+{
+  "document_id": "EDOC044",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC044",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Eindhoven Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Eindhoven Foundry",
+            "preceding_context": "Early warnings suggest ",
+            "following_context": " might be hit by a wildfire in the weeks ahead.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "wildfire",
+        "event_description": "Possible wildfire impact on Horizon Eindhoven Foundry in the coming weeks",
+        "occurrence_date": null,
+        "occurrence_date_text": "in the weeks ahead",
+        "reported_status": "possible",
+        "evidence_quotes": [
+          {
+            "quote": "Early warnings suggest Horizon Eindhoven Foundry might be hit by a wildfire in the weeks ahead.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "wildfire",
+              "preceding_context": "might be hit by a ",
+              "following_context": " in the weeks ahead.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "in the weeks ahead",
+              "preceding_context": "might be hit by a wildfire in the ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "might be hit",
+              "preceding_context": "Horizon Eindhoven Foundry ",
+              "following_context": " by a wildfire in the weeks ahead.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "modality": "possible"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Early warnings suggest Horizon Eindhoven Foundry might be hit by a wildfire in the weeks ahead.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No separate assertion extracted for the operational-awareness disclaimer; it does not state a supply-chain proposition."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Horizon Eindhoven Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Eindhoven Foundry",
+            "start": 23,
+            "end": 48
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "wildfire",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": {
+          "original": "wildfire",
+          "normalized": "natural_disaster",
+          "status": "mapped",
+          "rule_id": "lex.natural.wildfire",
+          "message": "lexical variant mapped to natural_disaster",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Possible wildfire impact on Horizon Eindhoven Foundry in the coming weeks",
+        "occurrence_date": null,
+        "occurrence_date_text": "in the weeks ahead",
+        "reported_status": "possible",
+        "evidence": [
+          {
+            "quote": "Early warnings suggest Horizon Eindhoven Foundry might be hit by a wildfire in the weeks ahead.",
+            "start": 0,
+            "end": 95
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "wildfire",
+              "start": 67,
+              "end": 75
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "in the weeks ahead",
+              "start": 76,
+              "end": 94
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "might be hit",
+              "start": 49,
+              "end": 61
+            }
+          ]
+        },
+        "attribute_notes": {
+          "modality": "possible"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC044",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Early warnings suggest Horizon Eindhoven Foundry might be hit by a wildfire in the weeks ahead.",
+            "start": 0,
+            "end": 95
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "d6b02a27e36a6bc2d7eca52293b86ce04a9e2119baf5d2c0ade95c0fc54fe721",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6648,
+      "output_tokens": 481,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0071505,
+    "api_latency_sec": 3.1433789579969016,
+    "normalization_latency_sec": 0.0002595830010250211
+  }
+}

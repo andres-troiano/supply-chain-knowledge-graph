@@ -1,0 +1,306 @@
+{
+  "document_id": "EDOC009",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC009",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Lumen Malmo Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Lumen Malmo Campus continues to produce cooling fan, low-noise type (item code EITM-0146).",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          },
+          {
+            "quote": "Lumen Casting LLC operates Lumen Malmo Campus.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "cooling fan, low-noise type (item code EITM-0146)",
+        "evidence_quotes": [
+          {
+            "quote": "Lumen Malmo Campus continues to produce cooling fan, low-noise type (item code EITM-0146).",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "cooling fan, low-noise type",
+          "item_code": "EITM-0146"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Lumen Casting LLC",
+        "evidence_quotes": [
+          {
+            "quote": "Lumen Casting LLC operates Lumen Malmo Campus.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 35,
+          "lead_time_text": "5 weeks",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Lumen Malmo Campus continues to produce cooling fan, low-noise type (item code EITM-0146).",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          },
+          {
+            "quote": "The quoted production lead time is 5 weeks.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Lumen Casting LLC operates Lumen Malmo Campus.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Non-supply-chain advisory text about demand forecasts, raw material prices, and customer service was omitted."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Lumen Malmo Campus",
+        "evidence_spans": [
+          {
+            "quote": "Lumen Malmo Campus continues to produce cooling fan, low-noise type (item code EITM-0146).",
+            "start": 0,
+            "end": 90
+          },
+          {
+            "quote": "Lumen Casting LLC operates Lumen Malmo Campus.",
+            "start": 135,
+            "end": 181
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "cooling fan, low-noise type (item code EITM-0146)",
+        "evidence_spans": [
+          {
+            "quote": "Lumen Malmo Campus continues to produce cooling fan, low-noise type (item code EITM-0146).",
+            "start": 0,
+            "end": 90
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "cooling fan, low-noise type",
+          "item_code": "EITM-0146"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Lumen Casting LLC",
+        "evidence_spans": [
+          {
+            "quote": "Lumen Casting LLC operates Lumen Malmo Campus.",
+            "start": 135,
+            "end": 181
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC009",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 35,
+          "lead_time_text": "5 weeks",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Lumen Malmo Campus continues to produce cooling fan, low-noise type (item code EITM-0146).",
+            "start": 0,
+            "end": 90
+          },
+          {
+            "quote": "The quoted production lead time is 5 weeks.",
+            "start": 91,
+            "end": 134
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC009",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Lumen Casting LLC operates Lumen Malmo Campus.",
+            "start": 135,
+            "end": 181
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "4c8f0e13ad2235f5e8e5c2adc440ae6e0740d8651beea57a955e43334dd0f769",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6684,
+      "output_tokens": 724,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008271,
+    "api_latency_sec": 4.758140749996528,
+    "normalization_latency_sec": 0.00026429099671076983
+  }
+}

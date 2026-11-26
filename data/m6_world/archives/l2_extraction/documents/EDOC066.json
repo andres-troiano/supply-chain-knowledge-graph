@@ -1,0 +1,189 @@
+{
+  "document_id": "EDOC066",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC066",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orion Cleveland Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Orion Cleveland Foundry",
+            "preceding_context": "Newly added to the range at ",
+            "following_context": ": polymer pellet, stainless type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "location": "Cleveland"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "polymer pellet, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "polymer pellet, stainless type",
+            "preceding_context": "Newly added to the range at Orion Cleveland Foundry: ",
+            "following_context": ". Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_type": "polymer pellet",
+          "variant": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Newly added to the range at Orion Cleveland Foundry: polymer pellet, stainless type.",
+            "preceding_context": null,
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is stated; mentions and a production assertion are extracted conservatively."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orion Cleveland Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Orion Cleveland Foundry",
+            "start": 28,
+            "end": 51
+          }
+        ],
+        "extracted_attributes": {
+          "location": "Cleveland"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "polymer pellet, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "polymer pellet, stainless type",
+            "start": 53,
+            "end": 83
+          }
+        ],
+        "extracted_attributes": {
+          "product_type": "polymer pellet",
+          "variant": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC066",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Newly added to the range at Orion Cleveland Foundry: polymer pellet, stainless type.",
+            "start": 0,
+            "end": 84
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "3c9e7c40e3f56f198946bee7166adf354b5bc6a094323c5bb0d05d9ec0ece4f5",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6648,
+      "output_tokens": 445,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0069885,
+    "api_latency_sec": 2.732959791996109,
+    "normalization_latency_sec": 0.00015700000221841037
+  }
+}

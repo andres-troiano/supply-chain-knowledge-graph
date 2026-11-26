@@ -1,0 +1,369 @@
+{
+  "document_id": "EDOC059",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC059",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Item",
+        "surface_form": "silicone sheet, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "silicone sheet, stainless type",
+            "preceding_context": "Supply of ",
+            "following_context": " continues to come from Nordic Graz Campus.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Graz Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Nordic Graz Campus",
+            "preceding_context": "come from ",
+            "following_context": ".",
+            "expected_start": null
+          },
+          {
+            "quote": "Nordic Graz Campus",
+            "preceding_context": "As before, ",
+            "following_context": " manufactures low-noise cable harness.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "low-noise cable harness",
+        "evidence_quotes": [
+          {
+            "quote": "low-noise cable harness",
+            "preceding_context": "manufactures ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M2"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Supplier",
+        "surface_form": "the operator",
+        "evidence_quotes": [
+          {
+            "quote": "the operator",
+            "preceding_context": "Separately, ",
+            "following_context": " confirmed a EUR 18 million investment in energy-efficiency upgrades, unrelated to the current events.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": "Refers to an unnamed operator; no canonical supplier name given."
+      },
+      {
+        "mention_id": "M5",
+        "entity_type": "Item",
+        "surface_form": "energy-efficiency upgrades",
+        "evidence_quotes": [
+          {
+            "quote": "energy-efficiency upgrades",
+            "preceding_context": "EUR 18 million investment in ",
+            "following_context": " , unrelated to the current events.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M4"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.",
+            "preceding_context": "Supply risk note, April 11, 2026. ",
+            "following_context": " As before, Nordic Graz Campus manufactures low-noise cable harness.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "As before, Nordic Graz Campus manufactures low-noise cable harness.",
+            "preceding_context": "Supply risk note, April 11, 2026. Supply of silicone sheet, stainless type continues to come from ",
+            "following_context": " Separately, the operator confirmed a EUR 18 million investment in energy-efficiency upgrades, unrelated to the current events.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events are described in the document. The EUR 18 million investment is not modeled as in-scope supply-chain production/operations/incident assertion."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Item",
+        "surface_form": "silicone sheet, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "silicone sheet, stainless type",
+            "start": 44,
+            "end": 74
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Graz Campus",
+        "evidence_spans": [
+          {
+            "quote": "Nordic Graz Campus",
+            "start": 98,
+            "end": 116
+          },
+          {
+            "quote": "Nordic Graz Campus",
+            "start": 129,
+            "end": 147
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "low-noise cable harness",
+        "evidence_spans": [
+          {
+            "quote": "low-noise cable harness",
+            "start": 161,
+            "end": 184
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M2"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Supplier",
+        "surface_form": "the operator",
+        "evidence_spans": [
+          {
+            "quote": "the operator",
+            "start": 198,
+            "end": 210
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": "Refers to an unnamed operator; no canonical supplier name given."
+      },
+      {
+        "mention_id": "M5",
+        "entity_type": "Item",
+        "surface_form": "energy-efficiency upgrades",
+        "evidence_spans": [
+          {
+            "quote": "energy-efficiency upgrades",
+            "start": 252,
+            "end": 278
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M4"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC059",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.",
+            "start": 34,
+            "end": 117
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC059",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "As before, Nordic Graz Campus manufactures low-noise cable harness.",
+            "start": 118,
+            "end": 185
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "2f2781591c5ffca21234f567131996122fa9fd3f0284b7e4271b1c305d7f8239",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6662,
+      "output_tokens": 888,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0089925,
+    "api_latency_sec": 4.672091374995944,
+    "normalization_latency_sec": 0.00023866700212238356
+  }
+}

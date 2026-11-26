@@ -1,0 +1,179 @@
+{
+  "document_id": "EDOC057",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC057",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Malmo Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Malmo Campus",
+            "preceding_context": "Starting this quarter, ",
+            "following_context": " supplies ceramic vortex dampener from its own production lines.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "ceramic vortex dampener",
+        "evidence_quotes": [
+          {
+            "quote": "ceramic vortex dampener",
+            "preceding_context": "Starting this quarter, Cobalt Malmo Campus supplies ",
+            "following_context": " from its own production lines.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Phrase 'supplies ... from its own production lines' supports current production/supply from the facility."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Starting this quarter, Cobalt Malmo Campus supplies ceramic vortex dampener from its own production lines.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event described; the text is a supply/update note, not an incident report."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Malmo Campus",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Malmo Campus",
+            "start": 23,
+            "end": 42
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "ceramic vortex dampener",
+        "evidence_spans": [
+          {
+            "quote": "ceramic vortex dampener",
+            "start": 52,
+            "end": 75
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC057",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Phrase 'supplies ... from its own production lines' supports current production/supply from the facility."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Starting this quarter, Cobalt Malmo Campus supplies ceramic vortex dampener from its own production lines.",
+            "start": 0,
+            "end": 106
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "f49da337129a0fd44c27a03d117e73fdf42fd60c53917abdf4b287905c1e10e6",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6655,
+      "output_tokens": 410,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00683625,
+    "api_latency_sec": 2.8381509169994388,
+    "normalization_latency_sec": 0.0001637499954085797
+  }
+}

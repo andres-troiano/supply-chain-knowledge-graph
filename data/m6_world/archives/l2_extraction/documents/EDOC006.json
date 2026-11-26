@@ -1,0 +1,396 @@
+{
+  "document_id": "EDOC006",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC006",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Birmingham Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Granite Birmingham Factory",
+            "preceding_context": null,
+            "following_context": " remains an established producer of heavy-duty relay switch.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty relay switch",
+        "evidence_quotes": [
+          {
+            "quote": "heavy-duty relay switch",
+            "preceding_context": "remains an established producer of ",
+            "following_context": ". Customers can expect a lead time of 15 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless actuator module",
+        "evidence_quotes": [
+          {
+            "quote": "stainless actuator module",
+            "preceding_context": "continues to produce ",
+            "following_context": ". An annual environmental inspection was completed last month without findings.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "inspection",
+        "event_description": "Annual environmental inspection completed without findings",
+        "occurrence_date": "2026-01-01",
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence_quotes": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An annual environmental inspection was completed last month without findings.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "preceding_context": "was completed ",
+              "following_context": " without findings.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "completed",
+              "preceding_context": "was ",
+              "following_context": " last month without findings.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "finding": "without findings"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 15,
+          "lead_time_text": "15 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Granite Birmingham Factory remains an established producer of heavy-duty relay switch.",
+            "preceding_context": null,
+            "following_context": " Customers can expect a lead time of 15 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Customers can expect a lead time of 15 days.",
+            "preceding_context": "Granite Birmingham Factory remains an established producer of heavy-duty relay switch. ",
+            "following_context": " Granite Birmingham Factory continues to produce stainless actuator module.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": "no lead time stated",
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Granite Birmingham Factory continues to produce stainless actuator module.",
+            "preceding_context": "Customers can expect a lead time of 15 days. ",
+            "following_context": " An annual environmental inspection was completed last month without findings.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Birmingham Factory",
+        "evidence_spans": [
+          {
+            "quote": "Granite Birmingham Factory",
+            "start": 35,
+            "end": 61
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty relay switch",
+        "evidence_spans": [
+          {
+            "quote": "heavy-duty relay switch",
+            "start": 97,
+            "end": 120
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless actuator module",
+        "evidence_spans": [
+          {
+            "quote": "stainless actuator module",
+            "start": 215,
+            "end": 240
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "inspection",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "inspection",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Annual environmental inspection completed without findings",
+        "occurrence_date": "2026-01-01",
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "start": 242,
+            "end": 319
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An annual environmental inspection was completed last month without findings.",
+              "start": 242,
+              "end": 319
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "start": 291,
+              "end": 301
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "completed",
+              "start": 281,
+              "end": 290
+            }
+          ]
+        },
+        "attribute_notes": {
+          "finding": "without findings"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC006",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 15,
+          "lead_time_text": "15 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Granite Birmingham Factory remains an established producer of heavy-duty relay switch.",
+            "start": 35,
+            "end": 121
+          },
+          {
+            "quote": "Customers can expect a lead time of 15 days.",
+            "start": 122,
+            "end": 166
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC006",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": "no lead time stated",
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Granite Birmingham Factory continues to produce stainless actuator module.",
+            "start": 167,
+            "end": 241
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "75943188e3a80ce49c4f820e7465e4a30ca3a755c72d31edc84a278f9c14a616",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6652,
+      "output_tokens": 878,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00894,
+    "api_latency_sec": 4.817758416000288,
+    "normalization_latency_sec": 0.00038425000093411654
+  }
+}

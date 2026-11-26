@@ -1,0 +1,197 @@
+{
+  "status": "success",
+  "document_id": "EDOC093",
+  "content_hash": "8c583337a3de44dc0543a24174781dc83415b8b3e20074822aab7c5b20972af3",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC093",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Birmingham Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Birmingham Factory",
+            "preceding_context": "As before, ",
+            "following_context": " manufactures low-noise pressure valve.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise pressure valve",
+        "evidence_quotes": [
+          {
+            "quote": "low-noise pressure valve",
+            "preceding_context": "Nova Birmingham Factory manufactures ",
+            "following_context": ". Customers can expect a lead time of 7 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 7,
+          "lead_time_text": "7 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nova Birmingham Factory manufactures low-noise pressure valve.",
+            "preceding_context": "As before, ",
+            "following_context": " Customers can expect a lead time of 7 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Customers can expect a lead time of 7 days.",
+            "preceding_context": "Nova Birmingham Factory manufactures low-noise pressure valve. ",
+            "following_context": "\n\nCustomers are encouraged to share updated demand forecasts so that planning stays aligned.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Only in-scope facility/item mentions and the explicit production/lead-time assertion were extracted. No local incident events were stated."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Birmingham Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nova Birmingham Factory",
+            "start": 84,
+            "end": 107
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise pressure valve",
+        "evidence_spans": [
+          {
+            "quote": "low-noise pressure valve",
+            "start": 121,
+            "end": 145
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC093",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 7,
+          "lead_time_text": "7 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nova Birmingham Factory manufactures low-noise pressure valve.",
+            "start": 84,
+            "end": 146
+          },
+          {
+            "quote": "Customers can expect a lead time of 7 days.",
+            "start": 147,
+            "end": 190
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6686,
+    "output_tokens": 442,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 2.8777482919977047,
+  "normalization_latency_sec": 0.00017808299890020862,
+  "total_latency_sec": 2.8934972080023726,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.007003499999999999,
+  "cost_uncertain": false
+}

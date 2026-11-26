@@ -1,0 +1,68 @@
+{
+  "document_id": "EDOC061",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC061",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Bilbao Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Willow Bilbao Factory",
+            "preceding_context": null,
+            "following_context": "has renewed its quality management certification following a routine review.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "extractor_notes": "The document contains no in-scope supplier/production/incident assertions under the provided schema. The certification/audit outcome is not modeled as OPERATES/PRODUCES/AFFECTS."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Bilbao Factory",
+        "evidence_spans": [
+          {
+            "quote": "Willow Bilbao Factory",
+            "start": 32,
+            "end": 53
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "c69135e731e023426ab3fdbe56c095c1ccaa1774af74811002eb582668b70a15",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6652,
+      "output_tokens": 130,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.005574,
+    "api_latency_sec": 1.7126726249989588,
+    "normalization_latency_sec": 4.3959000322502106e-05
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "document_id": "EDOC068",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC068",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orbit Malmo Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Orbit Malmo Campus",
+            "preceding_context": "A labor strike struck",
+            "following_context": "on 16 April 2026, interrupting production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_strike",
+        "event_description": "Labor strike at Orbit Malmo Campus interrupting production",
+        "occurrence_date": "2026-04-16",
+        "occurrence_date_text": "16 April 2026",
+        "reported_status": "mitigated",
+        "evidence_quotes": [
+          {
+            "quote": "A labor strike struck Orbit Malmo Campus on 16 April 2026, interrupting production.",
+            "preceding_context": "Malmo, 21 April 2026 —",
+            "following_context": "Containment measures have taken effect and the incident is considered mitigated.",
+            "expected_start": null
+          },
+          {
+            "quote": "Containment measures have taken effect and the incident is considered mitigated.",
+            "preceding_context": "interrupting production.",
+            "following_context": "Mediators have been invited to the next round of talks.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A labor strike struck Orbit Malmo Campus on 16 April 2026, interrupting production.",
+              "preceding_context": "Malmo, 21 April 2026 —",
+              "following_context": "Containment measures have taken effect and the incident is considered mitigated.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "on 16 April 2026",
+              "preceding_context": "A labor strike struck Orbit Malmo Campus",
+              "following_context": "interrupting production.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "the incident is considered mitigated",
+              "preceding_context": "Containment measures have taken effect and",
+              "following_context": "Mediators have been invited to the next round of talks.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "impact": "production interrupted"
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "negotiation",
+        "event_description": "Negotiations between site management and worker representatives continuing after the labor strike",
+        "occurrence_date": "2026-04-21",
+        "occurrence_date_text": "publication date / current report date",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "Negotiations between site management and worker representatives are continuing.",
+            "preceding_context": "Mediators have been invited to the next round of talks.",
+            "following_context": "Logistics providers have been notified and are rerouting inbound shipments where possible.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Negotiations between site management and worker representatives are continuing.",
+              "preceding_context": "Mediators have been invited to the next round of talks.",
+              "following_context": "Logistics providers have been notified and are rerouting inbound shipments where possible.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "are continuing",
+              "preceding_context": "Negotiations between site management and worker representatives",
+              "following_context": "Logistics providers have been notified and are rerouting inbound shipments where possible.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "participants": "site management and worker representatives"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production interrupted."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "A labor strike struck Orbit Malmo Campus on 16 April 2026, interrupting production.",
+            "preceding_context": "Malmo, 21 April 2026 —",
+            "following_context": "Containment measures have taken effect and the incident is considered mitigated.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Only the distinct local incident explicitly stated as affecting the facility was modeled as an AFFECTS assertion. Other response actions were not converted into assertions because they do not match the required predicate set."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orbit Malmo Campus",
+        "evidence_spans": [
+          {
+            "quote": "Orbit Malmo Campus",
+            "start": 45,
+            "end": 63
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_strike",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": {
+          "original": "labor_strike",
+          "normalized": "labor_strike",
+          "status": "canonical",
+          "rule_id": "exact.m1_canonical",
+          "message": "already an M1 IncidentType value",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Labor strike at Orbit Malmo Campus interrupting production",
+        "occurrence_date": "2026-04-16",
+        "occurrence_date_text": "16 April 2026",
+        "reported_status": "mitigated",
+        "evidence": [
+          {
+            "quote": "A labor strike struck Orbit Malmo Campus on 16 April 2026, interrupting production.",
+            "start": 23,
+            "end": 106
+          },
+          {
+            "quote": "Containment measures have taken effect and the incident is considered mitigated.",
+            "start": 107,
+            "end": 187
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A labor strike struck Orbit Malmo Campus on 16 April 2026, interrupting production.",
+              "start": 23,
+              "end": 106
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "on 16 April 2026",
+              "start": 64,
+              "end": 80
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "the incident is considered mitigated",
+              "start": 150,
+              "end": 186
+            }
+          ]
+        },
+        "attribute_notes": {
+          "impact": "production interrupted"
+        }
+      },
+      {
+        "local_event_id": "EV2",
+        "event_type": "negotiation",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "negotiation",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Negotiations between site management and worker representatives continuing after the labor strike",
+        "occurrence_date": "2026-04-21",
+        "occurrence_date_text": "publication date / current report date",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "Negotiations between site management and worker representatives are continuing.",
+            "start": 244,
+            "end": 323
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Negotiations between site management and worker representatives are continuing.",
+              "start": 244,
+              "end": 323
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "are continuing",
+              "start": 308,
+              "end": 322
+            }
+          ]
+        },
+        "attribute_notes": {
+          "participants": "site management and worker representatives"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC068",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production interrupted."
+        },
+        "evidence_spans": [
+          {
+            "quote": "A labor strike struck Orbit Malmo Campus on 16 April 2026, interrupting production.",
+            "start": 23,
+            "end": 106
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "20830da75ab32d2f43c260b53c218e07177838bf3efdd392373137587eeeb50f",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6849,
+      "output_tokens": 886,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00912375,
+    "api_latency_sec": 4.503226082997571,
+    "normalization_latency_sec": 0.00033149999944726005
+  }
+}

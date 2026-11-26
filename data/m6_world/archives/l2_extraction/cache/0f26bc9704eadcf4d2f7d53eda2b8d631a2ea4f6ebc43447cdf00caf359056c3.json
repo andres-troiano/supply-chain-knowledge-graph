@@ -1,0 +1,347 @@
+{
+  "status": "success",
+  "document_id": "EDOC062",
+  "content_hash": "da4bac4e9b31c0c9cf12c1b2c7454b5fd22fb52a23622dee4013f9c77fc34192",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC062",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Birmingham Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Birmingham Factory",
+            "preceding_context": "from ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "pressure valve, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "pressure valve, compact type",
+            "preceding_context": "Supply of ",
+            "following_context": " (item code EITM-0051) continues to come from Nova Birmingham Factory.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0051"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "compact compressor unit",
+        "evidence_quotes": [
+          {
+            "quote": "compact compressor unit",
+            "preceding_context": "include ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Supplier",
+        "surface_form": "operator",
+        "evidence_quotes": [
+          {
+            "quote": "The operator confirmed a EUR 18 million investment in energy-efficiency upgrades, unrelated to the current events.",
+            "preceding_context": "Separately, ",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of pressure valve, compact type (item code EITM-0051) continues to come from Nova Birmingham Factory. Lead time for this item: 18 days.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The output at Nova Birmingham Factory continues to include compact compressor unit.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "The document mentions a EUR 18 million investment by 'the operator' but does not identify the operator as a distinct supplier/entity with sufficient certainty, so it was not extracted as a supplier mention."
+  },
+  "grounded_extraction": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Birmingham Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nova Birmingham Factory",
+            "start": 148,
+            "end": 171
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "pressure valve, compact type",
+        "evidence_spans": [
+          {
+            "quote": "pressure valve, compact type",
+            "start": 74,
+            "end": 102
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0051"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "compact compressor unit",
+        "evidence_spans": [
+          {
+            "quote": "compact compressor unit",
+            "start": 267,
+            "end": 290
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Supplier",
+        "surface_form": "operator",
+        "evidence_spans": [
+          {
+            "quote": "operator",
+            "start": 544,
+            "end": 552
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC062",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Nova Birmingham Factory continues to include compact compressor unit.",
+            "start": 208,
+            "end": 291
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M4",
+        "reason_code": "fabricated_or_missing_quote",
+        "message": "quotation not found in document text: 'The operator confirmed a EUR 18 million investment in energy-efficiency upgrades, unrelated to the current events.'",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "The operator confirmed a EUR 18 million investment in energy-efficiency upgrades, unrelated to the current events.",
+          "preceding_context": "Separately, ",
+          "following_context": "",
+          "expected_start": null
+        }
+      },
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "OPERATES requires Supplier->Facility, got Facility->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "OPERATES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "operates",
+            "notes": null
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Supply of pressure valve, compact type (item code EITM-0051) continues to come from Nova Birmingham Factory. Lead time for this item: 18 days.",
+              "preceding_context": "",
+              "following_context": "",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6726,
+    "output_tokens": 750,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.84862966700166,
+  "normalization_latency_sec": 0.00025874999846564606,
+  "total_latency_sec": 3.8651250000039,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.0084195,
+  "cost_uncertain": false
+}

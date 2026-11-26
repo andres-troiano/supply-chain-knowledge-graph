@@ -1,0 +1,306 @@
+{
+  "document_id": "EDOC108",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC108",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Helix Bilbao Works",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Bilbao Works",
+            "preceding_context": "",
+            "following_context": " remains an established producer of compact power tool kit.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact power tool kit",
+        "evidence_quotes": [
+          {
+            "quote": "compact power tool kit",
+            "preceding_context": "Helix Bilbao Works remains an established producer of ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "relay switch, precision type",
+        "evidence_quotes": [
+          {
+            "quote": "relay switch, precision type",
+            "preceding_context": "Helix Bilbao Works keeps ",
+            "following_context": " in regular production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Wording indicates ongoing established production."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Helix Bilbao Works remains an established producer of compact power tool kit.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Wording indicates regular production; no lead time stated."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Helix Bilbao Works keeps relay switch, precision type in regular production.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Helix Bilbao Works",
+        "evidence_spans": [
+          {
+            "quote": "Helix Bilbao Works",
+            "start": 73,
+            "end": 91
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact power tool kit",
+        "evidence_spans": [
+          {
+            "quote": "compact power tool kit",
+            "start": 127,
+            "end": 149
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "relay switch, precision type",
+        "evidence_spans": [
+          {
+            "quote": "relay switch, precision type",
+            "start": 177,
+            "end": 205
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "PRODUCES requires Facility->Item, got Supplier->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": null,
+            "lead_time_text": null,
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "Wording indicates ongoing established production."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Helix Bilbao Works remains an established producer of compact power tool kit.",
+              "preceding_context": "",
+              "following_context": "",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      },
+      {
+        "component_kind": "assertion",
+        "component_id": "A2",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "PRODUCES requires Facility->Item, got Supplier->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A2",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M3",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": null,
+            "lead_time_text": null,
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "Wording indicates regular production; no lead time stated."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Helix Bilbao Works keeps relay switch, precision type in regular production.",
+              "preceding_context": "",
+              "following_context": "",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "8712f18037364831a6b56c4f95069bb325827a5e38efa3144fd0ecee01863f80",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6687,
+      "output_tokens": 623,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.007818750000000001,
+    "api_latency_sec": 3.7714253750018543,
+    "normalization_latency_sec": 0.0001536250056233257
+  }
+}

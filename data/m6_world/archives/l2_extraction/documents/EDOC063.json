@@ -1,0 +1,282 @@
+{
+  "document_id": "EDOC063",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC063",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Wroclaw Works",
+        "evidence_quotes": [
+          {
+            "quote": "Granite Wroclaw Works",
+            "preceding_context": "\n\n",
+            "following_context": " keeps rubber compound, compact type (item code EITM-0109) in regular production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "rubber compound, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "rubber compound, compact type",
+            "preceding_context": "keeps ",
+            "following_context": " (item code EITM-0109) in regular production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0109"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "inspection",
+        "event_description": "Annual environmental inspection completed without findings",
+        "occurrence_date": null,
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence_quotes": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "preceding_context": "The planning team is coordinating closely with logistics partners on delivery windows.\n\n",
+            "following_context": "\n\nQuestions can be directed to the customer service team.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An annual environmental inspection was completed last month without findings.",
+              "preceding_context": "The planning team is coordinating closely with logistics partners on delivery windows.\n\n",
+              "following_context": "\n\nQuestions can be directed to the customer service team.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "preceding_context": "An annual environmental inspection was completed ",
+              "following_context": " without findings.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "was completed",
+              "preceding_context": "An annual environmental inspection ",
+              "following_context": " last month without findings.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "findings": "none stated",
+          "inspection_type": "annual environmental"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 20,
+          "lead_time_text": "within 20 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Orders are typically fulfilled within 20 days."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Granite Wroclaw Works keeps rubber compound, compact type (item code EITM-0109) in regular production.",
+            "preceding_context": "\n\n",
+            "following_context": " Orders are typically fulfilled within 20 days.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No supplier entity is explicitly named; no separate supplier mention extracted."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Wroclaw Works",
+        "evidence_spans": [
+          {
+            "quote": "Granite Wroclaw Works",
+            "start": 64,
+            "end": 85
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "rubber compound, compact type",
+        "evidence_spans": [
+          {
+            "quote": "rubber compound, compact type",
+            "start": 92,
+            "end": 121
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0109"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "inspection",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "inspection",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Annual environmental inspection completed without findings",
+        "occurrence_date": null,
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "start": 303,
+            "end": 380
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An annual environmental inspection was completed last month without findings.",
+              "start": 303,
+              "end": 380
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "start": 352,
+              "end": 362
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "was completed",
+              "start": 338,
+              "end": 351
+            }
+          ]
+        },
+        "attribute_notes": {
+          "findings": "none stated",
+          "inspection_type": "annual environmental"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC063",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 20,
+          "lead_time_text": "within 20 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Orders are typically fulfilled within 20 days."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Granite Wroclaw Works keeps rubber compound, compact type (item code EITM-0109) in regular production.",
+            "start": 64,
+            "end": 166
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "4d7238c27fadd541a73a22c750e7fd3d2936ff0bbccd76547a74e2d840fc1c1a",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6683,
+      "output_tokens": 684,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00809025,
+    "api_latency_sec": 3.8947884579974925,
+    "normalization_latency_sec": 0.0003142080022371374
+  }
+}

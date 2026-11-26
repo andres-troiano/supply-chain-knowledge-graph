@@ -1,0 +1,290 @@
+{
+  "document_id": "EDOC089",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC089",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Amber Busan Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Amber Busan Foundry",
+            "preceding_context": "This notice informs customers of recent developments in our operations.\n\n",
+            "following_context": " continues to produce brake caliper, compact type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Busan"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "brake caliper, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "brake caliper, compact type",
+            "preceding_context": "Amber Busan Foundry continues to produce ",
+            "following_context": ". Production lead time stands at 14 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "brake caliper, compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Amber Sensors Ltd.",
+        "evidence_quotes": [
+          {
+            "quote": "Amber Sensors Ltd.",
+            "preceding_context": "Amber Busan Foundry is operated by ",
+            "following_context": "\n\nStandard commercial terms apply and no change to existing contracts is intended.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "organization_name": "Amber Sensors Ltd."
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 14,
+          "lead_time_text": "14 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Amber Busan Foundry continues to produce brake caliper, compact type. Production lead time stands at 14 days.",
+            "preceding_context": "This notice informs customers of recent developments in our operations.\n\n",
+            "following_context": " Amber Busan Foundry is operated by Amber Sensors Ltd.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Amber Busan Foundry is operated by Amber Sensors Ltd.",
+            "preceding_context": "Amber Busan Foundry continues to produce brake caliper, compact type. Production lead time stands at 14 days.",
+            "following_context": "\n\nStandard commercial terms apply and no change to existing contracts is intended.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Amber Busan Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Amber Busan Foundry",
+            "start": 73,
+            "end": 92
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Busan"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "brake caliper, compact type",
+        "evidence_spans": [
+          {
+            "quote": "brake caliper, compact type",
+            "start": 114,
+            "end": 141
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "brake caliper, compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Amber Sensors Ltd.",
+        "evidence_spans": [
+          {
+            "quote": "Amber Sensors Ltd.",
+            "start": 218,
+            "end": 236
+          }
+        ],
+        "extracted_attributes": {
+          "organization_name": "Amber Sensors Ltd."
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC089",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 14,
+          "lead_time_text": "14 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Amber Busan Foundry continues to produce brake caliper, compact type. Production lead time stands at 14 days.",
+            "start": 73,
+            "end": 182
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC089",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Amber Busan Foundry is operated by Amber Sensors Ltd.",
+            "start": 183,
+            "end": 236
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "225816554a80905720624b8bc84d3c48ab4ff8b6592666314783f1bf856099b6",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6692,
+      "output_tokens": 727,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0082905,
+    "api_latency_sec": 3.950270000001183,
+    "normalization_latency_sec": 0.00022408299992093816
+  }
+}

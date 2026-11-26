@@ -1,0 +1,331 @@
+{
+  "document_id": "EDOC019",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC019",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Wroclaw Works",
+        "evidence_quotes": [
+          {
+            "quote": "Granite Wroclaw Works continues to produce thermal sensor, compact type.",
+            "preceding_context": "",
+            "following_context": " Orders are typically fulfilled within 9 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Granite Wroclaw Works keeps precision ball bearing in regular production.",
+            "preceding_context": "",
+            "following_context": " Our commercial teams continue to review capacity allocation across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "thermal sensor, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "thermal sensor, compact type",
+            "preceding_context": "Granite Wroclaw Works continues to produce ",
+            "following_context": ". Orders are typically fulfilled within 9 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "thermal sensor",
+          "variant": "compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "precision ball bearing",
+        "evidence_quotes": [
+          {
+            "quote": "precision ball bearing",
+            "preceding_context": "Granite Wroclaw Works keeps ",
+            "following_context": " in regular production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "precision ball bearing"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 9,
+          "lead_time_text": "within 9 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Orders are typically fulfilled within 9 days."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Granite Wroclaw Works continues to produce thermal sensor, compact type.",
+            "preceding_context": "",
+            "following_context": " Orders are typically fulfilled within 9 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Orders are typically fulfilled within 9 days.",
+            "preceding_context": "Granite Wroclaw Works continues to produce thermal sensor, compact type.",
+            "following_context": " Granit",
+            "expected_start": null
+          },
+          {
+            "quote": "Granite Wroclaw Works keeps precision ball bearing in regular production.",
+            "preceding_context": "",
+            "following_context": " Our commercial teams continue to review capacity allocation across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "Second sentence reinforces current production of same facility; not a separate item due to same product family language."
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "No lead time stated for this product."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Granite Wroclaw Works keeps precision ball bearing in regular production.",
+            "preceding_context": "",
+            "following_context": " Our commercial teams continue to review capacity allocation across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incidents described; capacity review and document-availability statements are not supplier/facility/item assertions within scope."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Wroclaw Works",
+        "evidence_spans": [
+          {
+            "quote": "Granite Wroclaw Works continues to produce thermal sensor, compact type.",
+            "start": 64,
+            "end": 136
+          },
+          {
+            "quote": "Granite Wroclaw Works keeps precision ball bearing in regular production.",
+            "start": 184,
+            "end": 257
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "thermal sensor, compact type",
+        "evidence_spans": [
+          {
+            "quote": "thermal sensor, compact type",
+            "start": 107,
+            "end": 135
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "thermal sensor",
+          "variant": "compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "precision ball bearing",
+        "evidence_spans": [
+          {
+            "quote": "precision ball bearing",
+            "start": 212,
+            "end": 234
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "precision ball bearing"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC019",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 9,
+          "lead_time_text": "within 9 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Orders are typically fulfilled within 9 days."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Granite Wroclaw Works continues to produce thermal sensor, compact type.",
+            "start": 64,
+            "end": 136
+          },
+          {
+            "quote": "Orders are typically fulfilled within 9 days.",
+            "start": 137,
+            "end": 182
+          },
+          {
+            "quote": "Granite Wroclaw Works keeps precision ball bearing in regular production.",
+            "start": 184,
+            "end": 257
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Second sentence reinforces current production of same facility; not a separate item due to same product family language."
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC019",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "No lead time stated for this product."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Granite Wroclaw Works keeps precision ball bearing in regular production.",
+            "start": 184,
+            "end": 257
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "8a74268a35b59ebdffd5f4b86f02b23d2475683d1b182e9d18e026ca06d1cee7",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6696,
+      "output_tokens": 859,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0088875,
+    "api_latency_sec": 5.361801125000056,
+    "normalization_latency_sec": 0.0002319999985047616
+  }
+}

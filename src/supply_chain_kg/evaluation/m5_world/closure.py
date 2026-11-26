@@ -240,8 +240,9 @@ def finalize_extraction_archive(
     full_out: Path = DEFAULT_FULL_OUT,
     archive_dir: Path = ARCHIVE_DIR,
 ) -> dict[str, Any]:
-    """Copy M5 extraction results + referenced cache entries into versionable archive."""
-    ensure_archive_layout()
+    """Copy extraction results + referenced cache entries into versionable archive."""
+    ensure_archive_layout(world_root)
+    world_version = resolve_world_spec(world_root).world_version
     docs_out = archive_dir / "documents"
     cache_out = archive_dir / "cache"
     if docs_out.exists():
@@ -298,8 +299,8 @@ def finalize_extraction_archive(
                 missing_cache.append(doc.document_id)
 
     manifest = {
-        "archive_version": "m5.0-l2-extraction-1.0.0",
-        "world_version": M5_WORLD_VERSION,
+        "archive_version": f"{world_version}-l2-extraction-1.0.0",
+        "world_version": world_version,
         "configuration_id": M5_EXTRACTOR_CONFIG_ID,
         "model_snapshot": DEFAULT_MODEL_SNAPSHOT,
         "prompt_id": M5_PROMPT_ID,
@@ -308,6 +309,7 @@ def finalize_extraction_archive(
         "document_content_hashes": {d.document_id: d.content_hash for d in documents},
         "cache_keys_by_document": cache_keys,
         "missing_cache_documents": missing_cache,
+        "populated": True,
         "frozen_at": datetime.now(timezone.utc).isoformat(),
         "notes": (
             "Self-contained offline replay: point ExtractionCache at archives/l2_extraction/cache "

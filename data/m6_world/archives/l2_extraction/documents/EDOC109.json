@@ -1,0 +1,179 @@
+{
+  "document_id": "EDOC109",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC109",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Lumen Austin Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Lumen Austin Factory",
+            "preceding_context": "Starting this quarter, ",
+            "following_context": " supplies compact motor controller from its own production lines.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact motor controller",
+        "evidence_quotes": [
+          {
+            "quote": "compact motor controller",
+            "preceding_context": "Lumen Austin Factory supplies ",
+            "following_context": " from its own production lines.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "No lead time has been quoted so far."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Starting this quarter, Lumen Austin Factory supplies compact motor controller from its own production lines.",
+            "preceding_context": null,
+            "following_context": "No lead time has been quoted so far.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is described."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Lumen Austin Factory",
+        "evidence_spans": [
+          {
+            "quote": "Lumen Austin Factory",
+            "start": 23,
+            "end": 43
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact motor controller",
+        "evidence_spans": [
+          {
+            "quote": "compact motor controller",
+            "start": 53,
+            "end": 77
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC109",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "No lead time has been quoted so far."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Starting this quarter, Lumen Austin Factory supplies compact motor controller from its own production lines.",
+            "start": 0,
+            "end": 108
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "2f6a63148d407e96e4e5d382502eec920f05ce17e4a8e2fc5ab99d22cf7270fb",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6647,
+      "output_tokens": 381,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00669975,
+    "api_latency_sec": 2.813404292006453,
+    "normalization_latency_sec": 0.0001907499972730875
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "status": "success",
+  "document_id": "EDOC090",
+  "content_hash": "507483bd365e069a7df5dac0ab037c2be9387d39d2adf46236c90784726cdddc",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC090",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Osaka Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Delta Osaka Plant",
+            "preceding_context": "The output at ",
+            "following_context": " continues to include steering rack, low-noise type (item code EITM-0167).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "steering rack, low-noise type (item code EITM-0167)",
+        "evidence_quotes": [
+          {
+            "quote": "steering rack, low-noise type (item code EITM-0167)",
+            "preceding_context": "The output at Delta Osaka Plant continues to include ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "steering rack, low-noise type",
+          "item_code": "EITM-0167"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Delta Industrial AB",
+        "evidence_quotes": [
+          {
+            "quote": "Delta Industrial AB",
+            "preceding_context": "",
+            "following_context": " runs Delta Osaka Plant as part of its manufacturing network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "organization_name": "Delta Industrial AB"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "precision cooling fan",
+        "evidence_quotes": [
+          {
+            "quote": "precision cooling fan",
+            "preceding_context": "Delta Osaka Plant remains an established producer of ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "precision cooling fan"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Output at the facility continues to include the item."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The output at Delta Osaka Plant continues to include steering rack, low-noise type (item code EITM-0167).",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Facility is part of the supplier's manufacturing network."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Delta Industrial AB runs Delta Osaka Plant as part of its manufacturing network.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 7,
+          "lead_time_text": "7 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Delta Osaka Plant remains an established producer of precision cooling fan. Production lead time stands at 7 days.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No in-scope local incident events are described in the document."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Osaka Plant",
+        "evidence_spans": [
+          {
+            "quote": "Delta Osaka Plant",
+            "start": 14,
+            "end": 31
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "steering rack, low-noise type (item code EITM-0167)",
+        "evidence_spans": [
+          {
+            "quote": "steering rack, low-noise type (item code EITM-0167)",
+            "start": 53,
+            "end": 104
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "steering rack, low-noise type",
+          "item_code": "EITM-0167"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Delta Industrial AB",
+        "evidence_spans": [
+          {
+            "quote": "Delta Industrial AB",
+            "start": 106,
+            "end": 125
+          }
+        ],
+        "extracted_attributes": {
+          "organization_name": "Delta Industrial AB"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "precision cooling fan",
+        "evidence_spans": [
+          {
+            "quote": "precision cooling fan",
+            "start": 241,
+            "end": 262
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "precision cooling fan"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC090",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Output at the facility continues to include the item."
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Delta Osaka Plant continues to include steering rack, low-noise type (item code EITM-0167).",
+            "start": 0,
+            "end": 105
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC090",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Facility is part of the supplier's manufacturing network."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Delta Industrial AB runs Delta Osaka Plant as part of its manufacturing network.",
+            "start": 106,
+            "end": 186
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "EDOC090",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 7,
+          "lead_time_text": "7 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Delta Osaka Plant remains an established producer of precision cooling fan. Production lead time stands at 7 days.",
+            "start": 188,
+            "end": 302
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6719,
+    "output_tokens": 973,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 5.329069166000409,
+  "normalization_latency_sec": 0.0002667079970706254,
+  "total_latency_sec": 5.344612833003339,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.00941775,
+  "cost_uncertain": false
+}

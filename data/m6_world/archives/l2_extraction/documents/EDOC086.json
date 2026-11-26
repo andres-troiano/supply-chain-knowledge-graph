@@ -1,0 +1,296 @@
+{
+  "document_id": "EDOC086",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC086",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Lyon Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Lyon Factory",
+            "preceding_context": "Supply of battery charger, compact type continues to come from",
+            "following_context": "The quoted production lead time is 15 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "battery charger, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "battery charger, compact type",
+            "preceding_context": "Supply of",
+            "following_context": "continues to come from Nova Lyon Factory.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "battery charger",
+          "product_variant": "compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Nova Components LLC",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Components LLC",
+            "preceding_context": "Nova Lyon Factory is run by",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "organization_name": "Nova Components LLC"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 15,
+          "lead_time_text": "15 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of battery charger, compact type continues to come from Nova Lyon Factory. The quoted production lead time is 15 days.",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\nSupply of",
+            "following_context": "Nova Lyon Factory is run by Nova Components LLC.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nova Lyon Factory is run by Nova Components LLC.",
+            "preceding_context": "The quoted production lead time is 15 days.",
+            "following_context": "\n\nWe continue to work with customers to keep schedules stable through the coming quarter.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events were described in the document."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Lyon Factory",
+        "evidence_spans": [],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "battery charger, compact type",
+        "evidence_spans": [
+          {
+            "quote": "battery charger, compact type",
+            "start": 73,
+            "end": 102
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "battery charger",
+          "product_variant": "compact type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Nova Components LLC",
+        "evidence_spans": [
+          {
+            "quote": "Nova Components LLC",
+            "start": 217,
+            "end": 236
+          }
+        ],
+        "extracted_attributes": {
+          "organization_name": "Nova Components LLC"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC086",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 15,
+          "lead_time_text": "15 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of battery charger, compact type continues to come from Nova Lyon Factory. The quoted production lead time is 15 days.",
+            "start": 63,
+            "end": 188
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC086",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nova Lyon Factory is run by Nova Components LLC.",
+            "start": 189,
+            "end": 237
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M1",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M1: candidates=[126, 189]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "Nova Lyon Factory",
+          "preceding_context": "Supply of battery charger, compact type continues to come from",
+          "following_context": "The quoted production lead time is 15 days.",
+          "expected_start": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "2805f393bb3da69ed9d8617327643562302270c7b27ce28737e684fdf5732a7f",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6702,
+      "output_tokens": 685,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008109,
+    "api_latency_sec": 3.875844207999762,
+    "normalization_latency_sec": 0.00024420800036750734
+  }
+}

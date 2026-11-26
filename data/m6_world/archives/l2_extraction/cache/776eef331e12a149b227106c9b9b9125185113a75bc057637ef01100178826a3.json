@@ -1,0 +1,742 @@
+{
+  "status": "success",
+  "document_id": "EDOC032",
+  "content_hash": "a539e4a52c2b3531fcccad51f4ba8e675159fbe29688df20317ce27959e5da4b",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC032",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Basel Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Basel Campus",
+            "preceding_context": "An incident at",
+            "following_context": "on March 11, 2026 has affected output.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Incident",
+        "surface_form": "incident at Helix Basel Campus",
+        "evidence_quotes": [
+          {
+            "quote": "An incident at Helix Basel Campus on March 11, 2026 has affected output.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "incident",
+        "event_description": "Incident at Helix Basel Campus affecting output",
+        "occurrence_date": "2026-03-11",
+        "occurrence_date_text": "March 11, 2026",
+        "reported_status": "confirmed",
+        "evidence_quotes": [
+          {
+            "quote": "An incident at Helix Basel Campus on March 11, 2026 has affected output.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An incident at Helix Basel Campus on March 11, 2026 has affected output.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "March 11, 2026",
+              "preceding_context": "An incident at Helix Basel Campus on",
+              "following_context": "has affected output.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "has affected output",
+              "preceding_context": "An incident at Helix Basel Campus on March 11, 2026",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "E2",
+        "event_type": "commercial_change",
+        "event_description": "Possible delivery schedule adjustment notification to procurement contacts",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "conditional",
+        "evidence_quotes": [
+          {
+            "quote": "Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "if delivery schedules need to be adjusted",
+              "preceding_context": "Procurement contacts will be informed directly",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "conditionality": "Only if delivery schedules need to be adjusted."
+        }
+      },
+      {
+        "local_event_id": "E3",
+        "event_type": "commercial_change",
+        "event_description": "No change to existing contracts intended",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "planned",
+        "evidence_quotes": [
+          {
+            "quote": "Standard commercial terms apply and no change to existing contracts is intended.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Standard commercial terms apply and no change to existing contracts is intended.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "no change to existing contracts is intended",
+              "preceding_context": "Standard commercial terms apply and",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "E4",
+        "event_type": "market_condition",
+        "event_description": "Industry demand for precision components remains steady",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence_quotes": [
+          {
+            "quote": "Industry demand for precision components remains steady, according to trade association figures.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Industry demand for precision components remains steady, according to trade association figures.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "remains steady",
+              "preceding_context": "Industry demand for precision components",
+              "following_context": ", according to trade association figures.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "source_attribution": "according to trade association figures"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "output affected"
+        },
+        "evidence_quotes": [
+          {
+            "quote": "An incident at Helix Basel Campus on March 11, 2026 has affected output.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E2"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "delivery schedules may be adjusted"
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E3"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "no change to existing contracts intended"
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Standard commercial terms apply and no change to existing contracts is intended.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A4",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E4"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "reported",
+        "attributed_to": "trade association figures",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "market demand steady"
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Industry demand for precision components remains steady, according to trade association figures.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [
+          {
+            "quote": "according to trade association figures",
+            "preceding_context": "Industry demand for precision components remains steady,",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Source contains one clear incident affecting output, plus commercial and market-context statements. No supplier/facility operation or production claims explicitly stated."
+  },
+  "grounded_extraction": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Basel Campus",
+        "evidence_spans": [
+          {
+            "quote": "Helix Basel Campus",
+            "start": 79,
+            "end": 97
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Incident",
+        "surface_form": "incident at Helix Basel Campus",
+        "evidence_spans": [
+          {
+            "quote": "An incident at Helix Basel Campus on March 11, 2026 has affected output.",
+            "start": 64,
+            "end": 136
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "incident",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "incident",
+          "normalized": null,
+          "status": "abstain_ambiguous",
+          "rule_id": "abstain.ambiguous_generic",
+          "message": "label is too generic or ambiguous for forced M1 mapping",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Incident at Helix Basel Campus affecting output",
+        "occurrence_date": "2026-03-11",
+        "occurrence_date_text": "March 11, 2026",
+        "reported_status": "confirmed",
+        "evidence": [
+          {
+            "quote": "An incident at Helix Basel Campus on March 11, 2026 has affected output.",
+            "start": 64,
+            "end": 136
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An incident at Helix Basel Campus on March 11, 2026 has affected output.",
+              "start": 64,
+              "end": 136
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "March 11, 2026",
+              "start": 101,
+              "end": 115
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "has affected output",
+              "start": 116,
+              "end": 135
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "E2",
+        "event_type": "commercial_change",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "commercial_change",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Possible delivery schedule adjustment notification to procurement contacts",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "conditional",
+        "evidence": [
+          {
+            "quote": "Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+            "start": 138,
+            "end": 227
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+              "start": 138,
+              "end": 227
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "if delivery schedules need to be adjusted",
+              "start": 185,
+              "end": 226
+            }
+          ]
+        },
+        "attribute_notes": {
+          "conditionality": "Only if delivery schedules need to be adjusted."
+        }
+      },
+      {
+        "local_event_id": "E3",
+        "event_type": "commercial_change",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "commercial_change",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "No change to existing contracts intended",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "planned",
+        "evidence": [
+          {
+            "quote": "Standard commercial terms apply and no change to existing contracts is intended.",
+            "start": 295,
+            "end": 375
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Standard commercial terms apply and no change to existing contracts is intended.",
+              "start": 295,
+              "end": 375
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "no change to existing contracts is intended",
+              "start": 331,
+              "end": 374
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "E4",
+        "event_type": "market_condition",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "market_condition",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Industry demand for precision components remains steady",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "current",
+        "evidence": [
+          {
+            "quote": "Industry demand for precision components remains steady, according to trade association figures.",
+            "start": 377,
+            "end": 473
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Industry demand for precision components remains steady, according to trade association figures.",
+              "start": 377,
+              "end": 473
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "remains steady",
+              "start": 418,
+              "end": 432
+            }
+          ]
+        },
+        "attribute_notes": {
+          "source_attribution": "according to trade association figures"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC032",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "E2"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "delivery schedules may be adjusted"
+        },
+        "evidence_spans": [
+          {
+            "quote": "Procurement contacts will be informed directly if delivery schedules need to be adjusted.",
+            "start": 138,
+            "end": 227
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "EDOC032",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "E3"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "no change to existing contracts intended"
+        },
+        "evidence_spans": [
+          {
+            "quote": "Standard commercial terms apply and no change to existing contracts is intended.",
+            "start": 295,
+            "end": 375
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A4",
+        "document_id": "EDOC032",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "E4"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "reported",
+        "attributed_to": "trade association figures",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "market demand steady"
+        },
+        "evidence_spans": [
+          {
+            "quote": "Industry demand for precision components remains steady, according to trade association figures.",
+            "start": 377,
+            "end": 473
+          }
+        ],
+        "stance_evidence_spans": [
+          {
+            "quote": "according to trade association figures",
+            "start": 434,
+            "end": 472
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "AFFECTS requires Incident->Facility, got Facility->Incident",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "AFFECTS",
+          "object": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "mention_id": null,
+            "local_event_id": "E1"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "output affected"
+          },
+          "evidence_quotes": [
+            {
+              "quote": "An incident at Helix Basel Campus on March 11, 2026 has affected output.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6693,
+    "output_tokens": 1597,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 7.86514995899779,
+  "normalization_latency_sec": 0.0005475830039358698,
+  "total_latency_sec": 7.880284792001476,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.012206249999999998,
+  "cost_uncertain": false
+}

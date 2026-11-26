@@ -1,0 +1,457 @@
+{
+  "document_id": "EDOC039",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC039",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Magnet Malmo Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Magnet Malmo Plant",
+            "preceding_context": "\n\n",
+            "following_context": " remains an established producer of heavy-duty filter housing.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty filter housing",
+        "evidence_quotes": [
+          {
+            "quote": "heavy-duty filter housing",
+            "preceding_context": " remains an established producer of ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Magnet Systems Corp.",
+        "evidence_quotes": [
+          {
+            "quote": "Magnet Systems Corp.",
+            "preceding_context": "Magnet Malmo Plant as part of its manufacturing network.\n\n",
+            "following_context": " runs Magnet Malmo Plant as part of its manufacturing network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty pump impeller",
+        "evidence_quotes": [
+          {
+            "quote": "heavy-duty pump impeller",
+            "preceding_context": " include ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M5",
+        "entity_type": "Item",
+        "surface_form": "delivery windows",
+        "evidence_quotes": [
+          {
+            "quote": "delivery windows",
+            "preceding_context": "coordinating closely with logistics partners on ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M6",
+        "entity_type": "Item",
+        "surface_form": "capacity allocation",
+        "evidence_quotes": [
+          {
+            "quote": "capacity allocation",
+            "preceding_context": "continue to review ",
+            "following_context": " across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Magnet Malmo Plant remains an established producer of heavy-duty filter housing.",
+            "preceding_context": "\n\n",
+            "following_context": " Magnet Systems Corp. runs Magnet Malmo Plant as part of its manufacturing network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Magnet Systems Corp. runs Magnet Malmo Plant as part of its manufacturing network.",
+            "preceding_context": "Magnet Malmo Plant as part of its manufacturing network.\n\n",
+            "following_context": " The output at Magnet Malmo Plant continues to include heavy-duty pump impeller.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The output at Magnet Malmo Plant continues to include heavy-duty pump impeller.",
+            "preceding_context": "\n\n",
+            "following_context": " The planning team is coordinating closely with logistics partners on delivery windows.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incidents were described in the document."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Magnet Malmo Plant",
+        "evidence_spans": [
+          {
+            "quote": "Magnet Malmo Plant",
+            "start": 73,
+            "end": 91
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty filter housing",
+        "evidence_spans": [
+          {
+            "quote": "heavy-duty filter housing",
+            "start": 127,
+            "end": 152
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Magnet Systems Corp.",
+        "evidence_spans": [
+          {
+            "quote": "Magnet Systems Corp.",
+            "start": 154,
+            "end": 174
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty pump impeller",
+        "evidence_spans": [
+          {
+            "quote": "heavy-duty pump impeller",
+            "start": 292,
+            "end": 316
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M5",
+        "entity_type": "Item",
+        "surface_form": "delivery windows",
+        "evidence_spans": [
+          {
+            "quote": "delivery windows",
+            "start": 388,
+            "end": 404
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M6",
+        "entity_type": "Item",
+        "surface_form": "capacity allocation",
+        "evidence_spans": [
+          {
+            "quote": "capacity allocation",
+            "start": 446,
+            "end": 465
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC039",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Magnet Malmo Plant remains an established producer of heavy-duty filter housing.",
+            "start": 73,
+            "end": 153
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC039",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Magnet Systems Corp. runs Magnet Malmo Plant as part of its manufacturing network.",
+            "start": 154,
+            "end": 236
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "EDOC039",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M4"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Magnet Malmo Plant continues to include heavy-duty pump impeller.",
+            "start": 238,
+            "end": 317
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "1cf7baf423ed8f0250a8ed6c4e4f74f2c4e77f314ae235f0e085fa155934fef3",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6716,
+      "output_tokens": 1052,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.009771,
+    "api_latency_sec": 5.262475916002586,
+    "normalization_latency_sec": 0.00029266699857544154
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "document_id": "EDOC045",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC045",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cedar Basel Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Cedar Basel Foundry",
+            "preceding_context": "continues to come from",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "sensor array, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "sensor array, compact type",
+            "preceding_context": "Supply of",
+            "following_context": "continues to come from Cedar Basel Foundry.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "precision brake caliper",
+        "evidence_quotes": [
+          {
+            "quote": "precision brake caliper",
+            "preceding_context": "keeps",
+            "following_context": "in regular production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Supply wording supports current production/provision from the facility."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of sensor array, compact type continues to come from Cedar Basel Foundry.",
+            "preceding_context": "Supply risk note, 23 March 2026. ",
+            "following_context": " Cedar Basel Foundry keeps precision brake caliper in regular production.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Regular production supported by text."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cedar Basel Foundry keeps precision brake caliper in regular production.",
+            "preceding_context": "Supply of sensor array, compact type continues to come from Cedar Basel Foundry. ",
+            "following_context": " A previously announced automation investment of EUR 25 million remains on schedule for later this year.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cedar Basel Foundry",
+        "evidence_spans": [],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "sensor array, compact type",
+        "evidence_spans": [
+          {
+            "quote": "sensor array, compact type",
+            "start": 43,
+            "end": 69
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "precision brake caliper",
+        "evidence_spans": [
+          {
+            "quote": "precision brake caliper",
+            "start": 140,
+            "end": 163
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC045",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Supply wording supports current production/provision from the facility."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of sensor array, compact type continues to come from Cedar Basel Foundry.",
+            "start": 33,
+            "end": 113
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC045",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Regular production supported by text."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cedar Basel Foundry keeps precision brake caliper in regular production.",
+            "start": 114,
+            "end": 186
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M1",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M1: candidates=[93, 114]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "Cedar Basel Foundry",
+          "preceding_context": "continues to come from",
+          "following_context": ".",
+          "expected_start": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "e5021aedae439b5acf4ea8cb1b19c61b748bf05ec05c4238d5bd18269e6729ba",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6655,
+      "output_tokens": 679,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00804675,
+    "api_latency_sec": 3.937954583998362,
+    "normalization_latency_sec": 0.0002622500032885
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "status": "success",
+  "document_id": "EDOC065",
+  "content_hash": "01a7bfac29757f53156b8ee67bf0f5d0ab3a79a36fd77489c3a2a9c614a66d5f",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC065",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Gothenburg Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Gothenburg Plant",
+            "preceding_context": "has disrupted operations at ",
+            "following_context": " and Nova Manchester Factory.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nova Manchester Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Manchester Factory",
+            "preceding_context": "and ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Cobalt",
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Gothenburg Plant",
+            "preceding_context": "at ",
+            "following_context": " and Nova Manchester Factory.",
+            "expected_start": null
+          },
+          {
+            "quote": "Cobalt Bilbao Plant",
+            "preceding_context": "on ",
+            "following_context": ", which continues to operate as usual.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1",
+          "M4"
+        ],
+        "notes": "Supplier referenced via facility names."
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Bilbao Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Bilbao Plant",
+            "preceding_context": "on ",
+            "following_context": ", which continues to operate as usual.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_disruption",
+        "event_description": "Walkout by production workers disrupting operations at Gothenburg and Manchester sites",
+        "occurrence_date": "2026-04-15",
+        "occurrence_date_text": "2026-04-15",
+        "reported_status": "open",
+        "evidence_quotes": [
+          {
+            "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+            "preceding_context": "Gothenburg, 2026-04-17 \u2014 ",
+            "following_context": " The incident remains open and no restart date has been set.",
+            "expected_start": null
+          },
+          {
+            "quote": "The incident remains open and no restart date has been set.",
+            "preceding_context": "and Nova Manchester Factory. ",
+            "following_context": " Outbound shipments have been limited to stock already packed.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+              "preceding_context": "Gothenburg, 2026-04-17 \u2014 ",
+              "following_context": " The incident remains open and no restart date has been set.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "beginning 2026-04-15",
+              "preceding_context": "A walkout by production workers ",
+              "following_context": " has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The incident remains open and no restart date has been set.",
+              "preceding_context": "and Nova Manchester Factory. ",
+              "following_context": " Outbound shipments have been limited to stock already packed.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "restart_date": "No restart date has been set.",
+          "logistics_impact": "Outbound shipments limited to stock already packed.",
+          "procedure": "Management has convened a crisis group that meets twice daily."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Operations disrupted by walkout."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+            "preceding_context": "Gothenburg, 2026-04-17 \u2014 ",
+            "following_context": " The incident remains open and no restart date has been set.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Operations disrupted by walkout."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+            "preceding_context": "Gothenburg, 2026-04-17 \u2014 ",
+            "following_context": " The incident remains open and no restart date has been set.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M4",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "No impact on Bilbao; continues to operate as usual."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "There has been no impact on Cobalt Bilbao Plant, which continues to operate as usual.",
+            "preceding_context": " ",
+            "following_context": " ",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Unrelated 2021 stoppage mentioned as closed was not linked to any in-scope facility in the document, so no separate local event was created."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Gothenburg Plant",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Gothenburg Plant",
+            "start": 106,
+            "end": 129
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nova Manchester Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nova Manchester Factory",
+            "start": 134,
+            "end": 157
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Cobalt",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Gothenburg Plant",
+            "start": 106,
+            "end": 129
+          },
+          {
+            "quote": "Cobalt Bilbao Plant",
+            "start": 365,
+            "end": 384
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1",
+          "M4"
+        ],
+        "notes": "Supplier referenced via facility names."
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Bilbao Plant",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Bilbao Plant",
+            "start": 365,
+            "end": 384
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_disruption",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": {
+          "original": "labor_disruption",
+          "normalized": "labor_strike",
+          "status": "mapped",
+          "rule_id": "lex.labor.disruption",
+          "message": "lexical variant mapped to labor_strike",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Walkout by production workers disrupting operations at Gothenburg and Manchester sites",
+        "occurrence_date": "2026-04-15",
+        "occurrence_date_text": "2026-04-15",
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+            "start": 25,
+            "end": 158
+          },
+          {
+            "quote": "The incident remains open and no restart date has been set.",
+            "start": 159,
+            "end": 218
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+              "start": 25,
+              "end": 158
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "beginning 2026-04-15",
+              "start": 57,
+              "end": 77
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The incident remains open and no restart date has been set.",
+              "start": 159,
+              "end": 218
+            }
+          ]
+        },
+        "attribute_notes": {
+          "restart_date": "No restart date has been set.",
+          "logistics_impact": "Outbound shipments limited to stock already packed.",
+          "procedure": "Management has convened a crisis group that meets twice daily."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC065",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Operations disrupted by walkout."
+        },
+        "evidence_spans": [
+          {
+            "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+            "start": 25,
+            "end": 158
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC065",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Operations disrupted by walkout."
+        },
+        "evidence_spans": [
+          {
+            "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+            "start": 25,
+            "end": 158
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "EDOC065",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M4"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "No impact on Bilbao; continues to operate as usual."
+        },
+        "evidence_spans": [
+          {
+            "quote": "There has been no impact on Cobalt Bilbao Plant, which continues to operate as usual.",
+            "start": 337,
+            "end": 422
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6816,
+    "output_tokens": 1433,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 6.535275834001368,
+  "normalization_latency_sec": 0.00026908300060313195,
+  "total_latency_sec": 6.552307291000034,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.011560500000000001,
+  "cost_uncertain": false
+}

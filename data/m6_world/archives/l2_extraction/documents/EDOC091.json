@@ -1,0 +1,286 @@
+{
+  "document_id": "EDOC091",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC091",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Item",
+        "surface_form": "tungsten wire, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "tungsten wire, stainless type",
+            "preceding_context": "Supply of ",
+            "following_context": " continues to come from Cobalt Malmo Campus.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_type": "tungsten wire",
+          "material_spec": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Malmo Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Malmo Campus",
+            "preceding_context": "continues to come from ",
+            "following_context": ". The quoted production lead time is 42 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "location": "Malmo"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "inspection",
+        "event_description": "Annual environmental inspection completed without findings",
+        "occurrence_date": null,
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence_quotes": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An annual environmental inspection was completed last month without findings.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "preceding_context": "completed ",
+              "following_context": " without findings.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "was completed",
+              "preceding_context": "An annual environmental inspection ",
+              "following_context": " last month without findings.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "outcome": "without findings"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 42,
+          "lead_time_text": "42 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Supply continues from Cobalt Malmo Campus."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of tungsten wire, stainless type continues to come from Cobalt Malmo Campus. The quoted production lead time is 42 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No supplier mention is explicitly named in the text; planning team/logistics partners are treated as non-scope roles and omitted."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Item",
+        "surface_form": "tungsten wire, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "tungsten wire, stainless type",
+            "start": 73,
+            "end": 102
+          }
+        ],
+        "extracted_attributes": {
+          "item_type": "tungsten wire",
+          "material_spec": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Malmo Campus",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Malmo Campus",
+            "start": 126,
+            "end": 145
+          }
+        ],
+        "extracted_attributes": {
+          "location": "Malmo"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "inspection",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "inspection",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Annual environmental inspection completed without findings",
+        "occurrence_date": null,
+        "occurrence_date_text": "last month",
+        "reported_status": "completed",
+        "evidence": [
+          {
+            "quote": "An annual environmental inspection was completed last month without findings.",
+            "start": 280,
+            "end": 357
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An annual environmental inspection was completed last month without findings.",
+              "start": 280,
+              "end": 357
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "last month",
+              "start": 329,
+              "end": 339
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "was completed",
+              "start": 315,
+              "end": 328
+            }
+          ]
+        },
+        "attribute_notes": {
+          "outcome": "without findings"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC091",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 42,
+          "lead_time_text": "42 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Supply continues from Cobalt Malmo Campus."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of tungsten wire, stainless type continues to come from Cobalt Malmo Campus. The quoted production lead time is 42 days.",
+            "start": 63,
+            "end": 190
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "03aff456a49fa34817ed98a2cc6cf4f52df170d4dae3fd4b7f4ac84cd9cefeb8",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6663,
+      "output_tokens": 624,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00780525,
+    "api_latency_sec": 3.8868468750006286,
+    "normalization_latency_sec": 0.00030116700509097427
+  }
+}

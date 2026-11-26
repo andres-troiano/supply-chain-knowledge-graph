@@ -1,0 +1,296 @@
+{
+  "document_id": "EDOC027",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC027",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Lyon Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Lyon Factory",
+            "preceding_context": "Bulletin issued 2026-03-10. ",
+            "following_context": " remains an established producer of compact thermal sensor (item code EITM-0074).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact thermal sensor",
+        "evidence_quotes": [
+          {
+            "quote": "compact thermal sensor",
+            "preceding_context": "Nova Lyon Factory remains an established producer of ",
+            "following_context": " (item code EITM-0074). Standard lead time is 9 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item code": "EITM-0074"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless transmission kit",
+        "evidence_quotes": [
+          {
+            "quote": "stainless transmission kit",
+            "preceding_context": "Nova Lyon Factory continues to produce ",
+            "following_context": " (item code EITM-0048). Standard lead time is 8 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item code": "EITM-0048"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 9,
+          "lead_time_text": "9 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nova Lyon Factory remains an established producer of compact thermal sensor (item code EITM-0074). Standard lead time is 9 days.",
+            "preceding_context": "Bulletin issued 2026-03-10. ",
+            "following_context": " Nova Lyon Factory continues to produce stainless transmission kit (item code EITM-0048). Standard lead time is 8 days.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 8,
+          "lead_time_text": "8 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nova Lyon Factory continues to produce stainless transmission kit (item code EITM-0048). Standard lead time is 8 days.",
+            "preceding_context": " Nova Lyon Factory remains an established producer of compact thermal sensor (item code EITM-0074). Standard lead time is 9 days.",
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Lyon Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nova Lyon Factory",
+            "start": 28,
+            "end": 45
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact thermal sensor",
+        "evidence_spans": [
+          {
+            "quote": "compact thermal sensor",
+            "start": 81,
+            "end": 103
+          }
+        ],
+        "extracted_attributes": {
+          "item code": "EITM-0074"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless transmission kit",
+        "evidence_spans": [
+          {
+            "quote": "stainless transmission kit",
+            "start": 196,
+            "end": 222
+          }
+        ],
+        "extracted_attributes": {
+          "item code": "EITM-0048"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC027",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 9,
+          "lead_time_text": "9 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nova Lyon Factory remains an established producer of compact thermal sensor (item code EITM-0074). Standard lead time is 9 days.",
+            "start": 28,
+            "end": 156
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC027",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 8,
+          "lead_time_text": "8 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nova Lyon Factory continues to produce stainless transmission kit (item code EITM-0048). Standard lead time is 8 days.",
+            "start": 157,
+            "end": 275
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "3dc5c8e1858a9851e235ad593fba9b7b3e6780edcbfb376fc382fd5e41e9c19a",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6665,
+      "output_tokens": 780,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008508749999999999,
+    "api_latency_sec": 4.438888541000779,
+    "normalization_latency_sec": 0.0002561250003054738
+  }
+}

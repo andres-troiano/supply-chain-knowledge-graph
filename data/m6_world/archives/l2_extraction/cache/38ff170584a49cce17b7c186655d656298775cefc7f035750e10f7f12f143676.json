@@ -1,0 +1,192 @@
+{
+  "status": "success",
+  "document_id": "EDOC025",
+  "content_hash": "9845742319d94d37a0042ba1b25246fafff9043582d2ceeb222bf062ec1fde34",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC025",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Manchester Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Manchester Factory",
+            "preceding_context": "Production of sensor array, heavy-duty type (item code EITM-0112) is carried out at ",
+            "following_context": ". Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "sensor array, heavy-duty type (item code EITM-0112)",
+        "evidence_quotes": [
+          {
+            "quote": "sensor array, heavy-duty type (item code EITM-0112)",
+            "preceding_context": "Production of ",
+            "following_context": " is carried out at Nova Manchester Factory. Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "sensor array, heavy-duty type",
+          "item_code": "EITM-0112"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Production of sensor array, heavy-duty type (item code EITM-0112) is carried out at Nova Manchester Factory.",
+            "preceding_context": "Network update for 2026-03-07. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events were described."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Manchester Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nova Manchester Factory",
+            "start": 115,
+            "end": 138
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "sensor array, heavy-duty type (item code EITM-0112)",
+        "evidence_spans": [
+          {
+            "quote": "sensor array, heavy-duty type (item code EITM-0112)",
+            "start": 45,
+            "end": 96
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "sensor array, heavy-duty type",
+          "item_code": "EITM-0112"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC025",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Production of sensor array, heavy-duty type (item code EITM-0112) is carried out at Nova Manchester Factory.",
+            "start": 31,
+            "end": 139
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6673,
+    "output_tokens": 485,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.4166054160014028,
+  "normalization_latency_sec": 0.00018683300004340708,
+  "total_latency_sec": 3.4325218749945634,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.007187250000000001,
+  "cost_uncertain": false
+}

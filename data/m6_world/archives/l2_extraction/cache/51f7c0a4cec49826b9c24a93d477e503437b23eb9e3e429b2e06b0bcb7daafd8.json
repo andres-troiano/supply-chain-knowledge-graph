@@ -1,0 +1,342 @@
+{
+  "status": "success",
+  "document_id": "EDOC095",
+  "content_hash": "3ca17f7113602ff4e25d0d0ef3bb4247156682adf4f4370abeb230319e96dc04",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC095",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Basel Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Willow Basel Plant",
+            "preceding_context": "As before, ",
+            "following_context": " manufactures rubber compound, compact type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "rubber compound, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "rubber compound, compact type",
+            "preceding_context": "Willow Basel Plant manufactures ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "rubber compound, compact type"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless cooling module",
+        "evidence_quotes": [
+          {
+            "quote": "stainless cooling module",
+            "preceding_context": "As before, Willow Basel Plant manufactures ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "stainless cooling module"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 31,
+          "lead_time_text": "31 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time applies to the item mentioned in the subsequent sentence; conservatively linked to the most recent production item."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "As before, Willow Basel Plant manufactures rubber compound, compact type. Lead time for this item: 31 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 31,
+          "lead_time_text": "31 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time explicitly stated for the immediately preceding item reference."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is described. 'Regional planners continue to monitor lead-time and allocation updates across the network.' is an operational status statement, not a supply-chain production/incident assertion."
+  },
+  "grounded_extraction": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Basel Plant",
+        "evidence_spans": [
+          {
+            "quote": "Willow Basel Plant",
+            "start": 40,
+            "end": 58
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "rubber compound, compact type",
+        "evidence_spans": [
+          {
+            "quote": "rubber compound, compact type",
+            "start": 72,
+            "end": 101
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "rubber compound, compact type"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless cooling module",
+        "evidence_spans": [
+          {
+            "quote": "stainless cooling module",
+            "start": 146,
+            "end": 170
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "stainless cooling module"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC095",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 31,
+          "lead_time_text": "31 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time explicitly stated for the immediately preceding item reference."
+        },
+        "evidence_spans": [
+          {
+            "quote": "As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.",
+            "start": 103,
+            "end": 205
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "A1",
+        "reason_code": "fabricated_or_missing_quote",
+        "message": "quotation not found in document text: 'As before, Willow Basel Plant manufactures rubber compound, compact type. Lead time for this item: 31 days.'",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "As before, Willow Basel Plant manufactures rubber compound, compact type. Lead time for this item: 31 days.",
+          "preceding_context": null,
+          "following_context": null,
+          "expected_start": null
+        }
+      },
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "missing_valid_evidence",
+        "message": "assertion A1 has no uniquely aligned evidence",
+        "severity": "component",
+        "raw_payload": null
+      },
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "assertion_rejected_invalid_evidence",
+        "message": "assertion lacks uniquely aligned evidence spans",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": 31,
+            "lead_time_text": "31 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "Lead time applies to the item mentioned in the subsequent sentence; conservatively linked to the most recent production item."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "As before, Willow Basel Plant manufactures rubber compound, compact type. Lead time for this item: 31 days.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6655,
+    "output_tokens": 730,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 4.078097208999679,
+  "normalization_latency_sec": 0.00024995800049509853,
+  "total_latency_sec": 4.093399042001693,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.008276249999999999,
+  "cost_uncertain": false
+}

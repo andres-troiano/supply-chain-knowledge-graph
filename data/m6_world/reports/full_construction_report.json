@@ -1,0 +1,585 @@
+{
+  "ok": true,
+  "construction_config": {
+    "linking_configuration_id": "M33_E3_multi_attr_doc_v1",
+    "linking_mode": "runtime",
+    "promotion_controls": "m4.1-promotion-1.0.0",
+    "item_linking_version": "m3.3-item-link-1.1.0",
+    "as_of_date": "2026-06-01",
+    "extractor": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+    "m2_er_configuration_id": "E3_multi_attribute_frozen_dev",
+    "note": "M2 E3 and M3 documentary E3 are distinct configurations."
+  },
+  "n_documents": 110,
+  "n_candidates": 146,
+  "n_accepted_facts": 32,
+  "n_corroborations": 66,
+  "n_withheld": 45,
+  "accepted_facts_by_predicate": {
+    "AFFECTS": 18,
+    "PRODUCES": 14
+  },
+  "disposition_counts": {
+    "eligible_novel_fact": 35,
+    "eligible_attribute_corroboration": 35,
+    "eligible_relationship_corroboration": 31,
+    "rejected_or_unendorsed": 4,
+    "attribute_conflict": 5,
+    "planned_or_conditional": 14,
+    "ambiguous_entity": 8,
+    "possible_only": 2,
+    "unresolved_entity": 5,
+    "negative_assertion": 6,
+    "historical_not_current": 1
+  },
+  "predicate_counts": {
+    "AFFECTS": 29,
+    "PRODUCES": 104,
+    "OPERATES": 13
+  },
+  "materialization_counts": {
+    "accepted": 35,
+    "corroboration_only": 66,
+    "withheld": 45
+  },
+  "validation_error_count": 0,
+  "validation_errors_sample": [],
+  "reconstructed_counts": {
+    "suppliers": 40,
+    "facilities": 60,
+    "items": 200,
+    "customers": 40,
+    "orders": 350,
+    "incidents": 37,
+    "produces": 222,
+    "used_in": 192,
+    "order_items": 711,
+    "incident_facilities": 47
+  },
+  "base_counts": {
+    "produces": 208,
+    "incidents": 22,
+    "incident_facilities": 29
+  },
+  "accepted_facts_with_unknown_attributes": [
+    {
+      "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC001-EV1",
+      "object": "EFAC-001101",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-02-06",
+        "status": null,
+        "description": "Prolonged loss of mains power at Helix Basel Campus interrupted production",
+        "type_original": "utility_outage",
+        "status_original": "reported",
+        "start_date_text": "2026-02-06"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001102",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC002-EV1",
+      "object": "EFAC-001102",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-02-05",
+        "status": "open",
+        "description": "Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.",
+        "type_original": "production_disruption",
+        "status_original": "unresolved",
+        "start_date_text": "since 2026-02-05"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC002-EV1",
+      "object": "EFAC-001601",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-02-05",
+        "status": "open",
+        "description": "Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.",
+        "type_original": "production_disruption",
+        "status_original": "unresolved",
+        "start_date_text": "since 2026-02-05"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-EDOC003-EV1-EFAC-002301",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC003-EV1",
+      "object": "EFAC-002301",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-02-15",
+        "status": null,
+        "description": "Incident at Cedar Basel Works that affected output",
+        "type_original": "incident",
+        "status_original": "reported",
+        "start_date_text": "February 15, 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-EDOC004-EV1-EFAC-000202",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC004-EV1",
+      "object": "EFAC-000202",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-02-15",
+        "status": null,
+        "description": "Quality escape at Nordic Austin Campus leading to reduced activity",
+        "type_original": "quality_escape",
+        "status_original": "occurred",
+        "start_date_text": "2026-02-15"
+      }
+    },
+    {
+      "fact_id": "FACT-EFAC-003201-EITM-0112-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-003201",
+      "object": "EITM-0112",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-EFAC-000302-EITM-0165-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000302",
+      "object": "EITM-0165",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-DOCINC-EDOC040-EV1-EFAC-001701",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC040-EV1",
+      "object": "EFAC-001701",
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-03-13",
+        "status": null,
+        "description": "A storm struck Delta Osaka Plant, interrupting production and causing disruption.",
+        "type_original": "storm",
+        "status_original": "unresolved at the time of writing",
+        "start_date_text": null
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-EDOC041-EV1-EFAC-001001",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC041-EV1",
+      "object": "EFAC-001001",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-03-19",
+        "status": null,
+        "description": "Interruption to production at Cipher Manchester Plant",
+        "type_original": "production_interruption",
+        "status_original": "reported",
+        "start_date_text": "beginning 2026-03-19"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-EDOC049-EV1-EFAC-000401",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC049-EV1",
+      "object": "EFAC-000401",
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-03-26",
+        "status": null,
+        "description": "Wildfire affecting Lumen Austin Factory",
+        "type_original": "wildfire",
+        "status_original": "began",
+        "start_date_text": "2026-03-26"
+      }
+    },
+    {
+      "fact_id": "FACT-EFAC-002401-EITM-0067-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-002401",
+      "object": "EITM-0067",
+      "lead_time_days": null,
+      "lead_time_status": null
+    },
+    {
+      "fact_id": "FACT-DOCINC-EDOC079-E1-EFAC-003901",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC079-E1",
+      "object": "EFAC-003901",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-04-27",
+        "status": null,
+        "description": "Recurring quality defect disrupted production at Amber Busan Foundry.",
+        "type_original": "quality_defect",
+        "status_original": "reported",
+        "start_date_text": "April 27, 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-DOCINC-EDOC087-EV1-EFAC-001802",
+      "predicate": "AFFECTS",
+      "subject": "DOCINC-EDOC087-EV1",
+      "object": "EFAC-001802",
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-05-02",
+        "status": null,
+        "description": "Operations disrupted at Delta Cleveland Works",
+        "type_original": "operational_disruption",
+        "status_original": "reported",
+        "start_date_text": "May 2, 2026"
+      }
+    },
+    {
+      "fact_id": "FACT-EFAC-000401-EITM-0102-PRODUCES",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000401",
+      "object": "EITM-0102",
+      "lead_time_days": null,
+      "lead_time_status": null
+    }
+  ],
+  "n_accepted_with_unknown_attributes": 14,
+  "accepted_fact_ids": [
+    "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+    "FACT-DOCINC-EDOC002-EV1-EFAC-001102",
+    "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+    "FACT-DOCINC-EDOC003-EV1-EFAC-002301",
+    "FACT-DOCINC-EDOC004-EV1-EFAC-000202",
+    "FACT-EFAC-003502-EITM-0163-PRODUCES",
+    "FACT-EFAC-003201-EITM-0080-PRODUCES",
+    "FACT-EFAC-002502-EITM-0184-PRODUCES",
+    "FACT-EFAC-002201-EITM-0154-PRODUCES",
+    "FACT-EFAC-002201-EITM-0026-PRODUCES",
+    "FACT-EFAC-001001-EITM-0018-PRODUCES",
+    "FACT-DOCINC-EDOC023-E1-EFAC-000701",
+    "FACT-DOCINC-EDOC023-E2-EFAC-001101",
+    "FACT-DOCINC-EDOC024-EV1-EFAC-001102",
+    "FACT-EFAC-003201-EITM-0112-PRODUCES",
+    "FACT-EFAC-000302-EITM-0165-PRODUCES",
+    "FACT-DOCINC-EDOC040-EV1-EFAC-001701",
+    "FACT-DOCINC-EDOC041-EV1-EFAC-001001",
+    "FACT-DOCINC-EDOC049-EV1-EFAC-000401",
+    "FACT-DOCINC-EDOC053-EV1-EFAC-000501",
+    "FACT-DOCINC-EDOC053-EV1-EFAC-003902",
+    "FACT-DOCINC-EDOC065-EV1-EFAC-002702",
+    "FACT-DOCINC-EDOC065-EV1-EFAC-003201",
+    "FACT-EFAC-002401-EITM-0067-PRODUCES",
+    "FACT-DOCINC-EDOC068-EV1-EFAC-003301",
+    "FACT-EFAC-002501-EITM-0008-PRODUCES",
+    "FACT-EFAC-002501-EITM-0158-PRODUCES",
+    "FACT-EFAC-001201-EITM-0039-PRODUCES",
+    "FACT-DOCINC-EDOC079-E1-EFAC-003901",
+    "FACT-DOCINC-EDOC087-EV1-EFAC-001802",
+    "FACT-EFAC-003401-EITM-0053-PRODUCES",
+    "FACT-EFAC-000401-EITM-0102-PRODUCES"
+  ],
+  "corroboration_samples": [
+    {
+      "candidate_id": "EDOC005:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-002501",
+      "object": "EITM-0144",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC006:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001401",
+      "object": "EITM-0098",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC006:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001401",
+      "object": "EITM-0011",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC008:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "OPERATES",
+      "subject": "ESUP-0035",
+      "object": "EFAC-003502",
+      "reason_codes": [
+        "ownership_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC009:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000402",
+      "object": "EITM-0146",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC009:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "OPERATES",
+      "subject": "ESUP-0004",
+      "object": "EFAC-000402",
+      "reason_codes": [
+        "ownership_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC011:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001402",
+      "object": "EITM-0080",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC011:A2",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001402",
+      "object": "EITM-0014",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC014:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-002202",
+      "object": "EITM-0042",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC016:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001801",
+      "object": "EITM-0077",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC016:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "OPERATES",
+      "subject": "ESUP-0018",
+      "object": "EFAC-001801",
+      "reason_codes": [
+        "ownership_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC019:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000701",
+      "object": "EITM-0074",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC019:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000701",
+      "object": "EITM-0171",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC021:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000301",
+      "object": "EITM-0028",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC021:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000301",
+      "object": "EITM-0140",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC027:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001301",
+      "object": "EITM-0074",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC027:A2",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001301",
+      "object": "EITM-0048",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC030:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001501",
+      "object": "EITM-0139",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC030:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001501",
+      "object": "EITM-0005",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC031:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001401",
+      "object": "EITM-0003",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC035:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-003202",
+      "object": "EITM-0089",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC037:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000201",
+      "object": "EITM-0192",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC039:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001901",
+      "object": "EITM-0124",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC039:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "OPERATES",
+      "subject": "ESUP-0019",
+      "object": "EFAC-001901",
+      "reason_codes": [
+        "ownership_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC039:A3",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001901",
+      "object": "EITM-0122",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC043:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001302",
+      "object": "EITM-0087",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC045:A1",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000501",
+      "object": "EITM-0070",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC045:A2",
+      "disposition": "eligible_relationship_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000501",
+      "object": "EITM-0184",
+      "reason_codes": [
+        "relationship_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC046:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-001601",
+      "object": "EITM-0039",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    },
+    {
+      "candidate_id": "EDOC047:A1",
+      "disposition": "eligible_attribute_corroboration",
+      "predicate": "PRODUCES",
+      "subject": "EFAC-000901",
+      "object": "EITM-0137",
+      "reason_codes": [
+        "attribute_corroboration"
+      ]
+    }
+  ]
+}

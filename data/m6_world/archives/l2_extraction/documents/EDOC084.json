@@ -1,0 +1,190 @@
+{
+  "document_id": "EDOC084",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC084",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Graz Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Nordic Graz Campus",
+            "preceding_context": "Bulletin issued 2026-05-01. ",
+            "following_context": " continues to produce motor stator.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "motor stator",
+        "evidence_quotes": [
+          {
+            "quote": "motor stator",
+            "preceding_context": "Nordic Graz Campus continues to produce ",
+            "following_context": ". Production lead time stands at 10 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 10,
+          "lead_time_text": "10 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nordic Graz Campus continues to produce motor stator.",
+            "preceding_context": "Bulletin issued 2026-05-01. ",
+            "following_context": " Production lead time stands at 10 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Production lead time stands at 10 days.",
+            "preceding_context": "Nordic Graz Campus continues to produce motor stator. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events mentioned."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Graz Campus",
+        "evidence_spans": [
+          {
+            "quote": "Nordic Graz Campus",
+            "start": 28,
+            "end": 46
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "motor stator",
+        "evidence_spans": [
+          {
+            "quote": "motor stator",
+            "start": 68,
+            "end": 80
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC084",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 10,
+          "lead_time_text": "10 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nordic Graz Campus continues to produce motor stator.",
+            "start": 28,
+            "end": 81
+          },
+          {
+            "quote": "Production lead time stands at 10 days.",
+            "start": 82,
+            "end": 121
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "1c5f3cbadf14ec37e27fe75c829e01d62cdba0e8c20db6af0ade72c27b04ab47",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6658,
+      "output_tokens": 432,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.006937499999999999,
+    "api_latency_sec": 2.7819989999989048,
+    "normalization_latency_sec": 0.00017787500109989196
+  }
+}

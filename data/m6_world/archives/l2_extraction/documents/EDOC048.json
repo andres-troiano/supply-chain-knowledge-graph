@@ -1,0 +1,306 @@
+{
+  "document_id": "EDOC048",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC048",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Bilbao Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Willow Bilbao Factory",
+            "preceding_context": "come from ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless heat exchanger (item code EITM-0017)",
+        "evidence_quotes": [
+          {
+            "quote": "stainless heat exchanger (item code EITM-0017)",
+            "preceding_context": "Supply of ",
+            "following_context": " continues to come from Willow Bilbao Factory.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "stainless heat exchanger",
+          "item_code": "EITM-0017"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless centrifugal pump",
+        "evidence_quotes": [
+          {
+            "quote": "stainless centrifugal pump",
+            "preceding_context": "Supply of ",
+            "following_context": " continues to come from Willow Bilbao Factory.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "stainless centrifugal pump"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 11,
+          "lead_time_text": "11 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of stainless heat exchanger (item code EITM-0017) continues to come from Willow Bilbao Factory. Production lead time stands at 11 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 42,
+          "lead_time_text": "42 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of stainless centrifugal pump continues to come from Willow Bilbao Factory. Customers can expect a lead time of 42 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is described in the source. The multi-year investment plan is not extracted because it is not an OPERATES/PRODUCES/AFFECTS proposition."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Willow Bilbao Factory",
+        "evidence_spans": [],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless heat exchanger (item code EITM-0017)",
+        "evidence_spans": [
+          {
+            "quote": "stainless heat exchanger (item code EITM-0017)",
+            "start": 10,
+            "end": 56
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "stainless heat exchanger",
+          "item_code": "EITM-0017"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless centrifugal pump",
+        "evidence_spans": [
+          {
+            "quote": "stainless centrifugal pump",
+            "start": 153,
+            "end": 179
+          }
+        ],
+        "extracted_attributes": {
+          "item_name": "stainless centrifugal pump"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC048",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 11,
+          "lead_time_text": "11 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of stainless heat exchanger (item code EITM-0017) continues to come from Willow Bilbao Factory. Production lead time stands at 11 days.",
+            "start": 0,
+            "end": 142
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC048",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 42,
+          "lead_time_text": "42 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of stainless centrifugal pump continues to come from Willow Bilbao Factory. Customers can expect a lead time of 42 days.",
+            "start": 143,
+            "end": 270
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M1",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M1: candidates=[80, 203]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "Willow Bilbao Factory",
+          "preceding_context": "come from ",
+          "following_context": ".",
+          "expected_start": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "96246161e80d53be355cd3f28d2b6777f80ae5057bfb3c703bc851e8d5b6bb73",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6669,
+      "output_tokens": 728,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00827775,
+    "api_latency_sec": 4.218722290999722,
+    "normalization_latency_sec": 0.0002733329965849407
+  }
+}

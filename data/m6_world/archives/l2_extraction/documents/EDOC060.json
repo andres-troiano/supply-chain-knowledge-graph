@@ -1,0 +1,234 @@
+{
+  "document_id": "EDOC060",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC060",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Graz Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Delta Graz Campus",
+            "preceding_context": "new automation and staff training at",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Investment and training programme at the facility; no separate supplier/facility operator relation is explicitly stated."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The company has approved EUR 45 million for new automation and staff training at Delta Graz Campus.",
+            "preceding_context": "The company has approved EUR 45 million for new automation and staff training at",
+            "following_context": "No change to the current product range is planned as part of the programme.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "No explicit OPERATES relation between a supplier and the campus is stated; only a programme at the facility is described."
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "negative",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "No change to the current product range is planned."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "No change to the current product range is planned as part of the programme.",
+            "preceding_context": "The company has approved EUR 45 million for new automation and staff training at Delta Graz Campus.",
+            "following_context": "Quality documentation and certificates for all affected product families remain available on request.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "Interpreted conservatively as no planned change to production mix/product range; no specific item-level production claims are made."
+      }
+    ],
+    "extractor_notes": "The document contains no explicit supplier name or local incident. The only in-scope facility mention is Delta Graz Campus. Some text is operational/administrative and not converted into supplier-facility relations beyond the minimally supported assertions."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Graz Campus",
+        "evidence_spans": [
+          {
+            "quote": "Delta Graz Campus",
+            "start": 154,
+            "end": 171
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "OPERATES requires Supplier->Facility, got Facility->Facility",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "OPERATES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "planned",
+          "temporal_scope": "future",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "operates",
+            "notes": "Investment and training programme at the facility; no separate supplier/facility operator relation is explicitly stated."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "The company has approved EUR 45 million for new automation and staff training at Delta Graz Campus.",
+              "preceding_context": "The company has approved EUR 45 million for new automation and staff training at",
+              "following_context": "No change to the current product range is planned as part of the programme.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": "No explicit OPERATES relation between a supplier and the campus is stated; only a programme at the facility is described."
+        }
+      },
+      {
+        "component_kind": "assertion",
+        "component_id": "A2",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "PRODUCES requires Facility->Item, got Facility->Facility",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A2",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "polarity": "negative",
+          "modality": "planned",
+          "temporal_scope": "future",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": null,
+            "lead_time_text": null,
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "No change to the current product range is planned."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "No change to the current product range is planned as part of the programme.",
+              "preceding_context": "The company has approved EUR 45 million for new automation and staff training at Delta Graz Campus.",
+              "following_context": "Quality documentation and certificates for all affected product families remain available on request.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": "Interpreted conservatively as no planned change to production mix/product range; no specific item-level production claims are made."
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "16499b5bb6351484a519b5134bf0bc4e8c148f3ba4b8e0a1e9842cec885227e3",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6682,
+      "output_tokens": 615,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0077789999999999995,
+    "api_latency_sec": 3.6898224169999594,
+    "normalization_latency_sec": 0.00010833399574039504
+  }
+}

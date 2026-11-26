@@ -1,0 +1,335 @@
+{
+  "document_id": "EDOC030",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC030",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ember Munich Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Ember Munich Plant",
+            "preceding_context": "Weekly supply watch, 11 March 2026. Ember ",
+            "following_context": " keeps compact brass stock in regular production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact brass stock",
+        "evidence_quotes": [
+          {
+            "quote": "compact brass stock",
+            "preceding_context": "Ember Munich Plant keeps ",
+            "following_context": " in regular production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless control board (item code EITM-0005)",
+        "evidence_quotes": [
+          {
+            "quote": "stainless control board (item code EITM-0005)",
+            "preceding_context": "Supply of ",
+            "following_context": " continues to come from Ember Munich Plant.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0005"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Supplier",
+        "surface_form": "Regional planners",
+        "evidence_quotes": [
+          {
+            "quote": "Regional planners",
+            "preceding_context": "Supply of stainless control board (item code EITM-0005) continues to come from Ember Munich Plant. ",
+            "following_context": " continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Regular production indicated."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Ember Munich Plant keeps compact brass stock in regular production.",
+            "preceding_context": "Weekly supply watch, 11 March 2026. ",
+            "following_context": " Supply of stainless control board (item code EITM-0005) continues to come from Ember Munich Plant.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Supply continues from the facility."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of stainless control board (item code EITM-0005) continues to come from Ember Munich Plant.",
+            "preceding_context": "Weekly supply watch, 11 March 2026. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ember Munich Plant",
+        "evidence_spans": [],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact brass stock",
+        "evidence_spans": [
+          {
+            "quote": "compact brass stock",
+            "start": 61,
+            "end": 80
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "stainless control board (item code EITM-0005)",
+        "evidence_spans": [
+          {
+            "quote": "stainless control board (item code EITM-0005)",
+            "start": 114,
+            "end": 159
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0005"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Supplier",
+        "surface_form": "Regional planners",
+        "evidence_spans": [
+          {
+            "quote": "Regional planners",
+            "start": 203,
+            "end": 220
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC030",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Regular production indicated."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Ember Munich Plant keeps compact brass stock in regular production.",
+            "start": 36,
+            "end": 103
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC030",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Supply continues from the facility."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of stainless control board (item code EITM-0005) continues to come from Ember Munich Plant.",
+            "start": 104,
+            "end": 202
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M1",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M1: candidates=[36, 183]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "Ember Munich Plant",
+          "preceding_context": "Weekly supply watch, 11 March 2026. Ember ",
+          "following_context": " keeps compact brass stock in regular production.",
+          "expected_start": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "3011a47cb283a9d3a9d9be5ef4028f5528e0b710b39e38dc1249b5bb5368a161",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6656,
+      "output_tokens": 812,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008646000000000001,
+    "api_latency_sec": 4.383523165997758,
+    "normalization_latency_sec": 0.000247957999818027
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "document_id": "EDOC010",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC010",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orbit Busan Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Orbit Busan Plant",
+            "preceding_context": "The output at",
+            "following_context": "continues to include ball bearing, precision type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "ball bearing, precision type",
+        "evidence_quotes": [
+          {
+            "quote": "ball bearing, precision type",
+            "preceding_context": "continues to include",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 15,
+          "lead_time_text": "15 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time is described as quoted production lead time."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "The output at Orbit Busan Plant continues to include ball bearing, precision type.",
+            "preceding_context": null,
+            "following_context": "The quoted production lead time is 15 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "The quoted production lead time is 15 days.",
+            "preceding_context": "The output at Orbit Busan Plant continues to include ball bearing, precision type.",
+            "following_context": "Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is described in the text."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orbit Busan Plant",
+        "evidence_spans": [
+          {
+            "quote": "Orbit Busan Plant",
+            "start": 14,
+            "end": 31
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "ball bearing, precision type",
+        "evidence_spans": [
+          {
+            "quote": "ball bearing, precision type",
+            "start": 53,
+            "end": 81
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC010",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 15,
+          "lead_time_text": "15 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time is described as quoted production lead time."
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Orbit Busan Plant continues to include ball bearing, precision type.",
+            "start": 0,
+            "end": 82
+          },
+          {
+            "quote": "The quoted production lead time is 15 days.",
+            "start": 83,
+            "end": 126
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "261d332b9d9e731e5263847fb3ed8cb1d3f5c19f6446f92ac9dfea0ebb9c7a57",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6656,
+      "output_tokens": 432,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0069359999999999995,
+    "api_latency_sec": 3.153216875005455,
+    "normalization_latency_sec": 0.00018950000230688602
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "document_id": "EDOC029",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC029",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orion Cleveland Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Orion Cleveland Foundry",
+            "preceding_context": "Supply risk note, 2026-03-11. ",
+            "following_context": " may be affected by a storm over the coming weeks.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_description": "Possible storm impact on Orion Cleveland Foundry",
+        "occurrence_date": null,
+        "occurrence_date_text": "over the coming weeks",
+        "reported_status": "possible",
+        "evidence_quotes": [
+          {
+            "quote": "Orion Cleveland Foundry may be affected by a storm over the coming weeks.",
+            "preceding_context": "Supply risk note, 2026-03-11. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "storm",
+              "preceding_context": "Orion Cleveland Foundry may be affected by a ",
+              "following_context": " over the coming weeks.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "over the coming weeks",
+              "preceding_context": "Orion Cleveland Foundry may be affected by a storm ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "may be affected",
+              "preceding_context": "Orion Cleveland Foundry ",
+              "following_context": " by a storm over the coming weeks.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "modality": "possible",
+          "context": "Operational awareness note; not a contractual notice."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Storm risk only; no confirmed impact."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Orion Cleveland Foundry may be affected by a storm over the coming weeks.",
+            "preceding_context": "Supply risk note, 2026-03-11. ",
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "Risk bulletin expresses a possible future impact."
+      }
+    ],
+    "extractor_notes": "No supplier mention was present; only a facility mention and a possible future incident/impact were extracted."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orion Cleveland Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Orion Cleveland Foundry",
+            "start": 30,
+            "end": 53
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": {
+          "original": "natural_disaster",
+          "normalized": "natural_disaster",
+          "status": "canonical",
+          "rule_id": "exact.m1_canonical",
+          "message": "already an M1 IncidentType value",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Possible storm impact on Orion Cleveland Foundry",
+        "occurrence_date": null,
+        "occurrence_date_text": "over the coming weeks",
+        "reported_status": "possible",
+        "evidence": [
+          {
+            "quote": "Orion Cleveland Foundry may be affected by a storm over the coming weeks.",
+            "start": 30,
+            "end": 103
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "storm",
+              "start": 75,
+              "end": 80
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "over the coming weeks",
+              "start": 81,
+              "end": 102
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "may be affected",
+              "start": 54,
+              "end": 69
+            }
+          ]
+        },
+        "attribute_notes": {
+          "modality": "possible",
+          "context": "Operational awareness note; not a contractual notice."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC029",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Storm risk only; no confirmed impact."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Orion Cleveland Foundry may be affected by a storm over the coming weeks.",
+            "start": 30,
+            "end": 103
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Risk bulletin expresses a possible future impact."
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "d0536ca293fd92b39b1e940a1d0ea518f233c7df14dd9c8e2119883da740704e",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6657,
+      "output_tokens": 570,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00755775,
+    "api_latency_sec": 3.762958042003447,
+    "normalization_latency_sec": 0.000265499998931773
+  }
+}

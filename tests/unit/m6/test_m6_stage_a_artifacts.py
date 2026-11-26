@@ -24,8 +24,19 @@ pytestmark = pytest.mark.skipif(
 def test_m6_stage_a_isolation_and_prefix():
     freeze = json.loads((M6_ROOT / "FREEZE.json").read_text(encoding="utf-8"))
     assert freeze["world_version"] == "m6.0-world-1.0.0"
-    assert freeze["stage"] == "A"
-    assert freeze["paid_extraction_executed"] is False
+    # After Stage B the live FREEZE advances; Stage A snapshot must remain.
+    stage_a = M6_ROOT / "reports" / "stage_a_FREEZE.json"
+    if stage_a.exists():
+        a = json.loads(stage_a.read_text(encoding="utf-8"))
+        assert a["stage"] == "A"
+        assert a["paid_extraction_executed"] is False
+        assert a["aggregate_sha256"] == (
+            "82fa89f93bb2d5fffcf8c6b738e117be4078cf4b8d66a3d106e55966644d9d65"
+        )
+        assert freeze["stage"] in {"A", "B_full"}
+    else:
+        assert freeze["stage"] == "A"
+        assert freeze["paid_extraction_executed"] is False
     docs = list((M6_ROOT / "development" / "documents").glob("EDOC*.json"))
     assert len(docs) == 110
     assert not (M6_ROOT / "development" / "annotations").exists()

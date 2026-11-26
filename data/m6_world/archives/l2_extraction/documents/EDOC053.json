@@ -1,0 +1,441 @@
+{
+  "document_id": "EDOC053",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC053",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cedar Basel Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Cedar Basel Foundry",
+            "preceding_context": "a storm hit ",
+            "following_context": " and Amber Manchester Campus",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Basel"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Amber Manchester Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Amber Manchester Campus",
+            "preceding_context": "Cedar Basel Foundry and ",
+            "following_context": ", interrupting production at each site",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Manchester"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Cedar Industrial AG",
+        "evidence_quotes": [
+          {
+            "quote": "Cedar Industrial AG",
+            "preceding_context": "Cedar Basel Foundry. ",
+            "following_context": " runs Cedar Basel Foundry as part of its manufacturing network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "storm",
+        "event_description": "A storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+        "occurrence_date": "2026-03-29",
+        "occurrence_date_text": "29 March 2026",
+        "reported_status": "ongoing",
+        "evidence_quotes": [
+          {
+            "quote": "On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+            "preceding_context": "Basel, 2 April 2026 — ",
+            "following_context": " The situation has not yet been brought under control.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a storm hit",
+              "preceding_context": "On 29 March 2026, ",
+              "following_context": " Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "On 29 March 2026",
+              "preceding_context": "Basel, 2 April 2026 — ",
+              "following_context": ", a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The situation has not yet been brought under control.",
+              "preceding_context": " ",
+              "following_context": " Access roads to the site have been closed while crews assess the damage.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Affects multiple facilities"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production at the site was interrupted by the storm."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+            "preceding_context": "Basel, 2 April 2026 — ",
+            "following_context": " The situation has not yet been brought under control.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production at the site was interrupted by the storm."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+            "preceding_context": "Basel, 2 April 2026 — ",
+            "following_context": " The situation has not yet been brought under control.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Facility is part of the supplier's manufacturing network."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cedar Industrial AG runs Cedar Basel Foundry as part of its manufacturing network.",
+            "preceding_context": " ",
+            "following_context": " ",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Additional operational/logistics statements were present but not extracted as assertions because they do not fit the required OPERATES/PRODUCES/AFFECTS predicates under the schema."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cedar Basel Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Cedar Basel Foundry",
+            "start": 52,
+            "end": 71
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Basel"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Amber Manchester Campus",
+        "evidence_spans": [
+          {
+            "quote": "Amber Manchester Campus",
+            "start": 76,
+            "end": 99
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Manchester"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Cedar Industrial AG",
+        "evidence_spans": [
+          {
+            "quote": "Cedar Industrial AG",
+            "start": 341,
+            "end": 360
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "storm",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": {
+          "original": "storm",
+          "normalized": "natural_disaster",
+          "status": "mapped",
+          "rule_id": "lex.natural.storm",
+          "message": "lexical variant mapped to natural_disaster",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "A storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+        "occurrence_date": "2026-03-29",
+        "occurrence_date_text": "29 March 2026",
+        "reported_status": "ongoing",
+        "evidence": [
+          {
+            "quote": "On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+            "start": 22,
+            "end": 138
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a storm hit",
+              "start": 40,
+              "end": 51
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "On 29 March 2026",
+              "start": 22,
+              "end": 38
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The situation has not yet been brought under control.",
+              "start": 139,
+              "end": 192
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Affects multiple facilities"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC053",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production at the site was interrupted by the storm."
+        },
+        "evidence_spans": [
+          {
+            "quote": "On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+            "start": 22,
+            "end": 138
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC053",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production at the site was interrupted by the storm."
+        },
+        "evidence_spans": [
+          {
+            "quote": "On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+            "start": 22,
+            "end": 138
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "EDOC053",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Facility is part of the supplier's manufacturing network."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cedar Industrial AG runs Cedar Basel Foundry as part of its manufacturing network.",
+            "start": 341,
+            "end": 423
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "25ff0e8a46a749ba25a810a4a30b9f1473afbace7080eaa4286bdb7e44963422",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6894,
+      "output_tokens": 1145,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.010322999999999999,
+    "api_latency_sec": 5.568536790997314,
+    "normalization_latency_sec": 0.00037570800486719236
+  }
+}

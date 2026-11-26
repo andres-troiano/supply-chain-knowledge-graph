@@ -1,0 +1,270 @@
+{
+  "status": "success",
+  "document_id": "EDOC051",
+  "content_hash": "31a61c6e6d893da1814ac65502e6ad96f07e31a21ed4fdc6c06904241423a1a0",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC051",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Horizon Eindhoven Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Eindhoven Foundry",
+            "preceding_context": "This notice informs customers of recent developments in our operations.\n\n",
+            "following_context": " remains an established producer of filter housing, stainless type. Standard lead time is 37 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "filter housing, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "filter housing, stainless type",
+            "preceding_context": "Horizon Eindhoven Foundry remains an established producer of ",
+            "following_context": ". Standard lead time is 37 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "filter housing",
+          "product_variant": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 37,
+          "lead_time_text": "37 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Eindhoven Foundry remains an established producer of filter housing, stainless type. Standard lead time is 37 days.",
+            "preceding_context": "This notice informs customers of recent developments in our operations.\n\n",
+            "following_context": "\n\nRegular supplier performance reviews will continue as planned.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "OPERATES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Surface form is a facility name; no separate facility mention was needed beyond the supplier name."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Horizon Eindhoven Foundry",
+            "preceding_context": "This notice informs customers of recent developments in our operations.\n\n",
+            "following_context": " remains an established producer of filter housing, stainless type. Standard lead time is 37 days.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "Facility/supplier ambiguity: the surface form names an operating site and is treated as a supplier/facility mention for extraction."
+      }
+    ],
+    "extractor_notes": "No local incident events were described. The line about supplier performance reviews is not an in-scope operational/incident assertion."
+  },
+  "grounded_extraction": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Horizon Eindhoven Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Horizon Eindhoven Foundry",
+            "start": 73,
+            "end": 98
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "filter housing, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "filter housing, stainless type",
+            "start": 134,
+            "end": 164
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "filter housing",
+          "product_variant": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC051",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": "Surface form is a facility name; no separate facility mention was needed beyond the supplier name."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Horizon Eindhoven Foundry",
+            "start": 73,
+            "end": 98
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Facility/supplier ambiguity: the surface form names an operating site and is treated as a supplier/facility mention for extraction."
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "PRODUCES requires Facility->Item, got Supplier->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": 37,
+            "lead_time_text": "37 days",
+            "lead_time_status": "stated",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": null
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Horizon Eindhoven Foundry remains an established producer of filter housing, stainless type. Standard lead time is 37 days.",
+              "preceding_context": "This notice informs customers of recent developments in our operations.\n\n",
+              "following_context": "\n\nRegular supplier performance reviews will continue as planned.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6653,
+    "output_tokens": 690,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 4.282435542001622,
+  "normalization_latency_sec": 0.00017629200010560453,
+  "total_latency_sec": 4.299376499999198,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.00809475,
+  "cost_uncertain": false
+}

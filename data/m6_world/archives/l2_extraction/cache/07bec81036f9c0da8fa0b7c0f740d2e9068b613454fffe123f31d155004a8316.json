@@ -1,0 +1,195 @@
+{
+  "status": "success",
+  "document_id": "EDOC106",
+  "content_hash": "8fe0dc0c17902d7507fda6214d209127515ff1a95688ee0cf1c045830a6389fc",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC106",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Orion Eindhoven Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Orion Eindhoven Campus supplies precision flange gasket from its own production lines.",
+            "preceding_context": "Starting this quarter, ",
+            "following_context": " No lead time has been quoted so far.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "precision flange gasket",
+        "evidence_quotes": [
+          {
+            "quote": "precision flange gasket",
+            "preceding_context": "Orion Eindhoven Campus supplies ",
+            "following_context": " from its own production lines.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": "No lead time has been quoted so far.",
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Starting this quarter indicates current production footprint expansion."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Starting this quarter, Orion Eindhoven Campus supplies precision flange gasket from its own production lines.",
+            "preceding_context": null,
+            "following_context": " No lead time has been quoted so far.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events are described in the document. Other sentences discuss documentation, logistics coordination, and schedule stability but do not assert additional supply-chain entity relationships."
+  },
+  "grounded_extraction": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Supplier",
+        "surface_form": "Orion Eindhoven Campus",
+        "evidence_spans": [
+          {
+            "quote": "Orion Eindhoven Campus supplies precision flange gasket from its own production lines.",
+            "start": 86,
+            "end": 172
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "precision flange gasket",
+        "evidence_spans": [
+          {
+            "quote": "precision flange gasket",
+            "start": 118,
+            "end": 141
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "PRODUCES requires Facility->Item, got Supplier->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Supplier",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "PRODUCES",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "produces",
+            "lead_time_days": null,
+            "lead_time_text": "No lead time has been quoted so far.",
+            "lead_time_status": "missing",
+            "ceased_as_of": null,
+            "ceased_as_of_precision": null,
+            "notes": "Starting this quarter indicates current production footprint expansion."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Starting this quarter, Orion Eindhoven Campus supplies precision flange gasket from its own production lines.",
+              "preceding_context": null,
+              "following_context": " No lead time has been quoted so far.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6678,
+    "output_tokens": 419,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.0108432499982882,
+  "normalization_latency_sec": 9.541699546389282e-05,
+  "total_latency_sec": 3.032345459003409,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.006894,
+  "cost_uncertain": false
+}

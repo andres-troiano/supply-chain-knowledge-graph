@@ -1,0 +1,179 @@
+{
+  "document_id": "EDOC107",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC107",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Austin Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Nordic Austin Campus",
+            "preceding_context": "Nordic ",
+            "following_context": " remains an established producer of low-noise coupling assembly.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise coupling assembly",
+        "evidence_quotes": [
+          {
+            "quote": "low-noise coupling assembly",
+            "preceding_context": "an established producer of ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 49,
+          "lead_time_text": "7 weeks",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nordic Austin Campus remains an established producer of low-noise coupling assembly. The quoted production lead time is 7 weeks.",
+            "preceding_context": "A short update for purchasing and planning teams follows.\n\n",
+            "following_context": "\n\nQuality documentation and certificates for all affected product families remain available on request.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Austin Campus",
+        "evidence_spans": [
+          {
+            "quote": "Nordic Austin Campus",
+            "start": 59,
+            "end": 79
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise coupling assembly",
+        "evidence_spans": [
+          {
+            "quote": "low-noise coupling assembly",
+            "start": 115,
+            "end": 142
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC107",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 49,
+          "lead_time_text": "7 weeks",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nordic Austin Campus remains an established producer of low-noise coupling assembly. The quoted production lead time is 7 weeks.",
+            "start": 59,
+            "end": 187
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "673195d5337638d00fae8012ad19cd42bde7e84538f4bbae0fe97acbc344e5be",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6650,
+      "output_tokens": 392,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0067515,
+    "api_latency_sec": 2.800531957997009,
+    "normalization_latency_sec": 0.00024050000502029434
+  }
+}

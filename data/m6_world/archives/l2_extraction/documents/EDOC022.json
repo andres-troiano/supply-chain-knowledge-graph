@@ -1,0 +1,248 @@
+{
+  "document_id": "EDOC022",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC022",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Bluepeak Osaka Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Bluepeak Osaka Factory",
+            "preceding_context": "Some posts alleged flooding at ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "flooding",
+        "event_description": "Alleged flooding at Bluepeak Osaka Factory",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "disputed",
+        "evidence_quotes": [
+          {
+            "quote": "Some posts alleged flooding at Bluepeak Osaka Factory.",
+            "preceding_context": null,
+            "following_context": " The operator has rejected these claims as inaccurate.",
+            "expected_start": null
+          },
+          {
+            "quote": "The operator has rejected these claims as inaccurate.",
+            "preceding_context": "Some posts alleged flooding at Bluepeak Osaka Factory. ",
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Some posts alleged flooding at Bluepeak Osaka Factory.",
+              "preceding_context": null,
+              "following_context": " The operator has rejected these claims as inaccurate.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "The operator has rejected these claims as inaccurate.",
+              "preceding_context": "Some posts alleged flooding at Bluepeak Osaka Factory. ",
+              "following_context": null,
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "source_stance": "reported allegation",
+          "rejection": "operator rejected claims as inaccurate"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "unspecified",
+        "source_stance": "reported",
+        "attributed_to": "Some posts",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Claim was rejected as inaccurate by the operator."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Some posts alleged flooding at Bluepeak Osaka Factory.",
+            "preceding_context": null,
+            "following_context": " The operator has rejected these claims as inaccurate.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [
+          {
+            "quote": "The operator has rejected these claims as inaccurate.",
+            "preceding_context": "Some posts alleged flooding at Bluepeak Osaka Factory. ",
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "notes": "Allegation only; not endorsed."
+      }
+    ],
+    "extractor_notes": "No supplier mention is explicitly named in the document; the operator is unspecified."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Bluepeak Osaka Factory",
+        "evidence_spans": [
+          {
+            "quote": "Bluepeak Osaka Factory",
+            "start": 31,
+            "end": 53
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "flooding",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": {
+          "original": "flooding",
+          "normalized": "natural_disaster",
+          "status": "mapped",
+          "rule_id": "lex.natural.flood",
+          "message": "lexical variant mapped to natural_disaster",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Alleged flooding at Bluepeak Osaka Factory",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "disputed",
+        "evidence": [
+          {
+            "quote": "Some posts alleged flooding at Bluepeak Osaka Factory.",
+            "start": 0,
+            "end": 54
+          },
+          {
+            "quote": "The operator has rejected these claims as inaccurate.",
+            "start": 55,
+            "end": 108
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Some posts alleged flooding at Bluepeak Osaka Factory.",
+              "start": 0,
+              "end": 54
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "The operator has rejected these claims as inaccurate.",
+              "start": 55,
+              "end": 108
+            }
+          ]
+        },
+        "attribute_notes": {
+          "source_stance": "reported allegation",
+          "rejection": "operator rejected claims as inaccurate"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC022",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "possible",
+        "temporal_scope": "unspecified",
+        "source_stance": "reported",
+        "attributed_to": "Some posts",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Claim was rejected as inaccurate by the operator."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Some posts alleged flooding at Bluepeak Osaka Factory.",
+            "start": 0,
+            "end": 54
+          }
+        ],
+        "stance_evidence_spans": [
+          {
+            "quote": "The operator has rejected these claims as inaccurate.",
+            "start": 55,
+            "end": 108
+          }
+        ],
+        "notes": "Allegation only; not endorsed."
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "5ffadfcb66fb516cbba17b7724e314b1df69ebfe44b7cacdaed168f9aecc0f0c",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6649,
+      "output_tokens": 540,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00741675,
+    "api_latency_sec": 3.7716817910040845,
+    "normalization_latency_sec": 0.00022904200159246102
+  }
+}

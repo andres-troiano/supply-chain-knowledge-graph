@@ -1,0 +1,68 @@
+{
+  "document_id": "EDOC017",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC017",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Lumen Malmo Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Lumen Malmo Campus",
+            "preceding_context": "A EUR 12 million upgrade programme has been announced for ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "extractor_notes": "No in-scope supplier, item, or incident assertion could be extracted beyond the facility mention; the remaining text concerns planned communication/process notes and does not make a supply-chain proposition about a supplier/facility/item relationship under the schema."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Lumen Malmo Campus",
+        "evidence_spans": [
+          {
+            "quote": "Lumen Malmo Campus",
+            "start": 58,
+            "end": 76
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "d453f8a7175b8af22bd2b22ec4ffe0b289a74f4f96d03e53a060202127172e01",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6676,
+      "output_tokens": 142,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.005645999999999999,
+    "api_latency_sec": 1.7628512079973007,
+    "normalization_latency_sec": 5.17919979756698e-05
+  }
+}

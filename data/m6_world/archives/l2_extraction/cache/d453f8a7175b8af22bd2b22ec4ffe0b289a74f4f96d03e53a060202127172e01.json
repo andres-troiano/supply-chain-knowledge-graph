@@ -1,0 +1,75 @@
+{
+  "status": "success",
+  "document_id": "EDOC017",
+  "content_hash": "d031444d3191197cf269797e553aaf744ed49d16ff8485fa57058e869694eb92",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC017",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Lumen Malmo Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Lumen Malmo Campus",
+            "preceding_context": "A EUR 12 million upgrade programme has been announced for ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "extractor_notes": "No in-scope supplier, item, or incident assertion could be extracted beyond the facility mention; the remaining text concerns planned communication/process notes and does not make a supply-chain proposition about a supplier/facility/item relationship under the schema."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Lumen Malmo Campus",
+        "evidence_spans": [
+          {
+            "quote": "Lumen Malmo Campus",
+            "start": 58,
+            "end": 76
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6676,
+    "output_tokens": 142,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 1.7628512079973007,
+  "normalization_latency_sec": 5.17919979756698e-05,
+  "total_latency_sec": 1.7791658749993076,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.005645999999999999,
+  "cost_uncertain": false
+}

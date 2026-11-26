@@ -1,0 +1,185 @@
+{
+  "document_id": "EDOC096",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC096",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Graz Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Delta Graz Campus",
+            "preceding_context": "Supply of stainless power tool kit (item code EITM-0060) continues to come from ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless power tool kit (item code EITM-0060)",
+        "evidence_quotes": [
+          {
+            "quote": "stainless power tool kit (item code EITM-0060)",
+            "preceding_context": "Supply of ",
+            "following_context": " continues to come from Delta Graz Campus.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0060",
+          "product_name": "stainless power tool kit"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Supply of the item continues to come from the facility."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Supply of stainless power tool kit (item code EITM-0060) continues to come from Delta Graz Campus.",
+            "preceding_context": "",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is described. The remaining text is forward-looking process commentary without a specific supply-chain proposition to extract."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Graz Campus",
+        "evidence_spans": [
+          {
+            "quote": "Delta Graz Campus",
+            "start": 80,
+            "end": 97
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless power tool kit (item code EITM-0060)",
+        "evidence_spans": [
+          {
+            "quote": "stainless power tool kit (item code EITM-0060)",
+            "start": 10,
+            "end": 56
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0060",
+          "product_name": "stainless power tool kit"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC096",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Supply of the item continues to come from the facility."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Supply of stainless power tool kit (item code EITM-0060) continues to come from Delta Graz Campus.",
+            "start": 0,
+            "end": 98
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "eb856444258a9ad14ea9235c3f2be5c106b6b539fbe7cf8294bb438a6c419586",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6660,
+      "output_tokens": 452,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0070290000000000005,
+    "api_latency_sec": 3.1543137920016306,
+    "normalization_latency_sec": 0.0001709159987512976
+  }
+}

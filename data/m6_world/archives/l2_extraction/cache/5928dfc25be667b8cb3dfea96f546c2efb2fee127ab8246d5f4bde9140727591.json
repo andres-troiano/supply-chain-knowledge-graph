@@ -1,0 +1,242 @@
+{
+  "status": "success",
+  "document_id": "EDOC003",
+  "content_hash": "b12e92a6ac66f81ab2d5ef64f952a64428530f234f1dca0a40e2644bedcbfbb6",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC003",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cedar Basel Works",
+        "evidence_quotes": [
+          {
+            "quote": "Cedar Basel Works",
+            "preceding_context": "An incident at ",
+            "following_context": " on February 15, 2026 has affected output.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "incident",
+        "event_description": "Incident at Cedar Basel Works that affected output",
+        "occurrence_date": "2026-02-15",
+        "occurrence_date_text": "February 15, 2026",
+        "reported_status": "reported",
+        "evidence_quotes": [
+          {
+            "quote": "An incident at Cedar Basel Works on February 15, 2026 has affected output.",
+            "preceding_context": "Supply risk note, February 18, 2026. ",
+            "following_context": " Production planning teams are reviewing the schedule.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An incident at Cedar Basel Works on February 15, 2026 has affected output.",
+              "preceding_context": "Supply risk note, February 18, 2026. ",
+              "following_context": " Production planning teams are reviewing the schedule.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "February 15, 2026",
+              "preceding_context": "An incident at Cedar Basel Works on ",
+              "following_context": " has affected output.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "has affected output",
+              "preceding_context": "An incident at Cedar Basel Works on February 15, 2026 ",
+              "following_context": " Production planning teams are reviewing the schedule.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "reported_status": "Inferred from past-tense reported impact; no explicit status label."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "An incident at Cedar Basel Works on February 15, 2026 has affected output.",
+            "preceding_context": "Supply risk note, February 18, 2026. ",
+            "following_context": " Production planning teams are reviewing the schedule.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No additional in-scope supplier, item, or operating assertions were stated. Mentions for planning teams and regional planners were not extracted because they are not supplier/facility/item/incident entities."
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cedar Basel Works",
+        "evidence_spans": [
+          {
+            "quote": "Cedar Basel Works",
+            "start": 52,
+            "end": 69
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "incident",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "incident",
+          "normalized": null,
+          "status": "abstain_ambiguous",
+          "rule_id": "abstain.ambiguous_generic",
+          "message": "label is too generic or ambiguous for forced M1 mapping",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Incident at Cedar Basel Works that affected output",
+        "occurrence_date": "2026-02-15",
+        "occurrence_date_text": "February 15, 2026",
+        "reported_status": "reported",
+        "evidence": [
+          {
+            "quote": "An incident at Cedar Basel Works on February 15, 2026 has affected output.",
+            "start": 37,
+            "end": 111
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "An incident at Cedar Basel Works on February 15, 2026 has affected output.",
+              "start": 37,
+              "end": 111
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "February 15, 2026",
+              "start": 73,
+              "end": 90
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "has affected output",
+              "start": 91,
+              "end": 110
+            }
+          ]
+        },
+        "attribute_notes": {
+          "reported_status": "Inferred from past-tense reported impact; no explicit status label."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC003",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "An incident at Cedar Basel Works on February 15, 2026 has affected output.",
+            "start": 37,
+            "end": 111
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6653,
+    "output_tokens": 595,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 4.282552500000747,
+  "normalization_latency_sec": 0.00026633399829734117,
+  "total_latency_sec": 4.298210125001788,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.0076672500000000005,
+  "cost_uncertain": false
+}

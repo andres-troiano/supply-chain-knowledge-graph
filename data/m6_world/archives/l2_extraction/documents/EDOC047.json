@@ -1,0 +1,314 @@
+{
+  "document_id": "EDOC047",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC047",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Vortex Austin Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Vortex Austin Foundry",
+            "preceding_context": " ",
+            "following_context": " remains an established producer of actuator module, low-noise type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "actuator module, low-noise type",
+        "evidence_quotes": [
+          {
+            "quote": "actuator module, low-noise type",
+            "preceding_context": " producer of ",
+            "following_context": ". Customers can expect a lead time of 4 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "actuator module",
+          "product_variant": "low-noise type"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "compact power inverter",
+        "evidence_quotes": [
+          {
+            "quote": "compact power inverter",
+            "preceding_context": " produce ",
+            "following_context": ". Lead time for this item: 44 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "compact power inverter"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 4,
+          "lead_time_text": "4 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time is stated for this item."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Vortex Austin Foundry remains an established producer of actuator module, low-noise type.",
+            "preceding_context": " ",
+            "following_context": " Customers can expect a lead time of 4 days.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 44,
+          "lead_time_text": "44 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time is stated for this item."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Vortex Austin Foundry continues to produce compact power inverter.",
+            "preceding_context": " ",
+            "following_context": " Lead time for this item: 44 days.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events are described in the source. The sentence about quality documentation and certificates was not extracted as a supply-chain production/operation assertion."
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Vortex Austin Foundry",
+        "evidence_spans": [],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "actuator module, low-noise type",
+        "evidence_spans": [
+          {
+            "quote": "actuator module, low-noise type",
+            "start": 130,
+            "end": 161
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "actuator module",
+          "product_variant": "low-noise type"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "compact power inverter",
+        "evidence_spans": [
+          {
+            "quote": "compact power inverter",
+            "start": 251,
+            "end": 273
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "compact power inverter"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC047",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 4,
+          "lead_time_text": "4 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time is stated for this item."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Vortex Austin Foundry remains an established producer of actuator module, low-noise type.",
+            "start": 73,
+            "end": 162
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC047",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 44,
+          "lead_time_text": "44 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time is stated for this item."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Vortex Austin Foundry continues to produce compact power inverter.",
+            "start": 208,
+            "end": 274
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M1",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M1: candidates=[73, 208]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "Vortex Austin Foundry",
+          "preceding_context": " ",
+          "following_context": " remains an established producer of actuator module, low-noise type.",
+          "expected_start": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "af483cd6e937c1e2a6256506d40a61e7a89eb17ff08123dc1f41264ff355ecec",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6682,
+      "output_tokens": 735,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.008319,
+    "api_latency_sec": 4.264896332999342,
+    "normalization_latency_sec": 0.00020979200053261593
+  }
+}

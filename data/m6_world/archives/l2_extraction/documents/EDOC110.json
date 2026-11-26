@@ -1,0 +1,183 @@
+{
+  "document_id": "EDOC110",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC110",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Bilbao Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Nordic Bilbao Factory",
+            "preceding_context": "Provided the permit is granted, ",
+            "following_context": " would add filter housing, stainless type (item code EITM-0040) to its output.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "filter housing, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "filter housing, stainless type",
+            "preceding_context": "Provided the permit is granted, Nordic Bilbao Factory would add ",
+            "following_context": " (item code EITM-0040) to its output.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0040"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Future output expansion is explicitly conditional on permit approval."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Provided the permit is granted, Nordic Bilbao Factory would add filter housing, stainless type (item code EITM-0040) to its output.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident events were stated. The remaining text was advisory/administrative and did not support additional OPERATES/PRODUCES/AFFECTS assertions."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Bilbao Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nordic Bilbao Factory",
+            "start": 105,
+            "end": 126
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "filter housing, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "filter housing, stainless type",
+            "start": 137,
+            "end": 167
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0040"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC110",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Future output expansion is explicitly conditional on permit approval."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Provided the permit is granted, Nordic Bilbao Factory would add filter housing, stainless type (item code EITM-0040) to its output.",
+            "start": 73,
+            "end": 204
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "ac86f3498b143c3710c5679712e6922308995c73b9aed4d06b0f5ce50a33912d",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6679,
+      "output_tokens": 452,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.007043249999999999,
+    "api_latency_sec": 3.1362199159993907,
+    "normalization_latency_sec": 0.00018679100321605802
+  }
+}

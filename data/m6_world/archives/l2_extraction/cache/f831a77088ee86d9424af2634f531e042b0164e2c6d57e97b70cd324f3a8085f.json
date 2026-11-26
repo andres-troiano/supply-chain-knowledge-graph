@@ -1,0 +1,386 @@
+{
+  "status": "success",
+  "document_id": "EDOC079",
+  "content_hash": "878f3378049eeababaa1cafeda6f790effb17a2e514daf816a89301c967a83af",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC079",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Amber Busan Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Amber Busan Foundry",
+            "preceding_context": "Production at ",
+            "following_context": " has been disrupted by a recurring quality defect (reported April 27, 2026).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Incident",
+        "surface_form": "recurring quality defect",
+        "evidence_quotes": [
+          {
+            "quote": "a recurring quality defect",
+            "preceding_context": "Production at Amber Busan Foundry has been disrupted by ",
+            "following_context": " (reported April 27, 2026).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "reported_date": "April 27, 2026"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "suspect batches",
+        "evidence_quotes": [
+          {
+            "quote": "suspect batches",
+            "preceding_context": "Customers holding parts from the ",
+            "following_context": " have been advised to quarantine them.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "quality_defect",
+        "event_description": "Recurring quality defect disrupted production at Amber Busan Foundry.",
+        "occurrence_date": "2026-04-27",
+        "occurrence_date_text": "April 27, 2026",
+        "reported_status": "reported",
+        "evidence_quotes": [
+          {
+            "quote": "Production at Amber Busan Foundry has been disrupted by a recurring quality defect (reported April 27, 2026).",
+            "preceding_context": "Bulletin issued April 28, 2026. ",
+            "following_context": " Customers holding parts from the suspect batches have been advised to quarantine them.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a recurring quality defect",
+              "preceding_context": "Production at Amber Busan Foundry has been disrupted by ",
+              "following_context": " (reported April 27, 2026).",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "April 27, 2026",
+              "preceding_context": "Production at Amber Busan Foundry has been disrupted by a recurring quality defect (reported ",
+              "following_context": ").",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "reported April 27, 2026",
+              "preceding_context": "Production at Amber Busan Foundry has been disrupted by a recurring quality defect (",
+              "following_context": ").",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "reported_status": "Reported date extracted from parenthetical phrase."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production disruption attributed to recurring quality defect."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Production at Amber Busan Foundry has been disrupted by a recurring quality defect (reported April 27, 2026).",
+            "preceding_context": "Bulletin issued April 28, 2026. ",
+            "following_context": " Customers holding parts from the suspect batches have been advised to quarantine them.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Incident",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Parts from suspect batches were advised to be quarantined."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Customers holding parts from the suspect batches have been advised to quarantine them.",
+            "preceding_context": "Production at Amber Busan Foundry has been disrupted by a recurring quality defect (reported April 27, 2026). ",
+            "following_context": " Freight rates on the main regional corridors were broadly flat over the past month.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Amber Busan Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Amber Busan Foundry",
+            "start": 46,
+            "end": 65
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Incident",
+        "surface_form": "recurring quality defect",
+        "evidence_spans": [
+          {
+            "quote": "a recurring quality defect",
+            "start": 88,
+            "end": 114
+          }
+        ],
+        "extracted_attributes": {
+          "reported_date": "April 27, 2026"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "suspect batches",
+        "evidence_spans": [
+          {
+            "quote": "suspect batches",
+            "start": 175,
+            "end": 190
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "quality_defect",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "quality_defect",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Recurring quality defect disrupted production at Amber Busan Foundry.",
+        "occurrence_date": "2026-04-27",
+        "occurrence_date_text": "April 27, 2026",
+        "reported_status": "reported",
+        "evidence": [
+          {
+            "quote": "Production at Amber Busan Foundry has been disrupted by a recurring quality defect (reported April 27, 2026).",
+            "start": 32,
+            "end": 141
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a recurring quality defect",
+              "start": 88,
+              "end": 114
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "April 27, 2026",
+              "start": 125,
+              "end": 139
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "reported April 27, 2026",
+              "start": 116,
+              "end": 139
+            }
+          ]
+        },
+        "attribute_notes": {
+          "reported_status": "Reported date extracted from parenthetical phrase."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC079",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "E1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production disruption attributed to recurring quality defect."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Production at Amber Busan Foundry has been disrupted by a recurring quality defect (reported April 27, 2026).",
+            "start": 32,
+            "end": 141
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A2",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "AFFECTS requires Incident->Facility, got Incident->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A2",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Incident",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "predicate": "AFFECTS",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M3",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "Parts from suspect batches were advised to be quarantined."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Customers holding parts from the suspect batches have been advised to quarantine them.",
+              "preceding_context": "Production at Amber Busan Foundry has been disrupted by a recurring quality defect (reported April 27, 2026). ",
+              "following_context": " Freight rates on the main regional corridors were broadly flat over the past month.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6669,
+    "output_tokens": 958,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 5.8143909579957835,
+  "normalization_latency_sec": 0.0003548749955371022,
+  "total_latency_sec": 5.831341249999241,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.009312749999999998,
+  "cost_uncertain": false
+}

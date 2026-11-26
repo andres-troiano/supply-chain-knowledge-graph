@@ -1,0 +1,39 @@
+{
+  "uri": "bolt://127.0.0.1:7688",
+  "steps": [
+    "cleared_test_graph",
+    {
+      "ingest": {
+        "canonical": {
+          "suppliers": 40,
+          "facilities": 60,
+          "items": 200,
+          "customers": 40,
+          "orders": 350,
+          "incidents": 37,
+          "operates": 60,
+          "produces": 222,
+          "used_in": 192,
+          "places": 350,
+          "required_by": 711,
+          "affects": 47
+        },
+        "documents": 103,
+        "assertions": 146,
+        "decisions": 146,
+        "facts": 1607,
+        "attribute_facts": 1232,
+        "source_records": 1572,
+        "support_links": 2962
+      }
+    },
+    {
+      "reingest_idempotent": {
+        "facts": 1607,
+        "assertions": 146,
+        "decisions": 146
+      }
+    }
+  ],
+  "ok": true
+}

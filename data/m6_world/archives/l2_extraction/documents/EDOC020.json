@@ -1,0 +1,179 @@
+{
+  "document_id": "EDOC020",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC020",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ember Munich Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Ember Munich Plant",
+            "preceding_context": "Provided the permit is granted, ",
+            "following_context": " would add copper rod, compact type to its output.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "copper rod, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "copper rod, compact type",
+            "preceding_context": "Ember Munich Plant would add ",
+            "following_context": " to its output.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Conditional on permit being granted."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Provided the permit is granted, Ember Munich Plant would add copper rod, compact type to its output.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "No local incident event is described. Other sentences are operational/process statements without a specific facility-item production claim or incident."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Ember Munich Plant",
+        "evidence_spans": [
+          {
+            "quote": "Ember Munich Plant",
+            "start": 96,
+            "end": 114
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "copper rod, compact type",
+        "evidence_spans": [
+          {
+            "quote": "copper rod, compact type",
+            "start": 125,
+            "end": 149
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC020",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Conditional on permit being granted."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Provided the permit is granted, Ember Munich Plant would add copper rod, compact type to its output.",
+            "start": 64,
+            "end": 164
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "1d2ec0b30ca0e94210b5966671ae844c90609e767c9a94646a79239c2d03dcd0",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6673,
+      "output_tokens": 392,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0067687500000000005,
+    "api_latency_sec": 3.082510332998936,
+    "normalization_latency_sec": 0.0002197499998146668
+  }
+}

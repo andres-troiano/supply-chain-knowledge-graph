@@ -1,0 +1,199 @@
+{
+  "status": "success",
+  "document_id": "EDOC007",
+  "content_hash": "052b135b57beac59b8776daa93c4f8fbace14c413c04c61d047a1d57768078ca",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC007",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Summit Eindhoven Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Summit Eindhoven Factory",
+            "preceding_context": "Contrary to some assumptions, ",
+            "following_context": " does not produce compact cooling fan.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact cooling fan",
+        "evidence_quotes": [
+          {
+            "quote": "compact cooling fan",
+            "preceding_context": "does not produce ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "rejected",
+        "attributed_to": "some assumptions",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [
+          {
+            "quote": "Contrary to some assumptions",
+            "preceding_context": null,
+            "following_context": " Summit Eindhoven Factory does not produce compact cooling fan.",
+            "expected_start": null
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Summit Eindhoven Factory",
+        "evidence_spans": [
+          {
+            "quote": "Summit Eindhoven Factory",
+            "start": 93,
+            "end": 117
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "compact cooling fan",
+        "evidence_spans": [
+          {
+            "quote": "compact cooling fan",
+            "start": 135,
+            "end": 154
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC007",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "rejected",
+        "attributed_to": "some assumptions",
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan.",
+            "start": 63,
+            "end": 155
+          }
+        ],
+        "stance_evidence_spans": [
+          {
+            "quote": "Contrary to some assumptions",
+            "start": 63,
+            "end": 91
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6646,
+    "output_tokens": 379,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 2.7414415839957655,
+  "normalization_latency_sec": 0.0001633749998291023,
+  "total_latency_sec": 2.757492374999856,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.00669,
+  "cost_uncertain": false
+}

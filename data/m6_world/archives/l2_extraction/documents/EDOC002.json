@@ -1,0 +1,345 @@
+{
+  "document_id": "EDOC002",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC002",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Bilbao Works",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Bilbao Works",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+            "following_context": " and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Willow Basel Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Willow Basel Plant",
+            "preceding_context": "Helix Bilbao Works and ",
+            "following_context": " have been unable to run normal production since 2026-02-05.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "production_disruption",
+        "event_description": "Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.",
+        "occurrence_date": "2026-02-05",
+        "occurrence_date_text": "since 2026-02-05",
+        "reported_status": "unresolved",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+            "following_context": "\n\nThe disruption remains unresolved at the time of writing.",
+            "expected_start": null
+          },
+          {
+            "quote": "The disruption remains unresolved at the time of writing.",
+            "preceding_context": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\n\n",
+            "following_context": "\n\nProcurement contacts will be informed directly if delivery schedules need to be adjusted.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "have been unable to run normal production",
+              "preceding_context": "Helix Bilbao Works and Willow Basel Plant ",
+              "following_context": " since 2026-02-05.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "since 2026-02-05",
+              "preceding_context": "have been unable to run normal production ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "remains unresolved",
+              "preceding_context": "The disruption ",
+              "following_context": " at the time of writing.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Affects both Helix Bilbao Works and Willow Basel Plant."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Facility affected by production disruption."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+            "following_context": "\n\nThe disruption remains unresolved at the time of writing.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Facility affected by production disruption."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+            "preceding_context": "Please find below the latest changes to our supply footprint.\n\n",
+            "following_context": "\n\nThe disruption remains unresolved at the time of writing.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Bilbao Works",
+        "evidence_spans": [
+          {
+            "quote": "Helix Bilbao Works",
+            "start": 63,
+            "end": 81
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Willow Basel Plant",
+        "evidence_spans": [
+          {
+            "quote": "Willow Basel Plant",
+            "start": 86,
+            "end": 104
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "production_disruption",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "production_disruption",
+          "normalized": null,
+          "status": "abstain_ambiguous",
+          "rule_id": "abstain.ambiguous_generic",
+          "message": "label is too generic or ambiguous for forced M1 mapping",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.",
+        "occurrence_date": "2026-02-05",
+        "occurrence_date_text": "since 2026-02-05",
+        "reported_status": "unresolved",
+        "evidence": [
+          {
+            "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+            "start": 63,
+            "end": 164
+          },
+          {
+            "quote": "The disruption remains unresolved at the time of writing.",
+            "start": 165,
+            "end": 222
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "have been unable to run normal production",
+              "start": 105,
+              "end": 146
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "since 2026-02-05",
+              "start": 147,
+              "end": 163
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "remains unresolved",
+              "start": 180,
+              "end": 198
+            }
+          ]
+        },
+        "attribute_notes": {
+          "scope": "Affects both Helix Bilbao Works and Willow Basel Plant."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC002",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Facility affected by production disruption."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+            "start": 63,
+            "end": 164
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC002",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Facility affected by production disruption."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+            "start": 63,
+            "end": 164
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "4f6254d832fbaae2d6a0c608d78fb7ab067d1703cf49a189babeccffc2737837",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6671,
+      "output_tokens": 927,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.009174749999999999,
+    "api_latency_sec": 5.616119749996869,
+    "normalization_latency_sec": 0.0015871250070631504
+  }
+}

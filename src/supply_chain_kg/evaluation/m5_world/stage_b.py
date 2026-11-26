@@ -443,13 +443,22 @@ Stage B pilot does not populate the full archive.
 """,
             encoding="utf-8",
         )
+    manifest_path = archive_dir / "ARCHIVE_MANIFEST.json"
+    # Never clobber an already-populated frozen archive manifest (M5/M6).
+    if manifest_path.exists():
+        try:
+            existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            existing = {}
+        if existing.get("populated") is True or existing.get("n_documents"):
+            return archive_dir
     pointer = {
         "archive_role": f"future_frozen_{spec.dataset_root_name}_l2_extraction",
         "world_root": str(world_root),
         "ledger": spec.ledger_rel,
         "populated": False,
     }
-    dump_json(archive_dir / "ARCHIVE_MANIFEST.json", pointer)
+    dump_json(manifest_path, pointer)
     return archive_dir
 
 

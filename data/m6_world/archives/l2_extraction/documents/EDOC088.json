@@ -1,0 +1,272 @@
+{
+  "document_id": "EDOC088",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC088",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Bilbao Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Bilbao Plant",
+            "preceding_context": null,
+            "following_context": "manufactured heavy-duty pump impeller until 2021.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty pump impeller",
+        "evidence_quotes": [
+          {
+            "quote": "heavy-duty pump impeller",
+            "preceding_context": "Cobalt Bilbao Plant manufactured",
+            "following_context": "until 2021.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2021",
+          "ceased_as_of_precision": "year",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Cobalt Bilbao Plant manufactured heavy-duty pump impeller until 2021.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2021",
+          "ceased_as_of_precision": "year",
+          "notes": "Discontinued production stated explicitly."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Production of heavy-duty pump impeller at Cobalt Bilbao Plant has been discontinued.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Bilbao Plant",
+        "evidence_spans": [],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty pump impeller",
+        "evidence_spans": [],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC088",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2021",
+          "ceased_as_of_precision": "year",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Bilbao Plant manufactured heavy-duty pump impeller until 2021.",
+            "start": 63,
+            "end": 132
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC088",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2021",
+          "ceased_as_of_precision": "year",
+          "notes": "Discontinued production stated explicitly."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Production of heavy-duty pump impeller at Cobalt Bilbao Plant has been discontinued.",
+            "start": 134,
+            "end": 218
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "evidence",
+        "component_id": "M1",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M1: candidates=[63, 176]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "Cobalt Bilbao Plant",
+          "preceding_context": null,
+          "following_context": "manufactured heavy-duty pump impeller until 2021.",
+          "expected_start": null
+        }
+      },
+      {
+        "component_kind": "evidence",
+        "component_id": "M2",
+        "reason_code": "ambiguous_quote_location",
+        "message": "ambiguous quotation for mention M2: candidates=[96, 148]",
+        "severity": "component",
+        "raw_payload": {
+          "quote": "heavy-duty pump impeller",
+          "preceding_context": "Cobalt Bilbao Plant manufactured",
+          "following_context": "until 2021.",
+          "expected_start": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "957fe73f2f7fa61326efde01155dab4c3648fab9e99b1b3086a94afb3754dc4e",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6660,
+      "output_tokens": 558,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0075060000000000005,
+    "api_latency_sec": 3.761046332998376,
+    "normalization_latency_sec": 0.0002467500016791746
+  }
+}

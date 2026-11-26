@@ -1,0 +1,344 @@
+{
+  "status": "success",
+  "document_id": "EDOC100",
+  "content_hash": "6fd554cb74b2618f539d570b37c6bdd421548321b4fee12b2368d6d46c647a17",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC100",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Cleveland Works",
+        "evidence_quotes": [
+          {
+            "quote": "Solace Cleveland Works",
+            "preceding_context": "Starting this quarter, ",
+            "following_context": " supplies stainless ball bearing from its own production lines.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless ball bearing",
+        "evidence_quotes": [
+          {
+            "quote": "stainless ball bearing",
+            "preceding_context": "Solace Cleveland Works supplies ",
+            "following_context": " from its own production lines.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "actuator module, compact type (item code EITM-0053)",
+        "evidence_quotes": [
+          {
+            "quote": "actuator module, compact type (item code EITM-0053)",
+            "preceding_context": "it produces ",
+            "following_context": ". Production lead time stands at 24 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0053",
+          "item_type": "actuator module, compact type"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "item",
+        "evidence_quotes": [
+          {
+            "quote": "Lead time for this item: 18 days.",
+            "preceding_context": "Starting this quarter, Solace Cleveland Works supplies stainless ball bearing from its own production lines. ",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M2"
+        ],
+        "notes": "Refers to stainless ball bearing in prior sentence."
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 18,
+          "lead_time_text": "18 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Production starts this quarter."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Starting this quarter, Solace Cleveland Works supplies stainless ball bearing from its own production lines. Lead time for this item: 18 days.",
+            "preceding_context": "A short update for purchasing and planning teams follows.\n\n",
+            "following_context": "\n\nSolace Cleveland Works has confirmed that it produces actuator module, compact type (item code EITM-0053).",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 24,
+          "lead_time_text": "24 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Solace Cleveland Works has confirmed that it produces actuator module, compact type (item code EITM-0053). Production lead time stands at 24 days.",
+            "preceding_context": "\n\n",
+            "following_context": "\n\nThe planning team is coordinating closely with logistics partners on delivery windows.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Solace Cleveland Works",
+        "evidence_spans": [
+          {
+            "quote": "Solace Cleveland Works",
+            "start": 82,
+            "end": 104
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless ball bearing",
+        "evidence_spans": [
+          {
+            "quote": "stainless ball bearing",
+            "start": 114,
+            "end": 136
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "actuator module, compact type (item code EITM-0053)",
+        "evidence_spans": [
+          {
+            "quote": "actuator module, compact type (item code EITM-0053)",
+            "start": 257,
+            "end": 308
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0053",
+          "item_type": "actuator module, compact type"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Item",
+        "surface_form": "item",
+        "evidence_spans": [
+          {
+            "quote": "Lead time for this item: 18 days.",
+            "start": 168,
+            "end": 201
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M2"
+        ],
+        "notes": "Refers to stainless ball bearing in prior sentence."
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC100",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 18,
+          "lead_time_text": "18 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Production starts this quarter."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Starting this quarter, Solace Cleveland Works supplies stainless ball bearing from its own production lines. Lead time for this item: 18 days.",
+            "start": 59,
+            "end": 201
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC100",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 24,
+          "lead_time_text": "24 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Solace Cleveland Works has confirmed that it produces actuator module, compact type (item code EITM-0053). Production lead time stands at 24 days.",
+            "start": 203,
+            "end": 349
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6679,
+    "output_tokens": 856,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 5.494486415998836,
+  "normalization_latency_sec": 0.0002586249975138344,
+  "total_latency_sec": 5.507091749997926,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.00886125,
+  "cost_uncertain": false
+}

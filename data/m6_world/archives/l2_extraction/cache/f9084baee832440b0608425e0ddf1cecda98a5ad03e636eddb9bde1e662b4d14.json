@@ -1,0 +1,799 @@
+{
+  "status": "success",
+  "document_id": "EDOC023",
+  "content_hash": "1708e929f63a7d4ef1cece6c599a29b609f24cad28491fdfd151154f74d2cb77",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC023",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Wroclaw Works",
+        "evidence_quotes": [
+          {
+            "quote": "Granite Wroclaw Works",
+            "preceding_context": "Since February 21, 2026, ",
+            "following_context": " has been dealing with a quality issue.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Wroclaw"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "affected lots",
+        "evidence_quotes": [
+          {
+            "quote": "affected lots",
+            "preceding_context": "Shipments from the ",
+            "following_context": " have been placed on hold pending inspection.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": "Refers to product lots affected by the quality issue."
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "suspect batches",
+        "evidence_quotes": [
+          {
+            "quote": "suspect batches",
+            "preceding_context": "Customers holding parts from the ",
+            "following_context": " have been advised to quarantine them.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": "Refers to parts from batches linked to the quality issue."
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Facility",
+        "surface_form": "Helix Basel Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Basel Campus",
+            "preceding_context": "\n\n",
+            "following_context": " reported severe flooding on March 2, 2026, which has hit its output.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Basel"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M5",
+        "entity_type": "Item",
+        "surface_form": "inbound and outbound freight",
+        "evidence_quotes": [
+          {
+            "quote": "Inbound and outbound freight",
+            "preceding_context": "The incident remains open and ",
+            "following_context": " has been rerouted through neighboring depots.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M4"
+        ],
+        "notes": "Logistics flow mentioned in response to flooding."
+      },
+      {
+        "mention_id": "M6",
+        "entity_type": "Facility",
+        "surface_form": "neighboring depots",
+        "evidence_quotes": [
+          {
+            "quote": "neighboring depots",
+            "preceding_context": "Inbound and outbound freight has been rerouted through ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M4"
+        ],
+        "notes": "Unnamed depots receiving rerouted freight."
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "quality_issue",
+        "event_description": "Quality issue at Granite Wroclaw Works",
+        "occurrence_date": "2026-02-21",
+        "occurrence_date_text": "Since February 21, 2026",
+        "reported_status": "open",
+        "evidence_quotes": [
+          {
+            "quote": "Since February 21, 2026, Granite Wroclaw Works has been dealing with a quality issue.",
+            "preceding_context": "Wroclaw, March 6, 2026 \u2014 ",
+            "following_context": " The disruption remains unresolved at the time of writing.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "quality issue",
+              "preceding_context": "Since February 21, 2026, Granite Wroclaw Works has been dealing with a ",
+              "following_context": ". ",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "Since February 21, 2026",
+              "preceding_context": "Wroclaw, March 6, 2026 \u2014 ",
+              "following_context": ", Granite Wroclaw Works has been dealing with a quality issue.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The disruption remains unresolved at the time of writing.",
+              "preceding_context": " ",
+              "following_context": " Shipments from the affected lots have been placed on hold pending inspection.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "E2",
+        "event_type": "flooding",
+        "event_description": "Severe flooding at Helix Basel Campus",
+        "occurrence_date": "2026-03-02",
+        "occurrence_date_text": "March 2, 2026",
+        "reported_status": "open",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Basel Campus reported severe flooding on March 2, 2026, which has hit its output.",
+            "preceding_context": "\n\n",
+            "following_context": " The incident remains open and no restart date has been set.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "severe flooding",
+              "preceding_context": "Helix Basel Campus reported ",
+              "following_context": " on March 2, 2026, which has hit its output.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "March 2, 2026",
+              "preceding_context": "Helix Basel Campus reported severe flooding on ",
+              "following_context": ", which has hit its output.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The incident remains open and no restart date has been set.",
+              "preceding_context": " ",
+              "following_context": " Inbound and outbound freight has been rerouted through neighboring depots.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Quality issue affecting production/shipments."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Granite Wroclaw Works has been dealing with a quality issue.",
+            "preceding_context": "Since February 21, 2026, ",
+            "following_context": " The disruption remains unresolved at the time of writing.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Shipments from affected lots are on hold."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Shipments from the affected lots have been placed on hold pending inspection.",
+            "preceding_context": " ",
+            "following_context": " Customers holding parts from the suspect batches have been advised to quarantine them.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Customers are advised to quarantine suspect batches."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Customers holding parts from the suspect batches have been advised to quarantine them.",
+            "preceding_context": " ",
+            "following_context": " ",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A4",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E2"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M4",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Flooding hit output and caused rerouting."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Helix Basel Campus reported severe flooding on March 2, 2026, which has hit its output.",
+            "preceding_context": "\n\n",
+            "following_context": " The incident remains open and no restart date has been set.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A5",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "E2"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M6",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Freight rerouted through neighboring depots."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Inbound and outbound freight has been rerouted through neighboring depots.",
+            "preceding_context": "The incident remains open and ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Extracted only explicit in-scope entities and incident-linked assertions. Broader operational response statements were not all encoded as separate assertions unless directly tied to a local incident and facility/item."
+  },
+  "grounded_extraction": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Wroclaw Works",
+        "evidence_spans": [
+          {
+            "quote": "Granite Wroclaw Works",
+            "start": 50,
+            "end": 71
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Wroclaw"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "affected lots",
+        "evidence_spans": [
+          {
+            "quote": "affected lots",
+            "start": 188,
+            "end": 201
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": "Refers to product lots affected by the quality issue."
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "suspect batches",
+        "evidence_spans": [
+          {
+            "quote": "suspect batches",
+            "start": 280,
+            "end": 295
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": "Refers to parts from batches linked to the quality issue."
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Facility",
+        "surface_form": "Helix Basel Campus",
+        "evidence_spans": [
+          {
+            "quote": "Helix Basel Campus",
+            "start": 335,
+            "end": 353
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Basel"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M5",
+        "entity_type": "Item",
+        "surface_form": "inbound and outbound freight",
+        "evidence_spans": [
+          {
+            "quote": "Inbound and outbound freight",
+            "start": 483,
+            "end": 511
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M4"
+        ],
+        "notes": "Logistics flow mentioned in response to flooding."
+      },
+      {
+        "mention_id": "M6",
+        "entity_type": "Facility",
+        "surface_form": "neighboring depots",
+        "evidence_spans": [
+          {
+            "quote": "neighboring depots",
+            "start": 538,
+            "end": 556
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [
+          "M4"
+        ],
+        "notes": "Unnamed depots receiving rerouted freight."
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "E1",
+        "event_type": "quality_issue",
+        "event_type_normalized": "quality_issue",
+        "event_type_normalization": {
+          "original": "quality_issue",
+          "normalized": "quality_issue",
+          "status": "canonical",
+          "rule_id": "exact.m1_canonical",
+          "message": "already an M1 IncidentType value",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Quality issue at Granite Wroclaw Works",
+        "occurrence_date": "2026-02-21",
+        "occurrence_date_text": "Since February 21, 2026",
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "Since February 21, 2026, Granite Wroclaw Works has been dealing with a quality issue.",
+            "start": 25,
+            "end": 110
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "quality issue",
+              "start": 96,
+              "end": 109
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "Since February 21, 2026",
+              "start": 25,
+              "end": 48
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The disruption remains unresolved at the time of writing.",
+              "start": 111,
+              "end": 168
+            }
+          ]
+        },
+        "attribute_notes": {}
+      },
+      {
+        "local_event_id": "E2",
+        "event_type": "flooding",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": {
+          "original": "flooding",
+          "normalized": "natural_disaster",
+          "status": "mapped",
+          "rule_id": "lex.natural.flood",
+          "message": "lexical variant mapped to natural_disaster",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Severe flooding at Helix Basel Campus",
+        "occurrence_date": "2026-03-02",
+        "occurrence_date_text": "March 2, 2026",
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "Helix Basel Campus reported severe flooding on March 2, 2026, which has hit its output.",
+            "start": 335,
+            "end": 422
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "severe flooding",
+              "start": 363,
+              "end": 378
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "March 2, 2026",
+              "start": 382,
+              "end": 395
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The incident remains open and no restart date has been set.",
+              "start": 423,
+              "end": 482
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC023",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "E1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Quality issue affecting production/shipments."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Granite Wroclaw Works has been dealing with a quality issue.",
+            "start": 50,
+            "end": 110
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A4",
+        "document_id": "EDOC023",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "E2"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M4"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Flooding hit output and caused rerouting."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Helix Basel Campus reported severe flooding on March 2, 2026, which has hit its output.",
+            "start": 335,
+            "end": 422
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A5",
+        "document_id": "EDOC023",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "E2"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M6"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Freight rerouted through neighboring depots."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Inbound and outbound freight has been rerouted through neighboring depots.",
+            "start": 483,
+            "end": 557
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A2",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "AFFECTS requires Incident->Facility, got Incident->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A2",
+          "subject": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "mention_id": null,
+            "local_event_id": "E1"
+          },
+          "predicate": "AFFECTS",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "Shipments from affected lots are on hold."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Shipments from the affected lots have been placed on hold pending inspection.",
+              "preceding_context": " ",
+              "following_context": " Customers holding parts from the suspect batches have been advised to quarantine them.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      },
+      {
+        "component_kind": "assertion",
+        "component_id": "A3",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "AFFECTS requires Incident->Facility, got Incident->Item",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A3",
+          "subject": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "mention_id": null,
+            "local_event_id": "E1"
+          },
+          "predicate": "AFFECTS",
+          "object": {
+            "kind": "mention",
+            "entity_type": "Item",
+            "mention_id": "M3",
+            "local_event_id": null
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "Customers are advised to quarantine suspect batches."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Customers holding parts from the suspect batches have been advised to quarantine them.",
+              "preceding_context": " ",
+              "following_context": " ",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6937,
+    "output_tokens": 1960,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 9.45619699999952,
+  "normalization_latency_sec": 0.00050224999722559,
+  "total_latency_sec": 9.471922333003022,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.01402275,
+  "cost_uncertain": false
+}

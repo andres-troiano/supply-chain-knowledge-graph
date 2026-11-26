@@ -1,0 +1,179 @@
+{
+  "document_id": "EDOC042",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC042",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nimbus Munich Works",
+        "evidence_quotes": [
+          {
+            "quote": "Nimbus Munich Works",
+            "preceding_context": null,
+            "following_context": " has begun manufacturing stainless cooling fan.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless cooling fan",
+        "evidence_quotes": [
+          {
+            "quote": "stainless cooling fan",
+            "preceding_context": "manufacturing ",
+            "following_context": ".",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time explicitly deferred: 'Details on lead times will follow.'"
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nimbus Munich Works has begun manufacturing stainless cooling fan.",
+            "preceding_context": null,
+            "following_context": " Details on lead times will follow.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nimbus Munich Works",
+        "evidence_spans": [
+          {
+            "quote": "Nimbus Munich Works",
+            "start": 0,
+            "end": 19
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless cooling fan",
+        "evidence_spans": [
+          {
+            "quote": "stainless cooling fan",
+            "start": 44,
+            "end": 65
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC042",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Lead time explicitly deferred: 'Details on lead times will follow.'"
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nimbus Munich Works has begun manufacturing stainless cooling fan.",
+            "start": 0,
+            "end": 66
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "9cc371e2bed6d6e50a5f8cde8b7696faf9c550ced4b6e782fe59940973b9e992",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6670,
+      "output_tokens": 355,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0066,
+    "api_latency_sec": 2.693397000002733,
+    "normalization_latency_sec": 0.00017558300169184804
+  }
+}

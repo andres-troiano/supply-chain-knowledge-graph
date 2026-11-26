@@ -1,0 +1,382 @@
+{
+  "document_id": "EDOC074",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "partial",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC074",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nimbus Munich Works",
+        "evidence_quotes": [
+          {
+            "quote": "Nimbus Munich Works",
+            "preceding_context": "Following a workers' strike on 2026-04-21,",
+            "following_context": "has had to scale back activity.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nimbus Busan Foundry",
+        "evidence_quotes": [
+          {
+            "quote": "Nimbus Busan Foundry",
+            "preceding_context": "Outbound shipments have been limited to stock already packed. ",
+            "following_context": "was not affected.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Incident",
+        "surface_form": "workers' strike",
+        "evidence_quotes": [
+          {
+            "quote": "a workers' strike on 2026-04-21",
+            "preceding_context": "Following ",
+            "following_context": ", Nimbus Munich Works has had to scale back activity.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_dispute",
+        "event_description": "Workers' strike preceding reduced activity at Nimbus Munich Works",
+        "occurrence_date": "2026-04-21",
+        "occurrence_date_text": "2026-04-21",
+        "reported_status": "confirmed",
+        "evidence_quotes": [
+          {
+            "quote": "Following a workers' strike on 2026-04-21, Nimbus Munich Works has had to scale back activity.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "workers' strike",
+              "preceding_context": "Following a ",
+              "following_context": " on 2026-04-21, Nimbus Munich Works has had to scale back activity.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-04-21",
+              "preceding_context": "Following a workers' strike on ",
+              "following_context": ", Nimbus Munich Works has had to scale back activity.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "Following a workers' strike on 2026-04-21, Nimbus Munich Works has had to scale back activity.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Scale back activity; mitigation in place and operations returning to normal."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Following a workers' strike on 2026-04-21, Nimbus Munich Works has had to scale back activity.",
+            "preceding_context": null,
+            "following_context": "Mitigation measures are in place and operations are returning to normal.",
+            "expected_start": null
+          },
+          {
+            "quote": "Mitigation measures are in place and operations are returning to normal.",
+            "preceding_context": "Nimbus Munich Works has had to scale back activity. ",
+            "following_context": "Mediators have been invited to the next round of talks.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Explicitly not affected."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nimbus Busan Foundry was not affected.",
+            "preceding_context": "A detailed assessment of the effect on delivery schedules will follow. ",
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nimbus Munich Works",
+        "evidence_spans": [
+          {
+            "quote": "Nimbus Munich Works",
+            "start": 64,
+            "end": 83
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nimbus Busan Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Nimbus Busan Foundry",
+            "start": 307,
+            "end": 327
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Incident",
+        "surface_form": "workers' strike",
+        "evidence_spans": [
+          {
+            "quote": "a workers' strike on 2026-04-21",
+            "start": 31,
+            "end": 62
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_dispute",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "labor_dispute",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Workers' strike preceding reduced activity at Nimbus Munich Works",
+        "occurrence_date": "2026-04-21",
+        "occurrence_date_text": "2026-04-21",
+        "reported_status": "confirmed",
+        "evidence": [
+          {
+            "quote": "Following a workers' strike on 2026-04-21, Nimbus Munich Works has had to scale back activity.",
+            "start": 21,
+            "end": 115
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "workers' strike",
+              "start": 33,
+              "end": 48
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-04-21",
+              "start": 52,
+              "end": 62
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "Following a workers' strike on 2026-04-21, Nimbus Munich Works has had to scale back activity.",
+              "start": 21,
+              "end": 115
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC074",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Scale back activity; mitigation in place and operations returning to normal."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Following a workers' strike on 2026-04-21, Nimbus Munich Works has had to scale back activity.",
+            "start": 21,
+            "end": 115
+          },
+          {
+            "quote": "Mitigation measures are in place and operations are returning to normal.",
+            "start": 116,
+            "end": 188
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A2",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "AFFECTS requires Incident->Facility, got Facility->Incident",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A2",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M2",
+            "local_event_id": null
+          },
+          "predicate": "AFFECTS",
+          "object": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "mention_id": null,
+            "local_event_id": "EV1"
+          },
+          "polarity": "negative",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": "Explicitly not affected."
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Nimbus Busan Foundry was not affected.",
+              "preceding_context": "A detailed assessment of the effect on delivery schedules will follow. ",
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": null
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "cache_key": "bf8a28fbdb01e32f7b33c7dfba8ee3aab4339d3abb75fbbff3ad10d401e7606c",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6877,
+      "output_tokens": 898,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00919875,
+    "api_latency_sec": 4.867190083998139,
+    "normalization_latency_sec": 0.0003164589943480678
+  }
+}

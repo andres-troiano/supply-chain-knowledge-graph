@@ -1,0 +1,262 @@
+{
+  "status": "success",
+  "document_id": "EDOC064",
+  "content_hash": "fe69be8437f226cbaa17a0636a83fe1e0cb2a2cd550223f11b756ed4f0242e33",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC064",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Birmingham Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Granite Birmingham Factory",
+            "preceding_context": null,
+            "following_context": " has been unable to run normal production since 11 April 2026.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "operational_disruption",
+        "event_description": "Granite Birmingham Factory unable to run normal production",
+        "occurrence_date": "2026-04-11",
+        "occurrence_date_text": "11 April 2026",
+        "reported_status": "not yet brought under control",
+        "evidence_quotes": [
+          {
+            "quote": "Granite Birmingham Factory has been unable to run normal production since 11 April 2026.",
+            "preceding_context": null,
+            "following_context": " The situation has not yet been brought under control.",
+            "expected_start": null
+          },
+          {
+            "quote": "The situation has not yet been brought under control.",
+            "preceding_context": "Granite Birmingham Factory has been unable to run normal production since 11 April 2026.",
+            "following_context": " Customers with open orders are being contacted directly.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "has been unable to run normal production",
+              "preceding_context": "Granite Birmingham Factory ",
+              "following_context": " since 11 April 2026.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "11 April 2026",
+              "preceding_context": "since ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The situation has not yet been brought under control.",
+              "preceding_context": null,
+              "following_context": " Customers with open orders are being contacted directly.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "context": "Regional planners continue to monitor lead-time and allocation updates across the network."
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Granite Birmingham Factory has been unable to run normal production since 11 April 2026.",
+            "preceding_context": null,
+            "following_context": " The situation has not yet been brought under control.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": "Represents the disruption affecting the facility."
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "partial",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Granite Birmingham Factory",
+        "evidence_spans": [
+          {
+            "quote": "Granite Birmingham Factory",
+            "start": 0,
+            "end": 26
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "operational_disruption",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "operational_disruption",
+          "normalized": null,
+          "status": "abstain_ambiguous",
+          "rule_id": "abstain.ambiguous_generic",
+          "message": "label is too generic or ambiguous for forced M1 mapping",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Granite Birmingham Factory unable to run normal production",
+        "occurrence_date": "2026-04-11",
+        "occurrence_date_text": "11 April 2026",
+        "reported_status": "not yet brought under control",
+        "evidence": [
+          {
+            "quote": "Granite Birmingham Factory has been unable to run normal production since 11 April 2026.",
+            "start": 0,
+            "end": 88
+          },
+          {
+            "quote": "The situation has not yet been brought under control.",
+            "start": 89,
+            "end": 142
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "has been unable to run normal production",
+              "start": 27,
+              "end": 67
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "11 April 2026",
+              "start": 74,
+              "end": 87
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "The situation has not yet been brought under control.",
+              "start": 89,
+              "end": 142
+            }
+          ]
+        },
+        "attribute_notes": {
+          "context": "Regional planners continue to monitor lead-time and allocation updates across the network."
+        }
+      }
+    ],
+    "assertions": [],
+    "rejected": [
+      {
+        "component_kind": "assertion",
+        "component_id": "A1",
+        "reason_code": "predicate_endpoint_type_mismatch",
+        "message": "AFFECTS requires Incident->Facility, got Facility->Incident",
+        "severity": "component",
+        "raw_payload": {
+          "assertion_id": "A1",
+          "subject": {
+            "kind": "mention",
+            "entity_type": "Facility",
+            "mention_id": "M1",
+            "local_event_id": null
+          },
+          "predicate": "AFFECTS",
+          "object": {
+            "kind": "local_event",
+            "entity_type": "Incident",
+            "mention_id": null,
+            "local_event_id": "EV1"
+          },
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "attributed_to": null,
+          "relationship_attributes": {
+            "attribute_kind": "affects",
+            "notes": null
+          },
+          "evidence_quotes": [
+            {
+              "quote": "Granite Birmingham Factory has been unable to run normal production since 11 April 2026.",
+              "preceding_context": null,
+              "following_context": " The situation has not yet been brought under control.",
+              "expected_start": null
+            }
+          ],
+          "stance_evidence_quotes": [],
+          "notes": "Represents the disruption affecting the facility."
+        }
+      }
+    ],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6653,
+    "output_tokens": 580,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.2705554160056636,
+  "normalization_latency_sec": 0.0002310839990968816,
+  "total_latency_sec": 3.286043125001015,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.007599750000000001,
+  "cost_uncertain": false
+}

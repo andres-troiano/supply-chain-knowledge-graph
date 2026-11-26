@@ -1,0 +1,314 @@
+{
+  "status": "success",
+  "document_id": "EDOC069",
+  "content_hash": "8e5f2b48c85fdae3fb76113f967deb01ac21db9039e1c9152cf1bde853657e60",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini-2026-03-17",
+  "model_returned": "gpt-5.4-mini-2026-03-17",
+  "prompt_hash": "e71adbdaef4eb181d6c3aecd44a06d52c7590a725cf19d1e741ac6c06a834709",
+  "schema_hash": "6d6460dfcb928761a45a07753f369ad372b48bb83f046345f5943777a390f4ae",
+  "demos_hash": "d6af5ec684a7fd77766903775bdbeebcdc9b5bc4113d3cde8ea9ada7fce4a0b3",
+  "inference_config": {
+    "reasoning_effort": "none",
+    "max_output_tokens": 4096
+  },
+  "parsed_raw_extraction": {
+    "document_id": "EDOC069",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Kinetic Graz Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Kinetic Graz Campus",
+            "preceding_context": "Production of stainless flange gasket is carried out at ",
+            "following_context": ". The quoted production lead time is 39 days.",
+            "expected_start": null
+          },
+          {
+            "quote": "Kinetic Graz Campus",
+            "preceding_context": "Newly added to the range at ",
+            "following_context": ": low-noise thermal sensor (item code EITM-0158).",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless flange gasket",
+        "evidence_quotes": [
+          {
+            "quote": "stainless flange gasket",
+            "preceding_context": "Production of ",
+            "following_context": " is carried out at Kinetic Graz Campus. The quoted production lead time is 39 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "low-noise thermal sensor",
+        "evidence_quotes": [
+          {
+            "quote": "low-noise thermal sensor",
+            "preceding_context": "Newly added to the range at Kinetic Graz Campus: ",
+            "following_context": " (item code EITM-0158). Customers can expect a lead time of 4 weeks.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0158"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 39,
+          "lead_time_text": "39 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Production of stainless flange gasket is carried out at Kinetic Graz Campus. The quoted production lead time is 39 days.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 28,
+          "lead_time_text": "4 weeks",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Newly added to the range at Kinetic Graz Campus: low-noise thermal sensor (item code EITM-0158). Customers can expect a lead time of 4 weeks.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded_extraction": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Kinetic Graz Campus",
+        "evidence_spans": [
+          {
+            "quote": "Kinetic Graz Campus",
+            "start": 129,
+            "end": 148
+          },
+          {
+            "quote": "Kinetic Graz Campus",
+            "start": 223,
+            "end": 242
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "stainless flange gasket",
+        "evidence_spans": [
+          {
+            "quote": "stainless flange gasket",
+            "start": 87,
+            "end": 110
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "low-noise thermal sensor",
+        "evidence_spans": [
+          {
+            "quote": "low-noise thermal sensor",
+            "start": 244,
+            "end": 268
+          }
+        ],
+        "extracted_attributes": {
+          "item_code": "EITM-0158"
+        },
+        "contextual_references": [
+          "M1"
+        ],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC069",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 39,
+          "lead_time_text": "39 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Production of stainless flange gasket is carried out at Kinetic Graz Campus. The quoted production lead time is 39 days.",
+            "start": 73,
+            "end": 193
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC069",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 28,
+          "lead_time_text": "4 weeks",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Newly added to the range at Kinetic Graz Campus: low-noise thermal sensor (item code EITM-0158). Customers can expect a lead time of 4 weeks.",
+            "start": 195,
+            "end": 336
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": [],
+    "ambiguities": []
+  },
+  "usage": {
+    "input_tokens": 6701,
+    "output_tokens": 751,
+    "cached_input_tokens": 4864,
+    "reasoning_tokens": 0
+  },
+  "api_latency_sec": 3.8552169160029734,
+  "normalization_latency_sec": 0.0002359160062042065,
+  "total_latency_sec": 3.8691890000045532,
+  "retry_count": 0,
+  "estimated_cost_usd": 0.008405250000000001,
+  "cost_uncertain": false
+}

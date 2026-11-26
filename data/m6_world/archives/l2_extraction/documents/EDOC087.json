@@ -1,0 +1,235 @@
+{
+  "document_id": "EDOC087",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC087",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Cleveland Works",
+        "evidence_quotes": [
+          {
+            "quote": "Delta Cleveland Works",
+            "preceding_context": "Operations at ",
+            "following_context": " were disrupted on May 2, 2026.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "operational_disruption",
+        "event_description": "Operations disrupted at Delta Cleveland Works",
+        "occurrence_date": "2026-05-02",
+        "occurrence_date_text": "May 2, 2026",
+        "reported_status": "reported",
+        "evidence_quotes": [
+          {
+            "quote": "Operations at Delta Cleveland Works were disrupted on May 2, 2026.",
+            "preceding_context": "Supply risk note, May 3, 2026. ",
+            "following_context": " Mitigation measures are in place and operations are returning to normal.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Operations at Delta Cleveland Works were disrupted on May 2, 2026.",
+              "preceding_context": "Supply risk note, May 3, 2026. ",
+              "following_context": " Mitigation measures are in place and operations are returning to normal.",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "May 2, 2026",
+              "preceding_context": "Operations at Delta Cleveland Works were disrupted on ",
+              "following_context": ". Mitigation measures are in place and operations are returning to normal.",
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "were disrupted",
+              "preceding_context": "Operations at Delta Cleveland Works ",
+              "following_context": " on May 2, 2026.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "facility": "Delta Cleveland Works"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Operational disruption at facility."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Operations at Delta Cleveland Works were disrupted on May 2, 2026.",
+            "preceding_context": "Supply risk note, May 3, 2026. ",
+            "following_context": " Mitigation measures are in place and operations are returning to normal.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Cleveland Works",
+        "evidence_spans": [
+          {
+            "quote": "Delta Cleveland Works",
+            "start": 45,
+            "end": 66
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "operational_disruption",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "operational_disruption",
+          "normalized": null,
+          "status": "abstain_ambiguous",
+          "rule_id": "abstain.ambiguous_generic",
+          "message": "label is too generic or ambiguous for forced M1 mapping",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Operations disrupted at Delta Cleveland Works",
+        "occurrence_date": "2026-05-02",
+        "occurrence_date_text": "May 2, 2026",
+        "reported_status": "reported",
+        "evidence": [
+          {
+            "quote": "Operations at Delta Cleveland Works were disrupted on May 2, 2026.",
+            "start": 31,
+            "end": 97
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "Operations at Delta Cleveland Works were disrupted on May 2, 2026.",
+              "start": 31,
+              "end": 97
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "May 2, 2026",
+              "start": 85,
+              "end": 96
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "were disrupted",
+              "start": 67,
+              "end": 81
+            }
+          ]
+        },
+        "attribute_notes": {
+          "facility": "Delta Cleveland Works"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC087",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Operational disruption at facility."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Operations at Delta Cleveland Works were disrupted on May 2, 2026.",
+            "start": 31,
+            "end": 97
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "8bccab728506a5a4bbd2b0543b39a328aee2163208b8f1e7803fae6b28326e09",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6655,
+      "output_tokens": 557,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00749775,
+    "api_latency_sec": 3.5652903340014745,
+    "normalization_latency_sec": 0.00030191699624992907
+  }
+}

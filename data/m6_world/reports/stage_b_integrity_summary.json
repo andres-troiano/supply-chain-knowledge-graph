@@ -1,0 +1,191 @@
+{
+  "combined_validation_errors": 0,
+  "counts": {
+    "reference": {
+      "suppliers": 40,
+      "facilities": 60,
+      "items": 200,
+      "customers": 40,
+      "orders": 350,
+      "incidents": 40,
+      "produces": 230,
+      "used_in": 192,
+      "order_items": 711,
+      "affects": 50
+    },
+    "base": {
+      "suppliers": 40,
+      "facilities": 60,
+      "items": 200,
+      "customers": 40,
+      "orders": 350,
+      "incidents": 22,
+      "produces": 208,
+      "used_in": 192,
+      "order_items": 711,
+      "affects": 29
+    },
+    "combined": {
+      "suppliers": 40,
+      "facilities": 60,
+      "items": 200,
+      "customers": 40,
+      "orders": 350,
+      "incidents": 37,
+      "produces": 222,
+      "used_in": 192,
+      "order_items": 711,
+      "affects": 47
+    }
+  },
+  "novel_produces_materialized": 14,
+  "novel_produces_sample": [
+    [
+      "EFAC-000302",
+      "EITM-0165"
+    ],
+    [
+      "EFAC-000401",
+      "EITM-0102"
+    ],
+    [
+      "EFAC-001001",
+      "EITM-0018"
+    ],
+    [
+      "EFAC-001201",
+      "EITM-0039"
+    ],
+    [
+      "EFAC-002201",
+      "EITM-0026"
+    ],
+    [
+      "EFAC-002201",
+      "EITM-0154"
+    ],
+    [
+      "EFAC-002401",
+      "EITM-0067"
+    ],
+    [
+      "EFAC-002501",
+      "EITM-0008"
+    ],
+    [
+      "EFAC-002501",
+      "EITM-0158"
+    ],
+    [
+      "EFAC-002502",
+      "EITM-0184"
+    ]
+  ],
+  "novel_incidents_materialized": 15,
+  "novel_incidents_sample": [
+    "DOCINC-EDOC001-EV1",
+    "DOCINC-EDOC002-EV1",
+    "DOCINC-EDOC003-EV1",
+    "DOCINC-EDOC004-EV1",
+    "DOCINC-EDOC023-E1",
+    "DOCINC-EDOC023-E2",
+    "DOCINC-EDOC024-EV1",
+    "DOCINC-EDOC040-EV1",
+    "DOCINC-EDOC041-EV1",
+    "DOCINC-EDOC049-EV1"
+  ],
+  "gold_eligible_novel_assertions": 39,
+  "produces_reconcile": {
+    "reference_produces": 230,
+    "documentary_only_produces": 20,
+    "expected_structured_pairs_if_1to1": 210,
+    "observable_procurement_sourcing_rows": 210,
+    "base_reconstructed_produces": 208,
+    "combined_produces": 222,
+    "doc_only_in_base": 0,
+    "doc_only_in_combined": 14,
+    "ref_minus_base": 22,
+    "sourcing_vs_expected_pairs_delta": 0
+  },
+  "extraction": {
+    "n_processed": 110,
+    "availability_counts": {
+      "available": 87,
+      "partial": 23
+    },
+    "n_partial": 23,
+    "n_failure": 0,
+    "spend_usd": 0.846762,
+    "paid_requests": 110
+  },
+  "construction": {
+    "ok": true,
+    "n_accepted_facts": 32,
+    "n_candidates": 146,
+    "disposition_counts": {
+      "eligible_novel_fact": 35,
+      "eligible_attribute_corroboration": 35,
+      "eligible_relationship_corroboration": 31,
+      "rejected_or_unendorsed": 4,
+      "attribute_conflict": 5,
+      "planned_or_conditional": 14,
+      "ambiguous_entity": 8,
+      "possible_only": 2,
+      "unresolved_entity": 5,
+      "negative_assertion": 6,
+      "historical_not_current": 1
+    },
+    "accepted_facts_by_predicate": {
+      "AFFECTS": 18,
+      "PRODUCES": 14
+    },
+    "n_corroborations": 66,
+    "n_withheld": 45
+  },
+  "depth": {
+    "combined_max_bom_depth": 10,
+    "max_exposure_depth_needed": 7,
+    "worst": {
+      "id": "EINC-017",
+      "depth": 7,
+      "n_orders": 121
+    },
+    "proposed_M6_BOM_DEPTH": 10,
+    "sufficient_for_bom": true,
+    "sufficient_for_exposure": true,
+    "ttc_ceiling": 17
+  },
+  "provenance_consistency_summary": {
+    "n_expected_edges": 1582,
+    "n_facts": 1607,
+    "n_bindings": 1582,
+    "n_attribute_facts": 1232,
+    "missing_bindings": 0,
+    "missing_facts_for_bindings": 0,
+    "endpoint_disagreements": 0,
+    "fact_id_disagreements": 0,
+    "extra_bindings": 0,
+    "attribute_mismatches": 0,
+    "novel_edges_without_accepted_support": 0,
+    "nonaccepted_only_positive_edges": 0,
+    "provenance_only_anchors": 25,
+    "notes": 3
+  },
+  "runtime_has_gold": false,
+  "stage_a_freeze_preserved": {
+    "world_version": "m6.0-world-1.0.0",
+    "frozen_at": "2026-11-26T03:53:33.622878+00:00",
+    "aggregate_sha256": "82fa89f93bb2d5fffcf8c6b738e117be4078cf4b8d66a3d106e55966644d9d65",
+    "stage": "A",
+    "paid_extraction_executed": false,
+    "notes": "Stage A freeze: offline dataset + pipeline preparation. Stage B will add L2 extractions and combined materialization."
+  },
+  "final_freeze": {
+    "world_version": "m6.0-world-1.0.0",
+    "stage": "B_full",
+    "paid_extraction_executed": true,
+    "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+    "authoritative_freeze_path": "FREEZE.json",
+    "note": "Use FREEZE.json aggregate_sha256 as authoritative; this summary is included in the integrity manifest."
+  }
+}

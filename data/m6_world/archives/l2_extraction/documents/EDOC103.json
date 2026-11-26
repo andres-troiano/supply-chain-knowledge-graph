@@ -1,0 +1,235 @@
+{
+  "document_id": "EDOC103",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC103",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orion Eindhoven Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Orion Eindhoven Campus",
+            "preceding_context": "Earlier reports claimed that ",
+            "following_context": " had been affected by a workers' strike.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_disruption",
+        "event_description": "Workers' strike affecting Orion Eindhoven Campus",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "alleged",
+        "evidence_quotes": [
+          {
+            "quote": "Orion Eindhoven Campus had been affected by a workers' strike.",
+            "preceding_context": "Earlier reports claimed that ",
+            "following_context": " The company dismissed the reports as unfounded.",
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "workers' strike",
+              "preceding_context": "had been affected by a ",
+              "following_context": ".",
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Earlier reports claimed that ",
+              "preceding_context": null,
+              "following_context": " Orion Eindhoven Campus had been affected by a workers' strike.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "source_stance": "alleged in earlier reports; dismissed by the company"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "reported",
+        "attributed_to": "earlier reports",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Claim was later dismissed by the company as unfounded."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Earlier reports claimed that Orion Eindhoven Campus had been affected by a workers' strike.",
+            "preceding_context": null,
+            "following_context": " The company dismissed the reports as unfounded.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [
+          {
+            "quote": "The company dismissed the reports as unfounded.",
+            "preceding_context": null,
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "notes": "Included as a reported claim rather than endorsed fact."
+      }
+    ],
+    "extractor_notes": "No endorsed disruption is asserted; the document explicitly says the reports were dismissed as unfounded."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orion Eindhoven Campus",
+        "evidence_spans": [
+          {
+            "quote": "Orion Eindhoven Campus",
+            "start": 29,
+            "end": 51
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_disruption",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": {
+          "original": "labor_disruption",
+          "normalized": "labor_strike",
+          "status": "mapped",
+          "rule_id": "lex.labor.disruption",
+          "message": "lexical variant mapped to labor_strike",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Workers' strike affecting Orion Eindhoven Campus",
+        "occurrence_date": null,
+        "occurrence_date_text": null,
+        "reported_status": "alleged",
+        "evidence": [
+          {
+            "quote": "Orion Eindhoven Campus had been affected by a workers' strike.",
+            "start": 29,
+            "end": 91
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "workers' strike",
+              "start": 75,
+              "end": 90
+            }
+          ],
+          "occurrence_date": [],
+          "reported_status": [
+            {
+              "quote": "Earlier reports claimed that ",
+              "start": 0,
+              "end": 29
+            }
+          ]
+        },
+        "attribute_notes": {
+          "source_stance": "alleged in earlier reports; dismissed by the company"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC103",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "reported",
+        "attributed_to": "earlier reports",
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Claim was later dismissed by the company as unfounded."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Earlier reports claimed that Orion Eindhoven Campus had been affected by a workers' strike.",
+            "start": 0,
+            "end": 91
+          }
+        ],
+        "stance_evidence_spans": [
+          {
+            "quote": "The company dismissed the reports as unfounded.",
+            "start": 92,
+            "end": 139
+          }
+        ],
+        "notes": "Included as a reported claim rather than endorsed fact."
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "ea38f54946717c72b81cb42ea6ff4dcbffdd8bd2da41b2d022764afa940390a2",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6656,
+      "output_tokens": 524,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.007350000000000001,
+    "api_latency_sec": 3.398415208001097,
+    "normalization_latency_sec": 0.00020491599570959806
+  }
+}

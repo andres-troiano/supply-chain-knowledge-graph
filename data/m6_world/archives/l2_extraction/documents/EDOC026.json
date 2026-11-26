@@ -1,0 +1,179 @@
+{
+  "document_id": "EDOC026",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC026",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Busan Works",
+        "evidence_quotes": [
+          {
+            "quote": "Nova Busan Works",
+            "preceding_context": "A short update for purchasing and planning teams follows.\n\n",
+            "following_context": " is scheduled to begin manufacturing cooling fan, low-noise type in the autumn.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "cooling fan, low-noise type",
+        "evidence_quotes": [
+          {
+            "quote": "cooling fan, low-noise type",
+            "preceding_context": "Nova Busan Works is scheduled to begin manufacturing ",
+            "following_context": " in the autumn.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Scheduled to begin manufacturing in the autumn."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nova Busan Works is scheduled to begin manufacturing cooling fan, low-noise type in the autumn.",
+            "preceding_context": "A short update for purchasing and planning teams follows.\n\n",
+            "following_context": "",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nova Busan Works",
+        "evidence_spans": [
+          {
+            "quote": "Nova Busan Works",
+            "start": 59,
+            "end": 75
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "cooling fan, low-noise type",
+        "evidence_spans": [
+          {
+            "quote": "cooling fan, low-noise type",
+            "start": 112,
+            "end": 139
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC026",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "planned",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": "Scheduled to begin manufacturing in the autumn."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nova Busan Works is scheduled to begin manufacturing cooling fan, low-noise type in the autumn.",
+            "start": 59,
+            "end": 154
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "06d84e6dc9b81364917c74240ce403183b904bd15268fa648a607140a238c933",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6683,
+      "output_tokens": 401,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.006816749999999999,
+    "api_latency_sec": 2.992118375004793,
+    "normalization_latency_sec": 0.0001637919995118864
+  }
+}

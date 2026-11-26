@@ -1,0 +1,185 @@
+{
+  "document_id": "EDOC082",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC082",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orbit Busan Plant",
+        "evidence_quotes": [
+          {
+            "quote": "Orbit Busan Plant",
+            "preceding_context": "A short update for purchasing and planning teams follows.\n\n",
+            "following_context": " continues to produce relay switch, stainless type. Standard lead time is 12 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "relay switch, stainless type",
+        "evidence_quotes": [
+          {
+            "quote": "relay switch, stainless type",
+            "preceding_context": "Orbit Busan Plant continues to produce ",
+            "following_context": ". Standard lead time is 12 days.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "relay switch",
+          "variant": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 12,
+          "lead_time_text": "12 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days.",
+            "preceding_context": "A short update for purchasing and planning teams follows.\n\n",
+            "following_context": "\n\nQuality documentation and certificates for all affected product families remain available on request. Our commercial teams continue to review capacity allocation across the wider network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Orbit Busan Plant",
+        "evidence_spans": [
+          {
+            "quote": "Orbit Busan Plant",
+            "start": 59,
+            "end": 76
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "relay switch, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "relay switch, stainless type",
+            "start": 98,
+            "end": 126
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "relay switch",
+          "variant": "stainless type"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC082",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 12,
+          "lead_time_text": "12 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days.",
+            "start": 59,
+            "end": 158
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "a5c9647578237caa97b7b8b8d120b5c2b4c35e00a0f3742baf5655f5ac7e9007",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6680,
+      "output_tokens": 449,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.0070305,
+    "api_latency_sec": 2.8981339590027346,
+    "normalization_latency_sec": 0.00017837499763118103
+  }
+}

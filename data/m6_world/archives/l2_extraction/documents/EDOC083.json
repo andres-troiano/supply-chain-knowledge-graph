@@ -1,0 +1,179 @@
+{
+  "document_id": "EDOC083",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC083",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Bilbao Factory",
+        "evidence_quotes": [
+          {
+            "quote": "Nordic Bilbao Factory",
+            "preceding_context": null,
+            "following_context": " has never manufactured steering rack, compact type.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "steering rack, compact type",
+        "evidence_quotes": [
+          {
+            "quote": "steering rack, compact type",
+            "preceding_context": "has never manufactured ",
+            "following_context": ". Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "predicate": "PRODUCES",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2",
+          "local_event_id": null
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2026-04-30",
+          "ceased_as_of_precision": "unspecified",
+          "notes": "Text says the facility has never manufactured the item; treated conservatively as a historical non-production claim."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "Nordic Bilbao Factory has never manufactured steering rack, compact type.",
+            "preceding_context": null,
+            "following_context": " Regional planners continue to monitor lead-time and allocation updates across the network.",
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": null
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Bilbao Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nordic Bilbao Factory",
+            "start": 0,
+            "end": 21
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "steering rack, compact type",
+        "evidence_spans": [
+          {
+            "quote": "steering rack, compact type",
+            "start": 45,
+            "end": 72
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC083",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2026-04-30",
+          "ceased_as_of_precision": "unspecified",
+          "notes": "Text says the facility has never manufactured the item; treated conservatively as a historical non-production claim."
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nordic Bilbao Factory has never manufactured steering rack, compact type.",
+            "start": 0,
+            "end": 73
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "99c25fea4770c62f9aa4a7805f863f7b9b4888890453bf69e3f0844622ceeb71",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6645,
+      "output_tokens": 398,
+      "cached_input_tokens": 4864,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.00677475,
+    "api_latency_sec": 2.962857165999594,
+    "normalization_latency_sec": 0.00015799999528098851
+  }
+}

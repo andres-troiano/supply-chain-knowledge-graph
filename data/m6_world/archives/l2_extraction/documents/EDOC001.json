@@ -1,0 +1,235 @@
+{
+  "document_id": "EDOC001",
+  "extractor_id": "X2",
+  "configuration_id": "X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17",
+  "availability": "available",
+  "operational_error": null,
+  "operational_error_code": null,
+  "raw": {
+    "document_id": "EDOC001",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Basel Campus",
+        "evidence_quotes": [
+          {
+            "quote": "Helix Basel Campus",
+            "preceding_context": "A prolonged loss of mains power struck ",
+            "following_context": " on 2026-02-06, interrupting production.",
+            "expected_start": null
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "utility_outage",
+        "event_description": "Prolonged loss of mains power at Helix Basel Campus interrupted production",
+        "occurrence_date": "2026-02-06",
+        "occurrence_date_text": "2026-02-06",
+        "reported_status": "reported",
+        "evidence_quotes": [
+          {
+            "quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "on 2026-02-06",
+              "preceding_context": null,
+              "following_context": null,
+              "expected_start": null
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "struck Helix Basel Campus",
+              "preceding_context": "A prolonged loss of mains power ",
+              "following_context": " on 2026-02-06, interrupting production.",
+              "expected_start": null
+            }
+          ]
+        },
+        "attribute_notes": {
+          "impact": "interrupted production"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "subject": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "mention_id": null,
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1",
+          "local_event_id": null
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production was interrupted."
+        },
+        "evidence_quotes": [
+          {
+            "quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.",
+            "preceding_context": null,
+            "following_context": null,
+            "expected_start": null
+          }
+        ],
+        "stance_evidence_quotes": [],
+        "notes": null
+      }
+    ],
+    "extractor_notes": "Only the directly relevant facility and incident were extracted; generic customer-service, forecasting, and sector-wide commentary were omitted as out of scope."
+  },
+  "grounded": {
+    "status": "success",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Helix Basel Campus",
+        "evidence_spans": [
+          {
+            "quote": "Helix Basel Campus",
+            "start": 102,
+            "end": 120
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "utility_outage",
+        "event_type_normalized": null,
+        "event_type_normalization": {
+          "original": "utility_outage",
+          "normalized": null,
+          "status": "abstain_unsupported",
+          "rule_id": "abstain.unsupported",
+          "message": "no justified mapping to M1 IncidentType vocabulary",
+          "version": "m3.2-incident-type-norm-1.0.0"
+        },
+        "event_description": "Prolonged loss of mains power at Helix Basel Campus interrupted production",
+        "occurrence_date": "2026-02-06",
+        "occurrence_date_text": "2026-02-06",
+        "reported_status": "reported",
+        "evidence": [
+          {
+            "quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.",
+            "start": 63,
+            "end": 160
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.",
+              "start": 63,
+              "end": 160
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "on 2026-02-06",
+              "start": 121,
+              "end": 134
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "struck Helix Basel Campus",
+              "start": 95,
+              "end": 120
+            }
+          ]
+        },
+        "attribute_notes": {
+          "impact": "interrupted production"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC001",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": "Production was interrupted."
+        },
+        "evidence_spans": [
+          {
+            "quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.",
+            "start": 63,
+            "end": 160
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "rejected": []
+  },
+  "metadata": {
+    "cache_key": "d9788a805d1ea32b7616deb8fc2cb2f9781b2d3f0cb8a1ab2a2977d357c9997b",
+    "cache_status": "miss",
+    "usage": {
+      "input_tokens": 6704,
+      "output_tokens": 542,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.007467,
+    "api_latency_sec": 4.684918624996499,
+    "normalization_latency_sec": 0.0010332500023650937
+  }
+}
