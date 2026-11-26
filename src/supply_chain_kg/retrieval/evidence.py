@@ -190,13 +190,23 @@ def enrich_facts(
         n_found += 1
         fact = prov.get("fact") or {}
         if fid not in context.facts:
+            pred = str(fact.get("predicate") or "")
+            sid = str(fact.get("subject_id") or "")
+            oid = str(fact.get("object_id") or "")
+            edge = {"exists": False, "attributes": {}}
+            if pred and sid and oid:
+                edge = lookup_canonical_edge(
+                    session, predicate=pred, subject_id=sid, object_id=oid
+                )
             context.facts[fid] = CanonicalFactRef(
                 fact_id=fid,
-                predicate=str(fact.get("predicate") or ""),
-                subject_id=str(fact.get("subject_id") or ""),
-                object_id=str(fact.get("object_id") or ""),
-                relationship_exists=True,
+                predicate=pred,
+                subject_id=sid,
+                object_id=oid,
+                # Edge lookup is authoritative; CanonicalFact alone is not.
+                relationship_exists=bool(edge.get("exists")),
                 canonical_fact_node_exists=True,
+                relationship_attributes=dict(edge.get("attributes") or {}),
             )
         for rec in prov.get("structured_records") or []:
             eid = f"src:{rec['record_uid']}"
@@ -372,7 +382,50 @@ def retrieve_fact_evidence(
     context = RetrievedContext()
     if fact_id:
         fid = fact_id
-        edge_meta = {"exists": None}
+        # Resolve endpoints from CanonicalFact when present, then look up the
+        # live edge. A CanonicalFact node alone must not imply relationship_exists.
+        node = session.run(
+            """
+            MATCH (f:CanonicalFact {fact_id: $fid})
+            RETURN f.predicate AS predicate,
+                   f.subject_id AS subject_id,
+                   f.object_id AS object_id
+            """,
+            fid=fid,
+        ).single()
+        if node is None:
+            edge_meta = {"exists": False, "canonical_fact_node": False}
+        else:
+            pred = str(node["predicate"] or predicate or "")
+            sid = str(node["subject_id"] or subject_id or "")
+            oid = str(node["object_id"] or object_id or "")
+            if not (pred and sid and oid):
+                edge_meta = {"exists": False, "canonical_fact_node": True}
+                context.facts[fid] = CanonicalFactRef(
+                    fact_id=fid,
+                    predicate=pred,
+                    subject_id=sid,
+                    object_id=oid,
+                    relationship_exists=False,
+                    canonical_fact_node_exists=True,
+                    relationship_attributes={},
+                )
+            else:
+                ref = ensure_fact_ref(
+                    session,
+                    context,
+                    predicate=pred,
+                    subject_id=sid,
+                    object_id=oid,
+                    fact_id=fid,
+                )
+                edge_meta = {
+                    "exists": ref.relationship_exists,
+                    "canonical_fact_node": ref.canonical_fact_node_exists,
+                }
+                predicate = predicate or pred
+                subject_id = subject_id or sid
+                object_id = object_id or oid
     else:
         if not (predicate and subject_id and object_id):
             raise ValueError("provide fact_id or (predicate, subject_id, object_id)")
@@ -380,7 +433,10 @@ def retrieve_fact_evidence(
             session, context, predicate=predicate, subject_id=subject_id, object_id=object_id
         )
         fid = ref.fact_id
-        edge_meta = {"exists": ref.relationship_exists, "canonical_fact_node": ref.canonical_fact_node_exists}
+        edge_meta = {
+            "exists": ref.relationship_exists,
+            "canonical_fact_node": ref.canonical_fact_node_exists,
+        }
     summary = enrich_facts(
         session,
         context,
@@ -388,6 +444,8 @@ def retrieve_fact_evidence(
         include_non_accepted=include_non_accepted,
         include_attribute=attribute_name,
     )
+    # If enrich_facts created a fact stub without edge attrs (should not happen when
+    # ensure_fact_ref ran first), leave the ensure_fact_ref representation intact.
     request = RetrievalRequest(
         operation=RetrievalOperation.FACT_EVIDENCE,
         fact_id=fid,

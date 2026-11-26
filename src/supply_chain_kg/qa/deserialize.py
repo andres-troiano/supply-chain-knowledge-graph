@@ -1,9 +1,17 @@
-"""Rehydrate RetrievalResult dicts for generation-only QA (no retrieval re-run)."""
+"""Rehydrate RetrievalResult / assembled-context dicts for offline QA replay."""
 
 from __future__ import annotations
 
 from typing import Any
 
+from supply_chain_kg.qa.config import REFERENCE_SCHEMA_VERSION
+from supply_chain_kg.qa.models import (
+    AssembledContext,
+    ReferenceEntry,
+    ReferenceKind,
+    ReferenceRegistry,
+    ReferenceRole,
+)
 from supply_chain_kg.retrieval.models import (
     CanonicalFactRef,
     ContextLimits,
@@ -147,3 +155,52 @@ def retrieval_result_from_dict(data: dict[str, Any]) -> RetrievalResult:
     coverage = RetrievalCoverage(**cov_kwargs)
 
     return RetrievalResult(query=request, answer=answer, context=context, coverage=coverage)
+
+
+def assembled_context_from_dict(data: dict[str, Any]) -> AssembledContext:
+    """Rehydrate a frozen AssembledContext for historical validation/render replay."""
+    fields = {f.name for f in AssembledContext.__dataclass_fields__.values()}  # type: ignore[attr-defined]
+    kwargs = {k: v for k, v in (data or {}).items() if k in fields}
+    return AssembledContext(**kwargs)
+
+
+def reference_registry_from_dict(data: dict[str, Any] | None) -> ReferenceRegistry:
+    """Rehydrate a frozen ReferenceRegistry."""
+    raw = data or {}
+    entries_raw = raw.get("entries") or {}
+    registry = ReferenceRegistry(
+        schema_version=str(raw.get("schema_version") or REFERENCE_SCHEMA_VERSION)
+    )
+    for rid, ed in entries_raw.items():
+        kind = ed.get("kind") or ReferenceKind.EVIDENCE
+        role = ed.get("role") or ReferenceRole.RELATED_CONTEXT
+        registry.entries[rid] = ReferenceEntry(
+            ref_id=ed.get("ref_id") or rid,
+            kind=ReferenceKind(kind) if not isinstance(kind, ReferenceKind) else kind,
+            role=ReferenceRole(role) if not isinstance(role, ReferenceRole) else role,
+            original_identity=ed.get("original_identity"),
+            summary=ed.get("summary") or "",
+            payload=dict(ed.get("payload") or {}),
+        )
+    return registry
+
+
+def retrieval_payload_has_truncated_ids(payload: dict[str, Any] | None) -> bool:
+    """Detect RetrievalResult payloads whose identity lists were already truncated."""
+    if not payload:
+        return False
+
+    def _check(obj: dict[str, Any]) -> bool:
+        for key, val in obj.items():
+            if key.endswith("_truncated") and val is True:
+                total_key = key[: -len("_truncated")] + "_total"
+                if isinstance(obj.get(total_key), int) and isinstance(
+                    obj.get(key[: -len("_truncated")]), list
+                ):
+                    if obj[total_key] > len(obj[key[: -len("_truncated")]]):
+                        return True
+            if isinstance(val, dict) and _check(val):
+                return True
+        return False
+
+    return _check(payload)

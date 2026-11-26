@@ -1,0 +1,216 @@
+{
+  "question_level_table": [
+    {
+      "Case": "G01",
+      "Mode": "generation_only",
+      "Strategy": "structured",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "truncated_disclosed",
+      "Raw generation assessment": "preserves_count",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "G02",
+      "Mode": "generation_only",
+      "Strategy": "structured",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "retained",
+      "Raw generation assessment": "distinguishes_canonical_and_alternate",
+      "Final answer assessment": "fallback_rendered",
+      "Citation assessment": "refs_invalid",
+      "Fallback / limitation": "deterministic_fallback_used"
+    },
+    {
+      "Case": "G03",
+      "Mode": "generation_only",
+      "Strategy": "structured",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "retained",
+      "Raw generation assessment": "schema_ok",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "G04",
+      "Mode": "generation_only",
+      "Strategy": "text_to_cypher",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "retained",
+      "Raw generation assessment": "schema_ok",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "G05",
+      "Mode": "generation_only",
+      "Strategy": "semantic_graphrag",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "truncated_disclosed",
+      "Raw generation assessment": "completeness_limitation_mentioned",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "G06",
+      "Mode": "generation_only",
+      "Strategy": "semantic_graphrag",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "retained",
+      "Raw generation assessment": "non_accepted_signaled",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "G07",
+      "Mode": "generation_only",
+      "Strategy": "text_to_cypher",
+      "Retrieval assessment": "prior_abstention_or_failure_preserved",
+      "Context assessment": "not_assessed",
+      "Raw generation assessment": "not_assessed",
+      "Final answer assessment": "deterministic_non_answer",
+      "Citation assessment": "not_assessed",
+      "Fallback / limitation": "no_answer_generation_call"
+    },
+    {
+      "Case": "G08",
+      "Mode": "generation_only",
+      "Strategy": "structured",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "truncated_disclosed",
+      "Raw generation assessment": "preserves_count",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "ST1",
+      "Mode": "e2e",
+      "Strategy": "structured",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "truncated_disclosed",
+      "Raw generation assessment": "schema_ok",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "ST2",
+      "Mode": "e2e",
+      "Strategy": "structured",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "retained",
+      "Raw generation assessment": "schema_ok",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "ST3",
+      "Mode": "e2e",
+      "Strategy": "structured",
+      "Retrieval assessment": "selection_abstained_or_failed",
+      "Context assessment": "not_assessed",
+      "Raw generation assessment": "not_assessed",
+      "Final answer assessment": "deterministic_non_answer",
+      "Citation assessment": "not_assessed",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "T1",
+      "Mode": "e2e",
+      "Strategy": "text_to_cypher",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "retained",
+      "Raw generation assessment": "schema_ok",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "T2",
+      "Mode": "e2e",
+      "Strategy": "text_to_cypher",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "retained",
+      "Raw generation assessment": "schema_ok",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "T3",
+      "Mode": "e2e",
+      "Strategy": "text_to_cypher",
+      "Retrieval assessment": "empty_or_not_found",
+      "Context assessment": "retained",
+      "Raw generation assessment": "not_assessed",
+      "Final answer assessment": "not_assessed",
+      "Citation assessment": "not_assessed",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "M1",
+      "Mode": "e2e",
+      "Strategy": "semantic_graphrag",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "truncated_disclosed",
+      "Raw generation assessment": "schema_ok",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "M2",
+      "Mode": "e2e",
+      "Strategy": "semantic_graphrag",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "truncated_disclosed",
+      "Raw generation assessment": "schema_ok",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    },
+    {
+      "Case": "M3",
+      "Mode": "e2e",
+      "Strategy": "semantic_graphrag",
+      "Retrieval assessment": "result_present",
+      "Context assessment": "retained",
+      "Raw generation assessment": "schema_ok",
+      "Final answer assessment": "generated_rendered",
+      "Citation assessment": "refs_valid",
+      "Fallback / limitation": null
+    }
+  ],
+  "historical_replay": {
+    "n": 17,
+    "n_with_generation": 14,
+    "validation_issues_matches": 14,
+    "fallback_matches": 14,
+    "truncated_retrieval_inputs": 3,
+    "mismatched_cases": []
+  },
+  "full_pipeline_replay": {
+    "n": 17,
+    "n_with_generation": 14,
+    "validation_issues_matches": 11,
+    "fallback_matches": 11,
+    "truncated_retrieval_inputs": 3,
+    "mismatched_cases": [
+      "G05",
+      "M1",
+      "M2"
+    ]
+  },
+  "notes": [
+    "historical_replay uses frozen assembled_context + reference_registry + generation.",
+    "full_pipeline_replay reassembles from retrieval_result; truncated historical semantic payloads (G05/M1/M2) cannot recover omitted IDs.",
+    "Frozen artifacts under artifacts/m5_4_pilot/ are not modified by default."
+  ]
+}

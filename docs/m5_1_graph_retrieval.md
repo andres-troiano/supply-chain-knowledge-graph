@@ -109,6 +109,7 @@ Reuses:
 - `get_attribute_provenance`
 - `get_non_accepted_assertions`
 - `relational_fact_id` / stored `fact_id`
+- `lookup_canonical_edge` / `ensure_fact_ref`
 
 Behavior:
 
@@ -117,6 +118,9 @@ Behavior:
 - Documentary quotes resolved from document text + spans when available.
 - Missing provenance is reported; canonical edges remain retrievable.
 - Per-request fact-ID deduplication before provenance calls (N+1 across unique facts only).
+- **`retrieve_fact_evidence` path parity:** `fact_id=...` and `(predicate, subject_id, object_id)` expose the same `relationship_attributes` and accurate `edge.exists` / `relationship_exists`. A provenance-only `CanonicalFact` anchor (e.g. withheld non-accepted claim) does **not** imply a positive canonical relationship.
+
+Offline graph↔bundle consistency checks: `evaluation.provenance_consistency.check_graph_provenance_consistency`.
 
 ---
 

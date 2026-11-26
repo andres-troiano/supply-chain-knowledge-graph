@@ -150,7 +150,21 @@ Per-case wall times typically ~1–5 s dominated by provider latency; local asse
 - `MANIFEST.json`
 
 Replay: saved RetrievalResults + saved generation raw outputs revalidated without paid calls.  
-**14/14** generation cases replayed; **11/14** exact validation-issue matches. Soft mismatches arise when re-assembly changes which mandatory-qualification strings appear in generation-presence checks; reference-validity matched. Fresh LLM generation is **not** claimed deterministic.
+**14/14** generation cases replayed; **11/14** exact validation-issue matches on the *original* packaging-time full-pipeline reassembly path.
+
+### Corrected explanation of the 11/14 mismatch (integrity remediation)
+
+The original packaging-time offline replay reassembled context from saved `retrieval_result` payloads. Context assembly (`qa/assemble.py` `_computed_projection`) used a **shallow** `dict(...)` copy and then bounded nested `aggregated_answer.*_ids` lists **in place**, mutating the live `RetrievalResult`. Semantic cases that assembled under an ID budget therefore **saved already-truncated** retrieval payloads into the historical pilot artifacts.
+
+| Case | Historical retrieval payload | Original validation | Packaging-time reassembly effect |
+|---|---|---|---|
+| **G05** | `distinct_order_ids` truncated 46→40 (`*_total=46`) | MQ soft-issues only; **no** fallback | Reassembly totals 40/0 → `computed_field_mismatch` vs echoed 46/6 → **fallback** |
+| **M1** | truncated 46→25 | MQ soft-issues only; **no** fallback | same class → **fallback** |
+| **M2** | truncated 31→25 | MQ soft-issues only; **no** fallback | same class → **fallback** |
+
+Reference-validity still matched. The earlier note that mismatches were “mandatory-qualification soft diffs” was **incorrect**.
+
+**Preserved historical artifacts** (including truncated retrieval payloads for G05/M1/M2 and the original `offline_replay.json` 11/14 summary) are **not** rewritten. Corrected-pipeline regression and dual-mode replay live under remediation docs/tests (`docs/m5_integrity_remediation_closure.md`, `qa/replay.py` modes `historical` vs `full_pipeline`). Fresh LLM generation is **not** claimed deterministic.
 
 ---
 

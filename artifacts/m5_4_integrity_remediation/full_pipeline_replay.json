@@ -1,0 +1,349 @@
+[
+  {
+    "case_id": "G01",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {
+      "distinct_order_count": 168,
+      "result_id_total": 168,
+      "result_id_in_context": 20,
+      "result_id_omitted": 148
+    },
+    "replay_issues": [],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  },
+  {
+    "case_id": "G02",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {},
+    "replay_issues": [
+      "non_accepted_claim_as_answer_support:N1"
+    ],
+    "replay_fallback": true,
+    "replay_presentation": "deterministic_fallback",
+    "limitation": null
+  },
+  {
+    "case_id": "G03",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {},
+    "replay_issues": [],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  },
+  {
+    "case_id": "G04",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {
+      "row_count": 5
+    },
+    "replay_issues": [
+      "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+    ],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  },
+  {
+    "case_id": "G05",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": true,
+    "full_pipeline_complete": false,
+    "validation_issues_match": false,
+    "references_valid_match": true,
+    "fallback_match": false,
+    "rendered_presentation_match": false,
+    "assembled_counts": {
+      "distinct_order_count": 46,
+      "result_id_total": 40,
+      "result_id_in_context": 40,
+      "result_id_omitted": 0
+    },
+    "replay_issues": [
+      "computed_field_mismatch:result_id_total:auth=40:echo=46",
+      "computed_field_mismatch:result_id_omitted:auth=0:echo=6",
+      "missing_mandatory_qualification_in_generation:Exact vector search \u2260 exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Structural completeness is conditional on select",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "replay_fallback": true,
+    "replay_presentation": "deterministic_fallback",
+    "limitation": "Historical retrieval_result payloads for some semantic cases were truncated by a prior assembly mutation; full_pipeline replay from those captures cannot recover omitted IDs and is not claimed equivalent to the original run."
+  },
+  {
+    "case_id": "G06",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {},
+    "replay_issues": [
+      "missing_mandatory_qualification_in_generation:Exact vector search \u2260 exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Structural completeness is conditional on select",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  },
+  {
+    "case_id": "G07",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": false,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "assembled_counts": {},
+    "limitation": null
+  },
+  {
+    "case_id": "G08",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {
+      "distinct_order_count": 168,
+      "result_id_total": 168,
+      "result_id_in_context": 15,
+      "result_id_omitted": 153
+    },
+    "replay_issues": [],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  },
+  {
+    "case_id": "ST1",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {
+      "distinct_order_count": 168,
+      "result_id_total": 168,
+      "result_id_in_context": 25,
+      "result_id_omitted": 143
+    },
+    "replay_issues": [],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  },
+  {
+    "case_id": "ST2",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {
+      "result_id_total": 3,
+      "result_id_in_context": 3,
+      "result_id_omitted": 0
+    },
+    "replay_issues": [],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  },
+  {
+    "case_id": "ST3",
+    "mode": "full_pipeline",
+    "replayed": false,
+    "reason": "no_retrieval_result"
+  },
+  {
+    "case_id": "T1",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {
+      "row_count": 3
+    },
+    "replay_issues": [
+      "missing_mandatory_qualification_in_generation:Semantic correctness is not_assessed for dynamic",
+      "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+    ],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  },
+  {
+    "case_id": "T2",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {
+      "row_count": 1
+    },
+    "replay_issues": [
+      "missing_mandatory_qualification_in_generation:Semantic correctness is not_assessed for dynamic",
+      "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+    ],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  },
+  {
+    "case_id": "T3",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": false,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "assembled_counts": {},
+    "limitation": null
+  },
+  {
+    "case_id": "M1",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": true,
+    "full_pipeline_complete": false,
+    "validation_issues_match": false,
+    "references_valid_match": true,
+    "fallback_match": false,
+    "rendered_presentation_match": false,
+    "assembled_counts": {
+      "distinct_order_count": 46,
+      "result_id_total": 25,
+      "result_id_in_context": 25,
+      "result_id_omitted": 0
+    },
+    "replay_issues": [
+      "computed_field_mismatch:result_id_total:auth=25:echo=46",
+      "computed_field_mismatch:result_id_omitted:auth=0:echo=21",
+      "missing_mandatory_qualification_in_generation:Exact vector search \u2260 exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Structural completeness is conditional on select",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "replay_fallback": true,
+    "replay_presentation": "deterministic_fallback",
+    "limitation": "Historical retrieval_result payloads for some semantic cases were truncated by a prior assembly mutation; full_pipeline replay from those captures cannot recover omitted IDs and is not claimed equivalent to the original run."
+  },
+  {
+    "case_id": "M2",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": true,
+    "full_pipeline_complete": false,
+    "validation_issues_match": false,
+    "references_valid_match": true,
+    "fallback_match": false,
+    "rendered_presentation_match": false,
+    "assembled_counts": {
+      "result_id_total": 25,
+      "result_id_in_context": 25,
+      "result_id_omitted": 0
+    },
+    "replay_issues": [
+      "computed_field_mismatch:result_id_total:auth=25:echo=31",
+      "computed_field_mismatch:result_id_omitted:auth=0:echo=6",
+      "missing_mandatory_qualification_in_generation:Exact vector search \u2260 exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Structural completeness is conditional on select",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "replay_fallback": true,
+    "replay_presentation": "deterministic_fallback",
+    "limitation": "Historical retrieval_result payloads for some semantic cases were truncated by a prior assembly mutation; full_pipeline replay from those captures cannot recover omitted IDs and is not claimed equivalent to the original run."
+  },
+  {
+    "case_id": "M3",
+    "mode": "full_pipeline",
+    "replayed": true,
+    "generation_replayed": true,
+    "retrieval_payload_truncated": false,
+    "full_pipeline_complete": true,
+    "validation_issues_match": true,
+    "references_valid_match": true,
+    "fallback_match": true,
+    "rendered_presentation_match": true,
+    "assembled_counts": {},
+    "replay_issues": [],
+    "replay_fallback": false,
+    "replay_presentation": "generated",
+    "limitation": null
+  }
+]

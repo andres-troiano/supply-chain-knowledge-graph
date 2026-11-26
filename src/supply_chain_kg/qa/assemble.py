@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import time
 from dataclasses import asdict
 from typing import Any
@@ -66,8 +67,9 @@ def _computed_projection(
     *,
     max_ids: int,
 ) -> tuple[dict[str, Any], list[str], list[str]]:
-    payload = dict(result.answer.payload or {})
-    # Drop bulky operational traces from model context
+    # Deep copy so nested aggregated_answer / ID lists are never mutated in ``result``.
+    payload = copy.deepcopy(result.answer.payload or {})
+    # Drop bulky operational traces from model context only (not from the input).
     for drop in (
         "diagnostics",
         "candidates",
@@ -89,7 +91,7 @@ def _computed_projection(
     included = ordered[:max_ids]
     omitted = ordered[max_ids:]
 
-    # Replace large id lists with bounded + truncation markers
+    # Bound ID lists only on the deep-copied projection payload.
     def _bound_list(key: str, obj: dict[str, Any]) -> None:
         val = obj.get(key)
         if isinstance(val, list) and len(val) > max_ids:
@@ -116,16 +118,17 @@ def _computed_projection(
         "payload": payload,
         "counts": {},
     }
-    # Promote common counts
+    # Promote common counts from the *original* payload (authoritative).
+    original_payload = result.answer.payload or {}
     for ck in (
         "distinct_order_count",
         "distinct_customer_count",
         "row_count",
         "item_count",
     ):
-        if ck in (result.answer.payload or {}):
-            computed["counts"][ck] = result.answer.payload[ck]
-        nested = (result.answer.payload or {}).get("aggregated_answer")
+        if ck in original_payload:
+            computed["counts"][ck] = original_payload[ck]
+        nested = original_payload.get("aggregated_answer")
         if isinstance(nested, dict) and ck in nested:
             computed["counts"][ck] = nested[ck]
     if ordered:

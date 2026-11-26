@@ -36,8 +36,13 @@ Historical M2 and M3 worlds used incompatible identity namespaces. The M3 corpus
 |---|---|---|
 | Before topology extension `max_bom_depth` | **12** | Longest USED_IN chain pre-enrichment |
 | After extension `max_bom_depth` | **17** | Longest USED_IN chain in reference / reconstructed world |
+| Acyclicity | **DAG** | Generator + topology extension preserve lower→higher layer acyclicity; offline check on `combined_graph/used_in.csv` found **0** cycles |
+| Max shortest pending-order exposure hops | **11** | Shortest USED_IN distance from an affected produced item to a pending ordered item |
+| Concrete under-reach at default depth 10 | **DOCINC-GDOC060-EV1** | Offline CSV oracle: **73** pending orders at depth 10 vs **86** at depth 11 or 17 |
 
-These are item→item BOM chain lengths, not Q3–Q5 hop budgets. Historical query defaults (`max_depth=10`) are unchanged. This world needs **up to 11 BOM hops** for complete shortest-path incident→pending-order exposure; supporting-path enumeration may need more.
+These are item→item BOM chain lengths, not Q3–Q5 hop budgets. Historical query defaults (`max_depth=10`) are unchanged for structured/semantic retrieval (`DEFAULT_BOM_DEPTH=10`). Text-to-Cypher permits variable-length depth up to **17**. This world needs **up to 11 BOM hops** for complete shortest-path incident→pending-order exposure; supporting-path enumeration may need more.
+
+**M6 policy:** whether to keep depth 10 as an explicit experimental limitation or treat depth as a factor remains an owner-level design decision. Depth limits were **not** changed in the integrity remediation.
 
 ## Source complementarity
 

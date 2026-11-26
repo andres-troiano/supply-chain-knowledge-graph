@@ -45,6 +45,8 @@ Package: `supply_chain_kg.qa.structured` + `qa.catalog`.
 - Deterministic **budget** (`ContextConfig.max_context_tokens`) with estimator `chars_div_4` (approximate; excludes system prompt/schema overhead).
 - Large result sets: full structured answer preserved; context may include a bounded ID subset with explicit truncation metadata.
 - Mandatory qualifications are never dropped to satisfy the budget.
+- **Immutability:** assembly deep-copies the answer payload before bounding nested ID lists. The input `RetrievalResult` (including `aggregated_answer`, seed associations, coverage, and evidence) must remain unchanged.
+- Offline replay modes (`qa.replay`): `historical` uses frozen assembled context + registry; `full_pipeline` reassembles from a RetrievalResult and reports when historical payloads were already truncated.
 - Does not require Neo4j-specific shapes for every future baseline (textual-only contexts remain possible).
 
 ## References
