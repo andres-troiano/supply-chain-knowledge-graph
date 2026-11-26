@@ -31,17 +31,9 @@ from supply_chain_kg.evaluation.document_corpus.build_helpers import (
 from supply_chain_kg.evaluation.document_corpus.dataset_io import write_dataset
 from supply_chain_kg.evaluation.generator import generate_world
 from supply_chain_kg.evaluation.m5_world.aliases import build_item_aliases
+from supply_chain_kg.evaluation.m1_fixture import write_heterogeneous_sources
 from supply_chain_kg.evaluation.m5_world.config import (
-    M5_ALIAS_SEED,
-    M5_AS_OF_DATE,
-    M5_COVERAGE_SEED,
     M5_DATASET_ROOT_NAME,
-    M5_DEV_CONFIG,
-    M5_DOC_SEED,
-    M5_PARTITION,
-    M5_TARGET_DOCUMENTS,
-    M5_TOPOLOGY_SEED,
-    M5_WORLD_VERSION,
 )
 from supply_chain_kg.evaluation.m5_world.coverage import (
     apply_source_coverage,
@@ -49,7 +41,6 @@ from supply_chain_kg.evaluation.m5_world.coverage import (
 )
 from supply_chain_kg.evaluation.m5_world.documents import generate_documentary_corpus
 from supply_chain_kg.evaluation.m5_world.extract_runner import (
-    DEFAULT_LEDGER_REL,
     build_extraction_runner_plan,
     construction_config_defaults,
     ensure_m5_ledger,
@@ -65,6 +56,7 @@ from supply_chain_kg.evaluation.m5_world.topology import (
     enrich_topology,
     needs_topology_extension,
 )
+from supply_chain_kg.evaluation.m5_world.world_spec import WorldBuildSpec, m5_world_spec
 from supply_chain_kg.validation import validate_dataset
 
 
@@ -96,6 +88,7 @@ def build_item_catalog(
     partition: str,
     aliases: dict[str, list[str]],
     dataset,
+    catalog_version: str = "m5.0-item-catalog-1.0.0",
 ) -> ItemAliasCatalog:
     entries: list[ItemAliasEntry] = []
     for item in dataset.items:
@@ -110,7 +103,7 @@ def build_item_catalog(
             )
         )
     return ItemAliasCatalog(
-        catalog_version="m5.0-item-catalog-1.0.0",
+        catalog_version=catalog_version,
         partition=partition,
         entries=entries,
         ambiguous_aliases={},
@@ -195,20 +188,26 @@ def _cross_source_path_candidates(
     return candidates
 
 
-def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
+def build_m5_world(
+    *,
+    root: Path,
+    force: bool = False,
+    spec: WorldBuildSpec | None = None,
+) -> dict[str, Any]:
+    spec = spec or m5_world_spec()
     root = root.resolve()
     if root.exists() and any(root.iterdir()) and not force:
         freeze = root / "FREEZE.json"
         if freeze.exists():
             raise SystemExit(
-                f"Refusing to overwrite frozen M5 world at {root}. Pass --force to rebuild."
+                f"Refusing to overwrite frozen world at {root}. Pass --force to rebuild."
             )
 
     if root.exists() and force:
         shutil.rmtree(root)
     root.mkdir(parents=True, exist_ok=True)
 
-    runtime_dir = root / M5_PARTITION
+    runtime_dir = root / spec.partition
     reference_dir = root / "reference"
     reports_dir = root / "reports"
     structured_dir = root / "structured"
@@ -218,18 +217,19 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
     # ------------------------------------------------------------------
     # 1. Generate shared reference world
     # ------------------------------------------------------------------
-    world = generate_world(M5_DEV_CONFIG)
+    world = generate_world(spec.generator_config)
     validate_dataset(world.canonical).raise_if_invalid()
     ref_topo_before = analyze_topology(world.canonical)
 
     topology_ext_meta: dict[str, Any]
     if needs_topology_extension(ref_topo_before):
         world, topology_ext_meta = enrich_topology(
-            world, seed=M5_TOPOLOGY_SEED, n_families=12
+            world, seed=spec.topology_seed, n_families=spec.n_topology_families
         )
         validate_dataset(world.canonical).raise_if_invalid()
         topology_ext_meta = {
             **topology_ext_meta,
+            "version": spec.topology_extension_version,
             "pre_extension_notes": ref_topo_before.notes,
             "pre_extension_multi_path": ref_topo_before.n_multi_path_item_order_pairs,
             "pre_extension_diamonds": ref_topo_before.n_diamond_pairs,
@@ -238,6 +238,7 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
         topology_ext_meta = {
             "applied": False,
             "reason": "initial_topology_sufficient",
+            "version": spec.topology_extension_version,
             "pre_extension_notes": ref_topo_before.notes,
         }
 
@@ -248,10 +249,10 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
     # ------------------------------------------------------------------
     coverage = build_source_coverage(
         world,
-        seed=M5_COVERAGE_SEED,
-        n_doc_only_produces=20,
-        n_doc_only_incidents=18,
-        n_corroboration=20,
+        seed=spec.coverage_seed,
+        n_doc_only_produces=spec.n_doc_only_produces,
+        n_doc_only_incidents=spec.n_doc_only_incidents,
+        n_corroboration=spec.n_corroboration,
     )
     observable_world = apply_source_coverage(world, coverage)
     observable_topo = analyze_topology(
@@ -263,23 +264,26 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
     # ------------------------------------------------------------------
     # 3. Aliases + documentary corpus
     # ------------------------------------------------------------------
-    alias_rng = Random(M5_ALIAS_SEED)
+    alias_rng = Random(spec.alias_seed)
     item_aliases = build_item_aliases(world.canonical, alias_rng)
     corpus = generate_documentary_corpus(
         reference=world.canonical,
         coverage=coverage,
         item_aliases=item_aliases,
-        seed=M5_DOC_SEED,
-        target_documents=M5_TARGET_DOCUMENTS,
-        as_of_date=date.fromisoformat(M5_AS_OF_DATE),
+        seed=spec.document_seed,
+        target_documents=spec.target_documents,
+        as_of_date=date.fromisoformat(spec.as_of_date),
+        document_id_prefix=spec.document_id_prefix,
     )
 
     # ------------------------------------------------------------------
-    # 4. M2 reconstruction on observable sources
+    # 4. M2 reconstruction on observable sources (frozen E3; not gold mappings)
     # ------------------------------------------------------------------
     reconstruction, er_cfg, recon_topo = reconstruct_m5_structured(observable_world)
     structured_prov = build_structured_provenance_bundle(
-        reconstruction, observable_world, dataset_id="m5_development"
+        reconstruction,
+        observable_world,
+        dataset_id=spec.structured_dataset_id,
     )
     recon_report = persist_reconstruction(
         out_dir=structured_dir,
@@ -289,7 +293,9 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
         provenance=structured_prov,
     )
 
-    # Persist observable sources fingerprint (not full opaque dumps in runtime)
+    # Exact coverage-filtered heterogeneous sources (R-source inputs)
+    sources_dir = structured_dir / "observable_sources"
+    write_heterogeneous_sources(observable_world.sources, sources_dir)
     dump_json(structured_dir / "source_coverage_manifest.json", coverage.to_dict())
     dump_json(
         structured_dir / "observable_source_counts.json",
@@ -299,6 +305,13 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
             "risk_impacts": len(observable_world.sources.risk.impacts),
             "erp_bom": len(observable_world.sources.erp.bom),
             "erp_facilities": len(observable_world.sources.erp.facilities),
+            "erp_suppliers": len(observable_world.sources.erp.suppliers),
+            "erp_items": len(observable_world.sources.erp.items),
+            "erp_orders": len(observable_world.sources.erp.orders),
+            "procurement_vendors": len(observable_world.sources.procurement.vendors),
+            "procurement_sites": len(observable_world.sources.procurement.sites),
+            "risk_organizations": len(observable_world.sources.risk.organizations),
+            "risk_facilities": len(observable_world.sources.risk.facilities),
         },
     )
 
@@ -306,9 +319,10 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
     # 5. Runtime partition artifacts (NO gold annotations in runtime tree)
     # ------------------------------------------------------------------
     item_catalog = build_item_catalog(
-        partition=M5_PARTITION,
+        partition=spec.partition,
         aliases=item_aliases,
         dataset=reconstruction.dataset,
+        catalog_version=spec.item_catalog_version,
     )
     # Runtime base_graph = reconstructed M2 dataset (not full reference)
     write_dataset(reconstruction.dataset, runtime_dir / "base_graph")
@@ -320,9 +334,9 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
         dump_json(docs_dir / f"{doc.document_id}.json", doc)
 
     runtime_manifest = {
-        "partition": M5_PARTITION,
-        "world_version": M5_WORLD_VERSION,
-        "benchmark_as_of_date": M5_AS_OF_DATE,
+        "partition": spec.partition,
+        "world_version": spec.world_version,
+        "benchmark_as_of_date": spec.as_of_date,
         "n_documents": len(corpus.documents),
         "documents": [
             {
@@ -348,9 +362,18 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
     write_dataset(world.canonical, reference_dir / "expected_reference_world")
     dump_json(reference_dir / "source_coverage_manifest.json", coverage.to_dict())
     dump_json(reference_dir / "item_aliases.json", item_aliases)
-    dump_json(reference_dir / "world_config.json", asdict(M5_DEV_CONFIG))
+    dump_json(reference_dir / "world_config.json", asdict(spec.generator_config))
     dump_json(reference_dir / "world_metadata.json", world.metadata)
     dump_json(reference_dir / "topology_extension.json", topology_ext_meta)
+    # Generator identity mappings — evaluation-only; never runtime ER inputs
+    dump_json(
+        reference_dir / "ground_truth_mappings.json",
+        [m.model_dump(mode="json") for m in world.ground_truth.identity_mappings],
+    )
+    dump_json(
+        reference_dir / "relationship_facts.json",
+        [f.model_dump(mode="json") for f in world.ground_truth.in_scope_relationships],
+    )
 
     ann_dir = reference_dir / "annotations"
     ann_dir.mkdir(parents=True, exist_ok=True)
@@ -367,21 +390,21 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
             else:
                 corr_ids.append(f.fact_id)
     graph_bundle = PartitionGraphBundle(
-        partition=M5_PARTITION,
-        base_dataset_version=M5_WORLD_VERSION,
-        final_dataset_version=f"{M5_WORLD_VERSION}+docs_intended",
+        partition=spec.partition,
+        base_dataset_version=spec.world_version,
+        final_dataset_version=f"{spec.world_version}+docs_intended",
         novel_fact_ids=sorted(set(novel_ids)),
         corroboration_fact_ids=sorted(set(corr_ids)),
         downstream_expectations=[],
     )
     write_partition_artifacts(
         partition_dir=reference_dir / "corpus_eval_bundle",
-        partition=M5_PARTITION,
-        corpus_version=M5_WORLD_VERSION,
-        annotation_version="m5.0-annotations-1.0.0",
-        benchmark_as_of_date=M5_AS_OF_DATE,
-        base_dataset_version=M5_WORLD_VERSION,
-        generation_seed=M5_DOC_SEED,
+        partition=spec.partition,
+        corpus_version=spec.world_version,
+        annotation_version=spec.annotation_version,
+        benchmark_as_of_date=spec.as_of_date,
+        base_dataset_version=spec.world_version,
+        generation_seed=spec.document_seed,
         documents=corpus.documents,
         bundles=corpus.bundles,
         base_graph=reconstruction.dataset,
@@ -444,9 +467,9 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
         type_counts[d.document_type.value] = type_counts.get(d.document_type.value, 0) + 1
 
     suitability = {
-        "world_version": M5_WORLD_VERSION,
+        "world_version": spec.world_version,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "config": asdict(M5_DEV_CONFIG),
+        "config": asdict(spec.generator_config),
         "topology_extension": topology_ext_meta,
         "reference_topology": ref_topo.to_dict(),
         "reference_topology_before_extension": ref_topo_before.to_dict(),
@@ -503,7 +526,7 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
     # ------------------------------------------------------------------
     # 8. Extraction runner preparation (no paid calls)
     # ------------------------------------------------------------------
-    ledger_path = REPO_ROOT / DEFAULT_LEDGER_REL
+    ledger_path = spec.ledger_path()
     ensure_m5_ledger(ledger_path)
     plan = build_extraction_runner_plan(
         document_ids=[d.document_id for d in corpus.documents],
@@ -521,7 +544,7 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
         json.dumps(fingerprints, sort_keys=True).encode("utf-8")
     )
     integrity = {
-        "world_version": M5_WORLD_VERSION,
+        "world_version": spec.world_version,
         "aggregate_sha256": aggregate,
         "n_files": len(fingerprints),
         "files": fingerprints,
@@ -529,7 +552,7 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
     dump_json(root / "integrity_manifest.json", integrity)
 
     freeze = {
-        "world_version": M5_WORLD_VERSION,
+        "world_version": spec.world_version,
         "frozen_at": datetime.now(timezone.utc).isoformat(),
         "aggregate_sha256": aggregate,
         "stage": "A",
@@ -544,7 +567,7 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
     summary = {
         "ok": True,
         "root": str(root),
-        "world_version": M5_WORLD_VERSION,
+        "world_version": spec.world_version,
         "aggregate_sha256": aggregate,
         "n_documents": len(corpus.documents),
         "topology_extension_applied": bool(topology_ext_meta.get("applied")),
@@ -552,6 +575,9 @@ def build_m5_world(*, root: Path, force: bool = False) -> dict[str, Any]:
         "cross_source_candidates": len(cross_paths),
         "pilot_document_ids": corpus.review_sample_ids,
         "indicative_full_extraction_usd": plan.indicative_full_usd,
+        "ledger_path": spec.ledger_rel,
+        "observable_sources_dir": str(sources_dir.relative_to(root)),
+        "identity_mappings_path": "reference/ground_truth_mappings.json",
     }
     dump_json(reports_dir / "stage_a_summary.json", summary)
     return summary
@@ -585,28 +611,41 @@ def _observable_dataset_view(reference, coverage):
     )
 
 
-def verify_reproducibility(*, root: Path) -> dict[str, Any]:
+def verify_reproducibility(
+    *, root: Path, spec: WorldBuildSpec | None = None
+) -> dict[str, Any]:
     """Regenerate into a temp sibling and compare aggregate hashes for key artifacts."""
     import tempfile
 
-    with tempfile.TemporaryDirectory(prefix="m5_world_repro_") as tmp:
-        tmp_root = Path(tmp) / "m5_world"
-        summary2 = build_m5_world(root=tmp_root, force=True)
+    spec = spec or m5_world_spec()
+    with tempfile.TemporaryDirectory(prefix=f"{spec.dataset_root_name}_repro_") as tmp:
+        tmp_root = Path(tmp) / spec.dataset_root_name
+        summary2 = build_m5_world(root=tmp_root, force=True, spec=spec)
         freeze1 = json.loads((root / "FREEZE.json").read_text(encoding="utf-8"))
         # Compare selected stable artifacts (world config fingerprint + doc hashes)
-        docs1 = sorted((root / M5_PARTITION / "documents").glob("*.json"))
-        docs2 = sorted((tmp_root / M5_PARTITION / "documents").glob("*.json"))
+        docs1 = sorted((root / spec.partition / "documents").glob("*.json"))
+        docs2 = sorted((tmp_root / spec.partition / "documents").glob("*.json"))
         same_count = len(docs1) == len(docs2)
         same_hashes = same_count and all(
             _sha256_file(a) == _sha256_file(b) for a, b in zip(docs1, docs2)
         )
         cov1 = (root / "structured" / "source_coverage_manifest.json").read_text()
         cov2 = (tmp_root / "structured" / "source_coverage_manifest.json").read_text()
+        map_path1 = root / "reference" / "ground_truth_mappings.json"
+        map_path2 = tmp_root / "reference" / "ground_truth_mappings.json"
+        if map_path1.exists() and map_path2.exists():
+            mappings_match: bool | None = (
+                map_path1.read_text() == map_path2.read_text()
+            )
+        else:
+            mappings_match = None
         return {
             "document_count_match": same_count,
             "document_hashes_match": same_hashes,
             "coverage_match": cov1 == cov2,
+            "identity_mappings_match": mappings_match,
             "original_aggregate": freeze1.get("aggregate_sha256"),
+            "regenerated_aggregate": summary2.get("aggregate_sha256"),
             "regenerated_ok": summary2.get("ok"),
         }
 

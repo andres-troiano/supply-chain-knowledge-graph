@@ -1,0 +1,119 @@
+{
+  "extraction": {
+    "document_id": "EDOC110",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nordic Bilbao Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nordic Bilbao Factory",
+            "start": 105,
+            "end": 126
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "filter housing, stainless type",
+        "evidence_spans": [
+          {
+            "quote": "filter housing, stainless type",
+            "start": 137,
+            "end": 167
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "filter housing, stainless type",
+          "product_code": "EITM-0040"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC110",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Provided the permit is granted, Nordic Bilbao Factory would add filter housing, stainless type (item code EITM-0040) to its output.",
+            "start": 73,
+            "end": 204
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "planned_or_conditional"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-003701",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "EITM-0040",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "planned_or_conditional",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

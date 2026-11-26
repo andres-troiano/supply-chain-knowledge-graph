@@ -1,0 +1,1660 @@
+{
+  "world_version": "m6.0-world-1.0.0",
+  "generated_at": "2026-11-26T03:53:33.600080+00:00",
+  "config": {
+    "partition": "development",
+    "seed": 20261201,
+    "n_suppliers": 40,
+    "facilities_per_supplier_min": 1,
+    "facilities_per_supplier_max": 2,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 40,
+    "n_no_match_suppliers": 6,
+    "n_no_match_facilities": 8,
+    "id_prefix": "E",
+    "multi_facility_incident_rate": 0.25
+  },
+  "topology_extension": {
+    "version": "m6.0-topology-ext-1.0.0",
+    "seed": 20261203,
+    "n_families": 12,
+    "edges_added": 47,
+    "families": [
+      {
+        "family_index": 0,
+        "finished_id": "EITM-0078",
+        "raw": "EITM-0025",
+        "shared": "EITM-0039",
+        "sub_a": "EITM-0041",
+        "sub_b": "EITM-0004",
+        "edges_added": 4
+      },
+      {
+        "family_index": 1,
+        "finished_id": "EITM-0048",
+        "raw": "EITM-0043",
+        "shared": "EITM-0045",
+        "sub_a": "EITM-0011",
+        "sub_b": "EITM-0046",
+        "edges_added": 4
+      },
+      {
+        "family_index": 2,
+        "finished_id": "EITM-0084",
+        "raw": "EITM-0031",
+        "shared": "EITM-0056",
+        "sub_a": "EITM-0058",
+        "sub_b": "EITM-0065",
+        "edges_added": 5
+      },
+      {
+        "family_index": 3,
+        "finished_id": "EITM-0150",
+        "raw": "EITM-0067",
+        "shared": "EITM-0111",
+        "sub_a": "EITM-0112",
+        "sub_b": "EITM-0052",
+        "edges_added": 4
+      },
+      {
+        "family_index": 4,
+        "finished_id": "EITM-0006",
+        "edges_added": 0,
+        "skipped": "insufficient_lower_index_items"
+      },
+      {
+        "family_index": 5,
+        "finished_id": "EITM-0132",
+        "raw": "EITM-0013",
+        "shared": "EITM-0032",
+        "sub_a": "EITM-0022",
+        "sub_b": "EITM-0070",
+        "edges_added": 4
+      },
+      {
+        "family_index": 6,
+        "finished_id": "EITM-0054",
+        "raw": "EITM-0019",
+        "shared": "EITM-0027",
+        "sub_a": "EITM-0017",
+        "sub_b": "EITM-0047",
+        "edges_added": 4
+      },
+      {
+        "family_index": 7,
+        "finished_id": "EITM-0144",
+        "raw": "EITM-0038",
+        "shared": "EITM-0092",
+        "sub_a": "EITM-0119",
+        "sub_b": "EITM-0059",
+        "edges_added": 4
+      },
+      {
+        "family_index": 8,
+        "finished_id": "EITM-0120",
+        "raw": "EITM-0044",
+        "shared": "EITM-0055",
+        "sub_a": "EITM-0064",
+        "sub_b": "EITM-0077",
+        "edges_added": 5
+      },
+      {
+        "family_index": 9,
+        "finished_id": "EITM-0012",
+        "raw": "EITM-0001",
+        "shared": "EITM-0007",
+        "sub_a": "EITM-0010",
+        "sub_b": "EITM-0005",
+        "edges_added": 3
+      },
+      {
+        "family_index": 10,
+        "finished_id": "EITM-0030",
+        "raw": "EITM-0003",
+        "shared": "EITM-0021",
+        "sub_a": "EITM-0029",
+        "sub_b": "EITM-0028",
+        "edges_added": 5
+      },
+      {
+        "family_index": 11,
+        "finished_id": "EITM-0102",
+        "raw": "EITM-0063",
+        "shared": "EITM-0081",
+        "sub_a": "EITM-0088",
+        "sub_b": "EITM-0089",
+        "edges_added": 5
+      }
+    ],
+    "applied": true,
+    "pre_extension_notes": [
+      "few_diamond_bom_patterns",
+      "few_converging_paths_to_orders"
+    ],
+    "pre_extension_multi_path": 2,
+    "pre_extension_diamonds": 2
+  },
+  "reference_topology": {
+    "n_suppliers": 40,
+    "n_facilities": 60,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 40,
+    "n_produces": 230,
+    "n_used_in": 192,
+    "n_order_items": 711,
+    "n_affects": 50,
+    "max_bom_depth": 10,
+    "bom_depth_histogram": {
+      "0": 69,
+      "1": 42,
+      "2": 27,
+      "3": 20,
+      "4": 17,
+      "5": 7,
+      "6": 3,
+      "7": 5,
+      "8": 4,
+      "9": 4,
+      "10": 2
+    },
+    "ordered_products_by_upstream_depth": {
+      "deep_4_plus": 151,
+      "shallow_0_1": 54,
+      "intermediate_2_3": 16
+    },
+    "incident_to_order_path_length_histogram": {
+      "3": 573,
+      "4": 645,
+      "5": 519,
+      "6": 488,
+      "7": 488,
+      "8": 396,
+      "9": 321,
+      "10": 274,
+      "11": 98
+    },
+    "n_parents_with_branching": 54,
+    "n_shared_components": 38,
+    "max_children_per_parent": 4,
+    "max_parents_per_constituent": 4,
+    "n_diamond_pairs": 169,
+    "n_multi_path_item_order_pairs": 67,
+    "n_single_sourced_items": 60,
+    "n_multi_sourced_items": 65,
+    "n_zero_producer_items": 75,
+    "exposure_pending_orders": [
+      0,
+      0,
+      0,
+      0,
+      11,
+      13,
+      16,
+      23,
+      23,
+      23,
+      23,
+      24,
+      27,
+      40,
+      45,
+      46,
+      50,
+      50,
+      52,
+      52,
+      52,
+      68,
+      74,
+      78,
+      78,
+      90,
+      105,
+      108,
+      108,
+      108,
+      110,
+      110,
+      111,
+      111,
+      113,
+      119,
+      119,
+      121,
+      121,
+      153
+    ],
+    "exposure_distinct_cardinalities": 24,
+    "exposure_zero_incidents": 4,
+    "exposure_min": 0,
+    "exposure_max": 153,
+    "n_multi_facility_incidents": 10,
+    "examples": {
+      "zero_exposure_incident": "EINC-016",
+      "low_exposure_incident": null,
+      "mid_exposure_incident": "EINC-001",
+      "high_exposure_incident": "EINC-002",
+      "ordered_depth_examples": {
+        "deep_4_plus": "EORD-0001",
+        "shallow_0_1": "EORD-0008",
+        "intermediate_2_3": "EORD-0020"
+      },
+      "single_sourced_item": "EITM-0020",
+      "multi_sourced_item": "EITM-0140",
+      "shared_component": "EITM-0001"
+    },
+    "notes": []
+  },
+  "reference_topology_before_extension": {
+    "n_suppliers": 40,
+    "n_facilities": 60,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 40,
+    "n_produces": 230,
+    "n_used_in": 145,
+    "n_order_items": 711,
+    "n_affects": 50,
+    "max_bom_depth": 8,
+    "bom_depth_histogram": {
+      "0": 82,
+      "1": 50,
+      "2": 33,
+      "3": 20,
+      "4": 9,
+      "5": 3,
+      "6": 1,
+      "7": 1,
+      "8": 1
+    },
+    "ordered_products_by_upstream_depth": {
+      "intermediate_2_3": 89,
+      "shallow_0_1": 119,
+      "deep_4_plus": 13
+    },
+    "incident_to_order_path_length_histogram": {
+      "3": 573,
+      "4": 367,
+      "5": 94,
+      "6": 169
+    },
+    "n_parents_with_branching": 33,
+    "n_shared_components": 22,
+    "max_children_per_parent": 4,
+    "max_parents_per_constituent": 3,
+    "n_diamond_pairs": 2,
+    "n_multi_path_item_order_pairs": 2,
+    "n_single_sourced_items": 60,
+    "n_multi_sourced_items": 65,
+    "n_zero_producer_items": 75,
+    "exposure_pending_orders": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      11,
+      13,
+      13,
+      13,
+      13,
+      13,
+      14,
+      16,
+      17,
+      17,
+      23,
+      23,
+      23,
+      23,
+      25,
+      25,
+      28,
+      29,
+      29,
+      29,
+      30,
+      30,
+      38,
+      38,
+      40,
+      46,
+      50,
+      50,
+      50,
+      52,
+      57,
+      64,
+      64,
+      64,
+      69
+    ],
+    "exposure_distinct_cardinalities": 19,
+    "exposure_zero_incidents": 5,
+    "exposure_min": 0,
+    "exposure_max": 69,
+    "n_multi_facility_incidents": 10,
+    "examples": {
+      "zero_exposure_incident": "EINC-004",
+      "low_exposure_incident": null,
+      "mid_exposure_incident": "EINC-001",
+      "high_exposure_incident": "EINC-010",
+      "ordered_depth_examples": {
+        "intermediate_2_3": "EORD-0001",
+        "shallow_0_1": "EORD-0002",
+        "deep_4_plus": "EORD-0011"
+      },
+      "single_sourced_item": "EITM-0020",
+      "multi_sourced_item": "EITM-0140",
+      "shared_component": "EITM-0001"
+    },
+    "notes": [
+      "few_diamond_bom_patterns",
+      "few_converging_paths_to_orders"
+    ]
+  },
+  "observable_topology": {
+    "n_suppliers": 40,
+    "n_facilities": 60,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 22,
+    "n_produces": 210,
+    "n_used_in": 192,
+    "n_order_items": 711,
+    "n_affects": 29,
+    "max_bom_depth": 10,
+    "bom_depth_histogram": {
+      "0": 69,
+      "1": 42,
+      "2": 27,
+      "3": 20,
+      "4": 17,
+      "5": 7,
+      "6": 3,
+      "7": 5,
+      "8": 4,
+      "9": 4,
+      "10": 2
+    },
+    "ordered_products_by_upstream_depth": {
+      "deep_4_plus": 151,
+      "shallow_0_1": 54,
+      "intermediate_2_3": 16
+    },
+    "incident_to_order_path_length_histogram": {
+      "3": 336,
+      "4": 428,
+      "5": 342,
+      "6": 228,
+      "7": 256,
+      "8": 215,
+      "9": 208,
+      "10": 114,
+      "11": 65
+    },
+    "n_parents_with_branching": 54,
+    "n_shared_components": 38,
+    "max_children_per_parent": 4,
+    "max_parents_per_constituent": 4,
+    "n_diamond_pairs": 169,
+    "n_multi_path_item_order_pairs": 67,
+    "n_single_sourced_items": 65,
+    "n_multi_sourced_items": 56,
+    "n_zero_producer_items": 79,
+    "exposure_pending_orders": [
+      0,
+      0,
+      13,
+      23,
+      27,
+      27,
+      46,
+      50,
+      52,
+      52,
+      68,
+      70,
+      74,
+      78,
+      105,
+      108,
+      108,
+      110,
+      111,
+      119,
+      121,
+      126
+    ],
+    "exposure_distinct_cardinalities": 18,
+    "exposure_zero_incidents": 2,
+    "exposure_min": 0,
+    "exposure_max": 126,
+    "n_multi_facility_incidents": 7,
+    "examples": {
+      "zero_exposure_incident": "EINC-016",
+      "low_exposure_incident": null,
+      "mid_exposure_incident": "EINC-001",
+      "high_exposure_incident": "EINC-002",
+      "ordered_depth_examples": {
+        "deep_4_plus": "EORD-0001",
+        "shallow_0_1": "EORD-0008",
+        "intermediate_2_3": "EORD-0020"
+      },
+      "single_sourced_item": "EITM-0190",
+      "multi_sourced_item": "EITM-0140",
+      "shared_component": "EITM-0001"
+    },
+    "notes": []
+  },
+  "reconstructed_topology": {
+    "n_suppliers": 40,
+    "n_facilities": 60,
+    "n_items": 200,
+    "n_customers": 40,
+    "n_orders": 350,
+    "n_incidents": 22,
+    "n_produces": 208,
+    "n_used_in": 192,
+    "n_order_items": 711,
+    "n_affects": 29,
+    "max_bom_depth": 10,
+    "bom_depth_histogram": {
+      "0": 69,
+      "1": 42,
+      "2": 27,
+      "3": 20,
+      "4": 17,
+      "5": 7,
+      "6": 3,
+      "7": 5,
+      "8": 4,
+      "9": 4,
+      "10": 2
+    },
+    "ordered_products_by_upstream_depth": {
+      "deep_4_plus": 151,
+      "shallow_0_1": 54,
+      "intermediate_2_3": 16
+    },
+    "incident_to_order_path_length_histogram": {
+      "3": 336,
+      "4": 404,
+      "5": 342,
+      "6": 202,
+      "7": 222,
+      "8": 183,
+      "9": 208,
+      "10": 114,
+      "11": 65
+    },
+    "n_parents_with_branching": 54,
+    "n_shared_components": 38,
+    "max_children_per_parent": 4,
+    "max_parents_per_constituent": 4,
+    "n_diamond_pairs": 169,
+    "n_multi_path_item_order_pairs": 67,
+    "n_single_sourced_items": 65,
+    "n_multi_sourced_items": 56,
+    "n_zero_producer_items": 79,
+    "exposure_pending_orders": [
+      0,
+      0,
+      0,
+      13,
+      23,
+      27,
+      27,
+      27,
+      46,
+      50,
+      52,
+      68,
+      70,
+      78,
+      105,
+      108,
+      108,
+      110,
+      111,
+      119,
+      121,
+      126
+    ],
+    "exposure_distinct_cardinalities": 17,
+    "exposure_zero_incidents": 3,
+    "exposure_min": 0,
+    "exposure_max": 126,
+    "n_multi_facility_incidents": 7,
+    "examples": {
+      "zero_exposure_incident": "EINC-016",
+      "low_exposure_incident": null,
+      "mid_exposure_incident": "EINC-001",
+      "high_exposure_incident": "EINC-002",
+      "ordered_depth_examples": {
+        "deep_4_plus": "EORD-0001",
+        "shallow_0_1": "EORD-0008",
+        "intermediate_2_3": "EORD-0020"
+      },
+      "single_sourced_item": "EITM-0190",
+      "multi_sourced_item": "EITM-0140",
+      "shared_component": "EITM-0001"
+    },
+    "notes": []
+  },
+  "coverage": {
+    "version": "m5.0-coverage-1.0.0",
+    "seed": 20261201,
+    "documentary_only_produces": [
+      [
+        "EFAC-000101",
+        "EITM-0020"
+      ],
+      [
+        "EFAC-000302",
+        "EITM-0165"
+      ],
+      [
+        "EFAC-000401",
+        "EITM-0102"
+      ],
+      [
+        "EFAC-001001",
+        "EITM-0018"
+      ],
+      [
+        "EFAC-001201",
+        "EITM-0039"
+      ],
+      [
+        "EFAC-001701",
+        "EITM-0138"
+      ],
+      [
+        "EFAC-002201",
+        "EITM-0026"
+      ],
+      [
+        "EFAC-002201",
+        "EITM-0154"
+      ],
+      [
+        "EFAC-002401",
+        "EITM-0067"
+      ],
+      [
+        "EFAC-002402",
+        "EITM-0176"
+      ],
+      [
+        "EFAC-002501",
+        "EITM-0008"
+      ],
+      [
+        "EFAC-002501",
+        "EITM-0158"
+      ],
+      [
+        "EFAC-002502",
+        "EITM-0028"
+      ],
+      [
+        "EFAC-002502",
+        "EITM-0184"
+      ],
+      [
+        "EFAC-003201",
+        "EITM-0080"
+      ],
+      [
+        "EFAC-003201",
+        "EITM-0112"
+      ],
+      [
+        "EFAC-003401",
+        "EITM-0003"
+      ],
+      [
+        "EFAC-003401",
+        "EITM-0053"
+      ],
+      [
+        "EFAC-003502",
+        "EITM-0149"
+      ],
+      [
+        "EFAC-003502",
+        "EITM-0163"
+      ]
+    ],
+    "documentary_only_incident_ids": [
+      "EINC-003",
+      "EINC-005",
+      "EINC-006",
+      "EINC-007",
+      "EINC-013",
+      "EINC-015",
+      "EINC-019",
+      "EINC-020",
+      "EINC-021",
+      "EINC-023",
+      "EINC-024",
+      "EINC-025",
+      "EINC-027",
+      "EINC-028",
+      "EINC-029",
+      "EINC-030",
+      "EINC-036",
+      "EINC-040"
+    ],
+    "corroboration_produces": [
+      [
+        "EFAC-000202",
+        "EITM-0148"
+      ],
+      [
+        "EFAC-000701",
+        "EITM-0109"
+      ],
+      [
+        "EFAC-001301",
+        "EITM-0168"
+      ],
+      [
+        "EFAC-001302",
+        "EITM-0087"
+      ],
+      [
+        "EFAC-001302",
+        "EITM-0135"
+      ],
+      [
+        "EFAC-001401",
+        "EITM-0003"
+      ],
+      [
+        "EFAC-001401",
+        "EITM-0124"
+      ],
+      [
+        "EFAC-001401",
+        "EITM-0179"
+      ],
+      [
+        "EFAC-001601",
+        "EITM-0039"
+      ],
+      [
+        "EFAC-001801",
+        "EITM-0060"
+      ],
+      [
+        "EFAC-001801",
+        "EITM-0077"
+      ],
+      [
+        "EFAC-002202",
+        "EITM-0042"
+      ],
+      [
+        "EFAC-002501",
+        "EITM-0144"
+      ],
+      [
+        "EFAC-002702",
+        "EITM-0074"
+      ],
+      [
+        "EFAC-003201",
+        "EITM-0092"
+      ],
+      [
+        "EFAC-003202",
+        "EITM-0089"
+      ],
+      [
+        "EFAC-003502",
+        "EITM-0014"
+      ],
+      [
+        "EFAC-003901",
+        "EITM-0058"
+      ],
+      [
+        "EFAC-003901",
+        "EITM-0171"
+      ],
+      [
+        "EFAC-004001",
+        "EITM-0040"
+      ]
+    ],
+    "structured_only_produces": [
+      [
+        "EFAC-000101",
+        "EITM-0041"
+      ],
+      [
+        "EFAC-000101",
+        "EITM-0111"
+      ],
+      [
+        "EFAC-000101",
+        "EITM-0140"
+      ],
+      [
+        "EFAC-000101",
+        "EITM-0190"
+      ],
+      [
+        "EFAC-000201",
+        "EITM-0192"
+      ],
+      [
+        "EFAC-000202",
+        "EITM-0087"
+      ],
+      [
+        "EFAC-000202",
+        "EITM-0161"
+      ],
+      [
+        "EFAC-000301",
+        "EITM-0028"
+      ],
+      [
+        "EFAC-000301",
+        "EITM-0140"
+      ],
+      [
+        "EFAC-000301",
+        "EITM-0192"
+      ],
+      [
+        "EFAC-000301",
+        "EITM-0193"
+      ],
+      [
+        "EFAC-000402",
+        "EITM-0146"
+      ],
+      [
+        "EFAC-000501",
+        "EITM-0070"
+      ],
+      [
+        "EFAC-000501",
+        "EITM-0184"
+      ],
+      [
+        "EFAC-000501",
+        "EITM-0188"
+      ],
+      [
+        "EFAC-000601",
+        "EITM-0049"
+      ],
+      [
+        "EFAC-000601",
+        "EITM-0106"
+      ],
+      [
+        "EFAC-000601",
+        "EITM-0148"
+      ],
+      [
+        "EFAC-000601",
+        "EITM-0159"
+      ],
+      [
+        "EFAC-000701",
+        "EITM-0018"
+      ],
+      [
+        "EFAC-000701",
+        "EITM-0032"
+      ],
+      [
+        "EFAC-000701",
+        "EITM-0074"
+      ],
+      [
+        "EFAC-000701",
+        "EITM-0156"
+      ],
+      [
+        "EFAC-000701",
+        "EITM-0171"
+      ],
+      [
+        "EFAC-000801",
+        "EITM-0005"
+      ],
+      [
+        "EFAC-000801",
+        "EITM-0119"
+      ],
+      [
+        "EFAC-000801",
+        "EITM-0187"
+      ],
+      [
+        "EFAC-000901",
+        "EITM-0068"
+      ],
+      [
+        "EFAC-000901",
+        "EITM-0076"
+      ],
+      [
+        "EFAC-000901",
+        "EITM-0137"
+      ],
+      [
+        "EFAC-000901",
+        "EITM-0159"
+      ],
+      [
+        "EFAC-001101",
+        "EITM-0062"
+      ],
+      [
+        "EFAC-001101",
+        "EITM-0102"
+      ],
+      [
+        "EFAC-001101",
+        "EITM-0103"
+      ],
+      [
+        "EFAC-001102",
+        "EITM-0101"
+      ],
+      [
+        "EFAC-001102",
+        "EITM-0144"
+      ],
+      [
+        "EFAC-001102",
+        "EITM-0182"
+      ],
+      [
+        "EFAC-001201",
+        "EITM-0014"
+      ],
+      [
+        "EFAC-001201",
+        "EITM-0098"
+      ],
+      [
+        "EFAC-001201",
+        "EITM-0174"
+      ],
+      [
+        "EFAC-001201",
+        "EITM-0189"
+      ],
+      [
+        "EFAC-001301",
+        "EITM-0027"
+      ],
+      [
+        "EFAC-001301",
+        "EITM-0048"
+      ],
+      [
+        "EFAC-001301",
+        "EITM-0074"
+      ],
+      [
+        "EFAC-001301",
+        "EITM-0132"
+      ],
+      [
+        "EFAC-001301",
+        "EITM-0142"
+      ],
+      [
+        "EFAC-001302",
+        "EITM-0051"
+      ],
+      [
+        "EFAC-001302",
+        "EITM-0108"
+      ],
+      [
+        "EFAC-001302",
+        "EITM-0138"
+      ],
+      [
+        "EFAC-001302",
+        "EITM-0143"
+      ],
+      [
+        "EFAC-001401",
+        "EITM-0011"
+      ],
+      [
+        "EFAC-001401",
+        "EITM-0098"
+      ],
+      [
+        "EFAC-001401",
+        "EITM-0102"
+      ],
+      [
+        "EFAC-001402",
+        "EITM-0014"
+      ],
+      [
+        "EFAC-001402",
+        "EITM-0048"
+      ],
+      [
+        "EFAC-001402",
+        "EITM-0080"
+      ],
+      [
+        "EFAC-001402",
+        "EITM-0112"
+      ],
+      [
+        "EFAC-001402",
+        "EITM-0156"
+      ],
+      [
+        "EFAC-001501",
+        "EITM-0005"
+      ],
+      [
+        "EFAC-001501",
+        "EITM-0064"
+      ],
+      [
+        "EFAC-001501",
+        "EITM-0139"
+      ],
+      [
+        "EFAC-001601",
+        "EITM-0042"
+      ],
+      [
+        "EFAC-001601",
+        "EITM-0109"
+      ],
+      [
+        "EFAC-001602",
+        "EITM-0006"
+      ],
+      [
+        "EFAC-001602",
+        "EITM-0017"
+      ],
+      [
+        "EFAC-001602",
+        "EITM-0025"
+      ],
+      [
+        "EFAC-001602",
+        "EITM-0034"
+      ],
+      [
+        "EFAC-001701",
+        "EITM-0167"
+      ],
+      [
+        "EFAC-001701",
+        "EITM-0184"
+      ],
+      [
+        "EFAC-001701",
+        "EITM-0188"
+      ],
+      [
+        "EFAC-001801",
+        "EITM-0058"
+      ],
+      [
+        "EFAC-001801",
+        "EITM-0073"
+      ],
+      [
+        "EFAC-001801",
+        "EITM-0141"
+      ],
+      [
+        "EFAC-001801",
+        "EITM-0142"
+      ],
+      [
+        "EFAC-001802",
+        "EITM-0005"
+      ],
+      [
+        "EFAC-001802",
+        "EITM-0009"
+      ],
+      [
+        "EFAC-001802",
+        "EITM-0018"
+      ],
+      [
+        "EFAC-001802",
+        "EITM-0144"
+      ],
+      [
+        "EFAC-001802",
+        "EITM-0171"
+      ],
+      [
+        "EFAC-001901",
+        "EITM-0087"
+      ],
+      [
+        "EFAC-001901",
+        "EITM-0122"
+      ],
+      [
+        "EFAC-001901",
+        "EITM-0124"
+      ],
+      [
+        "EFAC-002001",
+        "EITM-0058"
+      ],
+      [
+        "EFAC-002001",
+        "EITM-0140"
+      ],
+      [
+        "EFAC-002002",
+        "EITM-0047"
+      ],
+      [
+        "EFAC-002002",
+        "EITM-0068"
+      ],
+      [
+        "EFAC-002101",
+        "EITM-0006"
+      ],
+      [
+        "EFAC-002101",
+        "EITM-0026"
+      ],
+      [
+        "EFAC-002101",
+        "EITM-0081"
+      ],
+      [
+        "EFAC-002101",
+        "EITM-0112"
+      ],
+      [
+        "EFAC-002202",
+        "EITM-0086"
+      ],
+      [
+        "EFAC-002202",
+        "EITM-0143"
+      ],
+      [
+        "EFAC-002301",
+        "EITM-0061"
+      ],
+      [
+        "EFAC-002301",
+        "EITM-0099"
+      ],
+      [
+        "EFAC-002301",
+        "EITM-0158"
+      ],
+      [
+        "EFAC-002301",
+        "EITM-0163"
+      ],
+      [
+        "EFAC-002401",
+        "EITM-0005"
+      ],
+      [
+        "EFAC-002401",
+        "EITM-0006"
+      ],
+      [
+        "EFAC-002401",
+        "EITM-0025"
+      ],
+      [
+        "EFAC-002401",
+        "EITM-0109"
+      ],
+      [
+        "EFAC-002401",
+        "EITM-0197"
+      ],
+      [
+        "EFAC-002402",
+        "EITM-0012"
+      ],
+      [
+        "EFAC-002402",
+        "EITM-0072"
+      ],
+      [
+        "EFAC-002402",
+        "EITM-0149"
+      ],
+      [
+        "EFAC-002501",
+        "EITM-0057"
+      ],
+      [
+        "EFAC-002601",
+        "EITM-0076"
+      ],
+      [
+        "EFAC-002601",
+        "EITM-0178"
+      ],
+      [
+        "EFAC-002601",
+        "EITM-0194"
+      ],
+      [
+        "EFAC-002701",
+        "EITM-0046"
+      ],
+      [
+        "EFAC-002701",
+        "EITM-0050"
+      ],
+      [
+        "EFAC-002701",
+        "EITM-0129"
+      ],
+      [
+        "EFAC-002701",
+        "EITM-0166"
+      ],
+      [
+        "EFAC-002702",
+        "EITM-0147"
+      ],
+      [
+        "EFAC-002702",
+        "EITM-0182"
+      ],
+      [
+        "EFAC-002801",
+        "EITM-0036"
+      ],
+      [
+        "EFAC-002801",
+        "EITM-0086"
+      ],
+      [
+        "EFAC-002801",
+        "EITM-0101"
+      ],
+      [
+        "EFAC-002802",
+        "EITM-0031"
+      ],
+      [
+        "EFAC-002802",
+        "EITM-0054"
+      ],
+      [
+        "EFAC-002802",
+        "EITM-0093"
+      ],
+      [
+        "EFAC-002802",
+        "EITM-0098"
+      ],
+      [
+        "EFAC-002802",
+        "EITM-0103"
+      ],
+      [
+        "EFAC-002802",
+        "EITM-0130"
+      ],
+      [
+        "EFAC-002901",
+        "EITM-0032"
+      ],
+      [
+        "EFAC-002901",
+        "EITM-0073"
+      ],
+      [
+        "EFAC-002901",
+        "EITM-0083"
+      ],
+      [
+        "EFAC-002901",
+        "EITM-0101"
+      ],
+      [
+        "EFAC-002901",
+        "EITM-0111"
+      ],
+      [
+        "EFAC-002901",
+        "EITM-0169"
+      ],
+      [
+        "EFAC-003001",
+        "EITM-0052"
+      ],
+      [
+        "EFAC-003001",
+        "EITM-0090"
+      ],
+      [
+        "EFAC-003001",
+        "EITM-0118"
+      ],
+      [
+        "EFAC-003001",
+        "EITM-0147"
+      ],
+      [
+        "EFAC-003001",
+        "EITM-0183"
+      ],
+      [
+        "EFAC-003002",
+        "EITM-0066"
+      ],
+      [
+        "EFAC-003002",
+        "EITM-0097"
+      ],
+      [
+        "EFAC-003002",
+        "EITM-0148"
+      ],
+      [
+        "EFAC-003002",
+        "EITM-0167"
+      ],
+      [
+        "EFAC-003002",
+        "EITM-0194"
+      ],
+      [
+        "EFAC-003101",
+        "EITM-0064"
+      ],
+      [
+        "EFAC-003101",
+        "EITM-0097"
+      ],
+      [
+        "EFAC-003201",
+        "EITM-0036"
+      ],
+      [
+        "EFAC-003202",
+        "EITM-0102"
+      ],
+      [
+        "EFAC-003202",
+        "EITM-0112"
+      ],
+      [
+        "EFAC-003202",
+        "EITM-0159"
+      ],
+      [
+        "EFAC-003202",
+        "EITM-0172"
+      ],
+      [
+        "EFAC-003301",
+        "EITM-0141"
+      ],
+      [
+        "EFAC-003301",
+        "EITM-0142"
+      ],
+      [
+        "EFAC-003301",
+        "EITM-0152"
+      ],
+      [
+        "EFAC-003301",
+        "EITM-0180"
+      ],
+      [
+        "EFAC-003301",
+        "EITM-0192"
+      ],
+      [
+        "EFAC-003401",
+        "EITM-0067"
+      ],
+      [
+        "EFAC-003501",
+        "EITM-0048"
+      ],
+      [
+        "EFAC-003501",
+        "EITM-0110"
+      ],
+      [
+        "EFAC-003502",
+        "EITM-0027"
+      ],
+      [
+        "EFAC-003502",
+        "EITM-0051"
+      ],
+      [
+        "EFAC-003502",
+        "EITM-0061"
+      ],
+      [
+        "EFAC-003502",
+        "EITM-0112"
+      ],
+      [
+        "EFAC-003502",
+        "EITM-0171"
+      ],
+      [
+        "EFAC-003601",
+        "EITM-0054"
+      ],
+      [
+        "EFAC-003601",
+        "EITM-0057"
+      ],
+      [
+        "EFAC-003601",
+        "EITM-0138"
+      ],
+      [
+        "EFAC-003601",
+        "EITM-0144"
+      ],
+      [
+        "EFAC-003601",
+        "EITM-0169"
+      ],
+      [
+        "EFAC-003602",
+        "EITM-0068"
+      ],
+      [
+        "EFAC-003701",
+        "EITM-0003"
+      ],
+      [
+        "EFAC-003701",
+        "EITM-0097"
+      ],
+      [
+        "EFAC-003701",
+        "EITM-0161"
+      ],
+      [
+        "EFAC-003801",
+        "EITM-0041"
+      ],
+      [
+        "EFAC-003801",
+        "EITM-0124"
+      ],
+      [
+        "EFAC-003801",
+        "EITM-0156"
+      ],
+      [
+        "EFAC-003801",
+        "EITM-0158"
+      ],
+      [
+        "EFAC-003801",
+        "EITM-0194"
+      ],
+      [
+        "EFAC-003802",
+        "EITM-0037"
+      ],
+      [
+        "EFAC-003802",
+        "EITM-0053"
+      ],
+      [
+        "EFAC-003802",
+        "EITM-0061"
+      ],
+      [
+        "EFAC-003802",
+        "EITM-0126"
+      ],
+      [
+        "EFAC-003802",
+        "EITM-0140"
+      ],
+      [
+        "EFAC-003802",
+        "EITM-0150"
+      ],
+      [
+        "EFAC-003901",
+        "EITM-0004"
+      ],
+      [
+        "EFAC-003901",
+        "EITM-0061"
+      ],
+      [
+        "EFAC-003901",
+        "EITM-0098"
+      ],
+      [
+        "EFAC-003901",
+        "EITM-0106"
+      ],
+      [
+        "EFAC-003901",
+        "EITM-0134"
+      ],
+      [
+        "EFAC-003902",
+        "EITM-0032"
+      ],
+      [
+        "EFAC-003902",
+        "EITM-0056"
+      ],
+      [
+        "EFAC-003902",
+        "EITM-0131"
+      ],
+      [
+        "EFAC-003902",
+        "EITM-0176"
+      ],
+      [
+        "EFAC-003902",
+        "EITM-0183"
+      ],
+      [
+        "EFAC-004001",
+        "EITM-0081"
+      ]
+    ],
+    "notes": {
+      "n_doc_only_produces_requested": 20,
+      "n_doc_only_incidents_requested": 18,
+      "n_corroboration_requested": 20
+    }
+  },
+  "documentary": {
+    "n_documents": 110,
+    "type_counts": {
+      "supplier_announcement": 61,
+      "risk_bulletin": 42,
+      "incident_report": 7
+    },
+    "chars_min": 233,
+    "chars_median": 396,
+    "chars_max": 1854,
+    "words_min": 35,
+    "words_median": 59,
+    "words_max": 275,
+    "stats": {
+      "corpus_id": "m5.0-stage-a-documentary-1.0.0",
+      "n_documents": 110,
+      "n_assertions": 150,
+      "n_multi_assertion_documents": 38,
+      "documents_by_type": {
+        "supplier_announcement": 61,
+        "risk_bulletin": 42,
+        "incident_report": 7
+      },
+      "documents_by_layout": {
+        "announcement": 61,
+        "bulletin": 42,
+        "report": 7
+      },
+      "assertions_by_predicate": {
+        "AFFECTS": 27,
+        "PRODUCES": 111,
+        "OPERATES": 12
+      },
+      "assertions_by_role": {
+        "partial": 11,
+        "corroboration": 75,
+        "negative": 8,
+        "novel_produces": 20,
+        "conflict": 6,
+        "conditional": 8,
+        "distractor": 6,
+        "novel_affects": 10,
+        "ambiguous": 6
+      },
+      "dispositions": {
+        "ambiguous_entity": 6,
+        "attribute_conflict": 6,
+        "eligible_attribute_corroboration": 37,
+        "eligible_novel_fact": 39,
+        "eligible_relationship_corroboration": 38,
+        "historical_not_current": 1,
+        "negative_assertion": 9,
+        "planned_or_conditional": 8,
+        "possible_only": 2,
+        "rejected_or_unendorsed": 2,
+        "unresolved_entity": 2
+      },
+      "canonical_facts": {
+        "novel": 39,
+        "corroboration": 75
+      },
+      "scenario_tag_counts": {
+        "ambiguous_mention": 4,
+        "attribute_conflict": 6,
+        "corroboration_produces": 43,
+        "distractor": 8,
+        "documentary_only_affects": 17,
+        "documentary_only_produces": 16,
+        "historical_production": 1,
+        "multi_assertion": 38,
+        "multi_event": 1,
+        "multi_facility": 4,
+        "negative": 8,
+        "ownership_context": 12,
+        "partial_knowledge": 10,
+        "planned_or_conditional": 8,
+        "unknown_lead_time": 8,
+        "unresolved_mention": 2
+      },
+      "words": {
+        "min": 35,
+        "max": 275,
+        "mean": 68.1,
+        "by_layout_mean": {
+          "announcement": 69.5,
+          "bulletin": 41.9,
+          "report": 213.3
+        },
+        "report_min": 172,
+        "report_max": 275
+      },
+      "publication_dates": {
+        "first": "2026-02-07",
+        "last": "2026-05-31",
+        "as_of_date": "2026-06-01"
+      },
+      "coverage": {
+        "documentary_only_incidents_covered": 18,
+        "documentary_only_incidents_total": 18,
+        "documentary_only_produces_covered": 20,
+        "documentary_only_produces_total": 20,
+        "corroboration_produces_covered": 20,
+        "corroboration_produces_total": 20
+      },
+      "review_sample_size": 14
+    },
+    "review_sample_ids": [
+      "EDOC001",
+      "EDOC008",
+      "EDOC023",
+      "EDOC040",
+      "EDOC057",
+      "EDOC060",
+      "EDOC067",
+      "EDOC071",
+      "EDOC073",
+      "EDOC074",
+      "EDOC078",
+      "EDOC083",
+      "EDOC095",
+      "EDOC104"
+    ]
+  },
+  "reconstruction": {
+    "configuration_id": "E3_multi_attribute_frozen_dev",
+    "counts": {
+      "suppliers": 40,
+      "facilities": 60,
+      "items": 200,
+      "customers": 40,
+      "orders": 350,
+      "incidents": 22,
+      "produces": 208,
+      "used_in": 192,
+      "order_items": 711,
+      "affects": 29
+    },
+    "quarantined": 2,
+    "incomplete_incidents": [],
+    "lineage_count": 1612
+  },
+  "cross_source_path_candidates": 25,
+  "textual_knowledge_estimate": {
+    "documentary_chars": 51073,
+    "documentary_words": 7492,
+    "n_structured_source_records_approx": 339,
+    "reconstructed_relationship_edges": 1550
+  },
+  "runtime_reference_isolation": {
+    "runtime_contains_annotations": false,
+    "runtime_contains_reference_world": false,
+    "runtime_contains_scenario_labels": false,
+    "reference_dir": "reference"
+  }
+}

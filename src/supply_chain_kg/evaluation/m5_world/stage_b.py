@@ -23,6 +23,7 @@ from supply_chain_kg.evaluation.m5_world.extract_runner import (
     ensure_m5_ledger,
     load_runtime_documents,
 )
+from supply_chain_kg.evaluation.m5_world.world_spec import resolve_world_spec
 from supply_chain_kg.evaluation.m5_world.preflight import PILOT_DOCUMENT_IDS
 from supply_chain_kg.knowledge_construction.linking import M33_E3_CONFIGURATION
 from supply_chain_kg.knowledge_construction.pipeline import ConstructionConfig, construct_partition
@@ -38,7 +39,13 @@ PILOT_MAX_USD = 1.0
 PILOT_MAX_REQUESTS = 42
 PILOT_MAX_OUTPUT_TOKENS = 4096
 DEFAULT_OUT = REPO_ROOT / "extraction_output" / "m5_pilot"
+# Historical default archive path (M5). Prefer resolve_world_spec(...).archive_dir(world_root).
 ARCHIVE_DIR = REPO_ROOT / "data" / "m5_world" / "archives" / "l2_extraction"
+
+
+def _ledger_for_world(world_root: Path) -> tuple[Path, str]:
+    spec = resolve_world_spec(world_root)
+    return spec.ledger_path(), spec.ledger_rel
 
 
 def _result_payload(result) -> dict[str, Any]:
@@ -110,7 +117,7 @@ def run_paid_pilot(
         raise RuntimeError(f"pilot documents missing from runtime corpus: {missing}")
     documents = [all_docs[i] for i in ids]
 
-    ledger_path = REPO_ROOT / DEFAULT_LEDGER_REL
+    ledger_path, ledger_rel = _ledger_for_world(world_root)
     ledger = ensure_m5_ledger(ledger_path)
     if ledger.estimated_spend_usd > 0 or ledger.paid_requests > 0:
         # Allow resume only for cache hits; budget still enforced from ledger totals.
@@ -182,7 +189,7 @@ def run_paid_pilot(
         "document_content_hashes": {d.document_id: d.content_hash for d in documents},
         "stop_reason": stop_reason,
         "ledger": {
-            "path": DEFAULT_LEDGER_REL,
+            "path": ledger_rel,
             "estimated_spend_usd": ledger.estimated_spend_usd,
             "paid_requests": ledger.paid_requests,
             "uncertain_spend_events": ledger.uncertain_spend_events,
@@ -220,7 +227,7 @@ def verify_offline_replay(
         d.document_id: d
         for d in load_runtime_documents(world_root / M5_PARTITION / "documents")
     }
-    ledger_path = REPO_ROOT / DEFAULT_LEDGER_REL
+    ledger_path, _ledger_rel = _ledger_for_world(world_root)
     before = UsageLedger.load(ledger_path)
     before_requests = before.paid_requests
     before_spend = before.estimated_spend_usd
@@ -291,7 +298,8 @@ def run_pilot_construction(
         for d in load_runtime_documents(world_root / M5_PARTITION / "documents")
         if d.document_id in ids
     ]
-    ledger = UsageLedger.load(REPO_ROOT / DEFAULT_LEDGER_REL)
+    ledger_path, _ = _ledger_for_world(world_root)
+    ledger = UsageLedger.load(ledger_path)
     extractor = _build_extractor(mode="offline_replay", allow_paid=False, ledger=ledger)
 
     def extract_fn(document: Document):
@@ -403,14 +411,17 @@ def run_pilot_construction(
     return report
 
 
-def ensure_archive_layout() -> Path:
-    ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
-    readme = ARCHIVE_DIR / "README.md"
+def ensure_archive_layout(world_root: Path | None = None) -> Path:
+    world_root = (world_root or (REPO_ROOT / "data" / "m5_world")).resolve()
+    spec = resolve_world_spec(world_root)
+    archive_dir = spec.archive_dir(world_root)
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    readme = archive_dir / "README.md"
     if not readme.exists():
         readme.write_text(
-            """# M5 L2 extraction archive (future freeze)
+            f"""# L2 extraction archive (future freeze)
 
-This directory is the documented location for the **frozen M5 L2 extraction archive**.
+World root: `{world_root}`
 
 After owner-approved full-corpus extraction, place here (or link) sufficient
 artifacts for an offline clone to reconstruct the combined graph **without**
@@ -426,21 +437,20 @@ paid API calls:
 - Failure information
 
 Do **not** store credentials, operational live ledgers, or unrelated cache contents
-in the versioned archive. The pilot run lives under `extraction_output/m5_pilot/`
-until the full archive is frozen by the owner.
+in the versioned archive.
 
 Stage B pilot does not populate the full archive.
 """,
             encoding="utf-8",
         )
     pointer = {
-        "archive_role": "future_frozen_m5_l2_extraction",
-        "pilot_artifacts": "extraction_output/m5_pilot/",
-        "ledger": DEFAULT_LEDGER_REL,
+        "archive_role": f"future_frozen_{spec.dataset_root_name}_l2_extraction",
+        "world_root": str(world_root),
+        "ledger": spec.ledger_rel,
         "populated": False,
     }
-    dump_json(ARCHIVE_DIR / "ARCHIVE_MANIFEST.json", pointer)
-    return ARCHIVE_DIR
+    dump_json(archive_dir / "ARCHIVE_MANIFEST.json", pointer)
+    return archive_dir
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -459,9 +469,11 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:  # noqa: BLE001
         pass
 
-    ensure_archive_layout()
+    world = args.world_root.resolve()
+    ensure_archive_layout(world)
     out = args.out
-    world = args.world_root
+    if world.name == "m6_world" and out == DEFAULT_OUT:
+        out = REPO_ROOT / "extraction_output" / "m6_pilot"
 
     if args.construction_only:
         report = run_pilot_construction(world_root=world, out_dir=out)

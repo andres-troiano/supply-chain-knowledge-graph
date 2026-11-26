@@ -1074,6 +1074,7 @@ def plan_scenarios(
     as_of_date: date = date(2026, 6, 1),
     structured_produces: set[tuple[str, str]] | None = None,
     structured_incident_ids: set[str] | None = None,
+    document_id_prefix: str = "GDOC",
 ) -> list[DocumentScenario]:
     """Plan ``~target_documents`` document scenarios (text-free, fully gold-labelled).
 
@@ -1140,7 +1141,7 @@ def plan_scenarios(
     ctx.rng.shuffle(docs)
     docs.sort(key=lambda d: d.publication_date)
     for i, doc in enumerate(docs, start=1):
-        doc.doc_id = f"GDOC{i:03d}"
+        doc.doc_id = f"{document_id_prefix}{i:03d}"
         doc.source_name = T.pick(ctx.rng, T.SOURCE_NAMES[doc.document_type])
         _assign_title(ctx, doc)
     return docs

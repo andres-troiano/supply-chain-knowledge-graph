@@ -1,0 +1,309 @@
+{
+  "extraction": {
+    "document_id": "EDOC090",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Osaka Plant",
+        "evidence_spans": [
+          {
+            "quote": "Delta Osaka Plant",
+            "start": 14,
+            "end": 31
+          },
+          {
+            "quote": "Delta Osaka Plant",
+            "start": 188,
+            "end": 205
+          },
+          {
+            "quote": "Delta Osaka Plant",
+            "start": 131,
+            "end": 148
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "steering rack, low-noise type",
+        "evidence_spans": [
+          {
+            "quote": "steering rack, low-noise type",
+            "start": 53,
+            "end": 82
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "steering rack, low-noise type",
+          "product_code": "EITM-0167"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "precision cooling fan",
+        "evidence_spans": [
+          {
+            "quote": "precision cooling fan",
+            "start": 241,
+            "end": 262
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "precision cooling fan"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M4",
+        "entity_type": "Supplier",
+        "surface_form": "Delta Industrial AB",
+        "evidence_spans": [
+          {
+            "quote": "Delta Industrial AB",
+            "start": 106,
+            "end": 125
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC090",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Delta Osaka Plant continues to include steering rack, low-noise type (item code EITM-0167).",
+            "start": 0,
+            "end": 105
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC090",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 7,
+          "lead_time_text": "7 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Delta Osaka Plant remains an established producer of precision cooling fan.",
+            "start": 188,
+            "end": 263
+          },
+          {
+            "quote": "Production lead time stands at 7 days.",
+            "start": 264,
+            "end": 302
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "EDOC090",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M4"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Delta Industrial AB runs Delta Osaka Plant as part of its manufacturing network.",
+            "start": 106,
+            "end": 186
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Ownership already present in the authoritative ERP catalog"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "corroboration_produces",
+      "ownership_context",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-001701",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "EITM-0167",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "EITM-0188",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M4",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "ESUP-0017",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_relationship_corroboration",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_attribute_corroboration",
+      "notes": null
+    },
+    {
+      "assertion_id": "A3",
+      "disposition": "eligible_relationship_corroboration",
+      "notes": "Ownership already present in the authoritative ERP catalog"
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "EFAC-001701",
+      "object_canonical_id": "EITM-0167",
+      "relationship_attributes": {},
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": false,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "EFAC-001701",
+      "object_canonical_id": "EITM-0188",
+      "relationship_attributes": {
+        "lead_time_days": 7
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": false,
+      "notes": null
+    },
+    {
+      "fact_id": "F3",
+      "predicate": "OPERATES",
+      "subject_canonical_id": "ESUP-0017",
+      "object_canonical_id": "EFAC-001701",
+      "relationship_attributes": {},
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A3"
+      ],
+      "is_novel": false,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

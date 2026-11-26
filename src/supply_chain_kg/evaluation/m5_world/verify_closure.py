@@ -26,6 +26,15 @@ FULL_OUT = REPO_ROOT / "extraction_output" / "m5_full"
 REPORTS = WORLD / "reports"
 
 
+def resolve_closure_paths(world_root: Path | None = None) -> tuple[Path, Path, Path]:
+    """Return (world_root, full_out, reports) for M5 or M6."""
+    from supply_chain_kg.evaluation.m5_world.world_spec import resolve_world_spec
+
+    root = (world_root or WORLD).resolve()
+    spec = resolve_world_spec(root)
+    return root, spec.extraction_out_dir(), root / "reports"
+
+
 def _test_settings() -> Settings:
     s = Settings(
         neo4j_uri="bolt://127.0.0.1:7688",

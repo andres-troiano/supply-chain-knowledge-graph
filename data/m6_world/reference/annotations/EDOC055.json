@@ -1,0 +1,234 @@
+{
+  "extraction": {
+    "document_id": "EDOC055",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Delta Graz Campus",
+        "evidence_spans": [
+          {
+            "quote": "Delta Graz Campus",
+            "start": 14,
+            "end": 31
+          },
+          {
+            "quote": "Delta Graz Campus",
+            "start": 108,
+            "end": 125
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "low-noise brake caliper",
+        "evidence_spans": [
+          {
+            "quote": "low-noise brake caliper",
+            "start": 53,
+            "end": 76
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "low-noise brake caliper"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Item",
+        "surface_form": "low-noise drive shaft",
+        "evidence_spans": [
+          {
+            "quote": "low-noise drive shaft",
+            "start": 147,
+            "end": 168
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "low-noise drive shaft"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC055",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 8,
+          "lead_time_text": "8 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "The output at Delta Graz Campus continues to include low-noise brake caliper.",
+            "start": 0,
+            "end": 77
+          },
+          {
+            "quote": "Standard lead time is 8 days.",
+            "start": 78,
+            "end": 107
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC055",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M3"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": 22,
+          "lead_time_text": "22 days",
+          "lead_time_status": "stated",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Delta Graz Campus continues to produce low-noise drive shaft.",
+            "start": 108,
+            "end": 169
+          },
+          {
+            "quote": "Lead time for this item: 22 days.",
+            "start": 170,
+            "end": 203
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "corroboration_produces",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-001801",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "EITM-0142",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "EITM-0141",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_attribute_corroboration",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_attribute_corroboration",
+      "notes": null
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "EFAC-001801",
+      "object_canonical_id": "EITM-0142",
+      "relationship_attributes": {
+        "lead_time_days": 8
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": false,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "PRODUCES",
+      "subject_canonical_id": "EFAC-001801",
+      "object_canonical_id": "EITM-0141",
+      "relationship_attributes": {
+        "lead_time_days": 22
+      },
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": false,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

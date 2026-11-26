@@ -1,0 +1,173 @@
+{
+  "extraction": {
+    "document_id": "EDOC088",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Bilbao Plant",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Bilbao Plant",
+            "start": 63,
+            "end": 82
+          },
+          {
+            "quote": "Cobalt Bilbao Plant",
+            "start": 176,
+            "end": 195
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Item",
+        "surface_form": "heavy-duty pump impeller",
+        "evidence_spans": [
+          {
+            "quote": "heavy-duty pump impeller",
+            "start": 96,
+            "end": 120
+          },
+          {
+            "quote": "heavy-duty pump impeller",
+            "start": 148,
+            "end": 172
+          }
+        ],
+        "extracted_attributes": {
+          "product_name": "heavy-duty pump impeller"
+        },
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC088",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "historical",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": "2021",
+          "ceased_as_of_precision": "year",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Bilbao Plant manufactured heavy-duty pump impeller until 2021.",
+            "start": 63,
+            "end": 132
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC088",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "predicate": "PRODUCES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Item",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "produces",
+          "lead_time_days": null,
+          "lead_time_text": null,
+          "lead_time_status": "missing",
+          "ceased_as_of": null,
+          "ceased_as_of_precision": null,
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Production of heavy-duty pump impeller at Cobalt Bilbao Plant has been discontinued.",
+            "start": 134,
+            "end": 218
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Production discontinued; current-time denial"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "distractor",
+      "historical_production",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-002701",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Item",
+      "identity_status": "match",
+      "canonical_id": "EITM-0122",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "historical_not_current",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "negative_assertion",
+      "notes": "Production discontinued; current-time denial"
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

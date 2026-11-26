@@ -1,0 +1,205 @@
+{
+  "extraction": {
+    "document_id": "EDOC074",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Nimbus Munich Works",
+        "evidence_spans": [
+          {
+            "quote": "Nimbus Munich Works",
+            "start": 64,
+            "end": 83
+          }
+        ],
+        "extracted_attributes": {
+          "city": "Munich"
+        },
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nimbus Busan Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Nimbus Busan Foundry",
+            "start": 307,
+            "end": 327
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_strike",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": null,
+        "event_description": "Labor action at Nimbus Munich Works",
+        "occurrence_date": "2026-04-21",
+        "occurrence_date_text": "2026-04-21",
+        "reported_status": "mitigated",
+        "evidence": [
+          {
+            "quote": "Following a workers' strike on 2026-04-21, Nimbus Munich Works has had to scale back activity.",
+            "start": 21,
+            "end": 115
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a workers' strike",
+              "start": 31,
+              "end": 48
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-04-21",
+              "start": 52,
+              "end": 62
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "Mitigation measures",
+              "start": 116,
+              "end": 135
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC074",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Following a workers' strike on 2026-04-21, Nimbus Munich Works has had to scale back activity.",
+            "start": 21,
+            "end": 115
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC074",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Nimbus Busan Foundry was not affected.",
+            "start": 307,
+            "end": 345
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Sister facility explicitly stated as unaffected"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects",
+      "negative",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "ambiguous",
+      "canonical_id": null,
+      "candidate_canonical_ids": [
+        "EFAC-000101",
+        "EFAC-002001"
+      ],
+      "underlying_identity": "EFAC-002001",
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-002002",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-EDOC074-EV1",
+      "cross_document_group": "EINC-006",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "ambiguous_entity",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "negative_assertion",
+      "notes": "Sister facility explicitly stated as unaffected"
+    }
+  ],
+  "canonical_facts": [],
+  "negative_candidates": []
+}

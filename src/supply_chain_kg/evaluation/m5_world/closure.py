@@ -44,6 +44,7 @@ from supply_chain_kg.evaluation.m5_world.stage_b import (
     _result_payload,
     ensure_archive_layout,
 )
+from supply_chain_kg.evaluation.m5_world.world_spec import resolve_world_spec
 from supply_chain_kg.knowledge_construction.linking import M33_E3_CONFIGURATION
 from supply_chain_kg.knowledge_construction.models import ConstructionRunResult
 from supply_chain_kg.knowledge_construction.pipeline import ConstructionConfig, construct_partition
@@ -70,6 +71,17 @@ FULL_MAX_REQUESTS = 250
 FULL_MAX_OUTPUT_TOKENS = 4096
 DEFAULT_FULL_OUT = REPO_ROOT / "extraction_output" / "m5_full"
 WORLD_ROOT = REPO_ROOT / "data" / "m5_world"
+
+
+def _paths_for_world(world_root: Path) -> tuple[Path, Path, str, str]:
+    """Return (ledger_path, extraction_out_dir, ledger_rel, world_version)."""
+    spec = resolve_world_spec(world_root)
+    return (
+        spec.ledger_path(),
+        spec.extraction_out_dir(),
+        spec.ledger_rel,
+        spec.world_version,
+    )
 
 
 def _sha256_file(path: Path) -> str:
@@ -108,7 +120,8 @@ def run_full_extraction(
     """Extract all 110 docs; reuse pilot cache hits; pay only for cache misses."""
     docs = load_runtime_documents(world_root / M5_PARTITION / "documents")
     docs.sort(key=lambda d: d.document_id)
-    ledger = ensure_m5_ledger(REPO_ROOT / DEFAULT_LEDGER_REL)
+    ledger_path, _default_out, ledger_rel, world_version = _paths_for_world(world_root)
+    ledger = ensure_m5_ledger(ledger_path)
     before_requests = ledger.paid_requests
     before_spend = ledger.estimated_spend_usd
 
@@ -117,7 +130,8 @@ def run_full_extraction(
     per_doc.mkdir(parents=True, exist_ok=True)
 
     # Seed out_dir with pilot artifacts so partial/success are preserved even if cache oddities
-    pilot_docs = REPO_ROOT / "extraction_output" / "m5_pilot" / "documents"
+    pilot_name = "m6_pilot" if world_root.name == "m6_world" else "m5_pilot"
+    pilot_docs = REPO_ROOT / "extraction_output" / pilot_name / "documents"
     if pilot_docs.exists():
         for p in pilot_docs.glob("*.json"):
             if not (per_doc / p.name).exists():
@@ -158,11 +172,11 @@ def run_full_extraction(
                 stop_reason = "systematic_operational_failure"
                 break
 
-    ledger = UsageLedger.load(REPO_ROOT / DEFAULT_LEDGER_REL)
+    ledger = UsageLedger.load(ledger_path)
     summary = {
         "ok": stop_reason is None and len(results) == len(docs),
         "stage": "B_full",
-        "world_version": M5_WORLD_VERSION,
+        "world_version": world_version,
         "configuration_id": M5_EXTRACTOR_CONFIG_ID,
         "model_snapshot": DEFAULT_MODEL_SNAPSHOT,
         "prompt_id": M5_PROMPT_ID,
@@ -198,7 +212,7 @@ def run_full_extraction(
             "estimated_spend_usd": before_spend,
         },
         "ledger_after": {
-            "path": DEFAULT_LEDGER_REL,
+            "path": ledger_rel,
             "paid_requests": ledger.paid_requests,
             "estimated_spend_usd": ledger.estimated_spend_usd,
             "uncertain_spend_events": ledger.uncertain_spend_events,
@@ -400,7 +414,7 @@ def verify_archive_replay(
             "used_live_ledger": False,
         }
         dump_json(archive_dir / "offline_archive_replay_verification.json", report)
-        dump_json(WORLD_ROOT / "reports" / "offline_archive_replay_verification.json", report)
+        dump_json(world_root / "reports" / "offline_archive_replay_verification.json", report)
         return report
 
 
@@ -582,9 +596,15 @@ def build_and_persist_provenance(
 ) -> dict[str, Any]:
     """Rebuild structured provenance from persisted reconstruction + documentary merge."""
     from supply_chain_kg.evaluation.generator import generate_world
-    from supply_chain_kg.evaluation.m5_world.config import M5_DEV_CONFIG, M5_COVERAGE_SEED, M5_TOPOLOGY_SEED
-    from supply_chain_kg.evaluation.m5_world.coverage import apply_source_coverage, build_source_coverage
-    from supply_chain_kg.evaluation.m5_world.topology import enrich_topology, needs_topology_extension, analyze_topology
+    from supply_chain_kg.evaluation.m5_world.coverage import (
+        SourceCoverageManifest,
+        apply_source_coverage,
+    )
+    from supply_chain_kg.evaluation.m5_world.topology import (
+        analyze_topology,
+        enrich_topology,
+        needs_topology_extension,
+    )
     from supply_chain_kg.evaluation.m5_world.reconstruct import (
         reconstruct_m5_structured,
         build_structured_provenance_bundle,
@@ -592,27 +612,32 @@ def build_and_persist_provenance(
     from supply_chain_kg.provenance.documentary import build_documentary_provenance, merge_provenance_bundles
     from supply_chain_kg.provenance.models import ProvenanceBundle
 
+    spec = resolve_world_spec(world_root)
     # Prefer loading sources via regenerating observable world (deterministic, offline)
-    world = generate_world(M5_DEV_CONFIG)
+    world = generate_world(spec.generator_config)
     before = analyze_topology(world.canonical)
     if needs_topology_extension(before):
-        world, _ = enrich_topology(world, seed=M5_TOPOLOGY_SEED, n_families=12)
-    coverage = build_source_coverage(
-        world,
-        seed=M5_COVERAGE_SEED,
-        n_doc_only_produces=20,
-        n_doc_only_incidents=18,
-        n_corroboration=20,
-    )
+        world, _ = enrich_topology(
+            world, seed=spec.topology_seed, n_families=spec.n_topology_families
+        )
     # Load coverage from frozen manifest to stay exact
-    from supply_chain_kg.evaluation.m5_world.coverage import SourceCoverageManifest
-
     coverage = SourceCoverageManifest.from_dict(
         json.loads((world_root / "structured" / "source_coverage_manifest.json").read_text())
     )
     observable = apply_source_coverage(world, coverage)
+    # Prefer persisted observable sources when present (exact Stage A dump).
+    sources_dir = world_root / "structured" / "observable_sources"
+    if sources_dir.exists():
+        from supply_chain_kg.integration.adapters import load_heterogeneous_sources
+        from dataclasses import replace
+
+        observable = replace(
+            observable, sources=load_heterogeneous_sources(sources_dir)
+        )
     recon, _, _ = reconstruct_m5_structured(observable)
-    structured = build_structured_provenance_bundle(recon, observable, dataset_id="m5_development")
+    structured = build_structured_provenance_bundle(
+        recon, observable, dataset_id=spec.structured_dataset_id
+    )
     docs = load_runtime_documents(world_root / M5_PARTITION / "documents")
     documentary = build_documentary_provenance(run, docs)
     combined_prov = merge_provenance_bundles(structured, documentary)
@@ -670,6 +695,8 @@ def materialize_combined(
     combined: Dataset,
     provenance,
     reset: bool = True,
+    world_root: Path = WORLD_ROOT,
+    out_dir: Path = DEFAULT_FULL_OUT,
 ) -> dict[str, Any]:
     from supply_chain_kg.database import neo4j_session
     from supply_chain_kg.provenance.write import ingest_dataset_with_provenance
@@ -715,12 +742,15 @@ def materialize_combined(
             }
         )
         report["ok"] = True
-    dump_json(WORLD_ROOT / "reports" / "materialization_report.json", report)
-    dump_json(DEFAULT_FULL_OUT / "materialization_report.json", report)
+    (world_root / "reports").mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dump_json(world_root / "reports" / "materialization_report.json", report)
+    dump_json(out_dir / "materialization_report.json", report)
     return report
 
 
 def refresh_world_integrity(world_root: Path = WORLD_ROOT, *, stage: str = "B_full") -> str:
+    world_version = resolve_world_spec(world_root).world_version
     fps: dict[str, str] = {}
     for path in sorted(world_root.rglob("*")):
         if not path.is_file() or path.name in {"FREEZE.json", "integrity_manifest.json"}:
@@ -730,7 +760,7 @@ def refresh_world_integrity(world_root: Path = WORLD_ROOT, *, stage: str = "B_fu
     dump_json(
         world_root / "integrity_manifest.json",
         {
-            "world_version": M5_WORLD_VERSION,
+            "world_version": world_version,
             "aggregate_sha256": aggregate,
             "n_files": len(fps),
             "files": fps,
@@ -738,7 +768,7 @@ def refresh_world_integrity(world_root: Path = WORLD_ROOT, *, stage: str = "B_fu
         },
     )
     freeze = {
-        "world_version": M5_WORLD_VERSION,
+        "world_version": world_version,
         "frozen_at": datetime.now(timezone.utc).isoformat(),
         "aggregate_sha256": aggregate,
         "stage": stage,
@@ -746,7 +776,7 @@ def refresh_world_integrity(world_root: Path = WORLD_ROOT, *, stage: str = "B_fu
         "paid_scope": "full_corpus",
         "configuration_id": M5_EXTRACTOR_CONFIG_ID,
         "notes": (
-            "M5.0 Stage B full corpus extracted and archived. "
+            f"{world_version} Stage B full corpus extracted and archived. "
             "Combined graph under development/combined_graph; "
             "L2 archive under archives/l2_extraction/."
         ),
@@ -756,7 +786,9 @@ def refresh_world_integrity(world_root: Path = WORLD_ROOT, *, stage: str = "B_fu
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="M5.0 Stage B full closure")
+    parser = argparse.ArgumentParser(description="Stage B full closure (M5 or M6 world root)")
+    parser.add_argument("--world-root", type=Path, default=WORLD_ROOT)
+    parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--extract", action="store_true")
     parser.add_argument("--finalize-archive", action="store_true")
     parser.add_argument("--verify-archive-replay", action="store_true")
@@ -774,6 +806,11 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:  # noqa: BLE001
         pass
 
+    world_root = args.world_root.resolve()
+    _ledger_path, default_out, _ledger_rel, _wv = _paths_for_world(world_root)
+    out_dir = (args.out or default_out).resolve()
+    archive_dir = resolve_world_spec(world_root).archive_dir(world_root)
+
     if args.all:
         args.extract = not args.skip_extract
         args.finalize_archive = True
@@ -783,7 +820,7 @@ def main(argv: list[str] | None = None) -> int:
         args.materialize = True
 
     if args.extract:
-        summary = run_full_extraction()
+        summary = run_full_extraction(world_root=world_root, out_dir=out_dir)
         print(json.dumps({"extraction": {
             "ok": summary.get("ok"),
             "n_processed": summary.get("n_processed"),
@@ -798,7 +835,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     if args.finalize_archive:
-        man = finalize_extraction_archive()
+        man = finalize_extraction_archive(
+            world_root=world_root, full_out=out_dir, archive_dir=archive_dir
+        )
         print(json.dumps({"archive": {
             "n_documents": man["n_documents"],
             "n_cache_entries": man["n_cache_entries"],
@@ -806,7 +845,7 @@ def main(argv: list[str] | None = None) -> int:
         }}, indent=2))
 
     if args.verify_archive_replay:
-        rep = verify_archive_replay()
+        rep = verify_archive_replay(world_root=world_root, archive_dir=archive_dir)
         print(json.dumps({"archive_replay": {
             "ok": rep.get("ok"),
             "n_ok": rep.get("n_ok"),
@@ -819,7 +858,9 @@ def main(argv: list[str] | None = None) -> int:
     run = None
     combined = None
     if args.construct:
-        run, combined, crep = run_full_construction()
+        run, combined, crep = run_full_construction(
+            world_root=world_root, archive_dir=archive_dir, out_dir=out_dir
+        )
         print(json.dumps({"construction": {
             "ok": crep.get("ok"),
             "n_accepted": crep.get("n_accepted_facts"),
@@ -833,26 +874,32 @@ def main(argv: list[str] | None = None) -> int:
         if run is None:
             from supply_chain_kg.evaluation.m5_world.provenance_prep import load_construction_run_json
 
-            run = load_construction_run_json(DEFAULT_FULL_OUT / "construction_run.json")
-            combined = load_dataset(DEFAULT_FULL_OUT / "combined_dataset")
+            run = load_construction_run_json(out_dir / "construction_run.json")
+            combined = load_dataset(out_dir / "combined_dataset")
         prov_info = build_and_persist_provenance(
-            world_root=WORLD_ROOT, run=run, combined=combined, out_dir=DEFAULT_FULL_OUT
+            world_root=world_root, run=run, combined=combined, out_dir=out_dir
         )
         prov_bundle = prov_info["bundle"]
         print(json.dumps({"provenance": prov_info["summary"]}, indent=2))
 
     if args.materialize:
         if combined is None:
-            combined = load_dataset(DEFAULT_FULL_OUT / "combined_dataset")
+            combined = load_dataset(out_dir / "combined_dataset")
         if prov_bundle is None:
             prov_bundle = load_provenance_bundle(
-                WORLD_ROOT / "development" / "provenance" / "combined_provenance_bundle.json"
+                world_root / "development" / "provenance" / "combined_provenance_bundle.json"
             )
-        mat = materialize_combined(combined=combined, provenance=prov_bundle, reset=True)
+        mat = materialize_combined(
+            combined=combined,
+            provenance=prov_bundle,
+            reset=True,
+            world_root=world_root,
+            out_dir=out_dir,
+        )
         print(json.dumps({"materialization": {"ok": mat.get("ok"), "steps": len(mat.get("steps", []))}}, indent=2))
 
     if args.all or args.finalize_archive:
-        agg = refresh_world_integrity(stage="B_full")
+        agg = refresh_world_integrity(world_root=world_root, stage="B_full")
         print(json.dumps({"integrity_aggregate": agg}, indent=2))
     return 0
 

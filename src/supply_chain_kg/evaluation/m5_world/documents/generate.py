@@ -868,6 +868,7 @@ def generate_documentary_corpus(
     seed: int,
     target_documents: int = 110,
     as_of_date: date = date(2026, 6, 1),
+    document_id_prefix: str = "GDOC",
 ) -> DocumentaryCorpusResult:
     """Generate the documentary corpus and gold annotations for M5.0 Stage A.
 
@@ -883,6 +884,7 @@ def generate_documentary_corpus(
         target_documents=target_documents,
         item_aliases=item_aliases,
         as_of_date=as_of_date,
+        document_id_prefix=document_id_prefix,
     )
     facility_city = {f.id: f.city for f in reference.facilities}
 

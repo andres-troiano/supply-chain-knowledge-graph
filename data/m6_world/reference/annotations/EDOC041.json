@@ -1,0 +1,143 @@
+{
+  "extraction": {
+    "document_id": "EDOC041",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cipher Manchester Plant",
+        "evidence_spans": [
+          {
+            "quote": "Cipher Manchester Plant",
+            "start": 0,
+            "end": 23
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": null,
+        "event_type_normalized": null,
+        "event_type_normalization": null,
+        "event_description": "Operational disruption at Cipher Manchester Plant",
+        "occurrence_date": "2026-03-19",
+        "occurrence_date_text": "2026-03-19",
+        "reported_status": null,
+        "evidence": [
+          {
+            "quote": "Cipher Manchester Plant reported an interruption to production beginning 2026-03-19.",
+            "start": 0,
+            "end": 84
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [],
+          "occurrence_date": [
+            {
+              "quote": "2026-03-19",
+              "start": 73,
+              "end": 83
+            }
+          ],
+          "reported_status": []
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC041",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cipher Manchester Plant reported an interruption to production beginning 2026-03-19.",
+            "start": 0,
+            "end": 84
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "descriptive attributes withheld: no_type_no_status"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects",
+      "partial_knowledge"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-001001",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-EDOC041-EV1",
+      "cross_document_group": "EINC-024",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": "descriptive attributes withheld: no_type_no_status"
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-EDOC041-EV1",
+      "object_canonical_id": "EFAC-001001",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": null,
+        "start_date": "2026-03-19",
+        "status": null
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

@@ -1,0 +1,298 @@
+{
+  "extraction": {
+    "document_id": "EDOC065",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Gothenburg Plant",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Gothenburg Plant",
+            "start": 106,
+            "end": 129
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Nova Manchester Factory",
+        "evidence_spans": [
+          {
+            "quote": "Nova Manchester Factory",
+            "start": 134,
+            "end": 157
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Facility",
+        "surface_form": "Cobalt Bilbao Plant",
+        "evidence_spans": [
+          {
+            "quote": "Cobalt Bilbao Plant",
+            "start": 365,
+            "end": 384
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "labor_strike",
+        "event_type_normalized": "labor_strike",
+        "event_type_normalization": null,
+        "event_description": "Labor action at Cobalt Gothenburg Plant and Nova Manchester Factory",
+        "occurrence_date": "2026-04-15",
+        "occurrence_date_text": "2026-04-15",
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+            "start": 25,
+            "end": 158
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "A walkout by production workers",
+              "start": 25,
+              "end": 56
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "2026-04-15",
+              "start": 67,
+              "end": 77
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "remains open",
+              "start": 172,
+              "end": 184
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC065",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+            "start": 25,
+            "end": 158
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC065",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.",
+            "start": 25,
+            "end": 158
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "EDOC065",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M3"
+        },
+        "polarity": "negative",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "There has been no impact on Cobalt Bilbao Plant, which continues to operate as usual.",
+            "start": 337,
+            "end": 422
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Sister facility explicitly stated as unaffected"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects",
+      "negative",
+      "multi_facility",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-002702",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-003201",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-002701",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-EDOC065-EV1",
+      "cross_document_group": "EINC-025",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A3",
+      "disposition": "negative_assertion",
+      "notes": "Sister facility explicitly stated as unaffected"
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-EDOC065-EV1",
+      "object_canonical_id": "EFAC-002702",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "labor_strike",
+        "start_date": "2026-04-15",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-EDOC065-EV1",
+      "object_canonical_id": "EFAC-003201",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "labor_strike",
+        "start_date": "2026-04-15",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

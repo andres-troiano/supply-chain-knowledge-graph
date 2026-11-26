@@ -1,0 +1,316 @@
+{
+  "extraction": {
+    "document_id": "EDOC053",
+    "mentions": [
+      {
+        "mention_id": "M1",
+        "entity_type": "Facility",
+        "surface_form": "Cedar Basel Foundry",
+        "evidence_spans": [
+          {
+            "quote": "Cedar Basel Foundry",
+            "start": 52,
+            "end": 71
+          },
+          {
+            "quote": "Cedar Basel Foundry",
+            "start": 366,
+            "end": 385
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M2",
+        "entity_type": "Facility",
+        "surface_form": "Amber Manchester Campus",
+        "evidence_spans": [
+          {
+            "quote": "Amber Manchester Campus",
+            "start": 76,
+            "end": 99
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      },
+      {
+        "mention_id": "M3",
+        "entity_type": "Supplier",
+        "surface_form": "Cedar Industrial AG",
+        "evidence_spans": [
+          {
+            "quote": "Cedar Industrial AG",
+            "start": 341,
+            "end": 360
+          }
+        ],
+        "extracted_attributes": {},
+        "contextual_references": [],
+        "notes": null
+      }
+    ],
+    "events": [
+      {
+        "local_event_id": "EV1",
+        "event_type": "natural_disaster",
+        "event_type_normalized": "natural_disaster",
+        "event_type_normalization": null,
+        "event_description": "Flood damage at Cedar Basel Foundry and Amber Manchester Campus",
+        "occurrence_date": "2026-03-29",
+        "occurrence_date_text": "29 March 2026",
+        "reported_status": "open",
+        "evidence": [
+          {
+            "quote": "On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+            "start": 22,
+            "end": 138
+          }
+        ],
+        "attribute_evidence": {
+          "event_type": [
+            {
+              "quote": "a storm",
+              "start": 40,
+              "end": 47
+            }
+          ],
+          "occurrence_date": [
+            {
+              "quote": "29 March 2026",
+              "start": 25,
+              "end": 38
+            }
+          ],
+          "reported_status": [
+            {
+              "quote": "not yet been brought under control",
+              "start": 157,
+              "end": 191
+            }
+          ]
+        },
+        "attribute_notes": {}
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "A1",
+        "document_id": "EDOC053",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+            "start": 22,
+            "end": 138
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A2",
+        "document_id": "EDOC053",
+        "subject_reference": {
+          "kind": "local_event",
+          "entity_type": "Incident",
+          "local_event_id": "EV1"
+        },
+        "predicate": "AFFECTS",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M2"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "affects",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.",
+            "start": 22,
+            "end": 138
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": null
+      },
+      {
+        "assertion_id": "A3",
+        "document_id": "EDOC053",
+        "subject_reference": {
+          "kind": "mention",
+          "entity_type": "Supplier",
+          "mention_id": "M3"
+        },
+        "predicate": "OPERATES",
+        "object_reference": {
+          "kind": "mention",
+          "entity_type": "Facility",
+          "mention_id": "M1"
+        },
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_scope": "current_at_publication",
+        "source_stance": "endorsed",
+        "attributed_to": null,
+        "relationship_attributes": {
+          "attribute_kind": "operates",
+          "notes": null
+        },
+        "evidence_spans": [
+          {
+            "quote": "Cedar Industrial AG runs Cedar Basel Foundry as part of its manufacturing network.",
+            "start": 341,
+            "end": 423
+          }
+        ],
+        "stance_evidence_spans": [],
+        "notes": "Ownership already present in the authoritative ERP catalog"
+      }
+    ],
+    "provenance": {
+      "authoring_method": "scenario_authored",
+      "review_status": "programmatically_validated",
+      "notes": "m5.0-stage-a-documentary-1.0.0; templated generation with offset-exact evidence"
+    },
+    "scenarios": [
+      "documentary_only_affects",
+      "ownership_context",
+      "multi_facility",
+      "multi_assertion"
+    ]
+  },
+  "identities": [
+    {
+      "mention_id": "M1",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-000501",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M2",
+      "entity_type": "Facility",
+      "identity_status": "match",
+      "canonical_id": "EFAC-003902",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    },
+    {
+      "mention_id": "M3",
+      "entity_type": "Supplier",
+      "identity_status": "match",
+      "canonical_id": "ESUP-0005",
+      "candidate_canonical_ids": [],
+      "underlying_identity": null,
+      "notes": null
+    }
+  ],
+  "event_identities": [
+    {
+      "local_event_id": "EV1",
+      "planned_canonical_incident_id": "DOCINC-EDOC053-EV1",
+      "cross_document_group": "EINC-029",
+      "notes": "reports a reference incident"
+    }
+  ],
+  "eligibility": [
+    {
+      "assertion_id": "A1",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A2",
+      "disposition": "eligible_novel_fact",
+      "notes": null
+    },
+    {
+      "assertion_id": "A3",
+      "disposition": "eligible_relationship_corroboration",
+      "notes": "Ownership already present in the authoritative ERP catalog"
+    }
+  ],
+  "canonical_facts": [
+    {
+      "fact_id": "F1",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-EDOC053-EV1",
+      "object_canonical_id": "EFAC-000501",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-03-29",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A1"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F2",
+      "predicate": "AFFECTS",
+      "subject_canonical_id": "DOCINC-EDOC053-EV1",
+      "object_canonical_id": "EFAC-003902",
+      "relationship_attributes": {},
+      "incident_attributes": {
+        "type": "natural_disaster",
+        "start_date": "2026-03-29",
+        "status": "open"
+      },
+      "source_assertion_ids": [
+        "A2"
+      ],
+      "is_novel": true,
+      "notes": null
+    },
+    {
+      "fact_id": "F3",
+      "predicate": "OPERATES",
+      "subject_canonical_id": "ESUP-0005",
+      "object_canonical_id": "EFAC-000501",
+      "relationship_attributes": {},
+      "incident_attributes": null,
+      "source_assertion_ids": [
+        "A3"
+      ],
+      "is_novel": false,
+      "notes": null
+    }
+  ],
+  "negative_candidates": []
+}

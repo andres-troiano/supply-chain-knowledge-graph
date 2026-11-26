@@ -548,10 +548,9 @@ def _write_models(path: Path, rows: list, fieldnames: list[str]) -> None:
             writer.writerow({k: ("" if payload.get(k) is None else payload.get(k)) for k in fieldnames})
 
 
-def write_m1_fixture(root: Path | None = None) -> Path:
-    """Materialize fixture CSVs under data/heterogeneous/m1_fixture."""
-    root = root or FIXTURE_ROOT
-    sources = build_m1_heterogeneous_sources()
+def write_heterogeneous_sources(sources: HeterogeneousSources, root: Path) -> Path:
+    """Persist ERP / procurement / risk CSVs loadable by ``load_heterogeneous_sources``."""
+    root = Path(root)
     erp = sources.erp
     _write_models(
         root / "erp" / "suppliers.csv",
@@ -662,3 +661,9 @@ def write_m1_fixture(root: Path | None = None) -> Path:
         ["incident_ref", "location_id"],
     )
     return root
+
+
+def write_m1_fixture(root: Path | None = None) -> Path:
+    """Materialize fixture CSVs under data/heterogeneous/m1_fixture."""
+    root = root or FIXTURE_ROOT
+    return write_heterogeneous_sources(build_m1_heterogeneous_sources(), root)
