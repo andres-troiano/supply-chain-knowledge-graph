@@ -1,0 +1,43 @@
+{
+  "question_id": "M6Q-S03",
+  "family": "structural",
+  "proposed_wording": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+  "information_need": "Alternative sources map (Q6).",
+  "answer_type": "map_item_to_facilities",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": [
+    "comparison"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "incident_id": "EINC-004",
+    "item_to_alternative_facilities": {
+      "n_items": 6,
+      "complete_path": "references/sets/M6Q-S03.json",
+      "sample": {
+        "EITM-0032": [
+          "EFAC-000701",
+          "EFAC-003902"
+        ],
+        "EITM-0073": [
+          "EFAC-001801"
+        ],
+        "EITM-0083": []
+      }
+    }
+  },
+  "qualifications": [
+    "Known PRODUCES relationships in observable sources only",
+    "Not a claim of available capacity, qualified supply, or exhaustive real-world alternatives"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "map_set_equality",
+    "path": "references/sets/M6Q-S03.json"
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

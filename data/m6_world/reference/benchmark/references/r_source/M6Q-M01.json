@@ -1,0 +1,44 @@
+{
+  "question_id": "M6Q-M01",
+  "family": "semantic",
+  "proposed_wording": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+  "information_need": "Indirect item identification via alias + PRODUCES lookup.",
+  "answer_type": "entity_pair",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "item_id": "EITM-0148",
+    "item_name": "low-noise motor stator",
+    "aliases": [
+      "low-noise motor stator",
+      "motor stator, low-noise type",
+      "motor stator"
+    ],
+    "example_facility_id": "EFAC-000202",
+    "example_facility_name": "Nordic Austin Campus",
+    "all_structured_producers": [
+      "EFAC-000202",
+      "EFAC-000601",
+      "EFAC-003002"
+    ]
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "entity_pair",
+    "item_id": "EITM-0148",
+    "accept_item_name_or_id": true,
+    "facility_id_any_of": [
+      "EFAC-000202",
+      "EFAC-000601",
+      "EFAC-003002"
+    ],
+    "accept_facility_name_or_id": true
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

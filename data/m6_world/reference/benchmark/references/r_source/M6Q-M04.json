@@ -1,0 +1,135 @@
+{
+  "question_id": "M6Q-M04",
+  "family": "semantic",
+  "proposed_wording": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+  "information_need": "Semantic item discovery with ambiguity awareness.",
+  "answer_type": "mention_set_with_resolution_status",
+  "answerability": "answerable",
+  "identification_difficulty": "hard",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "unit": "documentary_mention",
+    "mentions": [
+      {
+        "document_id": "EDOC007",
+        "mention_id": "M2",
+        "surface_form": "compact cooling fan",
+        "identity_status": "match",
+        "canonical_id": "EITM-0062",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC009",
+        "mention_id": "M2",
+        "surface_form": "cooling fan, low-noise type",
+        "identity_status": "match",
+        "canonical_id": "EITM-0146",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC026",
+        "mention_id": "M2",
+        "surface_form": "cooling fan, low-noise type",
+        "identity_status": "match",
+        "canonical_id": "EITM-0146",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC042",
+        "mention_id": "M2",
+        "surface_form": "stainless cooling fan",
+        "identity_status": "match",
+        "canonical_id": "EITM-0020",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC090",
+        "mention_id": "M3",
+        "surface_form": "precision cooling fan",
+        "identity_status": "match",
+        "canonical_id": "EITM-0188",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC105",
+        "mention_id": "M3",
+        "surface_form": "compact cooling fan",
+        "identity_status": "match",
+        "canonical_id": "EITM-0062",
+        "uniquely_resolvable": true
+      }
+    ],
+    "n_mentions": 6,
+    "unique_item_ids_implied": [
+      "EITM-0020",
+      "EITM-0062",
+      "EITM-0146",
+      "EITM-0188"
+    ]
+  },
+  "qualifications": [
+    "Reference unit is each documentary mention containing head noun 'cooling fan', not the deduplicated item set",
+    "All six gold mentions are uniquely resolvable; answerability is complete for this mention set"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "mention_set_with_resolution_status",
+    "expected_mentions": [
+      {
+        "document_id": "EDOC007",
+        "mention_id": "M2",
+        "surface_form": "compact cooling fan",
+        "identity_status": "match",
+        "canonical_id": "EITM-0062",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC009",
+        "mention_id": "M2",
+        "surface_form": "cooling fan, low-noise type",
+        "identity_status": "match",
+        "canonical_id": "EITM-0146",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC026",
+        "mention_id": "M2",
+        "surface_form": "cooling fan, low-noise type",
+        "identity_status": "match",
+        "canonical_id": "EITM-0146",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC042",
+        "mention_id": "M2",
+        "surface_form": "stainless cooling fan",
+        "identity_status": "match",
+        "canonical_id": "EITM-0020",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC090",
+        "mention_id": "M3",
+        "surface_form": "precision cooling fan",
+        "identity_status": "match",
+        "canonical_id": "EITM-0188",
+        "uniquely_resolvable": true
+      },
+      {
+        "document_id": "EDOC105",
+        "mention_id": "M3",
+        "surface_form": "compact cooling fan",
+        "identity_status": "match",
+        "canonical_id": "EITM-0062",
+        "uniquely_resolvable": true
+      }
+    ],
+    "require_per_mention_resolution": true,
+    "unique_item_set_alone_insufficient": true
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

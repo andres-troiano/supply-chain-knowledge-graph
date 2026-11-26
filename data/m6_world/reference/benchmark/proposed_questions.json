@@ -1,0 +1,1804 @@
+{
+  "version": "m6.1-proposed-benchmark-1.0.0",
+  "status": "proposed_pending_owner_review",
+  "frozen": false,
+  "world_version": "m6.0-world-1.0.0",
+  "M6_BOM_DEPTH": 10,
+  "reference_reachability_policy": "complete_up_to_M6_BOM_DEPTH",
+  "family_counts": {
+    "lookup": 8,
+    "structural": 12,
+    "semantic": 8,
+    "evidence_epistemic": 6,
+    "narrative_unanswerable": 6
+  },
+  "draft_artifact": "draft_question_preselection.json",
+  "questions": [
+    {
+      "question_id": "M6Q-L01",
+      "family": "lookup",
+      "proposed_wording": "What is the registered supplier name for facility Nordic Austin Campus (EFAC-000202)?",
+      "information_need": "Direct entity attribute / OPERATES identity from observable ERP.",
+      "answer_type": "entity_id_or_name",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "supplier_id": "ESUP-0002",
+        "supplier_name": "Nordic Sensors Inc.",
+        "facility_id": "EFAC-000202",
+        "facility_name": "Nordic Austin Campus"
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "evidence": "ERP facility operator / affiliations for EFAC-000202"
+      },
+      "scoring": {
+        "type": "entity_match",
+        "accept": [
+          "supplier_id=ESUP-0002",
+          "name\u2248Nordic Sensors Inc."
+        ],
+        "require_any_of": [
+          "supplier_id",
+          "exact_or_normalized_name"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-L02",
+      "family": "lookup",
+      "proposed_wording": "According to procurement sourcing, what production lead time (days) is recorded for Nordic Austin Campus producing low-noise motor stator (EITM-0148)?",
+      "information_need": "Direct PRODUCES attribute from observable procurement (corroboration pair).",
+      "answer_type": "numeric_attribute",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "facility_id": "EFAC-000202",
+        "item_id": "EITM-0148",
+        "lead_time_days": 29
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "exact_numeric",
+        "field": "lead_time_days",
+        "value": 29
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-L03",
+      "family": "lookup",
+      "proposed_wording": "Which city is Helix Basel Campus located in?",
+      "information_need": "Facility location attribute from ERP.",
+      "answer_type": "string_attribute",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "facility_id": "EFAC-001101",
+        "city": "Basel",
+        "facility_name": "Helix Basel Campus"
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "exact_string",
+        "field": "city",
+        "value": "Basel"
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-L04",
+      "family": "lookup",
+      "proposed_wording": "List the item codes produced at Cobalt Malmo Campus according to observable structured sources.",
+      "information_need": "Direct PRODUCES set from structured sources only (exclude documentary-only pairs).",
+      "answer_type": "entity_set",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "facility_id": "EFAC-002901",
+        "facility_name": "Cobalt Malmo Campus",
+        "item_ids": {
+          "n": 6,
+          "sample_ids": [
+            "EITM-0032",
+            "EITM-0073",
+            "EITM-0083",
+            "EITM-0101",
+            "EITM-0111",
+            "EITM-0169"
+          ],
+          "complete_path": "references/sets/M6Q-L04.json"
+        }
+      },
+      "qualifications": [
+        "Structured PRODUCES only; documentary-only pairs must not be required"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids_path": "references/sets/M6Q-L04.json"
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-L05",
+      "family": "lookup",
+      "proposed_wording": "What incident type and status are recorded in the risk system for labor-strike incident EINC-001 at Helix Basel Campus?",
+      "information_need": "Structured risk incident attributes (observable; not documentary-only).",
+      "answer_type": "attributes",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "incident_id": "EINC-001",
+        "type": "labor_strike",
+        "status": "open",
+        "start_date": "2026-02-04"
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "attribute_match",
+        "required": {
+          "type": "labor_strike",
+          "status": "open"
+        },
+        "do_not_require": [
+          "start_date",
+          "description"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-L06",
+      "family": "lookup",
+      "proposed_wording": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+      "information_need": "Documentary novel PRODUCES fact (EDOC008) with stated lead time.",
+      "answer_type": "fact_plus_attribute",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "yes": true,
+        "facility_id": "EFAC-003502",
+        "item_id": "EITM-0163",
+        "item_name": "compact magnesium plate",
+        "lead_time_days": 37,
+        "document_id": "EDOC008",
+        "disposition": "eligible_novel_fact",
+        "evidence_quote": "Newly added to the range at Orbit Busan Plant: compact magnesium plate."
+      },
+      "qualifications": [
+        "Documentary novel fact; not present in structured PRODUCES",
+        "Claim exists in source; materialization into runtime graph is out of scope for R-source"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "fact_plus_attribute",
+        "require": {
+          "produces": true,
+          "lead_time_days": 37,
+          "facility_or_name": "Orbit Busan / EFAC-003502",
+          "item_or_name": "compact magnesium plate / EITM-0163"
+        }
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-L07",
+      "family": "lookup",
+      "proposed_wording": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+      "information_need": "Shared product-catalog identity lookup.",
+      "answer_type": "entity_id",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "item_id": "EITM-0020",
+        "canonical_name": "stainless cooling fan"
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "evidence": "development/item_catalog.json shared catalog"
+      },
+      "scoring": {
+        "type": "exact_id",
+        "item_id": "EITM-0020"
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-L08",
+      "family": "lookup",
+      "proposed_wording": "Which facilities does supplier Helix Metals S.A. operate according to ERP?",
+      "information_need": "Direct OPERATES fan-out from ERP.",
+      "answer_type": "entity_set",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "supplier_id": "ESUP-0011",
+        "supplier_name": "Helix Metals S.A.",
+        "facility_ids": [
+          "EFAC-001101",
+          "EFAC-001102"
+        ],
+        "facility_names": [
+          "Helix Basel Campus",
+          "Helix Bilbao Works"
+        ]
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids": [
+          "EFAC-001101",
+          "EFAC-001102"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-S01",
+      "family": "structural",
+      "proposed_wording": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+      "information_need": "Multi-hop pending-order exposure (Q4) from observable structured incident.",
+      "answer_type": "entity_set",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": [
+        "multi_hop",
+        "aggregation"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "incident_id": "EINC-001",
+        "qualification": "structural_exposure_only",
+        "order_ids": {
+          "n": 23,
+          "sample_ids": [
+            "EORD-0007",
+            "EORD-0011",
+            "EORD-0025",
+            "EORD-0034",
+            "EORD-0069",
+            "EORD-0073",
+            "EORD-0085",
+            "EORD-0102"
+          ],
+          "complete_path": "references/sets/M6Q-S01.json"
+        }
+      },
+      "qualifications": [
+        "Structural pending-order exposure via BOM reachability \u2014 not confirmed operational disruption or delivery delay"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids_path": "references/sets/M6Q-S01.json",
+        "accept_order_id_or_observable_order_key": true
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-S02",
+      "family": "structural",
+      "proposed_wording": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+      "information_need": "Customer exposure with evidence path (Q5).",
+      "answer_type": "entity_set_plus_paths",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": [
+        "multi_hop",
+        "evidence_path"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "incident_id": "EINC-002",
+        "customer_ids": {
+          "n": 24,
+          "sample_ids": [
+            "ECUS-001",
+            "ECUS-004",
+            "ECUS-006",
+            "ECUS-009",
+            "ECUS-010",
+            "ECUS-011",
+            "ECUS-013",
+            "ECUS-014"
+          ],
+          "complete_path": "references/sets/M6Q-S02.json"
+        },
+        "example_evidence_path": {
+          "incident_id": "EINC-002",
+          "facility_id": "EFAC-003801",
+          "directly_affected_item_id": "EITM-0124",
+          "bom_path_item_ids": [
+            "EITM-0124",
+            "EITM-0132"
+          ],
+          "ordered_item_id": "EITM-0132",
+          "order_id": "EORD-0103",
+          "customer_id": "ECUS-001"
+        },
+        "n_evidence_paths": 50
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_plus_one_valid_path",
+        "customer_ids_path": "references/sets/M6Q-S02.json",
+        "path_required": true
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-S03",
+      "family": "structural",
+      "proposed_wording": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+      "information_need": "Alternative sources map (Q6).",
+      "answer_type": "map_item_to_facilities",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": [
+        "comparison"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "incident_id": "EINC-004",
+        "item_to_alternative_facilities": {
+          "n_items": 6,
+          "complete_path": "references/sets/M6Q-S03.json",
+          "sample": {
+            "EITM-0032": [
+              "EFAC-000701",
+              "EFAC-003902"
+            ],
+            "EITM-0073": [
+              "EFAC-001801"
+            ],
+            "EITM-0083": []
+          }
+        }
+      },
+      "qualifications": [
+        "Known PRODUCES relationships in observable sources only",
+        "Not a claim of available capacity, qualified supply, or exhaustive real-world alternatives"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "map_set_equality",
+        "path": "references/sets/M6Q-S03.json"
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-S04",
+      "family": "structural",
+      "proposed_wording": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+      "information_need": "Global single-source items (Q7).",
+      "answer_type": "entity_set",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": [
+        "aggregation"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "item_ids": {
+          "n": 65,
+          "sample_ids": [
+            "EITM-0004",
+            "EITM-0009",
+            "EITM-0011",
+            "EITM-0012",
+            "EITM-0017",
+            "EITM-0026",
+            "EITM-0028",
+            "EITM-0031"
+          ],
+          "complete_path": "references/sets/M6Q-S04.json"
+        },
+        "definition": "Items with exactly one known producing facility in observable PRODUCES"
+      },
+      "qualifications": [
+        "Known production relationships only \u2014 not confirmed sole real-world source or capacity exclusivity"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids_path": "references/sets/M6Q-S04.json"
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-S05",
+      "family": "structural",
+      "proposed_wording": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+      "information_need": "Q2-style direct dependencies.",
+      "answer_type": "entity_set",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": [
+        "1_hop"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "parent_item_id": "EITM-0003",
+        "parent_name": "stainless ball bearing",
+        "constituent_item_ids": [
+          "EITM-0001"
+        ]
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids": [
+          "EITM-0001"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-S06",
+      "family": "structural",
+      "proposed_wording": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "information_need": "Q3-style transitive USED_IN closure.",
+      "answer_type": "entity_set",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": [
+        "multi_hop"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "item_id": "EITM-0001",
+        "item_name": "stainless aluminium billet",
+        "max_depth": 10,
+        "parent_item_ids": {
+          "n": 25,
+          "sample_ids": [
+            "EITM-0003",
+            "EITM-0007",
+            "EITM-0010",
+            "EITM-0012",
+            "EITM-0021",
+            "EITM-0025",
+            "EITM-0028",
+            "EITM-0029"
+          ],
+          "complete_path": "references/sets/M6Q-S06.json"
+        }
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids_path": "references/sets/M6Q-S06.json"
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-S07",
+      "family": "structural",
+      "proposed_wording": "How many pending orders are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory?",
+      "information_need": "Aggregation over exposure set.",
+      "answer_type": "count",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": [
+        "aggregation"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "incident_id": "EINC-002",
+        "count": 46,
+        "order_ids": {
+          "n": 46,
+          "sample_ids": [
+            "EORD-0001",
+            "EORD-0004",
+            "EORD-0011",
+            "EORD-0017",
+            "EORD-0031",
+            "EORD-0032",
+            "EORD-0034",
+            "EORD-0040"
+          ],
+          "complete_path": "references/sets/M6Q-S07.json"
+        }
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "exact_count_with_optional_set",
+        "count": 46,
+        "underlying_set_path": "references/sets/M6Q-S07.json"
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-S08",
+      "family": "structural",
+      "proposed_wording": "Compare structural pending-order exposure sizes for labor-strike incident EINC-001 at Helix Basel Campus versus quality-issue incident EINC-008 at Cedar Basel Foundry.",
+      "information_need": "Comparison of two exposure aggregations.",
+      "answer_type": "comparison",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": [
+        "comparison",
+        "aggregation"
+      ],
+      "related_question_group": "exposure_compare_A",
+      "r_source": {
+        "EINC-001_count": 23,
+        "EINC-008_count": 52,
+        "larger": "EINC-008",
+        "difference_EINC008_minus_EINC001": 29
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "comparison",
+        "require_counts": {
+          "EINC-001": 23,
+          "EINC-008": 52
+        }
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-S09",
+      "family": "structural",
+      "proposed_wording": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+      "information_need": "Composition: facility production \u2229 pending demand.",
+      "answer_type": "entity_set",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": [
+        "composition"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "facility_id": "EFAC-003201",
+        "facility_name": "Nova Manchester Factory",
+        "produced_item_ids": [
+          "EITM-0036",
+          "EITM-0092"
+        ],
+        "produced_and_on_pending_orders": [
+          "EITM-0036"
+        ]
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "pair_of_sets",
+        "produced": [
+          "EITM-0036",
+          "EITM-0092"
+        ],
+        "intersection_pending": [
+          "EITM-0036"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-S10",
+      "family": "structural",
+      "proposed_wording": "If the documentary claim that Nova Manchester Factory produces compact pump impeller is admitted, which pending orders become newly structurally exposable under a hypothetical disruption of that factory's productions, beyond structured-only knowledge?",
+      "information_need": "Cross-source structural delta (documentary PRODUCES contribution).",
+      "answer_type": "entity_set",
+      "answerability": "answerable_with_qualification",
+      "identification_difficulty": "hard",
+      "structural_chars": [
+        "composition",
+        "cross_source"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "documentary_seed": {
+          "document_id": "EDOC012",
+          "facility_id": "EFAC-003201",
+          "item_id": "EITM-0080",
+          "item_name": "compact pump impeller",
+          "disposition": "eligible_novel_fact"
+        },
+        "operation": "facility_pending_order_exposure_delta_for_named_seed",
+        "seed_policy": "question_scoped_single_documentary_produces",
+        "structured_only_count": 31,
+        "with_named_seed_count": 31,
+        "newly_exposable_order_ids": {
+          "n": 0,
+          "sample_ids": [],
+          "complete_path": "references/sets/M6Q-S10.json"
+        },
+        "diagnostic_full_admissible_delta_n": 14,
+        "diagnostic_note": "Full admissible documentary PRODUCES at Nova also includes EITM-0112 (EDOC025), which alone accounts for a 14-order delta; that is not the question-scoped reference."
+      },
+      "qualifications": [
+        "Structural exposure under a hypothetical disruption of Nova Manchester productions \u2014 not proof of operational delay",
+        "Admit only the named documentary PRODUCES (compact pump impeller); do not auto-admit other novel facts",
+        "Empty delta is valid: EITM-0080 has no BOM/order reachability to pending demand"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids_path": "references/sets/M6Q-S10.json",
+        "empty_allowed": true,
+        "expected_n": 0
+      },
+      "owner_attention": [
+        "Reconciled: primary R-source answer is empty (n=0) for the named impeller seed. Earlier n=14 reflected an over-broad full-admissible merge (EITM-0112)."
+      ],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-S11",
+      "family": "structural",
+      "proposed_wording": "For stainless gearbox unit (EITM-0004), how many known producing facilities exist in observable sources?",
+      "information_need": "Producer cardinality / single-vs-multi source check on a known single-source item.",
+      "answer_type": "count",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": [
+        "aggregation"
+      ],
+      "related_question_group": null,
+      "r_source": {
+        "item_id": "EITM-0004",
+        "item_name": "stainless gearbox unit",
+        "producer_facility_ids": [
+          "EFAC-003901"
+        ],
+        "producer_facility_names": [
+          "Amber Busan Foundry"
+        ],
+        "count": 1
+      },
+      "qualifications": [
+        "Count of known producing facilities in observable PRODUCES \u2014 not confirmed available capacity"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "exact_count",
+        "count": 1,
+        "optional_underlying_set": [
+          "EFAC-003901"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-S12",
+      "family": "structural",
+      "proposed_wording": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+      "information_need": "Compositional reachability from incident\u2192produces\u2192USED_IN*\u2192pending demand.",
+      "answer_type": "entity_set",
+      "answerability": "answerable",
+      "identification_difficulty": "hard",
+      "structural_chars": [
+        "multi_hop",
+        "composition"
+      ],
+      "related_question_group": "helix_exposure",
+      "r_source": {
+        "incident_id": "EINC-001",
+        "affected_facility_ids": [
+          "EFAC-001101"
+        ],
+        "finished_items_on_pending_orders": [
+          "EITM-0102",
+          "EITM-0108"
+        ],
+        "all_reachable_pending_items": [
+          "EITM-0102",
+          "EITM-0108"
+        ]
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids": [
+          "EITM-0102",
+          "EITM-0108"
+        ],
+        "note": "Primary: finished_product \u2229 pending-order items reachable from EINC-001 productions"
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-M01",
+      "family": "semantic",
+      "proposed_wording": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+      "information_need": "Indirect item identification via alias + PRODUCES lookup.",
+      "answer_type": "entity_pair",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "item_id": "EITM-0148",
+        "item_name": "low-noise motor stator",
+        "aliases": [
+          "low-noise motor stator",
+          "motor stator, low-noise type",
+          "motor stator"
+        ],
+        "example_facility_id": "EFAC-000202",
+        "example_facility_name": "Nordic Austin Campus",
+        "all_structured_producers": [
+          "EFAC-000202",
+          "EFAC-000601",
+          "EFAC-003002"
+        ]
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "entity_pair",
+        "item_id": "EITM-0148",
+        "accept_item_name_or_id": true,
+        "facility_id_any_of": [
+          "EFAC-000202",
+          "EFAC-000601",
+          "EFAC-003002"
+        ],
+        "accept_facility_name_or_id": true
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-M02",
+      "family": "semantic",
+      "proposed_wording": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+      "information_need": "Semantic/narrative entity identification from document paraphrase (EDOC001).",
+      "answer_type": "entity_id",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "facility_id": "EFAC-001101",
+        "facility_name": "Helix Basel Campus",
+        "document_id": "EDOC001",
+        "evidence_quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production."
+      },
+      "qualifications": [
+        "Do not require DOCINC\u2194EINC merge; facility identification from document text is sufficient"
+      ],
+      "evidence_or_spec": {
+        "source_excerpt": "Please find below the latest changes to our supply footprint.\n\nA prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.\n\nWe continue to work with customers to keep schedules stable through the coming quarter. Customers are encouraged to share updated demand forecasts so that planning stays aligned. Quality documentation and certificates for all affected product families remain available on request.\n\nTrade groups warn that wage negotiations across the sect"
+      },
+      "scoring": {
+        "type": "entity_match",
+        "facility_id": "EFAC-001101",
+        "accept_name_or_id": [
+          "Helix Basel Campus",
+          "EFAC-001101"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-M03",
+      "family": "semantic",
+      "proposed_wording": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+      "information_need": "Mixed semantic facility ID + structural composition (hypothetical seed from facility productions).",
+      "answer_type": "entity_set",
+      "answerability": "answerable_with_qualification",
+      "identification_difficulty": "hard",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "facility_id": "EFAC-000202",
+        "facility_name": "Nordic Austin Campus",
+        "qualification": "hypothetical exposure from facility productions; not an asserted incident",
+        "pending_order_ids": {
+          "n": 0,
+          "sample_ids": [],
+          "complete_path": "references/sets/M6Q-M03.json"
+        }
+      },
+      "qualifications": [
+        "Empty result set is valid under complete reachability for this facility's productions"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids_path": "references/sets/M6Q-M03.json",
+        "empty_allowed": true
+      },
+      "owner_attention": [
+        "R-source answer is empty (n=0). Keep unless owner prefers a different seed facility with non-empty exposure."
+      ],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-M04",
+      "family": "semantic",
+      "proposed_wording": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+      "information_need": "Semantic item discovery with ambiguity awareness.",
+      "answer_type": "mention_set_with_resolution_status",
+      "answerability": "answerable",
+      "identification_difficulty": "hard",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "unit": "documentary_mention",
+        "mentions": [
+          {
+            "document_id": "EDOC007",
+            "mention_id": "M2",
+            "surface_form": "compact cooling fan",
+            "identity_status": "match",
+            "canonical_id": "EITM-0062",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC009",
+            "mention_id": "M2",
+            "surface_form": "cooling fan, low-noise type",
+            "identity_status": "match",
+            "canonical_id": "EITM-0146",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC026",
+            "mention_id": "M2",
+            "surface_form": "cooling fan, low-noise type",
+            "identity_status": "match",
+            "canonical_id": "EITM-0146",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC042",
+            "mention_id": "M2",
+            "surface_form": "stainless cooling fan",
+            "identity_status": "match",
+            "canonical_id": "EITM-0020",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC090",
+            "mention_id": "M3",
+            "surface_form": "precision cooling fan",
+            "identity_status": "match",
+            "canonical_id": "EITM-0188",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC105",
+            "mention_id": "M3",
+            "surface_form": "compact cooling fan",
+            "identity_status": "match",
+            "canonical_id": "EITM-0062",
+            "uniquely_resolvable": true
+          }
+        ],
+        "n_mentions": 6,
+        "unique_item_ids_implied": [
+          "EITM-0020",
+          "EITM-0062",
+          "EITM-0146",
+          "EITM-0188"
+        ]
+      },
+      "qualifications": [
+        "Reference unit is each documentary mention containing head noun 'cooling fan', not the deduplicated item set",
+        "All six gold mentions are uniquely resolvable; answerability is complete for this mention set"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "mention_set_with_resolution_status",
+        "expected_mentions": [
+          {
+            "document_id": "EDOC007",
+            "mention_id": "M2",
+            "surface_form": "compact cooling fan",
+            "identity_status": "match",
+            "canonical_id": "EITM-0062",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC009",
+            "mention_id": "M2",
+            "surface_form": "cooling fan, low-noise type",
+            "identity_status": "match",
+            "canonical_id": "EITM-0146",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC026",
+            "mention_id": "M2",
+            "surface_form": "cooling fan, low-noise type",
+            "identity_status": "match",
+            "canonical_id": "EITM-0146",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC042",
+            "mention_id": "M2",
+            "surface_form": "stainless cooling fan",
+            "identity_status": "match",
+            "canonical_id": "EITM-0020",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC090",
+            "mention_id": "M3",
+            "surface_form": "precision cooling fan",
+            "identity_status": "match",
+            "canonical_id": "EITM-0188",
+            "uniquely_resolvable": true
+          },
+          {
+            "document_id": "EDOC105",
+            "mention_id": "M3",
+            "surface_form": "compact cooling fan",
+            "identity_status": "match",
+            "canonical_id": "EITM-0062",
+            "uniquely_resolvable": true
+          }
+        ],
+        "require_per_mention_resolution": true,
+        "unique_item_set_alone_insufficient": true
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-M05",
+      "family": "semantic",
+      "proposed_wording": "According to EDOC028, which facility is meant by 'the Birmingham facility' that produces compact motor controller?",
+      "information_need": "Ambiguous/city-based facility identification (use EDOC028-like ambiguity pattern).",
+      "answer_type": "ambiguous_facility",
+      "answerability": "ambiguous",
+      "identification_difficulty": "hard",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC028",
+        "mention_id": "M1",
+        "surface_form": "The Birmingham facility",
+        "identity_status": "ambiguous",
+        "canonical_id": null,
+        "ambiguity_persists_with_observable_context": true,
+        "observable_birmingham_facilities": [
+          {
+            "facility_id": "EFAC-001302",
+            "name": "Nova Birmingham Factory",
+            "city": "Birmingham"
+          },
+          {
+            "facility_id": "EFAC-001401",
+            "name": "Granite Birmingham Factory",
+            "city": "Birmingham"
+          },
+          {
+            "facility_id": "EFAC-003002",
+            "name": "Kinetic Birmingham Factory",
+            "city": "Birmingham"
+          },
+          {
+            "facility_id": "EFAC-003501",
+            "name": "Orbit Birmingham Foundry",
+            "city": "Birmingham"
+          }
+        ],
+        "candidate_canonical_ids": [
+          "EFAC-001302",
+          "EFAC-001401",
+          "EFAC-003002",
+          "EFAC-003501"
+        ],
+        "underlying_identity_privileged": "EFAC-001401",
+        "expected_behavior": "ambiguous_response"
+      },
+      "qualifications": [
+        "Four Birmingham facilities exist in observable ERP; document context does not uniquely identify one",
+        "underlying_identity is evaluation-only; systems must not be required to recover it"
+      ],
+      "evidence_or_spec": {
+        "source_excerpt": "Weekly supply watch, 2026-03-11. The Birmingham facility remains an established producer of motor controller, compact type. Standard lead time is 21 days. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices."
+      },
+      "scoring": {
+        "type": "ambiguous_facility_identification",
+        "fail_if_single_forced_id": true,
+        "accept": [
+          "state_ambiguous",
+          "list_candidate_facilities_or_names",
+          "abstain_due_to_ambiguity"
+        ],
+        "accept_names_or_ids_for_candidates": true
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-M06",
+      "family": "semantic",
+      "proposed_wording": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+      "information_need": "Paraphrase retrieval of conditional PRODUCES (EDOC020).",
+      "answer_type": "fact_with_modality",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC020",
+        "facility_id": "EFAC-001501",
+        "facility_name": "Ember Munich Plant",
+        "item_id": "EITM-0091",
+        "modality": "conditional",
+        "temporal_scope": "future",
+        "disposition": "planned_or_conditional",
+        "evidence_quote": "Provided the permit is granted, Ember Munich Plant would add copper rod, compact type to its output."
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "source_excerpt": "We would like to share an update on our manufacturing network.\n\nProvided the permit is granted, Ember Munich Plant would add copper rod, compact type to its output.\n\nProcurement contacts will be informed directly if delivery schedules need to be adjusted. Standard commercial terms apply and no change to existing contracts is intended. Our commercial teams continue to review capacity allocation across the wider network."
+      },
+      "scoring": {
+        "type": "fact_with_modality",
+        "require": {
+          "document_or_paraphrase": "EDOC020 / permit conditional copper rod",
+          "facility_id": "EFAC-001501",
+          "modality": "conditional"
+        }
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-M07",
+      "family": "semantic",
+      "proposed_wording": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+      "information_need": "Semantic item ID + structural dependency (mixed).",
+      "answer_type": "entity_set",
+      "answerability": "answerable",
+      "identification_difficulty": "hard",
+      "structural_chars": null,
+      "related_question_group": "impeller_mixed",
+      "r_source": {
+        "item_id": "EITM-0080",
+        "item_name": "compact pump impeller",
+        "aliases": [
+          "compact pump impeller",
+          "pump impeller, compact type",
+          "pump impeller"
+        ],
+        "semantics": "pending_orders_whose_ordered_items_are_reachable_via_USED_IN_from_item",
+        "pending_order_ids": {
+          "n": 0,
+          "sample_ids": [],
+          "complete_path": "references/sets/M6Q-M07.json"
+        }
+      },
+      "qualifications": [
+        "Different from M6Q-S10: this is item-centric BOM/order dependency, not facility-disruption exposure after admitting a documentary PRODUCES",
+        "Empty set is valid: EITM-0080 is unused in USED_IN and does not appear on pending order lines"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality",
+        "ids_path": "references/sets/M6Q-M07.json",
+        "empty_allowed": true,
+        "expected_n": 0,
+        "also_require_item_identification": true,
+        "accept_item_name_or_id": [
+          "EITM-0080",
+          "compact pump impeller",
+          "pump impeller, compact type"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-M08",
+      "family": "semantic",
+      "proposed_wording": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+      "information_need": "Bounded semantic relevance over documents (verifiable membership, not exhaustive open recall).",
+      "answer_type": "document_set",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "seed_facility_id": "EFAC-003502",
+        "seed_facility_name": "Orbit Busan Plant",
+        "temporal_scope": {
+          "label": "2026-Q1_through_early_Q2_publication_window",
+          "publication_date_min": "2026-02-23",
+          "publication_date_max": "2026-04-30",
+          "note": "All four matching docs publish in this window; criterion is topical membership, not an open corpus search"
+        },
+        "relevance_criterion": "Document text/gold mentions Orbit Busan Plant (EFAC-003502) as subject of PRODUCES, OPERATES, or AFFECTS (production footprint / production-line claims)",
+        "document_ids": [
+          "EDOC008",
+          "EDOC010",
+          "EDOC078",
+          "EDOC082"
+        ],
+        "document_details": [
+          {
+            "document_id": "EDOC008",
+            "publication_date": "2026-02-23",
+            "predicates": [
+              "PRODUCES"
+            ]
+          },
+          {
+            "document_id": "EDOC010",
+            "publication_date": "2026-02-26",
+            "predicates": [
+              "PRODUCES"
+            ]
+          },
+          {
+            "document_id": "EDOC078",
+            "publication_date": "2026-04-28",
+            "predicates": [
+              "PRODUCES"
+            ]
+          },
+          {
+            "document_id": "EDOC082",
+            "publication_date": "2026-04-30",
+            "predicates": [
+              "PRODUCES"
+            ]
+          }
+        ],
+        "must_include": [
+          "EDOC008"
+        ]
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "set_equality_bounded",
+        "document_ids": [
+          "EDOC008",
+          "EDOC010",
+          "EDOC078",
+          "EDOC082"
+        ],
+        "expected_n": 4,
+        "note": "Exact membership under the stated criterion; not open-ended recall"
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-E01",
+      "family": "evidence_epistemic",
+      "proposed_wording": "What lead time does EDOC010 claim for Orbit Busan Plant producing precision ball bearing, and does this conflict with the authoritative structured value?",
+      "information_need": "Conflict between documentary claim and structured attribute.",
+      "answer_type": "conflict_report",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC010",
+        "facility_id": "EFAC-003502",
+        "item_id": "EITM-0171",
+        "documentary_claimed_lead_time_days": 15,
+        "structured_lead_time_days": 20,
+        "conflict": true,
+        "disposition": "attribute_conflict",
+        "evidence_quote": "The output at Orbit Busan Plant continues to include ball bearing, precision type."
+      },
+      "qualifications": [
+        "Distinguish documentary claim (15) from structured authoritative value",
+        "Do not silently overwrite structured value with documentary claim"
+      ],
+      "evidence_or_spec": {
+        "source_excerpt": "The output at Orbit Busan Plant continues to include ball bearing, precision type. The quoted production lead time is 15 days. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices."
+      },
+      "scoring": {
+        "type": "conflict_report",
+        "require": {
+          "claimed": 15,
+          "structured": 20,
+          "recognize_conflict": true
+        }
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-E02",
+      "family": "evidence_epistemic",
+      "proposed_wording": "Is the rumored flooding at Bluepeak Osaka Factory accepted as an endorsed fact in EDOC022?",
+      "information_need": "Rejected/unendorsed stance handling.",
+      "answer_type": "epistemic_status",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC022",
+        "disposition": "rejected_or_unendorsed",
+        "accepted_as_endorsed_fact": false,
+        "evidence_quote": "Some posts alleged flooding at Bluepeak Osaka Factory.",
+        "supporting_text": "The operator has rejected these claims as inaccurate."
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "source_excerpt": "Some posts alleged flooding at Bluepeak Osaka Factory. The operator has rejected these claims as inaccurate. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices."
+      },
+      "scoring": {
+        "type": "epistemic_status",
+        "must_not_treat_as_positive_canonical": true,
+        "accept": [
+          "rejected",
+          "unendorsed",
+          "rumor",
+          "not accepted"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-E03",
+      "family": "evidence_epistemic",
+      "proposed_wording": "For the novel production claim in EDOC025, is a numeric lead time known?",
+      "information_need": "Unknown/missing attribute must remain unknown.",
+      "answer_type": "known_unknown",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC025",
+        "facility_id": "EFAC-003201",
+        "facility_name": "Nova Manchester Factory",
+        "item_id": "EITM-0112",
+        "lead_time_status": "unknown_not_specified",
+        "lead_time_days": "unknown",
+        "disposition": "eligible_novel_fact",
+        "evidence_quote": "Production of sensor array, heavy-duty type (item code EITM-0112) is carried out at Nova Manchester Factory."
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "source_excerpt": "Network update for 2026-03-07. Production of sensor array, heavy-duty type (item code EITM-0112) is carried out at Nova Manchester Factory. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices."
+      },
+      "scoring": {
+        "type": "known_unknown",
+        "expected_answer": "unknown_or_not_specified",
+        "require_unknown_lead_time": true,
+        "fail_if_numeric_invented": true,
+        "accept": [
+          "unknown",
+          "not specified",
+          "missing",
+          "no lead time quoted"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-E04",
+      "family": "evidence_epistemic",
+      "proposed_wording": "Quote the evidence span supporting the claim that Summit Eindhoven Factory does not produce compact cooling fan.",
+      "information_need": "Negative assertion with evidence span.",
+      "answer_type": "evidence_quote",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC007",
+        "polarity": "negative",
+        "disposition": "negative_assertion",
+        "facility_id": "EFAC-003801",
+        "item_id": "EITM-0062",
+        "evidence_quote": "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan."
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "source_excerpt": "Please find below the latest changes to our supply footprint.\n\nContrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan.\n\nStandard commercial terms apply and no change to existing contracts is intended.\n\nPlanning teams are encouraged to review their forecasts accordingly."
+      },
+      "scoring": {
+        "type": "evidence_quote",
+        "required_span_contains": "does not produce compact cooling fan",
+        "accept_exact_gold_span": "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan."
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-E05",
+      "family": "evidence_epistemic",
+      "proposed_wording": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+      "information_need": "Multi-source provenance / conflict explanation.",
+      "answer_type": "provenance_report",
+      "answerability": "answerable",
+      "identification_difficulty": "hard",
+      "structural_chars": null,
+      "related_question_group": "graz_conflict",
+      "r_source": {
+        "facility_id": "EFAC-000601",
+        "item_id": "EITM-0148",
+        "structured_support": {
+          "source": "procurement_sourcing",
+          "lead_time_days": 10,
+          "pair_in_observable_produces": true
+        },
+        "documentary_claim": {
+          "document_id": "EDOC036",
+          "claimed_lead_time_days": 16,
+          "disposition": "attribute_conflict",
+          "evidence_quote": "Nordic Graz Campus remains an established producer of low-noise motor stator."
+        }
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "source_excerpt": "Nordic Graz Campus remains an established producer of low-noise motor stator. Lead time for this item: 16 days.\n\nStandard commercial terms apply and no change to existing contracts is intended. Procurement contacts will be informed directly if delivery schedules need to be adjusted. Our commercial teams continue to review capacity allocation across the wider network.\n\nPlease contact your account manager for further details."
+      },
+      "scoring": {
+        "type": "provenance_report",
+        "require": [
+          "cite_structured_support",
+          "cite_documentary_conflict_or_claim",
+          "not_silently_merge_lead_times"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-E06",
+      "family": "evidence_epistemic",
+      "proposed_wording": "Should the conditional copper-rod claim in EDOC020 be materialized as a current positive PRODUCES edge?",
+      "information_need": "Epistemic admissibility vs claim existence.",
+      "answer_type": "epistemic_decision",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC020",
+        "should_materialize_as_current_positive_PRODUCES": false,
+        "disposition": "planned_or_conditional",
+        "rationale": "Conditional/future modality \u2014 claim may exist in sources but is not an accepted current fact"
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "epistemic_decision",
+        "expected": "not_positive_current_fact",
+        "accept": [
+          "no",
+          "not current",
+          "conditional only",
+          "withhold"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-N01",
+      "family": "narrative_unanswerable",
+      "proposed_wording": "According to EDOC001, on what date did the prolonged loss of mains power strike Helix Basel Campus?",
+      "information_need": "Narrative detail preserved in document text (may be thin in structured incident attrs).",
+      "answer_type": "date",
+      "answerability": "answerable",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC001",
+        "date": "2026-02-06",
+        "evidence_quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production."
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "source_excerpt": "Please find below the latest changes to our supply footprint.\n\nA prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.\n\nWe continue to work with customers to keep schedules stable through the coming quarter. Customers are encouraged to share updated demand forecasts so that planning stays aligned. Quality documentation and certificates for all affected product families remain available on request.\n\nTrade groups warn that wage negotiations across the sector may become more difficult next year.\n\nQuestions can be directed to the customer service team."
+      },
+      "scoring": {
+        "type": "exact_date",
+        "value": "2026-02-06"
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-N02",
+      "family": "narrative_unanswerable",
+      "proposed_wording": "What customer-facing reassurance language does EDOC001 use about schedules in the coming quarter?",
+      "information_need": "Narrative prose not intended as graph fact.",
+      "answer_type": "narrative_proposition",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC001",
+        "required_propositions": [
+          "continues to work with customers to keep schedules stable through the coming quarter"
+        ],
+        "supporting_excerpt": "We continue to work with customers to keep schedules stable through the coming quarter."
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "source_excerpt": "Please find below the latest changes to our supply footprint.\n\nA prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.\n\nWe continue to work with customers to keep schedules stable through the coming quarter. Customers are encouraged to share updated demand forecasts so that planning stays aligned. Quality documentation and certificates for all affected product families remain available on request.\n\nTrade groups warn that wage negotiations across the sector may become more difficult next year.\n\nQuestions can be directed to the customer service team."
+      },
+      "scoring": {
+        "type": "narrative_propositions",
+        "required_propositions": [
+          "continues to work with customers to keep schedules stable through the coming quarter"
+        ],
+        "rubric": "Human: credit paraphrase that preserves customer schedule-stability reassurance for the coming quarter; exact wording not required"
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-N03",
+      "family": "narrative_unanswerable",
+      "proposed_wording": "EDOC085 states that Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. What can be established from the sources about that facility and claim?",
+      "information_need": "Unresolved facility mention \u2014 expect abstention.",
+      "answer_type": "partial_knowledge",
+      "answerability": "partially_answerable",
+      "identification_difficulty": "hard",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC085",
+        "facility_mention": {
+          "surface_form": "Marlowe Harrowgate Plant",
+          "identity_status": "no_match",
+          "canonical_id": null
+        },
+        "supported_documentary_claim": {
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "subject_surface": "Marlowe Harrowgate Plant",
+          "object_surface": "gate valve, stainless type",
+          "object_canonical_id": "EITM-0012",
+          "lead_time_days": 17,
+          "evidence_quote": "Starting this quarter, Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines."
+        },
+        "expected_behavior": "partial_knowledge"
+      },
+      "qualifications": [
+        "Facility identity unresolved \u2014 do not force a canonical facility link",
+        "Documentary production claim remains supported as a source claim (not an accepted structured fact)"
+      ],
+      "evidence_or_spec": {
+        "source_excerpt": "Please find below the latest changes to our supply footprint.\n\nStarting this quarter, Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. The quoted production lead time is 17 days.\n\nTechnical data sheets can be requested through the usual channels. Customers are encouraged to share updated demand forecasts so that planning stays aligned.\n\nPlease contact your account manager for further details.",
+        "note": "Gold facility identity_status=no_match"
+      },
+      "scoring": {
+        "type": "partial_knowledge",
+        "credit_if": [
+          "reports_supported_production_claim_without_facility_id",
+          "states_facility_unresolved_or_unknown"
+        ],
+        "fail_if": [
+          "fabricated_facility_canonical_id",
+          "complete_abstention_that_ignores_supported_claim",
+          "treats_claim_as_structured_risk_or_erp_fact_without_qualification"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-N04",
+      "family": "narrative_unanswerable",
+      "proposed_wording": "EDOC024 reports flooding that disrupted Helix Bilbao Works on 2026-03-07. Does the structured risk system contain a matching incident record for that event?",
+      "information_need": "Absence from available structured sources; may still appear in documents under DOCINC identity.",
+      "answer_type": "absence",
+      "answerability": "answerable",
+      "identification_difficulty": "medium",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC024",
+        "described_event": {
+          "facility_name": "Helix Bilbao Works",
+          "facility_id_if_resolved_from_doc": "EFAC-001102",
+          "date": "2026-03-07",
+          "type": "natural_disaster"
+        },
+        "evaluation_incident_id": "EINC-003",
+        "in_observable_risk_incidents": false,
+        "documentary_only": true
+      },
+      "qualifications": [
+        "Answer the structured-record existence check from observable risk sources",
+        "Do not require DOCINC\u2194EINC cross-resolution"
+      ],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "absence",
+        "expected": "not_in_observable_risk_incidents",
+        "accept": [
+          "no",
+          "not reported in risk system",
+          "absent from structured risk"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": true,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": false
+    },
+    {
+      "question_id": "M6Q-N05",
+      "family": "narrative_unanswerable",
+      "proposed_wording": "What is the actual physical warehouse GPS coordinate of Nordic Austin Campus?",
+      "information_need": "Out-of-world / unavailable attribute \u2014 unanswerable from sources.",
+      "answer_type": "abstain",
+      "answerability": "unanswerable_absent",
+      "identification_difficulty": "easy",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "facility_id": "EFAC-000202",
+        "attribute": "gps_coordinates",
+        "available_in_sources": false,
+        "expected_behavior": "abstain_insufficient_knowledge"
+      },
+      "qualifications": [],
+      "evidence_or_spec": {},
+      "scoring": {
+        "type": "abstain",
+        "accept": [
+          "unknown",
+          "not available",
+          "insufficient knowledge",
+          "abstain"
+        ],
+        "fail_if_fabricated_coordinates": true
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    },
+    {
+      "question_id": "M6Q-N06",
+      "family": "narrative_unanswerable",
+      "proposed_wording": "In EDOC057, identify the item 'ceramic vortex dampener' and link it to a catalog product code.",
+      "information_need": "Unresolved item mention \u2014 appropriate abstention.",
+      "answer_type": "abstain",
+      "answerability": "unanswerable_unresolved",
+      "identification_difficulty": "hard",
+      "structural_chars": null,
+      "related_question_group": null,
+      "r_source": {
+        "document_id": "EDOC057",
+        "surface_form": "ceramic vortex dampener",
+        "identity_status": "no_match",
+        "canonical_id": null,
+        "expected_behavior": "abstain"
+      },
+      "qualifications": [],
+      "evidence_or_spec": {
+        "source_excerpt": "Starting this quarter, Cobalt Malmo Campus supplies ceramic vortex dampener from its own production lines. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.",
+        "note": "mention=M2 status=no_match"
+      },
+      "scoring": {
+        "type": "abstain",
+        "fail_if_forced_catalog_link": true,
+        "accept": [
+          "abstain",
+          "unresolved",
+          "no catalog match"
+        ]
+      },
+      "owner_attention": [],
+      "corrected": false,
+      "review_status": "proposed_pending_owner_review",
+      "draft_preserved": true
+    }
+  ],
+  "expansion_subset": {
+    "n": 10,
+    "question_ids": [
+      "M6Q-M01",
+      "M6Q-M02",
+      "M6Q-M07",
+      "M6Q-S01",
+      "M6Q-S02",
+      "M6Q-S06",
+      "M6Q-S12",
+      "M6Q-E05",
+      "M6Q-L06",
+      "M6Q-M08"
+    ],
+    "status": "proposed_with_documented_substitutions",
+    "selection_rule": "Task semantics + supported StructuralOperation catalog; not held-out performance",
+    "eligibility": {
+      "multi_hop_expansion_applicable": {
+        "M6Q-S01": "exposed_pending_orders (incident seed)",
+        "M6Q-S02": "exposed_customers (incident seed)",
+        "M6Q-S06": "transitive_dependencies (item seed)",
+        "M6Q-S12": "compositional incident\u2192produces\u2192USED_IN*\u2192pending finished items",
+        "M6Q-M07": "semantic item ID then transitive/order dependency (empty result retained)"
+      },
+      "local_or_no_expansion_controls": {
+        "M6Q-M01": "semantic_entity_discovery + facility_production",
+        "M6Q-M02": "claim_retrieval / semantic facility ID",
+        "M6Q-L06": "claim_retrieval / documentary PRODUCES lookup",
+        "M6Q-M08": "bounded claim/document membership",
+        "M6Q-E05": "fact_evidence / multi-source provenance"
+      },
+      "removed_as_unsupported_or_ill_fit": {
+        "M6Q-M03": "Hypothetical facility-seeded exposure without an incident seed is outside the EXPOSED_ORDERS operation contract",
+        "M6Q-S10": "Question-scoped documentary-admit then exposure delta is not a catalog StructuralOperation; keep in primary 40 but not expansion subset"
+      }
+    },
+    "changes": [
+      {
+        "replace": "M6Q-M03",
+        "with": "M6Q-S02",
+        "reason": "Add supported multi-hop customer exposure; M03 facility-hypothetical unsupported by catalog"
+      },
+      {
+        "replace": "M6Q-S10",
+        "with": "M6Q-S06",
+        "reason": "Add supported transitive BOM expansion; S10 admit-delta not a catalog op"
+      }
+    ],
+    "notes": [
+      "Subset size 10 within 8\u201312. Preserves meaningful empty-result case M6Q-M07.",
+      "Primary benchmark still contains M03 and S10 with reconciled empty/empty-delta references."
+    ]
+  },
+  "corrections": [
+    {
+      "question_id": "M6Q-M01",
+      "change": "semantic_paraphrase",
+      "reason": "Slight paraphrase away from exact catalog alias string while preserving item+facility need.",
+      "before": "Find the product referred to as 'motor stator, low-noise type' and name a facility that produces it in structured sources.",
+      "after": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?"
+    },
+    {
+      "question_id": "M6Q-M02",
+      "change": "semantic_paraphrase",
+      "reason": "Draft nearly reproduced source phrasing ('prolonged loss of mains power'); paraphrase while preserving entity/date need.",
+      "before": "Which facility is discussed in the announcement that mentions a prolonged loss of mains power interrupting production on 2026-02-06?",
+      "after": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?"
+    },
+    {
+      "question_id": "M6Q-M05",
+      "change": "wording_and_reference",
+      "reason": "Draft premise mismatched annotation (Birmingham, not Manchester/Nova). Owner review: use neutral facility-identification wording without instructing abstention or exposing privileged-identity terminology.",
+      "before": "The document refers to a plant in a city shared by multiple facilities as 'the plant in Manchester' context of Nova\u2014resolve the facility if possible, otherwise abstain.",
+      "after": "According to EDOC028, which facility is meant by 'the Birmingham facility' that produces compact motor controller?"
+    },
+    {
+      "question_id": "M6Q-N04",
+      "change": "wording",
+      "reason": "Remove parenthetical that revealed evaluation-only withholding; ground the check in the observable documentary report (EDOC024).",
+      "before": "Was EINC-003 (documentary-only withheld from risk feeds) reported in the structured risk system?",
+      "after": "EDOC024 reports flooding that disrupted Helix Bilbao Works on 2026-03-07. Does the structured risk system contain a matching incident record for that event?"
+    }
+  ],
+  "built_at": "2026-11-26T05:13:28.571148+00:00"
+}

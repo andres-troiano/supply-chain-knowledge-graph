@@ -1,0 +1,55 @@
+{
+  "question_id": "M6Q-S02",
+  "family": "structural",
+  "proposed_wording": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+  "information_need": "Customer exposure with evidence path (Q5).",
+  "answer_type": "entity_set_plus_paths",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": [
+    "multi_hop",
+    "evidence_path"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "incident_id": "EINC-002",
+    "customer_ids": {
+      "n": 24,
+      "sample_ids": [
+        "ECUS-001",
+        "ECUS-004",
+        "ECUS-006",
+        "ECUS-009",
+        "ECUS-010",
+        "ECUS-011",
+        "ECUS-013",
+        "ECUS-014"
+      ],
+      "complete_path": "references/sets/M6Q-S02.json"
+    },
+    "example_evidence_path": {
+      "incident_id": "EINC-002",
+      "facility_id": "EFAC-003801",
+      "directly_affected_item_id": "EITM-0124",
+      "bom_path_item_ids": [
+        "EITM-0124",
+        "EITM-0132"
+      ],
+      "ordered_item_id": "EITM-0132",
+      "order_id": "EORD-0103",
+      "customer_id": "ECUS-001"
+    },
+    "n_evidence_paths": 50
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_plus_one_valid_path",
+    "customer_ids_path": "references/sets/M6Q-S02.json",
+    "path_required": true
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

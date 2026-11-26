@@ -1,0 +1,39 @@
+{
+  "question_id": "M6Q-S11",
+  "family": "structural",
+  "proposed_wording": "For stainless gearbox unit (EITM-0004), how many known producing facilities exist in observable sources?",
+  "information_need": "Producer cardinality / single-vs-multi source check on a known single-source item.",
+  "answer_type": "count",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": [
+    "aggregation"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "item_id": "EITM-0004",
+    "item_name": "stainless gearbox unit",
+    "producer_facility_ids": [
+      "EFAC-003901"
+    ],
+    "producer_facility_names": [
+      "Amber Busan Foundry"
+    ],
+    "count": 1
+  },
+  "qualifications": [
+    "Count of known producing facilities in observable PRODUCES \u2014 not confirmed available capacity"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "exact_count",
+    "count": 1,
+    "optional_underlying_set": [
+      "EFAC-003901"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

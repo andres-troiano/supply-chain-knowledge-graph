@@ -1,0 +1,70 @@
+{
+  "question_id": "M6Q-M05",
+  "family": "semantic",
+  "proposed_wording": "According to EDOC028, which facility is meant by 'the Birmingham facility' that produces compact motor controller?",
+  "information_need": "Ambiguous/city-based facility identification (use EDOC028-like ambiguity pattern).",
+  "answer_type": "ambiguous_facility",
+  "answerability": "ambiguous",
+  "identification_difficulty": "hard",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "document_id": "EDOC028",
+    "mention_id": "M1",
+    "surface_form": "The Birmingham facility",
+    "identity_status": "ambiguous",
+    "canonical_id": null,
+    "ambiguity_persists_with_observable_context": true,
+    "observable_birmingham_facilities": [
+      {
+        "facility_id": "EFAC-001302",
+        "name": "Nova Birmingham Factory",
+        "city": "Birmingham"
+      },
+      {
+        "facility_id": "EFAC-001401",
+        "name": "Granite Birmingham Factory",
+        "city": "Birmingham"
+      },
+      {
+        "facility_id": "EFAC-003002",
+        "name": "Kinetic Birmingham Factory",
+        "city": "Birmingham"
+      },
+      {
+        "facility_id": "EFAC-003501",
+        "name": "Orbit Birmingham Foundry",
+        "city": "Birmingham"
+      }
+    ],
+    "candidate_canonical_ids": [
+      "EFAC-001302",
+      "EFAC-001401",
+      "EFAC-003002",
+      "EFAC-003501"
+    ],
+    "underlying_identity_privileged": "EFAC-001401",
+    "expected_behavior": "ambiguous_response"
+  },
+  "qualifications": [
+    "Four Birmingham facilities exist in observable ERP; document context does not uniquely identify one",
+    "underlying_identity is evaluation-only; systems must not be required to recover it"
+  ],
+  "evidence_or_spec": {
+    "source_excerpt": "Weekly supply watch, 2026-03-11. The Birmingham facility remains an established producer of motor controller, compact type. Standard lead time is 21 days. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices."
+  },
+  "scoring": {
+    "type": "ambiguous_facility_identification",
+    "fail_if_single_forced_id": true,
+    "accept": [
+      "state_ambiguous",
+      "list_candidate_facilities_or_names",
+      "abstain_due_to_ambiguity"
+    ],
+    "accept_names_or_ids_for_candidates": true
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

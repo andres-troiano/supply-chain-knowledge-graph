@@ -1,0 +1,42 @@
+{
+  "question_id": "M6Q-S06",
+  "family": "structural",
+  "proposed_wording": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+  "information_need": "Q3-style transitive USED_IN closure.",
+  "answer_type": "entity_set",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": [
+    "multi_hop"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "item_id": "EITM-0001",
+    "item_name": "stainless aluminium billet",
+    "max_depth": 10,
+    "parent_item_ids": {
+      "n": 25,
+      "sample_ids": [
+        "EITM-0003",
+        "EITM-0007",
+        "EITM-0010",
+        "EITM-0012",
+        "EITM-0021",
+        "EITM-0025",
+        "EITM-0028",
+        "EITM-0029"
+      ],
+      "complete_path": "references/sets/M6Q-S06.json"
+    }
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality",
+    "ids_path": "references/sets/M6Q-S06.json"
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

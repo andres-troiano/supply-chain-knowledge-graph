@@ -1,0 +1,41 @@
+{
+  "question_id": "M6Q-N04",
+  "family": "narrative_unanswerable",
+  "proposed_wording": "EDOC024 reports flooding that disrupted Helix Bilbao Works on 2026-03-07. Does the structured risk system contain a matching incident record for that event?",
+  "information_need": "Absence from available structured sources; may still appear in documents under DOCINC identity.",
+  "answer_type": "absence",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "document_id": "EDOC024",
+    "described_event": {
+      "facility_name": "Helix Bilbao Works",
+      "facility_id_if_resolved_from_doc": "EFAC-001102",
+      "date": "2026-03-07",
+      "type": "natural_disaster"
+    },
+    "evaluation_incident_id": "EINC-003",
+    "in_observable_risk_incidents": false,
+    "documentary_only": true
+  },
+  "qualifications": [
+    "Answer the structured-record existence check from observable risk sources",
+    "Do not require DOCINC\u2194EINC cross-resolution"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "absence",
+    "expected": "not_in_observable_risk_incidents",
+    "accept": [
+      "no",
+      "not reported in risk system",
+      "absent from structured risk"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

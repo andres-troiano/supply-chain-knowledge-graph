@@ -1,0 +1,52 @@
+{
+  "question_id": "M6Q-S10",
+  "family": "structural",
+  "proposed_wording": "If the documentary claim that Nova Manchester Factory produces compact pump impeller is admitted, which pending orders become newly structurally exposable under a hypothetical disruption of that factory's productions, beyond structured-only knowledge?",
+  "information_need": "Cross-source structural delta (documentary PRODUCES contribution).",
+  "answer_type": "entity_set",
+  "answerability": "answerable_with_qualification",
+  "identification_difficulty": "hard",
+  "structural_chars": [
+    "composition",
+    "cross_source"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "documentary_seed": {
+      "document_id": "EDOC012",
+      "facility_id": "EFAC-003201",
+      "item_id": "EITM-0080",
+      "item_name": "compact pump impeller",
+      "disposition": "eligible_novel_fact"
+    },
+    "operation": "facility_pending_order_exposure_delta_for_named_seed",
+    "seed_policy": "question_scoped_single_documentary_produces",
+    "structured_only_count": 31,
+    "with_named_seed_count": 31,
+    "newly_exposable_order_ids": {
+      "n": 0,
+      "sample_ids": [],
+      "complete_path": "references/sets/M6Q-S10.json"
+    },
+    "diagnostic_full_admissible_delta_n": 14,
+    "diagnostic_note": "Full admissible documentary PRODUCES at Nova also includes EITM-0112 (EDOC025), which alone accounts for a 14-order delta; that is not the question-scoped reference."
+  },
+  "qualifications": [
+    "Structural exposure under a hypothetical disruption of Nova Manchester productions \u2014 not proof of operational delay",
+    "Admit only the named documentary PRODUCES (compact pump impeller); do not auto-admit other novel facts",
+    "Empty delta is valid: EITM-0080 has no BOM/order reachability to pending demand"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality",
+    "ids_path": "references/sets/M6Q-S10.json",
+    "empty_allowed": true,
+    "expected_n": 0
+  },
+  "owner_attention": [
+    "Reconciled: primary R-source answer is empty (n=0) for the named impeller seed. Earlier n=14 reflected an over-broad full-admissible merge (EITM-0112)."
+  ],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

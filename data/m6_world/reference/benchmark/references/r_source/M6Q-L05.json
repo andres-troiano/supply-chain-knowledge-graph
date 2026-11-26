@@ -1,0 +1,34 @@
+{
+  "question_id": "M6Q-L05",
+  "family": "lookup",
+  "proposed_wording": "What incident type and status are recorded in the risk system for labor-strike incident EINC-001 at Helix Basel Campus?",
+  "information_need": "Structured risk incident attributes (observable; not documentary-only).",
+  "answer_type": "attributes",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "incident_id": "EINC-001",
+    "type": "labor_strike",
+    "status": "open",
+    "start_date": "2026-02-04"
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "attribute_match",
+    "required": {
+      "type": "labor_strike",
+      "status": "open"
+    },
+    "do_not_require": [
+      "start_date",
+      "description"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

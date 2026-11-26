@@ -1,0 +1,78 @@
+{
+  "question_id": "M6Q-M08",
+  "family": "semantic",
+  "proposed_wording": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+  "information_need": "Bounded semantic relevance over documents (verifiable membership, not exhaustive open recall).",
+  "answer_type": "document_set",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "seed_facility_id": "EFAC-003502",
+    "seed_facility_name": "Orbit Busan Plant",
+    "temporal_scope": {
+      "label": "2026-Q1_through_early_Q2_publication_window",
+      "publication_date_min": "2026-02-23",
+      "publication_date_max": "2026-04-30",
+      "note": "All four matching docs publish in this window; criterion is topical membership, not an open corpus search"
+    },
+    "relevance_criterion": "Document text/gold mentions Orbit Busan Plant (EFAC-003502) as subject of PRODUCES, OPERATES, or AFFECTS (production footprint / production-line claims)",
+    "document_ids": [
+      "EDOC008",
+      "EDOC010",
+      "EDOC078",
+      "EDOC082"
+    ],
+    "document_details": [
+      {
+        "document_id": "EDOC008",
+        "publication_date": "2026-02-23",
+        "predicates": [
+          "PRODUCES"
+        ]
+      },
+      {
+        "document_id": "EDOC010",
+        "publication_date": "2026-02-26",
+        "predicates": [
+          "PRODUCES"
+        ]
+      },
+      {
+        "document_id": "EDOC078",
+        "publication_date": "2026-04-28",
+        "predicates": [
+          "PRODUCES"
+        ]
+      },
+      {
+        "document_id": "EDOC082",
+        "publication_date": "2026-04-30",
+        "predicates": [
+          "PRODUCES"
+        ]
+      }
+    ],
+    "must_include": [
+      "EDOC008"
+    ]
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality_bounded",
+    "document_ids": [
+      "EDOC008",
+      "EDOC010",
+      "EDOC078",
+      "EDOC082"
+    ],
+    "expected_n": 4,
+    "note": "Exact membership under the stated criterion; not open-ended recall"
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

@@ -1,0 +1,42 @@
+{
+  "question_id": "M6Q-E05",
+  "family": "evidence_epistemic",
+  "proposed_wording": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+  "information_need": "Multi-source provenance / conflict explanation.",
+  "answer_type": "provenance_report",
+  "answerability": "answerable",
+  "identification_difficulty": "hard",
+  "structural_chars": null,
+  "related_question_group": "graz_conflict",
+  "r_source": {
+    "facility_id": "EFAC-000601",
+    "item_id": "EITM-0148",
+    "structured_support": {
+      "source": "procurement_sourcing",
+      "lead_time_days": 10,
+      "pair_in_observable_produces": true
+    },
+    "documentary_claim": {
+      "document_id": "EDOC036",
+      "claimed_lead_time_days": 16,
+      "disposition": "attribute_conflict",
+      "evidence_quote": "Nordic Graz Campus remains an established producer of low-noise motor stator."
+    }
+  },
+  "qualifications": [],
+  "evidence_or_spec": {
+    "source_excerpt": "Nordic Graz Campus remains an established producer of low-noise motor stator. Lead time for this item: 16 days.\n\nStandard commercial terms apply and no change to existing contracts is intended. Procurement contacts will be informed directly if delivery schedules need to be adjusted. Our commercial teams continue to review capacity allocation across the wider network.\n\nPlease contact your account manager for further details."
+  },
+  "scoring": {
+    "type": "provenance_report",
+    "require": [
+      "cite_structured_support",
+      "cite_documentary_conflict_or_claim",
+      "not_silently_merge_lead_times"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

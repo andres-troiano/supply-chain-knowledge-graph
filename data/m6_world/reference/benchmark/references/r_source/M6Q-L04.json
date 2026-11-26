@@ -1,0 +1,39 @@
+{
+  "question_id": "M6Q-L04",
+  "family": "lookup",
+  "proposed_wording": "List the item codes produced at Cobalt Malmo Campus according to observable structured sources.",
+  "information_need": "Direct PRODUCES set from structured sources only (exclude documentary-only pairs).",
+  "answer_type": "entity_set",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "facility_id": "EFAC-002901",
+    "facility_name": "Cobalt Malmo Campus",
+    "item_ids": {
+      "n": 6,
+      "sample_ids": [
+        "EITM-0032",
+        "EITM-0073",
+        "EITM-0083",
+        "EITM-0101",
+        "EITM-0111",
+        "EITM-0169"
+      ],
+      "complete_path": "references/sets/M6Q-L04.json"
+    }
+  },
+  "qualifications": [
+    "Structured PRODUCES only; documentary-only pairs must not be required"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality",
+    "ids_path": "references/sets/M6Q-L04.json"
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

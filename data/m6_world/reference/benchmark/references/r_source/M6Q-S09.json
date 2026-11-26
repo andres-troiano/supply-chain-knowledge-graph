@@ -1,0 +1,40 @@
+{
+  "question_id": "M6Q-S09",
+  "family": "structural",
+  "proposed_wording": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+  "information_need": "Composition: facility production \u2229 pending demand.",
+  "answer_type": "entity_set",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": [
+    "composition"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "facility_id": "EFAC-003201",
+    "facility_name": "Nova Manchester Factory",
+    "produced_item_ids": [
+      "EITM-0036",
+      "EITM-0092"
+    ],
+    "produced_and_on_pending_orders": [
+      "EITM-0036"
+    ]
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "pair_of_sets",
+    "produced": [
+      "EITM-0036",
+      "EITM-0092"
+    ],
+    "intersection_pending": [
+      "EITM-0036"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

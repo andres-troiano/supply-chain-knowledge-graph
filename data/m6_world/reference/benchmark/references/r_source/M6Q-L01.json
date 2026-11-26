@@ -1,0 +1,36 @@
+{
+  "question_id": "M6Q-L01",
+  "family": "lookup",
+  "proposed_wording": "What is the registered supplier name for facility Nordic Austin Campus (EFAC-000202)?",
+  "information_need": "Direct entity attribute / OPERATES identity from observable ERP.",
+  "answer_type": "entity_id_or_name",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "supplier_id": "ESUP-0002",
+    "supplier_name": "Nordic Sensors Inc.",
+    "facility_id": "EFAC-000202",
+    "facility_name": "Nordic Austin Campus"
+  },
+  "qualifications": [],
+  "evidence_or_spec": {
+    "evidence": "ERP facility operator / affiliations for EFAC-000202"
+  },
+  "scoring": {
+    "type": "entity_match",
+    "accept": [
+      "supplier_id=ESUP-0002",
+      "name\u2248Nordic Sensors Inc."
+    ],
+    "require_any_of": [
+      "supplier_id",
+      "exact_or_normalized_name"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

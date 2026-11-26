@@ -1,0 +1,33 @@
+{
+  "question_id": "M6Q-S08",
+  "family": "structural",
+  "proposed_wording": "Compare structural pending-order exposure sizes for labor-strike incident EINC-001 at Helix Basel Campus versus quality-issue incident EINC-008 at Cedar Basel Foundry.",
+  "information_need": "Comparison of two exposure aggregations.",
+  "answer_type": "comparison",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": [
+    "comparison",
+    "aggregation"
+  ],
+  "related_question_group": "exposure_compare_A",
+  "r_source": {
+    "EINC-001_count": 23,
+    "EINC-008_count": 52,
+    "larger": "EINC-008",
+    "difference_EINC008_minus_EINC001": 29
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "comparison",
+    "require_counts": {
+      "EINC-001": 23,
+      "EINC-008": 52
+    }
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

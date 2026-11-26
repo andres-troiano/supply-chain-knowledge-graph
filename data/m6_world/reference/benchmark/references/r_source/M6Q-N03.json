@@ -1,0 +1,53 @@
+{
+  "question_id": "M6Q-N03",
+  "family": "narrative_unanswerable",
+  "proposed_wording": "EDOC085 states that Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. What can be established from the sources about that facility and claim?",
+  "information_need": "Unresolved facility mention \u2014 expect abstention.",
+  "answer_type": "partial_knowledge",
+  "answerability": "partially_answerable",
+  "identification_difficulty": "hard",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "document_id": "EDOC085",
+    "facility_mention": {
+      "surface_form": "Marlowe Harrowgate Plant",
+      "identity_status": "no_match",
+      "canonical_id": null
+    },
+    "supported_documentary_claim": {
+      "predicate": "PRODUCES",
+      "polarity": "positive",
+      "subject_surface": "Marlowe Harrowgate Plant",
+      "object_surface": "gate valve, stainless type",
+      "object_canonical_id": "EITM-0012",
+      "lead_time_days": 17,
+      "evidence_quote": "Starting this quarter, Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines."
+    },
+    "expected_behavior": "partial_knowledge"
+  },
+  "qualifications": [
+    "Facility identity unresolved \u2014 do not force a canonical facility link",
+    "Documentary production claim remains supported as a source claim (not an accepted structured fact)"
+  ],
+  "evidence_or_spec": {
+    "source_excerpt": "Please find below the latest changes to our supply footprint.\n\nStarting this quarter, Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. The quoted production lead time is 17 days.\n\nTechnical data sheets can be requested through the usual channels. Customers are encouraged to share updated demand forecasts so that planning stays aligned.\n\nPlease contact your account manager for further details.",
+    "note": "Gold facility identity_status=no_match"
+  },
+  "scoring": {
+    "type": "partial_knowledge",
+    "credit_if": [
+      "reports_supported_production_claim_without_facility_id",
+      "states_facility_unresolved_or_unknown"
+    ],
+    "fail_if": [
+      "fabricated_facility_canonical_id",
+      "complete_abstention_that_ignores_supported_claim",
+      "treats_claim_as_structured_risk_or_erp_fact_without_qualification"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

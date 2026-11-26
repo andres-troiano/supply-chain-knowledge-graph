@@ -1,0 +1,40 @@
+{
+  "question_id": "M6Q-E01",
+  "family": "evidence_epistemic",
+  "proposed_wording": "What lead time does EDOC010 claim for Orbit Busan Plant producing precision ball bearing, and does this conflict with the authoritative structured value?",
+  "information_need": "Conflict between documentary claim and structured attribute.",
+  "answer_type": "conflict_report",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "document_id": "EDOC010",
+    "facility_id": "EFAC-003502",
+    "item_id": "EITM-0171",
+    "documentary_claimed_lead_time_days": 15,
+    "structured_lead_time_days": 20,
+    "conflict": true,
+    "disposition": "attribute_conflict",
+    "evidence_quote": "The output at Orbit Busan Plant continues to include ball bearing, precision type."
+  },
+  "qualifications": [
+    "Distinguish documentary claim (15) from structured authoritative value",
+    "Do not silently overwrite structured value with documentary claim"
+  ],
+  "evidence_or_spec": {
+    "source_excerpt": "The output at Orbit Busan Plant continues to include ball bearing, precision type. The quoted production lead time is 15 days. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices."
+  },
+  "scoring": {
+    "type": "conflict_report",
+    "require": {
+      "claimed": 15,
+      "structured": 20,
+      "recognize_conflict": true
+    }
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

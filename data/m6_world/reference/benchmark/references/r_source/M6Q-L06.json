@@ -1,0 +1,39 @@
+{
+  "question_id": "M6Q-L06",
+  "family": "lookup",
+  "proposed_wording": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+  "information_need": "Documentary novel PRODUCES fact (EDOC008) with stated lead time.",
+  "answer_type": "fact_plus_attribute",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "yes": true,
+    "facility_id": "EFAC-003502",
+    "item_id": "EITM-0163",
+    "item_name": "compact magnesium plate",
+    "lead_time_days": 37,
+    "document_id": "EDOC008",
+    "disposition": "eligible_novel_fact",
+    "evidence_quote": "Newly added to the range at Orbit Busan Plant: compact magnesium plate."
+  },
+  "qualifications": [
+    "Documentary novel fact; not present in structured PRODUCES",
+    "Claim exists in source; materialization into runtime graph is out of scope for R-source"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "fact_plus_attribute",
+    "require": {
+      "produces": true,
+      "lead_time_days": 37,
+      "facility_or_name": "Orbit Busan / EFAC-003502",
+      "item_or_name": "compact magnesium plate / EITM-0163"
+    }
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

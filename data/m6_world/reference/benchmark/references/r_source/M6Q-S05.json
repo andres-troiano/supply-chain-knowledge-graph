@@ -1,0 +1,32 @@
+{
+  "question_id": "M6Q-S05",
+  "family": "structural",
+  "proposed_wording": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+  "information_need": "Q2-style direct dependencies.",
+  "answer_type": "entity_set",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": [
+    "1_hop"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "parent_item_id": "EITM-0003",
+    "parent_name": "stainless ball bearing",
+    "constituent_item_ids": [
+      "EITM-0001"
+    ]
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality",
+    "ids": [
+      "EITM-0001"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

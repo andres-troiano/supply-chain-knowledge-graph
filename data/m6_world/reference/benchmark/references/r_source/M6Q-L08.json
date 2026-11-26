@@ -1,0 +1,36 @@
+{
+  "question_id": "M6Q-L08",
+  "family": "lookup",
+  "proposed_wording": "Which facilities does supplier Helix Metals S.A. operate according to ERP?",
+  "information_need": "Direct OPERATES fan-out from ERP.",
+  "answer_type": "entity_set",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "supplier_id": "ESUP-0011",
+    "supplier_name": "Helix Metals S.A.",
+    "facility_ids": [
+      "EFAC-001101",
+      "EFAC-001102"
+    ],
+    "facility_names": [
+      "Helix Basel Campus",
+      "Helix Bilbao Works"
+    ]
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality",
+    "ids": [
+      "EFAC-001101",
+      "EFAC-001102"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

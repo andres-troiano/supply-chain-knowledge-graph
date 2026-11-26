@@ -1,0 +1,42 @@
+{
+  "question_id": "M6Q-S12",
+  "family": "structural",
+  "proposed_wording": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+  "information_need": "Compositional reachability from incident\u2192produces\u2192USED_IN*\u2192pending demand.",
+  "answer_type": "entity_set",
+  "answerability": "answerable",
+  "identification_difficulty": "hard",
+  "structural_chars": [
+    "multi_hop",
+    "composition"
+  ],
+  "related_question_group": "helix_exposure",
+  "r_source": {
+    "incident_id": "EINC-001",
+    "affected_facility_ids": [
+      "EFAC-001101"
+    ],
+    "finished_items_on_pending_orders": [
+      "EITM-0102",
+      "EITM-0108"
+    ],
+    "all_reachable_pending_items": [
+      "EITM-0102",
+      "EITM-0108"
+    ]
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality",
+    "ids": [
+      "EITM-0102",
+      "EITM-0108"
+    ],
+    "note": "Primary: finished_product \u2229 pending-order items reachable from EINC-001 productions"
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

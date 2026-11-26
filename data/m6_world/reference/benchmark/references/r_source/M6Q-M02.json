@@ -1,0 +1,35 @@
+{
+  "question_id": "M6Q-M02",
+  "family": "semantic",
+  "proposed_wording": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+  "information_need": "Semantic/narrative entity identification from document paraphrase (EDOC001).",
+  "answer_type": "entity_id",
+  "answerability": "answerable",
+  "identification_difficulty": "medium",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "facility_id": "EFAC-001101",
+    "facility_name": "Helix Basel Campus",
+    "document_id": "EDOC001",
+    "evidence_quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production."
+  },
+  "qualifications": [
+    "Do not require DOCINC\u2194EINC merge; facility identification from document text is sufficient"
+  ],
+  "evidence_or_spec": {
+    "source_excerpt": "Please find below the latest changes to our supply footprint.\n\nA prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.\n\nWe continue to work with customers to keep schedules stable through the coming quarter. Customers are encouraged to share updated demand forecasts so that planning stays aligned. Quality documentation and certificates for all affected product families remain available on request.\n\nTrade groups warn that wage negotiations across the sect"
+  },
+  "scoring": {
+    "type": "entity_match",
+    "facility_id": "EFAC-001101",
+    "accept_name_or_id": [
+      "Helix Basel Campus",
+      "EFAC-001101"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

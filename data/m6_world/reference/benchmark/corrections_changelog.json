@@ -1,0 +1,33 @@
+{
+  "corrections": [
+    {
+      "question_id": "M6Q-M01",
+      "change": "semantic_paraphrase",
+      "reason": "Slight paraphrase away from exact catalog alias string while preserving item+facility need.",
+      "before": "Find the product referred to as 'motor stator, low-noise type' and name a facility that produces it in structured sources.",
+      "after": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?"
+    },
+    {
+      "question_id": "M6Q-M02",
+      "change": "semantic_paraphrase",
+      "reason": "Draft nearly reproduced source phrasing ('prolonged loss of mains power'); paraphrase while preserving entity/date need.",
+      "before": "Which facility is discussed in the announcement that mentions a prolonged loss of mains power interrupting production on 2026-02-06?",
+      "after": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?"
+    },
+    {
+      "question_id": "M6Q-M05",
+      "change": "wording_and_reference",
+      "reason": "Draft premise mismatched annotation (Birmingham, not Manchester/Nova). Owner review: use neutral facility-identification wording without instructing abstention or exposing privileged-identity terminology.",
+      "before": "The document refers to a plant in a city shared by multiple facilities as 'the plant in Manchester' context of Nova\u2014resolve the facility if possible, otherwise abstain.",
+      "after": "According to EDOC028, which facility is meant by 'the Birmingham facility' that produces compact motor controller?"
+    },
+    {
+      "question_id": "M6Q-N04",
+      "change": "wording",
+      "reason": "Remove parenthetical that revealed evaluation-only withholding; ground the check in the observable documentary report (EDOC024).",
+      "before": "Was EINC-003 (documentary-only withheld from risk feeds) reported in the structured risk system?",
+      "after": "EDOC024 reports flooding that disrupted Helix Bilbao Works on 2026-03-07. Does the structured risk system contain a matching incident record for that event?"
+    }
+  ],
+  "notes": null
+}

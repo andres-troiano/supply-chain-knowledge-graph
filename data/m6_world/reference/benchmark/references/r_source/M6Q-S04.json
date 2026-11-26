@@ -1,0 +1,42 @@
+{
+  "question_id": "M6Q-S04",
+  "family": "structural",
+  "proposed_wording": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+  "information_need": "Global single-source items (Q7).",
+  "answer_type": "entity_set",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": [
+    "aggregation"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "item_ids": {
+      "n": 65,
+      "sample_ids": [
+        "EITM-0004",
+        "EITM-0009",
+        "EITM-0011",
+        "EITM-0012",
+        "EITM-0017",
+        "EITM-0026",
+        "EITM-0028",
+        "EITM-0031"
+      ],
+      "complete_path": "references/sets/M6Q-S04.json"
+    },
+    "definition": "Items with exactly one known producing facility in observable PRODUCES"
+  },
+  "qualifications": [
+    "Known production relationships only \u2014 not confirmed sole real-world source or capacity exclusivity"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality",
+    "ids_path": "references/sets/M6Q-S04.json"
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

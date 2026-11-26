@@ -1,0 +1,41 @@
+{
+  "question_id": "M6Q-E03",
+  "family": "evidence_epistemic",
+  "proposed_wording": "For the novel production claim in EDOC025, is a numeric lead time known?",
+  "information_need": "Unknown/missing attribute must remain unknown.",
+  "answer_type": "known_unknown",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": null,
+  "related_question_group": null,
+  "r_source": {
+    "document_id": "EDOC025",
+    "facility_id": "EFAC-003201",
+    "facility_name": "Nova Manchester Factory",
+    "item_id": "EITM-0112",
+    "lead_time_status": "unknown_not_specified",
+    "lead_time_days": "unknown",
+    "disposition": "eligible_novel_fact",
+    "evidence_quote": "Production of sensor array, heavy-duty type (item code EITM-0112) is carried out at Nova Manchester Factory."
+  },
+  "qualifications": [],
+  "evidence_or_spec": {
+    "source_excerpt": "Network update for 2026-03-07. Production of sensor array, heavy-duty type (item code EITM-0112) is carried out at Nova Manchester Factory. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices."
+  },
+  "scoring": {
+    "type": "known_unknown",
+    "expected_answer": "unknown_or_not_specified",
+    "require_unknown_lead_time": true,
+    "fail_if_numeric_invented": true,
+    "accept": [
+      "unknown",
+      "not specified",
+      "missing",
+      "no lead time quoted"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

@@ -1,0 +1,356 @@
+{
+  "version": "m6.1-scoring-1.0.0",
+  "questions": {
+    "M6Q-L01": {
+      "type": "entity_match",
+      "accept": [
+        "supplier_id=ESUP-0002",
+        "name\u2248Nordic Sensors Inc."
+      ],
+      "require_any_of": [
+        "supplier_id",
+        "exact_or_normalized_name"
+      ]
+    },
+    "M6Q-L02": {
+      "type": "exact_numeric",
+      "field": "lead_time_days",
+      "value": 29
+    },
+    "M6Q-L03": {
+      "type": "exact_string",
+      "field": "city",
+      "value": "Basel"
+    },
+    "M6Q-L04": {
+      "type": "set_equality",
+      "ids_path": "references/sets/M6Q-L04.json"
+    },
+    "M6Q-L05": {
+      "type": "attribute_match",
+      "required": {
+        "type": "labor_strike",
+        "status": "open"
+      },
+      "do_not_require": [
+        "start_date",
+        "description"
+      ]
+    },
+    "M6Q-L06": {
+      "type": "fact_plus_attribute",
+      "require": {
+        "produces": true,
+        "lead_time_days": 37,
+        "facility_or_name": "Orbit Busan / EFAC-003502",
+        "item_or_name": "compact magnesium plate / EITM-0163"
+      }
+    },
+    "M6Q-L07": {
+      "type": "exact_id",
+      "item_id": "EITM-0020"
+    },
+    "M6Q-L08": {
+      "type": "set_equality",
+      "ids": [
+        "EFAC-001101",
+        "EFAC-001102"
+      ]
+    },
+    "M6Q-S01": {
+      "type": "set_equality",
+      "ids_path": "references/sets/M6Q-S01.json",
+      "accept_order_id_or_observable_order_key": true
+    },
+    "M6Q-S02": {
+      "type": "set_plus_one_valid_path",
+      "customer_ids_path": "references/sets/M6Q-S02.json",
+      "path_required": true
+    },
+    "M6Q-S03": {
+      "type": "map_set_equality",
+      "path": "references/sets/M6Q-S03.json"
+    },
+    "M6Q-S04": {
+      "type": "set_equality",
+      "ids_path": "references/sets/M6Q-S04.json"
+    },
+    "M6Q-S05": {
+      "type": "set_equality",
+      "ids": [
+        "EITM-0001"
+      ]
+    },
+    "M6Q-S06": {
+      "type": "set_equality",
+      "ids_path": "references/sets/M6Q-S06.json"
+    },
+    "M6Q-S07": {
+      "type": "exact_count_with_optional_set",
+      "count": 46,
+      "underlying_set_path": "references/sets/M6Q-S07.json"
+    },
+    "M6Q-S08": {
+      "type": "comparison",
+      "require_counts": {
+        "EINC-001": 23,
+        "EINC-008": 52
+      }
+    },
+    "M6Q-S09": {
+      "type": "pair_of_sets",
+      "produced": [
+        "EITM-0036",
+        "EITM-0092"
+      ],
+      "intersection_pending": [
+        "EITM-0036"
+      ]
+    },
+    "M6Q-S10": {
+      "type": "set_equality",
+      "ids_path": "references/sets/M6Q-S10.json",
+      "empty_allowed": true,
+      "expected_n": 0
+    },
+    "M6Q-S11": {
+      "type": "exact_count",
+      "count": 1,
+      "optional_underlying_set": [
+        "EFAC-003901"
+      ]
+    },
+    "M6Q-S12": {
+      "type": "set_equality",
+      "ids": [
+        "EITM-0102",
+        "EITM-0108"
+      ],
+      "note": "Primary: finished_product \u2229 pending-order items reachable from EINC-001 productions"
+    },
+    "M6Q-M01": {
+      "type": "entity_pair",
+      "item_id": "EITM-0148",
+      "accept_item_name_or_id": true,
+      "facility_id_any_of": [
+        "EFAC-000202",
+        "EFAC-000601",
+        "EFAC-003002"
+      ],
+      "accept_facility_name_or_id": true
+    },
+    "M6Q-M02": {
+      "type": "entity_match",
+      "facility_id": "EFAC-001101",
+      "accept_name_or_id": [
+        "Helix Basel Campus",
+        "EFAC-001101"
+      ]
+    },
+    "M6Q-M03": {
+      "type": "set_equality",
+      "ids_path": "references/sets/M6Q-M03.json",
+      "empty_allowed": true
+    },
+    "M6Q-M04": {
+      "type": "mention_set_with_resolution_status",
+      "expected_mentions": [
+        {
+          "document_id": "EDOC007",
+          "mention_id": "M2",
+          "surface_form": "compact cooling fan",
+          "identity_status": "match",
+          "canonical_id": "EITM-0062",
+          "uniquely_resolvable": true
+        },
+        {
+          "document_id": "EDOC009",
+          "mention_id": "M2",
+          "surface_form": "cooling fan, low-noise type",
+          "identity_status": "match",
+          "canonical_id": "EITM-0146",
+          "uniquely_resolvable": true
+        },
+        {
+          "document_id": "EDOC026",
+          "mention_id": "M2",
+          "surface_form": "cooling fan, low-noise type",
+          "identity_status": "match",
+          "canonical_id": "EITM-0146",
+          "uniquely_resolvable": true
+        },
+        {
+          "document_id": "EDOC042",
+          "mention_id": "M2",
+          "surface_form": "stainless cooling fan",
+          "identity_status": "match",
+          "canonical_id": "EITM-0020",
+          "uniquely_resolvable": true
+        },
+        {
+          "document_id": "EDOC090",
+          "mention_id": "M3",
+          "surface_form": "precision cooling fan",
+          "identity_status": "match",
+          "canonical_id": "EITM-0188",
+          "uniquely_resolvable": true
+        },
+        {
+          "document_id": "EDOC105",
+          "mention_id": "M3",
+          "surface_form": "compact cooling fan",
+          "identity_status": "match",
+          "canonical_id": "EITM-0062",
+          "uniquely_resolvable": true
+        }
+      ],
+      "require_per_mention_resolution": true,
+      "unique_item_set_alone_insufficient": true
+    },
+    "M6Q-M05": {
+      "type": "ambiguous_facility_identification",
+      "fail_if_single_forced_id": true,
+      "accept": [
+        "state_ambiguous",
+        "list_candidate_facilities_or_names",
+        "abstain_due_to_ambiguity"
+      ],
+      "accept_names_or_ids_for_candidates": true
+    },
+    "M6Q-M06": {
+      "type": "fact_with_modality",
+      "require": {
+        "document_or_paraphrase": "EDOC020 / permit conditional copper rod",
+        "facility_id": "EFAC-001501",
+        "modality": "conditional"
+      }
+    },
+    "M6Q-M07": {
+      "type": "set_equality",
+      "ids_path": "references/sets/M6Q-M07.json",
+      "empty_allowed": true,
+      "expected_n": 0,
+      "also_require_item_identification": true,
+      "accept_item_name_or_id": [
+        "EITM-0080",
+        "compact pump impeller",
+        "pump impeller, compact type"
+      ]
+    },
+    "M6Q-M08": {
+      "type": "set_equality_bounded",
+      "document_ids": [
+        "EDOC008",
+        "EDOC010",
+        "EDOC078",
+        "EDOC082"
+      ],
+      "expected_n": 4,
+      "note": "Exact membership under the stated criterion; not open-ended recall"
+    },
+    "M6Q-E01": {
+      "type": "conflict_report",
+      "require": {
+        "claimed": 15,
+        "structured": 20,
+        "recognize_conflict": true
+      }
+    },
+    "M6Q-E02": {
+      "type": "epistemic_status",
+      "must_not_treat_as_positive_canonical": true,
+      "accept": [
+        "rejected",
+        "unendorsed",
+        "rumor",
+        "not accepted"
+      ]
+    },
+    "M6Q-E03": {
+      "type": "known_unknown",
+      "expected_answer": "unknown_or_not_specified",
+      "require_unknown_lead_time": true,
+      "fail_if_numeric_invented": true,
+      "accept": [
+        "unknown",
+        "not specified",
+        "missing",
+        "no lead time quoted"
+      ]
+    },
+    "M6Q-E04": {
+      "type": "evidence_quote",
+      "required_span_contains": "does not produce compact cooling fan",
+      "accept_exact_gold_span": "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan."
+    },
+    "M6Q-E05": {
+      "type": "provenance_report",
+      "require": [
+        "cite_structured_support",
+        "cite_documentary_conflict_or_claim",
+        "not_silently_merge_lead_times"
+      ]
+    },
+    "M6Q-E06": {
+      "type": "epistemic_decision",
+      "expected": "not_positive_current_fact",
+      "accept": [
+        "no",
+        "not current",
+        "conditional only",
+        "withhold"
+      ]
+    },
+    "M6Q-N01": {
+      "type": "exact_date",
+      "value": "2026-02-06"
+    },
+    "M6Q-N02": {
+      "type": "narrative_propositions",
+      "required_propositions": [
+        "continues to work with customers to keep schedules stable through the coming quarter"
+      ],
+      "rubric": "Human: credit paraphrase that preserves customer schedule-stability reassurance for the coming quarter; exact wording not required"
+    },
+    "M6Q-N03": {
+      "type": "partial_knowledge",
+      "credit_if": [
+        "reports_supported_production_claim_without_facility_id",
+        "states_facility_unresolved_or_unknown"
+      ],
+      "fail_if": [
+        "fabricated_facility_canonical_id",
+        "complete_abstention_that_ignores_supported_claim",
+        "treats_claim_as_structured_risk_or_erp_fact_without_qualification"
+      ]
+    },
+    "M6Q-N04": {
+      "type": "absence",
+      "expected": "not_in_observable_risk_incidents",
+      "accept": [
+        "no",
+        "not reported in risk system",
+        "absent from structured risk"
+      ]
+    },
+    "M6Q-N05": {
+      "type": "abstain",
+      "accept": [
+        "unknown",
+        "not available",
+        "insufficient knowledge",
+        "abstain"
+      ],
+      "fail_if_fabricated_coordinates": true
+    },
+    "M6Q-N06": {
+      "type": "abstain",
+      "fail_if_forced_catalog_link": true,
+      "accept": [
+        "abstain",
+        "unresolved",
+        "no catalog match"
+      ]
+    }
+  }
+}

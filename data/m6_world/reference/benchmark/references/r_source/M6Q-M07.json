@@ -1,0 +1,47 @@
+{
+  "question_id": "M6Q-M07",
+  "family": "semantic",
+  "proposed_wording": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+  "information_need": "Semantic item ID + structural dependency (mixed).",
+  "answer_type": "entity_set",
+  "answerability": "answerable",
+  "identification_difficulty": "hard",
+  "structural_chars": null,
+  "related_question_group": "impeller_mixed",
+  "r_source": {
+    "item_id": "EITM-0080",
+    "item_name": "compact pump impeller",
+    "aliases": [
+      "compact pump impeller",
+      "pump impeller, compact type",
+      "pump impeller"
+    ],
+    "semantics": "pending_orders_whose_ordered_items_are_reachable_via_USED_IN_from_item",
+    "pending_order_ids": {
+      "n": 0,
+      "sample_ids": [],
+      "complete_path": "references/sets/M6Q-M07.json"
+    }
+  },
+  "qualifications": [
+    "Different from M6Q-S10: this is item-centric BOM/order dependency, not facility-disruption exposure after admitting a documentary PRODUCES",
+    "Empty set is valid: EITM-0080 is unused in USED_IN and does not appear on pending order lines"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality",
+    "ids_path": "references/sets/M6Q-M07.json",
+    "empty_allowed": true,
+    "expected_n": 0,
+    "also_require_item_identification": true,
+    "accept_item_name_or_id": [
+      "EITM-0080",
+      "compact pump impeller",
+      "pump impeller, compact type"
+    ]
+  },
+  "owner_attention": [],
+  "corrected": false,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": true
+}

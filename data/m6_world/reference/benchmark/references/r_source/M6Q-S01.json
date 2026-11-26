@@ -1,0 +1,45 @@
+{
+  "question_id": "M6Q-S01",
+  "family": "structural",
+  "proposed_wording": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+  "information_need": "Multi-hop pending-order exposure (Q4) from observable structured incident.",
+  "answer_type": "entity_set",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": [
+    "multi_hop",
+    "aggregation"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "incident_id": "EINC-001",
+    "qualification": "structural_exposure_only",
+    "order_ids": {
+      "n": 23,
+      "sample_ids": [
+        "EORD-0007",
+        "EORD-0011",
+        "EORD-0025",
+        "EORD-0034",
+        "EORD-0069",
+        "EORD-0073",
+        "EORD-0085",
+        "EORD-0102"
+      ],
+      "complete_path": "references/sets/M6Q-S01.json"
+    }
+  },
+  "qualifications": [
+    "Structural pending-order exposure via BOM reachability \u2014 not confirmed operational disruption or delivery delay"
+  ],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "set_equality",
+    "ids_path": "references/sets/M6Q-S01.json",
+    "accept_order_id_or_observable_order_key": true
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}

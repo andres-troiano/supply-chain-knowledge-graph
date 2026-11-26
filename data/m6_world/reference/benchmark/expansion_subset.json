@@ -1,0 +1,53 @@
+{
+  "n": 10,
+  "question_ids": [
+    "M6Q-M01",
+    "M6Q-M02",
+    "M6Q-M07",
+    "M6Q-S01",
+    "M6Q-S02",
+    "M6Q-S06",
+    "M6Q-S12",
+    "M6Q-E05",
+    "M6Q-L06",
+    "M6Q-M08"
+  ],
+  "status": "proposed_with_documented_substitutions",
+  "selection_rule": "Task semantics + supported StructuralOperation catalog; not held-out performance",
+  "eligibility": {
+    "multi_hop_expansion_applicable": {
+      "M6Q-S01": "exposed_pending_orders (incident seed)",
+      "M6Q-S02": "exposed_customers (incident seed)",
+      "M6Q-S06": "transitive_dependencies (item seed)",
+      "M6Q-S12": "compositional incident\u2192produces\u2192USED_IN*\u2192pending finished items",
+      "M6Q-M07": "semantic item ID then transitive/order dependency (empty result retained)"
+    },
+    "local_or_no_expansion_controls": {
+      "M6Q-M01": "semantic_entity_discovery + facility_production",
+      "M6Q-M02": "claim_retrieval / semantic facility ID",
+      "M6Q-L06": "claim_retrieval / documentary PRODUCES lookup",
+      "M6Q-M08": "bounded claim/document membership",
+      "M6Q-E05": "fact_evidence / multi-source provenance"
+    },
+    "removed_as_unsupported_or_ill_fit": {
+      "M6Q-M03": "Hypothetical facility-seeded exposure without an incident seed is outside the EXPOSED_ORDERS operation contract",
+      "M6Q-S10": "Question-scoped documentary-admit then exposure delta is not a catalog StructuralOperation; keep in primary 40 but not expansion subset"
+    }
+  },
+  "changes": [
+    {
+      "replace": "M6Q-M03",
+      "with": "M6Q-S02",
+      "reason": "Add supported multi-hop customer exposure; M03 facility-hypothetical unsupported by catalog"
+    },
+    {
+      "replace": "M6Q-S10",
+      "with": "M6Q-S06",
+      "reason": "Add supported transitive BOM expansion; S10 admit-delta not a catalog op"
+    }
+  ],
+  "notes": [
+    "Subset size 10 within 8\u201312. Preserves meaningful empty-result case M6Q-M07.",
+    "Primary benchmark still contains M03 and S10 with reconciled empty/empty-delta references."
+  ]
+}

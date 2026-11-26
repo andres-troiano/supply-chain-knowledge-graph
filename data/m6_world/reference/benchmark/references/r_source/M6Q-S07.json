@@ -1,0 +1,42 @@
+{
+  "question_id": "M6Q-S07",
+  "family": "structural",
+  "proposed_wording": "How many pending orders are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory?",
+  "information_need": "Aggregation over exposure set.",
+  "answer_type": "count",
+  "answerability": "answerable",
+  "identification_difficulty": "easy",
+  "structural_chars": [
+    "aggregation"
+  ],
+  "related_question_group": null,
+  "r_source": {
+    "incident_id": "EINC-002",
+    "count": 46,
+    "order_ids": {
+      "n": 46,
+      "sample_ids": [
+        "EORD-0001",
+        "EORD-0004",
+        "EORD-0011",
+        "EORD-0017",
+        "EORD-0031",
+        "EORD-0032",
+        "EORD-0034",
+        "EORD-0040"
+      ],
+      "complete_path": "references/sets/M6Q-S07.json"
+    }
+  },
+  "qualifications": [],
+  "evidence_or_spec": {},
+  "scoring": {
+    "type": "exact_count_with_optional_set",
+    "count": 46,
+    "underlying_set_path": "references/sets/M6Q-S07.json"
+  },
+  "owner_attention": [],
+  "corrected": true,
+  "review_status": "proposed_pending_owner_review",
+  "draft_preserved": false
+}
