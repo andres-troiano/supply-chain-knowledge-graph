@@ -14,7 +14,15 @@ PRICING_SOURCE = (
     "(treat as versioned assumption; verify against current OpenAI pricing)."
 )
 
+EMBEDDING_PRICING_VERSION = "m5.3-pricing-text-embedding-3-small-v1"
+EMBEDDING_PRICING_SOURCE = (
+    "OpenAI public pricing page (developers.openai.com/api/docs/pricing), "
+    "verified 2026-11-25: text-embedding-3-small = USD 0.02 / 1M input tokens; "
+    "no output token charge for embeddings."
+)
+
 DEFAULT_MODEL_SNAPSHOT = "gpt-5.4-mini-2026-03-17"
+DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small"
 
 
 @dataclass(frozen=True)
@@ -48,10 +56,20 @@ GPT_54_MINI_PRICING = ModelPricing(
     source=PRICING_SOURCE,
 )
 
+TEXT_EMBEDDING_3_SMALL_PRICING = ModelPricing(
+    model=DEFAULT_EMBEDDING_MODEL,
+    input_usd_per_million=0.02,
+    output_usd_per_million=0.0,
+    version=EMBEDDING_PRICING_VERSION,
+    source=EMBEDDING_PRICING_SOURCE,
+)
+
 
 def get_pricing(model: str = DEFAULT_MODEL_SNAPSHOT) -> ModelPricing:
     if model.startswith("gpt-5.4-mini"):
         return GPT_54_MINI_PRICING
+    if model.startswith("text-embedding-3-small") or model == DEFAULT_EMBEDDING_MODEL:
+        return TEXT_EMBEDDING_3_SMALL_PRICING
     # Unknown model: reuse mini rates conservatively and label uncertainty
     return ModelPricing(
         model=model,

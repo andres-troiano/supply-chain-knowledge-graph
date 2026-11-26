@@ -21,6 +21,7 @@ class RetrievalOperation(StrEnum):
     SINGLE_SOURCED_ITEMS = "single_sourced_items"  # Q7
     FACT_EVIDENCE = "fact_evidence"
     TEXT_TO_CYPHER = "text_to_cypher"
+    SEMANTIC_GRAPHRAG = "semantic_graphrag"
 
 
 @dataclass(frozen=True)
@@ -158,6 +159,16 @@ class RetrievalCoverage:
     ] = "not_applicable"
     validation_outcome: str | None = None
     execution_outcome: str | None = None
+    # M5.3 semantic GraphRAG coverage (defaults preserve M5.1/M5.2 semantics)
+    vector_search_mode: str | None = None  # e.g. exact_cosine
+    semantic_relevance: Literal[
+        "not_assessed", "similarity_only", "selector_selected", "ambiguous", "none"
+    ] = "not_assessed"
+    semantic_seed_recall: Literal["unknown", "not_applicable"] = "not_applicable"
+    structural_complete_for_selected_seeds: bool | None = None
+    global_semantic_completeness: Literal["not_established", "not_applicable"] = (
+        "not_applicable"
+    )
 
 
 @dataclass

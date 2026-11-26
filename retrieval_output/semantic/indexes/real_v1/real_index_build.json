@@ -1,0 +1,42 @@
+{
+  "build_report": "IndexBuildReport(representation_version='m5.3-embed-text-v1', index_schema_version='m5.3-index-1.0.0', freeze={'world_version': 'm5.0-world-1.0.0', 'aggregate_sha256': 'fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5', 'stage': 'M5.0_closed'}, entity_counts={'Supplier': 40, 'Facility': 62, 'Item': 200, 'Incident': 39}, assertion_count=139, total_units=480, span_validation={'spans_offset_checked': 166, 'spans_offsets_match_quote': 166, 'spans_offset_mismatch': 0, 'documents_in_bundle': 100, 'assertions': 139}, limitations=['Customer and Order entities are excluded from the entity embedding collection.', 'Documents without persisted assertions are not represented in the assertion collection.', 'Information omitted by knowledge extraction is not recoverable from assertion quotes alone.', 'Full original documents are not indexed in M5.3a.', 'CanonicalFact records are not indexed as semantic text units.'], notes=['Item embedding text uses item_catalog.json canonical names and aliases.', 'Structured incidents without descriptions use categorical attributes only.', 'Promotion/disposition metadata is stored separately from embedding text.'])",
+  "embedding_diagnostics": {
+    "paid_batches": 1,
+    "cache_hits": 0,
+    "misses": 480,
+    "tokens": 17851,
+    "cost_usd": 0.00035702,
+    "batch_latencies_ms": [
+      1923.78
+    ],
+    "model": "text-embedding-3-small",
+    "dimensions": 1536
+  },
+  "batch_plan": {
+    "n_units": 480,
+    "batch_size": 480,
+    "planned_primary_batches": 1,
+    "max_batches_including_retries": 5,
+    "openai_max_inputs_per_request": 2048,
+    "note": "Prefer a single embeddings.create call for the 480-unit M5.0 corpus. Ceiling 5 batches including bounded retries."
+  },
+  "freeze": {
+    "world_version": "m5.0-world-1.0.0",
+    "aggregate_sha256": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+    "stage": "M5.0_closed"
+  },
+  "pricing": {
+    "version": "m5.3-pricing-text-embedding-3-small-v1",
+    "source": "OpenAI public pricing page (developers.openai.com/api/docs/pricing), verified 2026-11-25: text-embedding-3-small = USD 0.02 / 1M input tokens; no output token charge for embeddings.",
+    "usd_per_million_input": 0.02
+  },
+  "ledger_after": {
+    "estimated_spend_usd": 0.00035702,
+    "paid_requests": 1
+  },
+  "validation": {
+    "n_vectors": 480,
+    "dims": 1536,
+    "freeze_errors": []
+  }
+}

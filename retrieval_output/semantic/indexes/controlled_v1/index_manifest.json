@@ -1,0 +1,22 @@
+{
+  "index_schema_version": "m5.3-index-1.0.0",
+  "representation_version": "m5.3-embed-text-v1",
+  "embedding_model": "controlled-m5.3a",
+  "dimensions": 64,
+  "freeze": {
+    "world_version": "m5.0-world-1.0.0",
+    "aggregate_sha256": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+    "stage": "M5.0_closed"
+  },
+  "entity_count": 341,
+  "assertion_count": 139,
+  "notes": [
+    "Vectors are controlled/simulated for offline verification only.",
+    "Not evidence of real embedding model quality.",
+    "Exact cosine similarity only; scores are not calibrated probabilities.",
+    "Do not merge raw scores across heterogeneous collections as if calibrated.",
+    "Offline replay of saved query vectors \u2260 embedding previously unseen questions."
+  ],
+  "default_embedding_model_target": "text-embedding-3-small",
+  "default_dimensions_target": 1536
+}

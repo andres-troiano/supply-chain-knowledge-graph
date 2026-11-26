@@ -1,0 +1,452 @@
+{
+  "query": {
+    "operation": "semantic_graphrag",
+    "entity_id": null,
+    "entity_type": null,
+    "facility_id": null,
+    "item_id": null,
+    "incident_id": null,
+    "fact_id": null,
+    "predicate": null,
+    "subject_id": null,
+    "object_id": null,
+    "max_bom_depth": null,
+    "attribute_name": null,
+    "context": {
+      "include_paths": true,
+      "include_provenance": true,
+      "include_non_accepted": false,
+      "max_explained_entities": 10,
+      "max_paths_per_entity": 1
+    },
+    "effective_max_bom_depth": null,
+    "strategy": "semantic_graphrag",
+    "question": "Heavy-duty power inverter at Halbrook Eskerfield Foundry",
+    "cypher": null,
+    "parameters": null,
+    "generation_status": "explicit",
+    "generation_trace": {
+      "interpretation": {
+        "original_question": "q",
+        "semantic_subquery": "q",
+        "requested_seed_type": "any",
+        "structural_operation": "claim_retrieval",
+        "filters": {},
+        "constraints": [],
+        "unsupported_constraints": [],
+        "max_bom_depth": null,
+        "top_k_entities": null,
+        "top_k_assertions": null,
+        "ambiguous": false,
+        "unresolved": false,
+        "unsupported": false,
+        "notes": [],
+        "source": "explicit"
+      },
+      "selection_mode": "llm_relevance"
+    }
+  },
+  "answer": {
+    "operation": "semantic_graphrag",
+    "found": true,
+    "payload": {
+      "strategy": "semantic_graphrag",
+      "interpretation": {
+        "original_question": "q",
+        "semantic_subquery": "q",
+        "requested_seed_type": "any",
+        "structural_operation": "claim_retrieval",
+        "filters": {},
+        "constraints": [],
+        "unsupported_constraints": [],
+        "max_bom_depth": null,
+        "top_k_entities": null,
+        "top_k_assertions": null,
+        "ambiguous": false,
+        "unresolved": false,
+        "unsupported": false,
+        "notes": [],
+        "source": "explicit"
+      },
+      "candidates": {
+        "entities": [],
+        "assertions": [
+          {
+            "unit_id": "assertion:GDOC003:A1",
+            "collection": "assertions",
+            "score": 0.9939095708100268,
+            "rank": 1,
+            "embedding_text": "Evidence: Production of power inverter, heavy-duty type is carried out at Halbrook Eskerfield Foundry. Lead time for this item: 32 days. Qualifiers: predicate=PRODUCES; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC003",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "unresolved_entity",
+              "support_role": "unresolved",
+              "materialization_status": "withheld",
+              "eligible_for_materialization": false,
+              "subject_canonical_id": null,
+              "object_canonical_id": "GITM-0118",
+              "fact_id": null,
+              "decision_uid": "DEC-GDOC003:A1",
+              "evidence_quotes": [
+                "Production of power inverter, heavy-duty type is carried out at Halbrook Eskerfield Foundry.",
+                "Lead time for this item: 32 days."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC003:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": true,
+            "selection_reason": "llm_relevance_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC021:A1",
+            "collection": "assertions",
+            "score": 0.26691317705107637,
+            "rank": 2,
+            "embedding_text": "Evidence: If the capacity expansion is approved, Meridian Lyon Campus would begin producing stainless gate valve. Qualifiers: predicate=PRODUCES; polarity=positive; modality=conditional; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC021",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "conditional",
+              "source_stance": "endorsed",
+              "disposition": "planned_or_conditional",
+              "support_role": "relates_non_supporting",
+              "materialization_status": "withheld",
+              "eligible_for_materialization": false,
+              "subject_canonical_id": "GFAC-001301",
+              "object_canonical_id": "GITM-0012",
+              "fact_id": "FACT-GFAC-001301-GITM-0012-PRODUCES",
+              "decision_uid": "DEC-GDOC021:A1",
+              "evidence_quotes": [
+                "If the capacity expansion is approved, Meridian Lyon Campus would begin producing stainless gate valve."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC021:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC041:A1",
+            "collection": "assertions",
+            "score": 0.25123679539163035,
+            "rank": 3,
+            "embedding_text": "Evidence: As before, Keystone Bilbao Plant manufactures steel coil, heavy-duty type (item code GITM-0181). Qualifiers: predicate=PRODUCES; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC041",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_relationship_corroboration",
+              "support_role": "supports",
+              "materialization_status": "corroboration_only",
+              "eligible_for_materialization": false,
+              "subject_canonical_id": "GFAC-001901",
+              "object_canonical_id": "GITM-0181",
+              "fact_id": "FACT-GFAC-001901-GITM-0181-PRODUCES",
+              "decision_uid": "DEC-GDOC041:A1",
+              "evidence_quotes": [
+                "As before, Keystone Bilbao Plant manufactures steel coil, heavy-duty type (item code GITM-0181)."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC041:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC017:A1",
+            "collection": "assertions",
+            "score": 0.1966053652840808,
+            "rank": 4,
+            "embedding_text": "Evidence: Cipher Eindhoven Campus has added motor controller, heavy-duty type (item code GITM-0186) to the products it manufactures. Qualifiers: predicate=PRODUCES; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC017",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_novel_fact",
+              "support_role": "supports",
+              "materialization_status": "accepted",
+              "eligible_for_materialization": true,
+              "subject_canonical_id": "GFAC-001001",
+              "object_canonical_id": "GITM-0186",
+              "fact_id": "FACT-GFAC-001001-GITM-0186-PRODUCES",
+              "decision_uid": "DEC-GDOC017:A1",
+              "evidence_quotes": [
+                "Cipher Eindhoven Campus has added motor controller, heavy-duty type (item code GITM-0186) to the products it manufactures."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC017:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC085:A2",
+            "collection": "assertions",
+            "score": 0.1927243400041197,
+            "rank": 5,
+            "embedding_text": "Evidence: Access roads to the site have been closed while crews assess the damage. Qualifiers: predicate=AFFECTS; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC085",
+              "predicate": "AFFECTS",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_novel_fact",
+              "support_role": "supports",
+              "materialization_status": "accepted",
+              "eligible_for_materialization": true,
+              "subject_canonical_id": "DOCINC-GDOC085-EV1",
+              "object_canonical_id": "GFAC-001801",
+              "fact_id": "FACT-DOCINC-GDOC085-EV1-GFAC-001801",
+              "decision_uid": "DEC-GDOC085:A2",
+              "evidence_quotes": [
+                "Access roads to the site have been closed while crews assess the damage."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC085:A2",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC101:A1",
+            "collection": "assertions",
+            "score": 0.182292815523007,
+            "rank": 6,
+            "embedding_text": "Evidence: As before, Solace Malmo Foundry manufactures relay switch, low-noise type. Standard lead time is 6 days. Qualifiers: predicate=PRODUCES; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC101",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_attribute_corroboration",
+              "support_role": "supports",
+              "materialization_status": "corroboration_only",
+              "eligible_for_materialization": false,
+              "subject_canonical_id": "GFAC-000502",
+              "object_canonical_id": "GITM-0140",
+              "fact_id": "FACT-GFAC-000502-GITM-0140-PRODUCES",
+              "decision_uid": "DEC-GDOC101:A1",
+              "evidence_quotes": [
+                "As before, Solace Malmo Foundry manufactures relay switch, low-noise type. Standard lead time is 6 days."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC101:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC013:A1",
+            "collection": "assertions",
+            "score": 0.18199409751328044,
+            "rank": 7,
+            "embedding_text": "Evidence: Production at Ember Malmo Factory has been disrupted by a storm (reported 24 February 2026). Qualifiers: predicate=AFFECTS; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC013",
+              "predicate": "AFFECTS",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_novel_fact",
+              "support_role": "supports",
+              "materialization_status": "accepted",
+              "eligible_for_materialization": true,
+              "subject_canonical_id": "DOCINC-GDOC013-EV1",
+              "object_canonical_id": "GFAC-001101",
+              "fact_id": "FACT-DOCINC-GDOC013-EV1-GFAC-001101",
+              "decision_uid": "DEC-GDOC013:A1",
+              "evidence_quotes": [
+                "Production at Ember Malmo Factory has been disrupted by a storm (reported 24 February 2026)."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC013:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC080:A1",
+            "collection": "assertions",
+            "score": 0.156587659780734,
+            "rank": 8,
+            "embedding_text": "Evidence: Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike. Qualifiers: predicate=AFFECTS; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC080",
+              "predicate": "AFFECTS",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_novel_fact",
+              "support_role": "supports",
+              "materialization_status": "accepted",
+              "eligible_for_materialization": true,
+              "subject_canonical_id": "DOCINC-GDOC080-EV1",
+              "object_canonical_id": "GFAC-001901",
+              "fact_id": "FACT-DOCINC-GDOC080-EV1-GFAC-001901",
+              "decision_uid": "DEC-GDOC080:A1",
+              "evidence_quotes": [
+                "Keystone Bilbao Plant and Helix Manchester Factory were disrupted from 22 April 2026 following a labor strike."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC080:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          }
+        ]
+      },
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "notes": [
+          "Relevance selection cannot modify canonical identities or construction decisions.",
+          "Semantic relevance is distinct from epistemic acceptance."
+        ],
+        "invented_rejected": [],
+        "selected_unit_ids": [
+          "assertion:GDOC003:A1"
+        ],
+        "ambiguous_unit_ids": []
+      },
+      "seeds": [],
+      "matched_assertions": [
+        {
+          "assertion_uid": "GDOC003:A1",
+          "document_id": "GDOC003",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "disposition": "unresolved_entity",
+          "support_role": "unresolved",
+          "materialization_status": "withheld",
+          "fact_id": null,
+          "subject_canonical_id": null,
+          "object_canonical_id": "GITM-0118",
+          "unit_id": "assertion:GDOC003:A1",
+          "evidence_quotes": [
+            "Production of power inverter, heavy-duty type is carried out at Halbrook Eskerfield Foundry.",
+            "Lead time for this item: 32 days."
+          ]
+        }
+      ],
+      "excluded_claims": [
+        {
+          "assertion_uid": "GDOC003:A1",
+          "reason": "disposition:unresolved_entity",
+          "disposition": "unresolved_entity",
+          "support_role": "unresolved",
+          "materialization_status": "withheld",
+          "fact_id": null,
+          "subject_id": null,
+          "object_id": "GITM-0118",
+          "metadata": {
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "unit_id": "assertion:GDOC003:A1",
+            "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+          }
+        }
+      ],
+      "unsupported_mapping_cases": [],
+      "seed_mapping_notes": [
+        "Semantic relevance \u2260 epistemic acceptance.",
+        "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+      ],
+      "aggregated_answer": {
+        "operation": "claim_retrieval",
+        "claim_retrieval_only": true,
+        "unsupported": false,
+        "unsupported_constraints": []
+      },
+      "per_seed_results": [],
+      "diagnostics": {
+        "candidate_ms": 0.08,
+        "selection_ms": 0.016,
+        "expand": {},
+        "total_ms": 0.11,
+        "serialized_result_bytes": 14112
+      },
+      "lexical_baseline": null,
+      "index": {
+        "embedding_model": "controlled-m5.3a",
+        "dimensions": 64,
+        "freeze": {
+          "world_version": "m5.0-world-1.0.0",
+          "aggregate_sha256": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+          "stage": "M5.0_closed"
+        },
+        "entity_units": 341,
+        "assertion_units": 139
+      }
+    },
+    "qualifications": [
+      "Exact vector search \u2260 exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Structural completeness is conditional on selected seeds and traversal scope."
+    ]
+  },
+  "context": {
+    "entities": {},
+    "facts": {},
+    "paths": [],
+    "evidence": {},
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "explained_entity_ids": []
+  },
+  "coverage": {
+    "answer_complete_within_scope": true,
+    "answer_entities_total": null,
+    "answer_entities_with_paths": null,
+    "supporting_paths_returned": 0,
+    "supporting_paths_exhaustive": null,
+    "path_selection_policy": null,
+    "max_bom_depth": null,
+    "reachability_beyond_bound_assessed": false,
+    "provenance_requested": false,
+    "provenance_availability": "not_requested",
+    "context_truncated": false,
+    "structural_exposure_only": null,
+    "knowledge_scope_qualification": null,
+    "notes": [
+      "no_structural_expansion",
+      "vector_search=exact_cosine_over_indexed_collection",
+      "relevance_selection_status=selected",
+      "semantic_seed_recall=unknown",
+      "global_semantic_answer_completeness=not_established",
+      "real_world_knowledge_completeness=unknown"
+    ],
+    "execution_complete": null,
+    "result_truncated": false,
+    "semantic_correctness": "not_assessed",
+    "supporting_fact_coverage": "not_applicable",
+    "validation_outcome": null,
+    "execution_outcome": null,
+    "vector_search_mode": "exact_cosine",
+    "semantic_relevance": "selector_selected",
+    "semantic_seed_recall": "unknown",
+    "structural_complete_for_selected_seeds": null,
+    "global_semantic_completeness": "not_established"
+  }
+}

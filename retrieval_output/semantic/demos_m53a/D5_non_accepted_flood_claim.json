@@ -1,0 +1,450 @@
+{
+  "query": {
+    "operation": "semantic_graphrag",
+    "entity_id": null,
+    "entity_type": null,
+    "facility_id": null,
+    "item_id": null,
+    "incident_id": null,
+    "fact_id": null,
+    "predicate": null,
+    "subject_id": null,
+    "object_id": null,
+    "max_bom_depth": null,
+    "attribute_name": null,
+    "context": {
+      "include_paths": true,
+      "include_provenance": true,
+      "include_non_accepted": false,
+      "max_explained_entities": 10,
+      "max_paths_per_entity": 1
+    },
+    "effective_max_bom_depth": null,
+    "strategy": "semantic_graphrag",
+    "question": "Flood affecting Solace Dresden Campus",
+    "cypher": null,
+    "parameters": null,
+    "generation_status": "explicit",
+    "generation_trace": {
+      "interpretation": {
+        "original_question": "q",
+        "semantic_subquery": "q",
+        "requested_seed_type": "any",
+        "structural_operation": "exposed_pending_orders",
+        "filters": {},
+        "constraints": [],
+        "unsupported_constraints": [],
+        "max_bom_depth": null,
+        "top_k_entities": null,
+        "top_k_assertions": null,
+        "ambiguous": false,
+        "unresolved": false,
+        "unsupported": false,
+        "notes": [],
+        "source": "explicit"
+      },
+      "selection_mode": "llm_relevance"
+    }
+  },
+  "answer": {
+    "operation": "semantic_graphrag",
+    "found": true,
+    "payload": {
+      "strategy": "semantic_graphrag",
+      "interpretation": {
+        "original_question": "q",
+        "semantic_subquery": "q",
+        "requested_seed_type": "any",
+        "structural_operation": "exposed_pending_orders",
+        "filters": {},
+        "constraints": [],
+        "unsupported_constraints": [],
+        "max_bom_depth": null,
+        "top_k_entities": null,
+        "top_k_assertions": null,
+        "ambiguous": false,
+        "unresolved": false,
+        "unsupported": false,
+        "notes": [],
+        "source": "explicit"
+      },
+      "candidates": {
+        "entities": [],
+        "assertions": [
+          {
+            "unit_id": "assertion:GDOC071:A1",
+            "collection": "assertions",
+            "score": 0.9941166572588268,
+            "rank": 1,
+            "embedding_text": "Evidence: Earlier reports claimed that Solace Dresden Campus had been affected by flooding. Qualifiers: predicate=AFFECTS; polarity=positive; modality=asserted; source_stance=rejected; attributed_to=earlier reports.",
+            "metadata": {
+              "document_id": "GDOC071",
+              "predicate": "AFFECTS",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "rejected",
+              "disposition": "rejected_or_unendorsed",
+              "support_role": "relates_non_supporting",
+              "materialization_status": "withheld",
+              "eligible_for_materialization": false,
+              "subject_canonical_id": "DOCINC-GDOC071-EV1",
+              "object_canonical_id": "GFAC-000501",
+              "fact_id": "FACT-DOCINC-GDOC071-EV1-GFAC-000501",
+              "decision_uid": "DEC-GDOC071:A1",
+              "evidence_quotes": [
+                "Earlier reports claimed that Solace Dresden Campus had been affected by flooding."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC071:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": true,
+            "selection_reason": "llm_relevance_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC097:A1",
+            "collection": "assertions",
+            "score": 0.30167433381550596,
+            "rank": 2,
+            "embedding_text": "Evidence: Delta Osaka Campus has added cooling module, compact type to the products it manufactures. Customers can expect a lead time of 14 days. Qualifiers: predicate=PRODUCES; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC097",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_novel_fact",
+              "support_role": "supports",
+              "materialization_status": "accepted",
+              "eligible_for_materialization": true,
+              "subject_canonical_id": "GFAC-001601",
+              "object_canonical_id": "GITM-0126",
+              "fact_id": "FACT-GFAC-001601-GITM-0126-PRODUCES",
+              "decision_uid": "DEC-GDOC097:A1",
+              "evidence_quotes": [
+                "Delta Osaka Campus has added cooling module, compact type to the products it manufactures.",
+                "Customers can expect a lead time of 14 days."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC097:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC103:A1",
+            "collection": "assertions",
+            "score": 0.28863849677414655,
+            "rank": 3,
+            "embedding_text": "Evidence: Production of stainless glass fibre mat (item code GITM-0043) is carried out at Pacific Cleveland Factory. Qualifiers: predicate=PRODUCES; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC103",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_novel_fact",
+              "support_role": "supports",
+              "materialization_status": "accepted",
+              "eligible_for_materialization": true,
+              "subject_canonical_id": "GFAC-003801",
+              "object_canonical_id": "GITM-0043",
+              "fact_id": "FACT-GFAC-003801-GITM-0043-PRODUCES",
+              "decision_uid": "DEC-GDOC103:A1",
+              "evidence_quotes": [
+                "Production of stainless glass fibre mat (item code GITM-0043) is carried out at Pacific Cleveland Factory."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC103:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC002:A3",
+            "collection": "assertions",
+            "score": 0.24505591131053184,
+            "rank": 4,
+            "embedding_text": "Evidence: A routine safety audit across the region is scheduled for later this year. Qualifiers: predicate=AFFECTS; polarity=positive; modality=planned; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC002",
+              "predicate": "AFFECTS",
+              "polarity": "positive",
+              "modality": "planned",
+              "source_stance": "endorsed",
+              "disposition": "planned_or_conditional",
+              "support_role": "relates_non_supporting",
+              "materialization_status": "withheld",
+              "eligible_for_materialization": false,
+              "subject_canonical_id": "DOCINC-GDOC002-EV1",
+              "object_canonical_id": "GFAC-003901",
+              "fact_id": "FACT-DOCINC-GDOC002-EV1-GFAC-003901",
+              "decision_uid": "DEC-GDOC002:A3",
+              "evidence_quotes": [
+                "A routine safety audit across the region is scheduled for later this year."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC002:A3",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC048:A1",
+            "collection": "assertions",
+            "score": 0.22501218488522695,
+            "rank": 5,
+            "embedding_text": "Evidence: Cipher Dresden Foundry manufactures stainless magnesium plate. Production lead time stands at 35 days. Qualifiers: predicate=PRODUCES; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC048",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_attribute_corroboration",
+              "support_role": "supports",
+              "materialization_status": "corroboration_only",
+              "eligible_for_materialization": false,
+              "subject_canonical_id": "GFAC-001002",
+              "object_canonical_id": "GITM-0079",
+              "fact_id": "FACT-GFAC-001002-GITM-0079-PRODUCES",
+              "decision_uid": "DEC-GDOC048:A1",
+              "evidence_quotes": [
+                "Cipher Dresden Foundry manufactures stainless magnesium plate. Production lead time stands at 35 days."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC048:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC041:A1",
+            "collection": "assertions",
+            "score": 0.21478144941325053,
+            "rank": 6,
+            "embedding_text": "Evidence: As before, Keystone Bilbao Plant manufactures steel coil, heavy-duty type (item code GITM-0181). Qualifiers: predicate=PRODUCES; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC041",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_relationship_corroboration",
+              "support_role": "supports",
+              "materialization_status": "corroboration_only",
+              "eligible_for_materialization": false,
+              "subject_canonical_id": "GFAC-001901",
+              "object_canonical_id": "GITM-0181",
+              "fact_id": "FACT-GFAC-001901-GITM-0181-PRODUCES",
+              "decision_uid": "DEC-GDOC041:A1",
+              "evidence_quotes": [
+                "As before, Keystone Bilbao Plant manufactures steel coil, heavy-duty type (item code GITM-0181)."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC041:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC081:A1",
+            "collection": "assertions",
+            "score": 0.18433981064141755,
+            "rank": 7,
+            "embedding_text": "Evidence: Delta Osaka Campus plans to start producing stainless compressor unit in the third quarter. Qualifiers: predicate=PRODUCES; polarity=positive; modality=planned; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC081",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "planned",
+              "source_stance": "endorsed",
+              "disposition": "planned_or_conditional",
+              "support_role": "relates_non_supporting",
+              "materialization_status": "withheld",
+              "eligible_for_materialization": false,
+              "subject_canonical_id": "GFAC-001601",
+              "object_canonical_id": "GITM-0024",
+              "fact_id": "FACT-GFAC-001601-GITM-0024-PRODUCES",
+              "decision_uid": "DEC-GDOC081:A1",
+              "evidence_quotes": [
+                "Delta Osaka Campus plans to start producing stainless compressor unit in the third quarter."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC081:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "assertion:GDOC054:A1",
+            "collection": "assertions",
+            "score": 0.18251532199016943,
+            "rank": 8,
+            "embedding_text": "Evidence: Umbra Lyon Campus and Horizon Cleveland Campus have been unable to run normal production since April 2, 2026. Qualifiers: predicate=AFFECTS; polarity=positive; modality=asserted; source_stance=endorsed.",
+            "metadata": {
+              "document_id": "GDOC054",
+              "predicate": "AFFECTS",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "disposition": "eligible_novel_fact",
+              "support_role": "supports",
+              "materialization_status": "accepted",
+              "eligible_for_materialization": true,
+              "subject_canonical_id": "DOCINC-GDOC054-EV1",
+              "object_canonical_id": "GFAC-001801",
+              "fact_id": "FACT-DOCINC-GDOC054-EV1-GFAC-001801",
+              "decision_uid": "DEC-GDOC054:A1",
+              "evidence_quotes": [
+                "Umbra Lyon Campus and Horizon Cleveland Campus have been unable to run normal production since April 2, 2026."
+              ],
+              "descriptive_richness": "evidence_quote",
+              "assertion_uid": "GDOC054:A1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          }
+        ]
+      },
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "notes": [
+          "Relevance selection cannot modify canonical identities or construction decisions.",
+          "Semantic relevance is distinct from epistemic acceptance."
+        ],
+        "invented_rejected": [],
+        "selected_unit_ids": [
+          "assertion:GDOC071:A1"
+        ],
+        "ambiguous_unit_ids": []
+      },
+      "seeds": [],
+      "matched_assertions": [
+        {
+          "assertion_uid": "GDOC071:A1",
+          "document_id": "GDOC071",
+          "predicate": "AFFECTS",
+          "polarity": "positive",
+          "modality": "asserted",
+          "disposition": "rejected_or_unendorsed",
+          "support_role": "relates_non_supporting",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-DOCINC-GDOC071-EV1-GFAC-000501",
+          "subject_canonical_id": "DOCINC-GDOC071-EV1",
+          "object_canonical_id": "GFAC-000501",
+          "unit_id": "assertion:GDOC071:A1",
+          "evidence_quotes": [
+            "Earlier reports claimed that Solace Dresden Campus had been affected by flooding."
+          ]
+        }
+      ],
+      "excluded_claims": [
+        {
+          "assertion_uid": "GDOC071:A1",
+          "reason": "disposition:rejected_or_unendorsed",
+          "disposition": "rejected_or_unendorsed",
+          "support_role": "relates_non_supporting",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-DOCINC-GDOC071-EV1-GFAC-000501",
+          "subject_id": "DOCINC-GDOC071-EV1",
+          "object_id": "GFAC-000501",
+          "metadata": {
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "unit_id": "assertion:GDOC071:A1",
+            "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+          }
+        }
+      ],
+      "unsupported_mapping_cases": [],
+      "seed_mapping_notes": [
+        "Semantic relevance \u2260 epistemic acceptance.",
+        "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+      ],
+      "aggregated_answer": {
+        "operation": "exposed_pending_orders",
+        "empty_seeds": true,
+        "note": "No positive canonical seeds after epistemic filtering."
+      },
+      "per_seed_results": [],
+      "diagnostics": {
+        "candidate_ms": 0.114,
+        "selection_ms": 0.023,
+        "expand": {},
+        "total_ms": 0.152,
+        "serialized_result_bytes": 14247
+      },
+      "lexical_baseline": null,
+      "index": {
+        "embedding_model": "controlled-m5.3a",
+        "dimensions": 64,
+        "freeze": {
+          "world_version": "m5.0-world-1.0.0",
+          "aggregate_sha256": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+          "stage": "M5.0_closed"
+        },
+        "entity_units": 341,
+        "assertion_units": 139
+      }
+    },
+    "qualifications": [
+      "Exact vector search \u2260 exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Structural completeness is conditional on selected seeds and traversal scope."
+    ]
+  },
+  "context": {
+    "entities": {},
+    "facts": {},
+    "paths": [],
+    "evidence": {},
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "explained_entity_ids": []
+  },
+  "coverage": {
+    "answer_complete_within_scope": true,
+    "answer_entities_total": null,
+    "answer_entities_with_paths": null,
+    "supporting_paths_returned": 0,
+    "supporting_paths_exhaustive": null,
+    "path_selection_policy": null,
+    "max_bom_depth": null,
+    "reachability_beyond_bound_assessed": false,
+    "provenance_requested": false,
+    "provenance_availability": "not_requested",
+    "context_truncated": false,
+    "structural_exposure_only": null,
+    "knowledge_scope_qualification": null,
+    "notes": [
+      "no_positive_seeds",
+      "vector_search=exact_cosine_over_indexed_collection",
+      "relevance_selection_status=selected",
+      "semantic_seed_recall=unknown",
+      "global_semantic_answer_completeness=not_established",
+      "real_world_knowledge_completeness=unknown"
+    ],
+    "execution_complete": null,
+    "result_truncated": false,
+    "semantic_correctness": "not_assessed",
+    "supporting_fact_coverage": "not_applicable",
+    "validation_outcome": null,
+    "execution_outcome": null,
+    "vector_search_mode": "exact_cosine",
+    "semantic_relevance": "selector_selected",
+    "semantic_seed_recall": "unknown",
+    "structural_complete_for_selected_seeds": null,
+    "global_semantic_completeness": "not_established"
+  }
+}

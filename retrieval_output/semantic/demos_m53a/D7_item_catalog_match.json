@@ -1,0 +1,422 @@
+{
+  "query": {
+    "operation": "semantic_graphrag",
+    "entity_id": null,
+    "entity_type": null,
+    "facility_id": null,
+    "item_id": null,
+    "incident_id": null,
+    "fact_id": null,
+    "predicate": null,
+    "subject_id": null,
+    "object_id": null,
+    "max_bom_depth": null,
+    "attribute_name": null,
+    "context": {
+      "include_paths": true,
+      "include_provenance": true,
+      "include_non_accepted": false,
+      "max_explained_entities": 10,
+      "max_paths_per_entity": 1
+    },
+    "effective_max_bom_depth": null,
+    "strategy": "semantic_graphrag",
+    "question": "Where is stainless aluminium billet produced?",
+    "cypher": null,
+    "parameters": null,
+    "generation_status": "explicit",
+    "generation_trace": {
+      "interpretation": {
+        "original_question": "q",
+        "semantic_subquery": "q",
+        "requested_seed_type": "Item",
+        "structural_operation": "semantic_entity_discovery",
+        "filters": {},
+        "constraints": [],
+        "unsupported_constraints": [],
+        "max_bom_depth": null,
+        "top_k_entities": null,
+        "top_k_assertions": null,
+        "ambiguous": false,
+        "unresolved": false,
+        "unsupported": false,
+        "notes": [],
+        "source": "explicit"
+      },
+      "selection_mode": "llm_relevance"
+    }
+  },
+  "answer": {
+    "operation": "semantic_graphrag",
+    "found": true,
+    "payload": {
+      "strategy": "semantic_graphrag",
+      "interpretation": {
+        "original_question": "q",
+        "semantic_subquery": "q",
+        "requested_seed_type": "Item",
+        "structural_operation": "semantic_entity_discovery",
+        "filters": {},
+        "constraints": [],
+        "unsupported_constraints": [],
+        "max_bom_depth": null,
+        "top_k_entities": null,
+        "top_k_assertions": null,
+        "ambiguous": false,
+        "unresolved": false,
+        "unsupported": false,
+        "notes": [],
+        "source": "explicit"
+      },
+      "candidates": {
+        "entities": [
+          {
+            "unit_id": "entity:Item:GITM-0001",
+            "collection": "entities",
+            "score": 0.9940270240545852,
+            "rank": 1,
+            "embedding_text": "Entity type: Item. Name: stainless aluminium billet. Also known as: aluminium billet, stainless type; aluminium billet. Category: raw_material. Item code: GITM-0001.",
+            "metadata": {
+              "graph_name": "Item-0001-raw_material",
+              "canonical_name": "stainless aluminium billet",
+              "aliases": [
+                "aluminium billet, stainless type",
+                "aluminium billet"
+              ],
+              "category": "raw_material",
+              "descriptive_richness": "catalog",
+              "entity_type": "Item",
+              "entity_id": "GITM-0001",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": true,
+            "selection_reason": "llm_relevance_selected"
+          },
+          {
+            "unit_id": "entity:Item:GITM-0059",
+            "collection": "entities",
+            "score": 0.39775198263651407,
+            "rank": 2,
+            "embedding_text": "Entity type: Item. Name: compact heat exchanger. Also known as: heat exchanger, compact type; heat exchanger. Category: subassembly. Item code: GITM-0059.",
+            "metadata": {
+              "graph_name": "Item-0059-subassembly",
+              "canonical_name": "compact heat exchanger",
+              "aliases": [
+                "heat exchanger, compact type",
+                "heat exchanger"
+              ],
+              "category": "subassembly",
+              "descriptive_richness": "catalog",
+              "entity_type": "Item",
+              "entity_id": "GITM-0059",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Incident:GINC-015",
+            "collection": "entities",
+            "score": 0.36502585535100507,
+            "rank": 3,
+            "embedding_text": "Entity type: Incident. Known attributes: type=quality_issue, status=open, start_date=2026-04-27.",
+            "metadata": {
+              "type": "quality_issue",
+              "status": "open",
+              "start_date": "2026-04-27",
+              "has_description": false,
+              "descriptive_richness": "categorical",
+              "entity_type": "Incident",
+              "entity_id": "GINC-015",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Facility:GFAC-003102",
+            "collection": "entities",
+            "score": 0.3022352082105538,
+            "rank": 4,
+            "embedding_text": "Entity type: Facility. Name: Ivory Bilbao Foundry. Location: Bilbao, Spain. Operated under supplier GSUP-0031.",
+            "metadata": {
+              "name": "Ivory Bilbao Foundry",
+              "city": "Bilbao",
+              "country": "Spain",
+              "supplier_id": "GSUP-0031",
+              "descriptive_richness": "name_location",
+              "entity_type": "Facility",
+              "entity_id": "GFAC-003102",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Incident:DOCINC-GDOC035-EV1",
+            "collection": "entities",
+            "score": 0.28852051808104223,
+            "rank": 5,
+            "embedding_text": "Entity type: Incident. Walkout by production workers affecting operations at Solace Busan Works and Quantum Osaka Factory. Known attributes: type=labor_strike, status=open, start_date=2026-03-13.",
+            "metadata": {
+              "type": "labor_strike",
+              "status": "open",
+              "start_date": "2026-03-13",
+              "has_description": true,
+              "descriptive_richness": "narrative",
+              "entity_type": "Incident",
+              "entity_id": "DOCINC-GDOC035-EV1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Supplier:GSUP-0018",
+            "collection": "entities",
+            "score": 0.26137692709385263,
+            "rank": 6,
+            "embedding_text": "Entity type: Supplier. Name: Umbra Systems Corp..",
+            "metadata": {
+              "name": "Umbra Systems Corp.",
+              "descriptive_richness": "name_only",
+              "entity_type": "Supplier",
+              "entity_id": "GSUP-0018",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Item:GITM-0124",
+            "collection": "entities",
+            "score": 0.2601128712152243,
+            "rank": 7,
+            "embedding_text": "Entity type: Item. Name: heavy-duty filter housing. Also known as: filter housing, heavy-duty type; filter housing. Category: subassembly. Item code: GITM-0124.",
+            "metadata": {
+              "graph_name": "Item-0124-subassembly",
+              "canonical_name": "heavy-duty filter housing",
+              "aliases": [
+                "filter housing, heavy-duty type",
+                "filter housing"
+              ],
+              "category": "subassembly",
+              "descriptive_richness": "catalog",
+              "entity_type": "Item",
+              "entity_id": "GITM-0124",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Incident:GINC-033",
+            "collection": "entities",
+            "score": 0.2454631439039342,
+            "rank": 8,
+            "embedding_text": "Entity type: Incident. Known attributes: type=outage, status=open, start_date=2026-02-13.",
+            "metadata": {
+              "type": "outage",
+              "status": "open",
+              "start_date": "2026-02-13",
+              "has_description": false,
+              "descriptive_richness": "categorical",
+              "entity_type": "Incident",
+              "entity_id": "GINC-033",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          }
+        ],
+        "assertions": []
+      },
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "notes": [
+          "Relevance selection cannot modify canonical identities or construction decisions.",
+          "Semantic relevance is distinct from epistemic acceptance."
+        ],
+        "invented_rejected": [],
+        "selected_unit_ids": [
+          "entity:Item:GITM-0001"
+        ],
+        "ambiguous_unit_ids": []
+      },
+      "seeds": [
+        {
+          "entity_type": "Item",
+          "entity_id": "GITM-0001",
+          "source": "entity_hit",
+          "matched_unit_ids": [
+            "entity:Item:GITM-0001"
+          ],
+          "matched_fact_ids": [],
+          "matched_predicates": [],
+          "matched_assertion_uids": [],
+          "notes": []
+        }
+      ],
+      "matched_assertions": [],
+      "excluded_claims": [],
+      "unsupported_mapping_cases": [],
+      "seed_mapping_notes": [
+        "Semantic relevance \u2260 epistemic acceptance.",
+        "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+      ],
+      "aggregated_answer": {
+        "operation": "semantic_entity_discovery",
+        "entities": [
+          {
+            "entity_type": "Item",
+            "entity_id": "GITM-0001",
+            "found": true
+          }
+        ],
+        "per_seed": [
+          {
+            "seed": {
+              "entity_type": "Item",
+              "entity_id": "GITM-0001",
+              "source": "entity_hit",
+              "matched_unit_ids": [
+                "entity:Item:GITM-0001"
+              ],
+              "matched_fact_ids": [],
+              "matched_predicates": [],
+              "matched_assertion_uids": [],
+              "notes": []
+            },
+            "answer": {
+              "operation": "entity",
+              "found": true,
+              "payload": {
+                "entity_type": "Item",
+                "entity_id": "GITM-0001",
+                "attributes": {
+                  "name": "Item-0001-raw_material",
+                  "category": "raw_material"
+                },
+                "unknown_attributes": [],
+                "attribute_provenance": null
+              },
+              "qualifications": [
+                "Missing attributes are unknown, not false or zero.",
+                "Internal Neo4j element ids are not public identifiers."
+              ]
+            },
+            "found": true
+          }
+        ]
+      },
+      "per_seed_results": [
+        {
+          "seed": {
+            "entity_type": "Item",
+            "entity_id": "GITM-0001",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Item:GITM-0001"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          },
+          "answer": {
+            "operation": "entity",
+            "found": true,
+            "payload": {
+              "entity_type": "Item",
+              "entity_id": "GITM-0001",
+              "attributes": {
+                "name": "Item-0001-raw_material",
+                "category": "raw_material"
+              },
+              "unknown_attributes": [],
+              "attribute_provenance": null
+            },
+            "qualifications": [
+              "Missing attributes are unknown, not false or zero.",
+              "Internal Neo4j element ids are not public identifiers."
+            ]
+          },
+          "found": true
+        }
+      ],
+      "diagnostics": {
+        "candidate_ms": 0.108,
+        "selection_ms": 0.008,
+        "expand": {
+          "answer_ms": 1.143,
+          "context_ms": 0.0
+        },
+        "total_ms": 1.276,
+        "serialized_result_bytes": 10771
+      },
+      "lexical_baseline": null,
+      "index": {
+        "embedding_model": "controlled-m5.3a",
+        "dimensions": 64,
+        "freeze": {
+          "world_version": "m5.0-world-1.0.0",
+          "aggregate_sha256": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+          "stage": "M5.0_closed"
+        },
+        "entity_units": 341,
+        "assertion_units": 139
+      }
+    },
+    "qualifications": [
+      "Exact vector search \u2260 exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Structural completeness is conditional on selected seeds and traversal scope."
+    ]
+  },
+  "context": {
+    "entities": {},
+    "facts": {},
+    "paths": [],
+    "evidence": {},
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "explained_entity_ids": []
+  },
+  "coverage": {
+    "answer_complete_within_scope": true,
+    "answer_entities_total": null,
+    "answer_entities_with_paths": null,
+    "supporting_paths_returned": 0,
+    "supporting_paths_exhaustive": null,
+    "path_selection_policy": null,
+    "max_bom_depth": null,
+    "reachability_beyond_bound_assessed": false,
+    "provenance_requested": false,
+    "provenance_availability": "not_requested",
+    "context_truncated": false,
+    "structural_exposure_only": null,
+    "knowledge_scope_qualification": null,
+    "notes": [
+      "Structural answers computed independently of explanatory context limits.",
+      "Semantic seed recall is unknown; structural completeness is conditional on selected seeds.",
+      "vector_search=exact_cosine_over_indexed_collection",
+      "relevance_selection_status=selected",
+      "semantic_seed_recall=unknown",
+      "global_semantic_answer_completeness=not_established",
+      "real_world_knowledge_completeness=unknown"
+    ],
+    "execution_complete": null,
+    "result_truncated": false,
+    "semantic_correctness": "not_assessed",
+    "supporting_fact_coverage": "not_applicable",
+    "validation_outcome": null,
+    "execution_outcome": null,
+    "vector_search_mode": "exact_cosine",
+    "semantic_relevance": "selector_selected",
+    "semantic_seed_recall": "unknown",
+    "structural_complete_for_selected_seeds": true,
+    "global_semantic_completeness": "not_established"
+  }
+}

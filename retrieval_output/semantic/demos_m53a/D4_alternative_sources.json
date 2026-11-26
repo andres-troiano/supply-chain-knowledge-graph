@@ -1,0 +1,832 @@
+{
+  "query": {
+    "operation": "semantic_graphrag",
+    "entity_id": null,
+    "entity_type": null,
+    "facility_id": null,
+    "item_id": null,
+    "incident_id": null,
+    "fact_id": null,
+    "predicate": null,
+    "subject_id": null,
+    "object_id": null,
+    "max_bom_depth": null,
+    "attribute_name": null,
+    "context": {
+      "include_paths": true,
+      "include_provenance": true,
+      "include_non_accepted": false,
+      "max_explained_entities": 10,
+      "max_paths_per_entity": 1
+    },
+    "effective_max_bom_depth": null,
+    "strategy": "semantic_graphrag",
+    "question": "Known alternative sources for Ember Malmo storm-affected items",
+    "cypher": null,
+    "parameters": null,
+    "generation_status": "explicit",
+    "generation_trace": {
+      "interpretation": {
+        "original_question": "q",
+        "semantic_subquery": "q",
+        "requested_seed_type": "Incident",
+        "structural_operation": "alternative_sources",
+        "filters": {},
+        "constraints": [],
+        "unsupported_constraints": [],
+        "max_bom_depth": null,
+        "top_k_entities": null,
+        "top_k_assertions": null,
+        "ambiguous": false,
+        "unresolved": false,
+        "unsupported": false,
+        "notes": [],
+        "source": "explicit"
+      },
+      "selection_mode": "llm_relevance"
+    }
+  },
+  "answer": {
+    "operation": "semantic_graphrag",
+    "found": true,
+    "payload": {
+      "strategy": "semantic_graphrag",
+      "interpretation": {
+        "original_question": "q",
+        "semantic_subquery": "q",
+        "requested_seed_type": "Incident",
+        "structural_operation": "alternative_sources",
+        "filters": {},
+        "constraints": [],
+        "unsupported_constraints": [],
+        "max_bom_depth": null,
+        "top_k_entities": null,
+        "top_k_assertions": null,
+        "ambiguous": false,
+        "unresolved": false,
+        "unsupported": false,
+        "notes": [],
+        "source": "explicit"
+      },
+      "candidates": {
+        "entities": [
+          {
+            "unit_id": "entity:Incident:DOCINC-GDOC013-EV1",
+            "collection": "entities",
+            "score": 0.9939944434151399,
+            "rank": 1,
+            "embedding_text": "Entity type: Incident. Storm disrupted production at Ember Malmo Factory Known attributes: type=natural_disaster, start_date=2026-02-24.",
+            "metadata": {
+              "type": "natural_disaster",
+              "status": null,
+              "start_date": "2026-02-24",
+              "has_description": true,
+              "descriptive_richness": "narrative",
+              "entity_type": "Incident",
+              "entity_id": "DOCINC-GDOC013-EV1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": true,
+            "selection_reason": "llm_relevance_selected"
+          },
+          {
+            "unit_id": "entity:Supplier:GSUP-0005",
+            "collection": "entities",
+            "score": 0.389550584188867,
+            "rank": 2,
+            "embedding_text": "Entity type: Supplier. Name: Solace Casting AB.",
+            "metadata": {
+              "name": "Solace Casting AB",
+              "descriptive_richness": "name_only",
+              "entity_type": "Supplier",
+              "entity_id": "GSUP-0005",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Facility:GFAC-001801",
+            "collection": "entities",
+            "score": 0.31965017696520215,
+            "rank": 3,
+            "embedding_text": "Entity type: Facility. Name: Umbra Lyon Campus. Location: Lyon, France. Operated under supplier GSUP-0018.",
+            "metadata": {
+              "name": "Umbra Lyon Campus",
+              "city": "Lyon",
+              "country": "France",
+              "supplier_id": "GSUP-0018",
+              "descriptive_richness": "name_location",
+              "entity_type": "Facility",
+              "entity_id": "GFAC-001801",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Incident:DOCINC-GDOC055-EV1",
+            "collection": "entities",
+            "score": 0.30785801902188037,
+            "rank": 4,
+            "embedding_text": "Entity type: Incident. Operations at Cobalt Manchester Works were disrupted Known attributes: start_date=2026-04-02.",
+            "metadata": {
+              "type": null,
+              "status": null,
+              "start_date": "2026-04-02",
+              "has_description": true,
+              "descriptive_richness": "narrative",
+              "entity_type": "Incident",
+              "entity_id": "DOCINC-GDOC055-EV1",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Item:GITM-0032",
+            "collection": "entities",
+            "score": 0.2955375134534738,
+            "rank": 5,
+            "embedding_text": "Entity type: Item. Name: stainless thermal sensor. Also known as: thermal sensor, stainless type; thermal sensor. Category: component. Item code: GITM-0032.",
+            "metadata": {
+              "graph_name": "Item-0032-component",
+              "canonical_name": "stainless thermal sensor",
+              "aliases": [
+                "thermal sensor, stainless type",
+                "thermal sensor"
+              ],
+              "category": "component",
+              "descriptive_richness": "catalog",
+              "entity_type": "Item",
+              "entity_id": "GITM-0032",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Item:GITM-0132",
+            "collection": "entities",
+            "score": 0.28561900066361917,
+            "rank": 6,
+            "embedding_text": "Entity type: Item. Name: compact transmission kit. Also known as: transmission kit, compact type; transmission kit. Category: finished_product. Item code: GITM-0132.",
+            "metadata": {
+              "graph_name": "Item-0132-finished_product",
+              "canonical_name": "compact transmission kit",
+              "aliases": [
+                "transmission kit, compact type",
+                "transmission kit"
+              ],
+              "category": "finished_product",
+              "descriptive_richness": "catalog",
+              "entity_type": "Item",
+              "entity_id": "GITM-0132",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Item:GITM-0105",
+            "collection": "entities",
+            "score": 0.2689398818140406,
+            "rank": 7,
+            "embedding_text": "Entity type: Item. Name: heavy-duty solenoid coil. Also known as: solenoid coil, heavy-duty type; solenoid coil. Category: component. Item code: GITM-0105.",
+            "metadata": {
+              "graph_name": "Item-0105-component",
+              "canonical_name": "heavy-duty solenoid coil",
+              "aliases": [
+                "solenoid coil, heavy-duty type",
+                "solenoid coil"
+              ],
+              "category": "component",
+              "descriptive_richness": "catalog",
+              "entity_type": "Item",
+              "entity_id": "GITM-0105",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          },
+          {
+            "unit_id": "entity:Item:GITM-0124",
+            "collection": "entities",
+            "score": 0.26704717090409086,
+            "rank": 8,
+            "embedding_text": "Entity type: Item. Name: heavy-duty filter housing. Also known as: filter housing, heavy-duty type; filter housing. Category: subassembly. Item code: GITM-0124.",
+            "metadata": {
+              "graph_name": "Item-0124-subassembly",
+              "canonical_name": "heavy-duty filter housing",
+              "aliases": [
+                "filter housing, heavy-duty type",
+                "filter housing"
+              ],
+              "category": "subassembly",
+              "descriptive_richness": "catalog",
+              "entity_type": "Item",
+              "entity_id": "GITM-0124",
+              "representation_version": "m5.3-embed-text-v1"
+            },
+            "selected": false,
+            "selection_reason": "llm_relevance_not_selected"
+          }
+        ],
+        "assertions": []
+      },
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "notes": [
+          "Relevance selection cannot modify canonical identities or construction decisions.",
+          "Semantic relevance is distinct from epistemic acceptance."
+        ],
+        "invented_rejected": [],
+        "selected_unit_ids": [
+          "entity:Incident:DOCINC-GDOC013-EV1"
+        ],
+        "ambiguous_unit_ids": []
+      },
+      "seeds": [
+        {
+          "entity_type": "Incident",
+          "entity_id": "DOCINC-GDOC013-EV1",
+          "source": "entity_hit",
+          "matched_unit_ids": [
+            "entity:Incident:DOCINC-GDOC013-EV1"
+          ],
+          "matched_fact_ids": [],
+          "matched_predicates": [],
+          "matched_assertion_uids": [],
+          "notes": []
+        }
+      ],
+      "matched_assertions": [],
+      "excluded_claims": [],
+      "unsupported_mapping_cases": [],
+      "seed_mapping_notes": [
+        "Semantic relevance \u2260 epistemic acceptance.",
+        "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+      ],
+      "aggregated_answer": {
+        "operation": "alternative_sources",
+        "distinct_item_ids": [
+          "GITM-0105",
+          "GITM-0117",
+          "GITM-0122",
+          "GITM-0129",
+          "GITM-0194"
+        ],
+        "per_seed": [
+          {
+            "seed": {
+              "entity_type": "Incident",
+              "entity_id": "DOCINC-GDOC013-EV1",
+              "source": "entity_hit",
+              "matched_unit_ids": [
+                "entity:Incident:DOCINC-GDOC013-EV1"
+              ],
+              "matched_fact_ids": [],
+              "matched_predicates": [],
+              "matched_assertion_uids": [],
+              "notes": []
+            },
+            "answer": {
+              "operation": "alternative_sources",
+              "found": true,
+              "payload": {
+                "incident_id": "DOCINC-GDOC013-EV1",
+                "items": [
+                  {
+                    "item_id": "GITM-0105",
+                    "item_name": "Item-0105-component",
+                    "category": "component",
+                    "alternatives": [],
+                    "no_known_unaffected_alternative": true
+                  },
+                  {
+                    "item_id": "GITM-0117",
+                    "item_name": "Item-0117-component",
+                    "category": "component",
+                    "alternatives": [],
+                    "no_known_unaffected_alternative": true
+                  },
+                  {
+                    "item_id": "GITM-0122",
+                    "item_name": "Item-0122-component",
+                    "category": "component",
+                    "alternatives": [
+                      {
+                        "lead_time_days": 24,
+                        "supplier_id": "GSUP-0015",
+                        "facility_name": "Willow Turin Foundry",
+                        "supplier_name": "Willow Casting S.A.",
+                        "facility_id": "GFAC-001502",
+                        "country": "Italy",
+                        "city": "Turin"
+                      },
+                      {
+                        "lead_time_days": 11,
+                        "supplier_id": "GSUP-0033",
+                        "facility_name": "Nordic Malmo Foundry",
+                        "supplier_name": "Nordic Systems LLC",
+                        "facility_id": "GFAC-003301",
+                        "country": "Sweden",
+                        "city": "Malmo"
+                      }
+                    ],
+                    "no_known_unaffected_alternative": false
+                  },
+                  {
+                    "item_id": "GITM-0129",
+                    "item_name": "Item-0129-component",
+                    "category": "component",
+                    "alternatives": [
+                      {
+                        "lead_time_days": 19,
+                        "supplier_id": "GSUP-0037",
+                        "facility_name": "Helix Manchester Factory",
+                        "supplier_name": "Helix Components Corp.",
+                        "facility_id": "GFAC-003701",
+                        "country": "United Kingdom",
+                        "city": "Manchester"
+                      }
+                    ],
+                    "no_known_unaffected_alternative": false
+                  },
+                  {
+                    "item_id": "GITM-0194",
+                    "item_name": "Item-0194-component",
+                    "category": "component",
+                    "alternatives": [
+                      {
+                        "lead_time_days": 14,
+                        "supplier_id": "GSUP-0021",
+                        "facility_name": "Granite Cleveland Factory",
+                        "supplier_name": "Granite Precision Parts Ltd.",
+                        "facility_id": "GFAC-002102",
+                        "country": "United States",
+                        "city": "Cleveland"
+                      }
+                    ],
+                    "no_known_unaffected_alternative": false
+                  }
+                ]
+              },
+              "qualifications": [
+                "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+                "Does not establish available production capacity.",
+                "Unknown lead times are not ranked as zero."
+              ]
+            },
+            "found": true
+          }
+        ]
+      },
+      "per_seed_results": [
+        {
+          "seed": {
+            "entity_type": "Incident",
+            "entity_id": "DOCINC-GDOC013-EV1",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Incident:DOCINC-GDOC013-EV1"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          },
+          "answer": {
+            "operation": "alternative_sources",
+            "found": true,
+            "payload": {
+              "incident_id": "DOCINC-GDOC013-EV1",
+              "items": [
+                {
+                  "item_id": "GITM-0105",
+                  "item_name": "Item-0105-component",
+                  "category": "component",
+                  "alternatives": [],
+                  "no_known_unaffected_alternative": true
+                },
+                {
+                  "item_id": "GITM-0117",
+                  "item_name": "Item-0117-component",
+                  "category": "component",
+                  "alternatives": [],
+                  "no_known_unaffected_alternative": true
+                },
+                {
+                  "item_id": "GITM-0122",
+                  "item_name": "Item-0122-component",
+                  "category": "component",
+                  "alternatives": [
+                    {
+                      "lead_time_days": 24,
+                      "supplier_id": "GSUP-0015",
+                      "facility_name": "Willow Turin Foundry",
+                      "supplier_name": "Willow Casting S.A.",
+                      "facility_id": "GFAC-001502",
+                      "country": "Italy",
+                      "city": "Turin"
+                    },
+                    {
+                      "lead_time_days": 11,
+                      "supplier_id": "GSUP-0033",
+                      "facility_name": "Nordic Malmo Foundry",
+                      "supplier_name": "Nordic Systems LLC",
+                      "facility_id": "GFAC-003301",
+                      "country": "Sweden",
+                      "city": "Malmo"
+                    }
+                  ],
+                  "no_known_unaffected_alternative": false
+                },
+                {
+                  "item_id": "GITM-0129",
+                  "item_name": "Item-0129-component",
+                  "category": "component",
+                  "alternatives": [
+                    {
+                      "lead_time_days": 19,
+                      "supplier_id": "GSUP-0037",
+                      "facility_name": "Helix Manchester Factory",
+                      "supplier_name": "Helix Components Corp.",
+                      "facility_id": "GFAC-003701",
+                      "country": "United Kingdom",
+                      "city": "Manchester"
+                    }
+                  ],
+                  "no_known_unaffected_alternative": false
+                },
+                {
+                  "item_id": "GITM-0194",
+                  "item_name": "Item-0194-component",
+                  "category": "component",
+                  "alternatives": [
+                    {
+                      "lead_time_days": 14,
+                      "supplier_id": "GSUP-0021",
+                      "facility_name": "Granite Cleveland Factory",
+                      "supplier_name": "Granite Precision Parts Ltd.",
+                      "facility_id": "GFAC-002102",
+                      "country": "United States",
+                      "city": "Cleveland"
+                    }
+                  ],
+                  "no_known_unaffected_alternative": false
+                }
+              ]
+            },
+            "qualifications": [
+              "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+              "Does not establish available production capacity.",
+              "Unknown lead times are not ranked as zero."
+            ]
+          },
+          "found": true
+        }
+      ],
+      "diagnostics": {
+        "candidate_ms": 0.146,
+        "selection_ms": 0.017,
+        "expand": {
+          "answer_ms": 1.721,
+          "context_ms": 18.641
+        },
+        "total_ms": 20.554,
+        "serialized_result_bytes": 23167
+      },
+      "lexical_baseline": null,
+      "index": {
+        "embedding_model": "controlled-m5.3a",
+        "dimensions": 64,
+        "freeze": {
+          "world_version": "m5.0-world-1.0.0",
+          "aggregate_sha256": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+          "stage": "M5.0_closed"
+        },
+        "entity_units": 341,
+        "assertion_units": 139
+      }
+    },
+    "qualifications": [
+      "Exact vector search \u2260 exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Structural completeness is conditional on selected seeds and traversal scope."
+    ]
+  },
+  "context": {
+    "entities": {},
+    "facts": {
+      "FACT-GFAC-001502-GITM-0122-PRODUCES": {
+        "fact_id": "FACT-GFAC-001502-GITM-0122-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "GFAC-001502",
+        "object_id": "GITM-0122",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 24
+        }
+      },
+      "FACT-GFAC-003301-GITM-0122-PRODUCES": {
+        "fact_id": "FACT-GFAC-003301-GITM-0122-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "GFAC-003301",
+        "object_id": "GITM-0122",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 11
+        }
+      },
+      "FACT-GFAC-003701-GITM-0129-PRODUCES": {
+        "fact_id": "FACT-GFAC-003701-GITM-0129-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "GFAC-003701",
+        "object_id": "GITM-0129",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 19
+        }
+      },
+      "FACT-GFAC-002102-GITM-0194-PRODUCES": {
+        "fact_id": "FACT-GFAC-002102-GITM-0194-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "GFAC-002102",
+        "object_id": "GITM-0194",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 14
+        }
+      }
+    },
+    "paths": [],
+    "evidence": {
+      "src:SRC-m5_development-procurement-sourcing-PS-507009:GITM-0122": {
+        "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-507009:GITM-0122",
+        "kind": "structured_source",
+        "fact_id": "FACT-GFAC-001502-GITM-0122-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m5_development-procurement-sourcing-PS-507009:GITM-0122",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-507009:GITM-0122",
+          "content_json": "{\"item_code\": \"GITM-0122\", \"production_lead_time_days\": 24, \"site_id\": \"PS-507009\"}",
+          "mapping_canonical_id": "GITM-0122",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      "attr-support:FACT-GFAC-001502-GITM-0122-PRODUCES:lead_time_days:None": {
+        "evidence_id": "attr-support:FACT-GFAC-001502-GITM-0122-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-GFAC-001502-GITM-0122-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 24,
+          "attr_fact_id": "ATTR-fact-FACT-GFAC-001502-GITM-0122-PRODUCES-lead_time_days-24",
+          "value": "24",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"GITM-0122\", \"production_lead_time_days\": 24, \"site_id\": \"PS-507009\"}",
+              "record_key": "PS-507009:GITM-0122",
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-507009:GITM-0122",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      "src:SRC-m5_development-procurement-sourcing-PS-826218:GITM-0194": {
+        "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-826218:GITM-0194",
+        "kind": "structured_source",
+        "fact_id": "FACT-GFAC-002102-GITM-0194-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m5_development-procurement-sourcing-PS-826218:GITM-0194",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-826218:GITM-0194",
+          "content_json": "{\"item_code\": \"GITM-0194\", \"production_lead_time_days\": 14, \"site_id\": \"PS-826218\"}",
+          "mapping_canonical_id": "GITM-0194",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      "attr-support:FACT-GFAC-002102-GITM-0194-PRODUCES:lead_time_days:None": {
+        "evidence_id": "attr-support:FACT-GFAC-002102-GITM-0194-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-GFAC-002102-GITM-0194-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 14,
+          "attr_fact_id": "ATTR-fact-FACT-GFAC-002102-GITM-0194-PRODUCES-lead_time_days-14",
+          "value": "14",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"GITM-0194\", \"production_lead_time_days\": 14, \"site_id\": \"PS-826218\"}",
+              "record_key": "PS-826218:GITM-0194",
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-826218:GITM-0194",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      "src:SRC-m5_development-procurement-sourcing-PS-945623:GITM-0122": {
+        "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-945623:GITM-0122",
+        "kind": "structured_source",
+        "fact_id": "FACT-GFAC-003301-GITM-0122-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m5_development-procurement-sourcing-PS-945623:GITM-0122",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-945623:GITM-0122",
+          "content_json": "{\"item_code\": \"GITM-0122\", \"production_lead_time_days\": 11, \"site_id\": \"PS-945623\"}",
+          "mapping_canonical_id": "GITM-0122",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      "asrt:GDOC074:A1": {
+        "evidence_id": "asrt:GDOC074:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-GFAC-003301-GITM-0122-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-GDOC074:A1",
+          "disposition": "eligible_attribute_corroboration",
+          "reason_codes_json": "[\"attribute_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "GDOC074:A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 136, \"quote\": \"Supply of heavy-duty pump impeller (item code GITM-0122) continues to come from Nordic Malmo Foundry.\", \"start\": 35}, {\"end\": 181, \"quote\": \"Customers can expect a lead time of 11 days.\", \"start\": 137}]",
+          "document_id": "GDOC074",
+          "content_hash": "1891d73f8ef9ac795ba7df427ddf50bd6cc532850cee9ae722c674ddb4c16955",
+          "title": "Nordic Malmo Foundry product range note",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Supply of heavy-duty pump impeller (item code GITM-0122) continues to come from Nordic Malmo Foundry.",
+              "start": 35,
+              "end": 136,
+              "resolution": "span_resolved"
+            },
+            {
+              "quote": "Customers can expect a lead time of 11 days.",
+              "start": 137,
+              "end": 181,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 136,
+              "quote": "Supply of heavy-duty pump impeller (item code GITM-0122) continues to come from Nordic Malmo Foundry.",
+              "start": 35
+            },
+            {
+              "end": 181,
+              "quote": "Customers can expect a lead time of 11 days.",
+              "start": 137
+            }
+          ]
+        }
+      },
+      "attr-support:FACT-GFAC-003301-GITM-0122-PRODUCES:lead_time_days:None": {
+        "evidence_id": "attr-support:FACT-GFAC-003301-GITM-0122-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-GFAC-003301-GITM-0122-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 11,
+          "attr_fact_id": "ATTR-fact-FACT-GFAC-003301-GITM-0122-PRODUCES-lead_time_days-11",
+          "value": "11",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [
+            {
+              "assertion_uid": "GDOC074:A1",
+              "document_id": "GDOC074",
+              "evidence_spans_json": "[{\"end\": 136, \"quote\": \"Supply of heavy-duty pump impeller (item code GITM-0122) continues to come from Nordic Malmo Foundry.\", \"start\": 35}, {\"end\": 181, \"quote\": \"Customers can expect a lead time of 11 days.\", \"start\": 137}]",
+              "kind": "decision",
+              "decision_uid": "DEC-GDOC074:A1"
+            }
+          ],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"GITM-0122\", \"production_lead_time_days\": 11, \"site_id\": \"PS-945623\"}",
+              "record_key": "PS-945623:GITM-0122",
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-945623:GITM-0122",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      "src:SRC-m5_development-procurement-sourcing-PS-342409:GITM-0129": {
+        "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-342409:GITM-0129",
+        "kind": "structured_source",
+        "fact_id": "FACT-GFAC-003701-GITM-0129-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m5_development-procurement-sourcing-PS-342409:GITM-0129",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-342409:GITM-0129",
+          "content_json": "{\"item_code\": \"GITM-0129\", \"production_lead_time_days\": 19, \"site_id\": \"PS-342409\"}",
+          "mapping_canonical_id": "GITM-0129",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      "attr-support:FACT-GFAC-003701-GITM-0129-PRODUCES:lead_time_days:None": {
+        "evidence_id": "attr-support:FACT-GFAC-003701-GITM-0129-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-GFAC-003701-GITM-0129-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 19,
+          "attr_fact_id": "ATTR-fact-FACT-GFAC-003701-GITM-0129-PRODUCES-lead_time_days-19",
+          "value": "19",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"GITM-0129\", \"production_lead_time_days\": 19, \"site_id\": \"PS-342409\"}",
+              "record_key": "PS-342409:GITM-0129",
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-342409:GITM-0129",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      }
+    },
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "explained_entity_ids": []
+  },
+  "coverage": {
+    "answer_complete_within_scope": true,
+    "answer_entities_total": null,
+    "answer_entities_with_paths": 0,
+    "supporting_paths_returned": 0,
+    "supporting_paths_exhaustive": null,
+    "path_selection_policy": null,
+    "max_bom_depth": null,
+    "reachability_beyond_bound_assessed": false,
+    "provenance_requested": true,
+    "provenance_availability": "full",
+    "context_truncated": false,
+    "structural_exposure_only": null,
+    "knowledge_scope_qualification": null,
+    "notes": [
+      "Structural answers computed independently of explanatory context limits.",
+      "Semantic seed recall is unknown; structural completeness is conditional on selected seeds.",
+      "vector_search=exact_cosine_over_indexed_collection",
+      "relevance_selection_status=selected",
+      "semantic_seed_recall=unknown",
+      "global_semantic_answer_completeness=not_established",
+      "real_world_knowledge_completeness=unknown"
+    ],
+    "execution_complete": null,
+    "result_truncated": false,
+    "semantic_correctness": "not_assessed",
+    "supporting_fact_coverage": "not_applicable",
+    "validation_outcome": null,
+    "execution_outcome": null,
+    "vector_search_mode": "exact_cosine",
+    "semantic_relevance": "selector_selected",
+    "semantic_seed_recall": "unknown",
+    "structural_complete_for_selected_seeds": true,
+    "global_semantic_completeness": "not_established"
+  }
+}

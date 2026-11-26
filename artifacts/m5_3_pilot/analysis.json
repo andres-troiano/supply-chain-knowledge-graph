@@ -1,0 +1,871 @@
+{
+  "question_level_table": [
+    {
+      "question": "S01",
+      "category": "paraphrased_incident",
+      "text": "Which facilities had storm-related production disruptions recently?",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "storm production disruption incidents",
+        "requested_seed_type": "Incident",
+        "structural_operation": "exposed_pending_orders"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 6,
+        "n_ambiguous_units": 1
+      },
+      "structural_result": {
+        "operation": "exposed_pending_orders",
+        "distinct_order_count": 46,
+        "n_distinct_order_ids": 46,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 0,
+        "n_matched_assertions": 3
+      },
+      "assessment": "seeds_fully_recovered",
+      "main_limitation": "LLM relevance narrowed storm paraphrase set; similarity-only would over-select.",
+      "wall_ms": 385.562
+    },
+    {
+      "question": "S02",
+      "category": "multi_incident_concept",
+      "text": "Where did production workers walk out or go on strike?",
+      "interpretation": {
+        "mode": "llm",
+        "semantic_subquery": "production workers walk out or go on strike",
+        "requested_seed_type": "any",
+        "structural_operation": "fact_evidence"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Facility:GFAC-000801",
+        "Facility:GFAC-001601",
+        "Facility:GFAC-001901",
+        "Facility:GFAC-003002",
+        "Incident:DOCINC-GDOC035-EV1",
+        "Incident:DOCINC-GDOC060-EV1",
+        "Incident:DOCINC-GDOC077-EV1",
+        "Incident:DOCINC-GDOC079-EV1",
+        "Incident:DOCINC-GDOC080-EV1"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 9,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "fact_evidence",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 0,
+        "n_matched_assertions": 4
+      },
+      "assessment": "seeds_fully_recovered",
+      "main_limitation": "Interpretation drifted to fact_evidence (not exposure); facility seeds from AFFECTS assertions under that op.",
+      "wall_ms": 4524.457
+    },
+    {
+      "question": "S03",
+      "category": "structured_incident_no_description",
+      "text": "Open labor strike incidents in the graph",
+      "interpretation": {
+        "mode": "llm",
+        "semantic_subquery": "open labor strike incidents",
+        "requested_seed_type": "Incident",
+        "structural_operation": "semantic_entity_discovery"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Incident:DOCINC-GDOC035-EV1",
+        "Incident:DOCINC-GDOC060-EV1",
+        "Incident:DOCINC-GDOC077-EV1",
+        "Incident:DOCINC-GDOC080-EV1",
+        "Incident:GINC-013",
+        "Incident:GINC-019",
+        "Incident:GINC-036"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 7,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "semantic_entity_discovery",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 0,
+        "n_matched_assertions": 0
+      },
+      "assessment": "seeds_fully_recovered",
+      "main_limitation": "Structured GINC recovered alongside documentary labor incidents (broad concept match).",
+      "wall_ms": 4518.437
+    },
+    {
+      "question": "S04",
+      "category": "multi_incident_exposure",
+      "text": "Pending orders exposed by the Ember Malmo storm incident and the Helix Manchester interruption",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "Ember Malmo storm and Helix Manchester interruption incidents",
+        "requested_seed_type": "Incident",
+        "structural_operation": "exposed_pending_orders"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Incident:DOCINC-GDOC007-EV1",
+        "Incident:DOCINC-GDOC013-EV1"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 4,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "exposed_pending_orders",
+        "distinct_order_count": 58,
+        "n_distinct_order_ids": 58,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 0,
+        "n_matched_assertions": 2
+      },
+      "assessment": "seeds_fully_recovered",
+      "main_limitation": "Multi-seed exposure union demonstrated; downstream answer depends on selected incident seeds.",
+      "wall_ms": 2602.861
+    },
+    {
+      "question": "S05",
+      "category": "semantic_item_discovery",
+      "text": "Find the stainless aluminium billet item in the catalog",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "stainless aluminium billet",
+        "requested_seed_type": "Item",
+        "structural_operation": "semantic_entity_discovery"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Item:GITM-0001"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 1,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "semantic_entity_discovery",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 0,
+        "n_matched_assertions": 0
+      },
+      "assessment": "seeds_fully_recovered",
+      "main_limitation": "Catalog alias match succeeded for GITM-0001.",
+      "wall_ms": 2325.576
+    },
+    {
+      "question": "S06",
+      "category": "named_entity_vs_concept",
+      "text": "What does Umbra Hamilton Foundry produce?",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "Umbra Hamilton Foundry production",
+        "requested_seed_type": "Facility",
+        "structural_operation": "facility_production"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Facility:GFAC-000201"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 4,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "facility_production",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": 3,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 0,
+        "n_matched_assertions": 3
+      },
+      "assessment": "seeds_fully_recovered",
+      "main_limitation": "Named facility lexical-friendly case; vector path also recovered GFAC-000201.",
+      "wall_ms": 1893.925
+    },
+    {
+      "question": "S07",
+      "category": "negative_assertion",
+      "text": "Is low-noise control board produced at Nordic Malmo Foundry?",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "low-noise control board not produced Nordic Malmo",
+        "requested_seed_type": "any",
+        "structural_operation": "claim_retrieval"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Facility:GFAC-003301",
+        "Item:GITM-0131"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 3,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "claim_retrieval",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 1,
+        "n_matched_assertions": 1
+      },
+      "assessment": "correct_claim_or_exclusion",
+      "main_limitation": "Negative PRODUCES claim discoverable and epistemically excluded from positive production expansion; claim_retrieval still surfaces entity_hit seeds.",
+      "wall_ms": 2118.025
+    },
+    {
+      "question": "S08",
+      "category": "rejected_claim",
+      "text": "Was Solace Dresden Campus affected by flooding?",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "Solace Dresden Campus flooding",
+        "requested_seed_type": "any",
+        "structural_operation": "exposed_pending_orders"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 2,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "exposed_pending_orders",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": true,
+        "n_excluded_claims": 1,
+        "n_matched_assertions": 1
+      },
+      "assessment": "correct_exclusion_no_positive_seed",
+      "main_limitation": "Rejected flood claim retrieved then excluded; no positive expansion seeds (correct).",
+      "wall_ms": 1990.039
+    },
+    {
+      "question": "S09",
+      "category": "unresolved_assertion",
+      "text": "Where is heavy-duty power inverter produced according to the Halbrook Eskerfield note?",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "power inverter heavy-duty Halbrook Eskerfield Foundry",
+        "requested_seed_type": "any",
+        "structural_operation": "claim_retrieval"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Item:GITM-0118"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 2,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "claim_retrieval",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 1,
+        "n_matched_assertions": 1
+      },
+      "assessment": "not_fully_assessable",
+      "main_limitation": "Unresolved facility assertion excluded; item entity_hit under claim_retrieval remains.",
+      "wall_ms": 1598.289
+    },
+    {
+      "question": "S10",
+      "category": "deep_dependency",
+      "text": "What items depend on stainless aluminium billet through the BOM?",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "stainless aluminium billet dependencies",
+        "requested_seed_type": "Item",
+        "structural_operation": "transitive_dependencies"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Item:GITM-0001"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 1,
+        "n_ambiguous_units": 2
+      },
+      "structural_result": {
+        "operation": "transitive_dependencies",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": 0,
+        "empty_seeds": null,
+        "n_excluded_claims": 0,
+        "n_matched_assertions": 0
+      },
+      "assessment": "seeds_fully_recovered",
+      "main_limitation": "Correct item seed; empty transitive dependents reflect frozen graph BOM (GITM-0001 has no USED_IN edges), not a retrieval miss.",
+      "wall_ms": 1743.874
+    },
+    {
+      "question": "S11",
+      "category": "alternative_sourcing",
+      "text": "Are there known alternative production facilities for items affected by the Ember Malmo storm?",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "Ember Malmo storm affected items alternative sources",
+        "requested_seed_type": "Incident",
+        "structural_operation": "alternative_sources"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:DOCINC-GDOC058-EV1"
+      ],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 7,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "alternative_sources",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": 9,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 0,
+        "n_matched_assertions": 2
+      },
+      "assessment": "seeds_fully_recovered",
+      "main_limitation": "Expected incident recovered; extra Malmo incident/facility selections broaden alternative-source answer.",
+      "wall_ms": 2085.274
+    },
+    {
+      "question": "S12",
+      "category": "attribute_conflict",
+      "text": "What lead time was claimed for the compact compressor unit at Prism Bilbao Campus?",
+      "interpretation": {
+        "mode": "explicit",
+        "semantic_subquery": "Prism Bilbao Campus compressor unit lead time",
+        "requested_seed_type": "any",
+        "structural_operation": "claim_retrieval"
+      },
+      "candidate_retrieval": {
+        "n_entity_candidates": 8,
+        "n_assertion_candidates": 8
+      },
+      "selected_seeds": [],
+      "selection": {
+        "mode": "llm_relevance",
+        "status": "selected",
+        "n_selected_units": 1,
+        "n_ambiguous_units": 0
+      },
+      "structural_result": {
+        "operation": "claim_retrieval",
+        "distinct_order_count": null,
+        "n_distinct_order_ids": null,
+        "n_distinct_item_ids": null,
+        "n_distinct_dependent_ids": null,
+        "empty_seeds": null,
+        "n_excluded_claims": 1,
+        "n_matched_assertions": 1
+      },
+      "assessment": "correct_conflict_claim_retained",
+      "main_limitation": "Conflicting lead-time claim retained as non-canonical evidence; no positive seed.",
+      "wall_ms": 1976.989
+    }
+  ],
+  "comparisons_similarity_vs_llm": {
+    "S01": {
+      "llm_relevance_seeds": [
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "similarity_only_seeds": [
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:DOCINC-GDOC014-EV1",
+        "Incident:DOCINC-GDOC037-EV2",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC054-EV1",
+        "Incident:DOCINC-GDOC055-EV1",
+        "Incident:DOCINC-GDOC058-EV1",
+        "Incident:DOCINC-GDOC060-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "seeds_added_by_similarity_only": [
+        "Incident:DOCINC-GDOC014-EV1",
+        "Incident:DOCINC-GDOC037-EV2",
+        "Incident:DOCINC-GDOC054-EV1",
+        "Incident:DOCINC-GDOC055-EV1",
+        "Incident:DOCINC-GDOC058-EV1",
+        "Incident:DOCINC-GDOC060-EV1"
+      ],
+      "seeds_removed_by_llm_selector": [
+        "Incident:DOCINC-GDOC014-EV1",
+        "Incident:DOCINC-GDOC037-EV2",
+        "Incident:DOCINC-GDOC054-EV1",
+        "Incident:DOCINC-GDOC055-EV1",
+        "Incident:DOCINC-GDOC058-EV1",
+        "Incident:DOCINC-GDOC060-EV1"
+      ],
+      "seeds_kept_only_under_llm": []
+    },
+    "S02": {
+      "llm_relevance_seeds": [
+        "Facility:GFAC-000801",
+        "Facility:GFAC-001601",
+        "Facility:GFAC-001901",
+        "Facility:GFAC-003002",
+        "Incident:DOCINC-GDOC035-EV1",
+        "Incident:DOCINC-GDOC060-EV1",
+        "Incident:DOCINC-GDOC077-EV1",
+        "Incident:DOCINC-GDOC079-EV1",
+        "Incident:DOCINC-GDOC080-EV1"
+      ],
+      "similarity_only_seeds": [
+        "Facility:GFAC-000801",
+        "Facility:GFAC-001101",
+        "Facility:GFAC-001601",
+        "Facility:GFAC-001701",
+        "Facility:GFAC-001901",
+        "Facility:GFAC-002901",
+        "Facility:GFAC-003002",
+        "Facility:GFAC-003701",
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:DOCINC-GDOC035-EV1",
+        "Incident:DOCINC-GDOC060-EV1",
+        "Incident:DOCINC-GDOC077-EV1",
+        "Incident:DOCINC-GDOC079-EV1",
+        "Incident:DOCINC-GDOC080-EV1",
+        "Incident:GINC-013",
+        "Incident:GINC-019",
+        "Incident:GINC-036"
+      ],
+      "seeds_added_by_similarity_only": [
+        "Facility:GFAC-001101",
+        "Facility:GFAC-001701",
+        "Facility:GFAC-002901",
+        "Facility:GFAC-003701",
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:GINC-013",
+        "Incident:GINC-019",
+        "Incident:GINC-036"
+      ],
+      "seeds_removed_by_llm_selector": [
+        "Facility:GFAC-001101",
+        "Facility:GFAC-001701",
+        "Facility:GFAC-002901",
+        "Facility:GFAC-003701",
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:GINC-013",
+        "Incident:GINC-019",
+        "Incident:GINC-036"
+      ],
+      "seeds_kept_only_under_llm": []
+    },
+    "S04": {
+      "llm_relevance_seeds": [
+        "Incident:DOCINC-GDOC007-EV1",
+        "Incident:DOCINC-GDOC013-EV1"
+      ],
+      "similarity_only_seeds": [
+        "Incident:DOCINC-GDOC007-EV1",
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:DOCINC-GDOC037-EV2",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC054-EV1",
+        "Incident:DOCINC-GDOC055-EV1",
+        "Incident:DOCINC-GDOC058-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "seeds_added_by_similarity_only": [
+        "Incident:DOCINC-GDOC037-EV2",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC054-EV1",
+        "Incident:DOCINC-GDOC055-EV1",
+        "Incident:DOCINC-GDOC058-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "seeds_removed_by_llm_selector": [
+        "Incident:DOCINC-GDOC037-EV2",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC054-EV1",
+        "Incident:DOCINC-GDOC055-EV1",
+        "Incident:DOCINC-GDOC058-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "seeds_kept_only_under_llm": []
+    },
+    "S07": {
+      "llm_relevance_seeds": [
+        "Facility:GFAC-003301",
+        "Item:GITM-0131"
+      ],
+      "similarity_only_seeds": [
+        "Facility:GFAC-002001",
+        "Facility:GFAC-003301",
+        "Facility:GFAC-003401",
+        "Facility:GFAC-004002",
+        "Item:GITM-0047",
+        "Item:GITM-0131",
+        "Item:GITM-0137",
+        "Item:GITM-0140"
+      ],
+      "seeds_added_by_similarity_only": [
+        "Facility:GFAC-002001",
+        "Facility:GFAC-003401",
+        "Facility:GFAC-004002",
+        "Item:GITM-0047",
+        "Item:GITM-0137",
+        "Item:GITM-0140"
+      ],
+      "seeds_removed_by_llm_selector": [
+        "Facility:GFAC-002001",
+        "Facility:GFAC-003401",
+        "Facility:GFAC-004002",
+        "Item:GITM-0047",
+        "Item:GITM-0137",
+        "Item:GITM-0140"
+      ],
+      "seeds_kept_only_under_llm": []
+    },
+    "S08": {
+      "llm_relevance_seeds": [],
+      "similarity_only_seeds": [
+        "Incident:DOCINC-GDOC037-EV1",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC054-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "seeds_added_by_similarity_only": [
+        "Incident:DOCINC-GDOC037-EV1",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC054-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "seeds_removed_by_llm_selector": [
+        "Incident:DOCINC-GDOC037-EV1",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC054-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "seeds_kept_only_under_llm": []
+    },
+    "S12": {
+      "llm_relevance_seeds": [],
+      "similarity_only_seeds": [
+        "Facility:GFAC-001201",
+        "Facility:GFAC-001901",
+        "Facility:GFAC-003102",
+        "Facility:GFAC-003201",
+        "Facility:GFAC-003402",
+        "Facility:GFAC-003902",
+        "Incident:DOCINC-GDOC037-EV1",
+        "Supplier:GSUP-0032"
+      ],
+      "seeds_added_by_similarity_only": [
+        "Facility:GFAC-001201",
+        "Facility:GFAC-001901",
+        "Facility:GFAC-003102",
+        "Facility:GFAC-003201",
+        "Facility:GFAC-003402",
+        "Facility:GFAC-003902",
+        "Incident:DOCINC-GDOC037-EV1",
+        "Supplier:GSUP-0032"
+      ],
+      "seeds_removed_by_llm_selector": [
+        "Facility:GFAC-001201",
+        "Facility:GFAC-001901",
+        "Facility:GFAC-003102",
+        "Facility:GFAC-003201",
+        "Facility:GFAC-003402",
+        "Facility:GFAC-003902",
+        "Incident:DOCINC-GDOC037-EV1",
+        "Supplier:GSUP-0032"
+      ],
+      "seeds_kept_only_under_llm": []
+    }
+  },
+  "multi_seed_cases": {
+    "S01": {
+      "n_seeds": 3,
+      "seeds": [
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:DOCINC-GDOC050-EV1",
+        "Incident:DOCINC-GDOC085-EV1"
+      ],
+      "aggregate": {
+        "operation": "exposed_pending_orders",
+        "distinct_order_ids": 46,
+        "distinct_order_count": 46
+      },
+      "n_per_seed_results": 3
+    },
+    "S02": {
+      "n_seeds": 9,
+      "seeds": [
+        "Facility:GFAC-000801",
+        "Facility:GFAC-001601",
+        "Facility:GFAC-001901",
+        "Facility:GFAC-003002",
+        "Incident:DOCINC-GDOC035-EV1",
+        "Incident:DOCINC-GDOC060-EV1",
+        "Incident:DOCINC-GDOC077-EV1",
+        "Incident:DOCINC-GDOC079-EV1",
+        "Incident:DOCINC-GDOC080-EV1"
+      ],
+      "aggregate": {
+        "operation": "fact_evidence"
+      },
+      "n_per_seed_results": 9
+    },
+    "S03": {
+      "n_seeds": 7,
+      "seeds": [
+        "Incident:DOCINC-GDOC035-EV1",
+        "Incident:DOCINC-GDOC060-EV1",
+        "Incident:DOCINC-GDOC077-EV1",
+        "Incident:DOCINC-GDOC080-EV1",
+        "Incident:GINC-013",
+        "Incident:GINC-019",
+        "Incident:GINC-036"
+      ],
+      "aggregate": {
+        "operation": "semantic_entity_discovery"
+      },
+      "n_per_seed_results": 7
+    },
+    "S04": {
+      "n_seeds": 2,
+      "seeds": [
+        "Incident:DOCINC-GDOC007-EV1",
+        "Incident:DOCINC-GDOC013-EV1"
+      ],
+      "aggregate": {
+        "operation": "exposed_pending_orders",
+        "distinct_order_ids": 58,
+        "distinct_order_count": 58
+      },
+      "n_per_seed_results": 2
+    },
+    "S07": {
+      "n_seeds": 2,
+      "seeds": [
+        "Facility:GFAC-003301",
+        "Item:GITM-0131"
+      ],
+      "aggregate": {
+        "operation": "claim_retrieval"
+      },
+      "n_per_seed_results": 0
+    },
+    "S11": {
+      "n_seeds": 2,
+      "seeds": [
+        "Incident:DOCINC-GDOC013-EV1",
+        "Incident:DOCINC-GDOC058-EV1"
+      ],
+      "aggregate": {
+        "operation": "alternative_sources",
+        "distinct_item_ids": 9
+      },
+      "n_per_seed_results": 2
+    }
+  },
+  "epistemic_cases": {
+    "S07": {
+      "excluded_claims": [
+        {
+          "assertion_uid": "GDOC016:A1",
+          "reason": "disposition:negative_assertion",
+          "disposition": "negative_assertion",
+          "support_role": "negative",
+          "polarity": "negative",
+          "predicate": "PRODUCES"
+        }
+      ],
+      "positive_seeds": [
+        "Facility:GFAC-003301",
+        "Item:GITM-0131"
+      ]
+    },
+    "S08": {
+      "excluded_claims": [
+        {
+          "assertion_uid": "GDOC071:A1",
+          "reason": "disposition:rejected_or_unendorsed",
+          "disposition": "rejected_or_unendorsed",
+          "support_role": "relates_non_supporting",
+          "polarity": "positive",
+          "predicate": "AFFECTS"
+        }
+      ],
+      "positive_seeds": []
+    },
+    "S09": {
+      "excluded_claims": [
+        {
+          "assertion_uid": "GDOC003:A1",
+          "reason": "disposition:unresolved_entity",
+          "disposition": "unresolved_entity",
+          "support_role": "unresolved",
+          "polarity": "positive",
+          "predicate": "PRODUCES"
+        }
+      ],
+      "positive_seeds": [
+        "Item:GITM-0118"
+      ]
+    },
+    "S12": {
+      "excluded_claims": [
+        {
+          "assertion_uid": "GDOC011:A1",
+          "reason": "disposition:attribute_conflict",
+          "disposition": "attribute_conflict",
+          "support_role": "relates_non_supporting",
+          "polarity": "positive",
+          "predicate": "PRODUCES"
+        }
+      ],
+      "positive_seeds": []
+    }
+  },
+  "cost_and_replay": {
+    "pilot_summary": {
+      "n_questions": 12,
+      "spend_usd": 0.02145397,
+      "paid_requests": 27,
+      "embedding_model": "text-embedding-3-small",
+      "llm_model": "gpt-5.4-mini-2026-03-17",
+      "index": "/Users/andrestroiano/code/personal/supply-chain-knowledge-graph/retrieval_output/semantic/indexes/real_v1",
+      "question_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12"
+      ]
+    },
+    "replay_full_matches": 12,
+    "replay_n": 12,
+    "diagnostics": {
+      "corpus_indexing": {
+        "paid_batches": 1,
+        "tokens": 17851,
+        "cost_usd": 0.00035702,
+        "latency_ms": [
+          1923.78
+        ]
+      },
+      "query_embeddings": {
+        "requests": 12,
+        "note": "from ledger purpose=query"
+      },
+      "interpretation_requests": 2,
+      "relevance_selection_requests": 12,
+      "total_paid_requests": 27,
+      "total_spend_usd": 0.02145397,
+      "corpus_index_bytes": 6365429,
+      "pilot_artifact_bytes": 4344601
+    }
+  },
+  "notes": [
+    "Development pilot diagnostics; not a formal M6 benchmark.",
+    "Do not treat cosine similarity as calibrated relevance probability.",
+    "Seed precision/recall do not translate directly into expanded-answer metrics."
+  ]
+}

@@ -1,0 +1,1126 @@
+[
+  {
+    "question_id": "S01",
+    "category": "paraphrased_incident",
+    "text": "Which facilities had storm-related production disruptions recently?",
+    "assessment": {
+      "assessment": "seeds_fully_recovered",
+      "expected_units_hit": [
+        "assertion:GDOC013:A1",
+        "entity:Incident:DOCINC-GDOC013-EV1"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [
+        {
+          "entity_type": "Incident",
+          "entity_id": "DOCINC-GDOC013-EV1"
+        }
+      ],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 3,
+      "n_excluded_claims": 0
+    },
+    "wall_ms": 385.562,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected units explicitly describing storm-related or flash-flood-related production disruptions.",
+        "Marked the general production disruption incident as ambiguous because it mentions facilities with disruption but not storm causation.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Incident:DOCINC-GDOC013-EV1",
+        "entity:Incident:DOCINC-GDOC085-EV1",
+        "entity:Incident:DOCINC-GDOC050-EV1",
+        "assertion:GDOC013:A1",
+        "assertion:GDOC085:A1",
+        "assertion:GDOC050:A1"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Incident:DOCINC-GDOC054-EV1"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC013-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC013-EV1",
+          "assertion:GDOC013:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC013-EV1-GFAC-001101"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC013:A1"
+        ],
+        "notes": [
+          "incident_from_affects_assertion"
+        ]
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC050-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC050-EV1",
+          "assertion:GDOC050:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC050-EV1-GFAC-003101"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC050:A1"
+        ],
+        "notes": [
+          "incident_from_affects_assertion"
+        ]
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC085-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC085-EV1",
+          "assertion:GDOC085:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC085-EV1-GFAC-001801"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC085:A1"
+        ],
+        "notes": [
+          "incident_from_affects_assertion"
+        ]
+      }
+    ],
+    "excluded_claims": [],
+    "aggregated_answer_summary": {
+      "operation": "exposed_pending_orders",
+      "distinct_order_ids": 46,
+      "distinct_order_count": 46
+    }
+  },
+  {
+    "question_id": "S02",
+    "category": "multi_incident_concept",
+    "text": "Where did production workers walk out or go on strike?",
+    "assessment": {
+      "assessment": "seeds_fully_recovered",
+      "expected_units_hit": [
+        "entity:Incident:DOCINC-GDOC035-EV1",
+        "entity:Incident:DOCINC-GDOC060-EV1",
+        "entity:Incident:DOCINC-GDOC077-EV1",
+        "entity:Incident:DOCINC-GDOC080-EV1"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [
+        {
+          "entity_type": "Incident",
+          "entity_id": "DOCINC-GDOC035-EV1"
+        },
+        {
+          "entity_type": "Incident",
+          "entity_id": "DOCINC-GDOC080-EV1"
+        }
+      ],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 9,
+      "n_excluded_claims": 0
+    },
+    "wall_ms": 4524.457,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected incidents/assertions that explicitly mention production workers walking out or labor/ \u10db\u10e3\u10e8workers' strikes at specific facilities.",
+        "Excluded unrelated storm disruption and generic strike incidents without a named location in the text.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Incident:DOCINC-GDOC035-EV1",
+        "entity:Incident:DOCINC-GDOC077-EV1",
+        "entity:Incident:DOCINC-GDOC080-EV1",
+        "entity:Incident:DOCINC-GDOC079-EV1",
+        "entity:Incident:DOCINC-GDOC060-EV1",
+        "assertion:GDOC035:A1",
+        "assertion:GDOC077:A1",
+        "assertion:GDOC080:A1",
+        "assertion:GDOC060:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "GFAC-000801",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:GDOC035:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC035-EV1-GFAC-000801"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC035:A1"
+        ],
+        "notes": []
+      },
+      {
+        "entity_type": "Facility",
+        "entity_id": "GFAC-001601",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:GDOC060:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC060-EV1-GFAC-001601"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC060:A1"
+        ],
+        "notes": []
+      },
+      {
+        "entity_type": "Facility",
+        "entity_id": "GFAC-001901",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:GDOC080:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC080-EV1-GFAC-001901"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC080:A1"
+        ],
+        "notes": []
+      },
+      {
+        "entity_type": "Facility",
+        "entity_id": "GFAC-003002",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:GDOC077:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC077-EV1-GFAC-003002"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC077:A1"
+        ],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC035-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC035-EV1",
+          "assertion:GDOC035:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC035-EV1-GFAC-000801"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC035:A1"
+        ],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC060-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC060-EV1",
+          "assertion:GDOC060:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC060-EV1-GFAC-001601"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC060:A1"
+        ],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC077-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC077-EV1",
+          "assertion:GDOC077:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC077-EV1-GFAC-003002"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC077:A1"
+        ],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC079-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC079-EV1"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC080-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC080-EV1",
+          "assertion:GDOC080:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC080-EV1-GFAC-001901"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC080:A1"
+        ],
+        "notes": []
+      }
+    ],
+    "excluded_claims": [],
+    "aggregated_answer_summary": {
+      "operation": "fact_evidence"
+    }
+  },
+  {
+    "question_id": "S03",
+    "category": "structured_incident_no_description",
+    "text": "Open labor strike incidents in the graph",
+    "assessment": {
+      "assessment": "seeds_fully_recovered",
+      "expected_units_hit": [
+        "entity:Incident:GINC-013",
+        "entity:Incident:GINC-019"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [
+        {
+          "entity_type": "Incident",
+          "entity_id": "GINC-013"
+        }
+      ],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 7,
+      "n_excluded_claims": 0
+    },
+    "wall_ms": 4518.437,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected incident entities explicitly marked type=labor_strike and status=open or described as ongoing strike incidents.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Incident:DOCINC-GDOC035-EV1",
+        "entity:Incident:GINC-036",
+        "entity:Incident:GINC-013",
+        "entity:Incident:GINC-019",
+        "entity:Incident:DOCINC-GDOC080-EV1",
+        "entity:Incident:DOCINC-GDOC060-EV1",
+        "entity:Incident:DOCINC-GDOC077-EV1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC035-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC035-EV1"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC060-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC060-EV1"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC077-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC077-EV1"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC080-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC080-EV1"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "GINC-013",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:GINC-013"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "GINC-019",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:GINC-019"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "GINC-036",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:GINC-036"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "excluded_claims": [],
+    "aggregated_answer_summary": {
+      "operation": "semantic_entity_discovery"
+    }
+  },
+  {
+    "question_id": "S04",
+    "category": "multi_incident_exposure",
+    "text": "Pending orders exposed by the Ember Malmo storm incident and the Helix Manchester interruption",
+    "assessment": {
+      "assessment": "seeds_fully_recovered",
+      "expected_units_hit": [
+        "entity:Incident:DOCINC-GDOC007-EV1",
+        "entity:Incident:DOCINC-GDOC013-EV1"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [
+        {
+          "entity_type": "Incident",
+          "entity_id": "DOCINC-GDOC007-EV1"
+        },
+        {
+          "entity_type": "Incident",
+          "entity_id": "DOCINC-GDOC013-EV1"
+        }
+      ],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 2,
+      "n_excluded_claims": 0
+    },
+    "wall_ms": 2602.861,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected the two incident entities and their directly corresponding assertions for Ember Malmo and Helix Manchester.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Incident:DOCINC-GDOC013-EV1",
+        "entity:Incident:DOCINC-GDOC007-EV1",
+        "assertion:GDOC013:A1",
+        "assertion:GDOC007:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC007-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC007-EV1",
+          "assertion:GDOC007:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC007-EV1-GFAC-003701"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC007:A1"
+        ],
+        "notes": [
+          "incident_from_affects_assertion"
+        ]
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC013-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC013-EV1",
+          "assertion:GDOC013:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC013-EV1-GFAC-001101"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC013:A1"
+        ],
+        "notes": [
+          "incident_from_affects_assertion"
+        ]
+      }
+    ],
+    "excluded_claims": [],
+    "aggregated_answer_summary": {
+      "operation": "exposed_pending_orders",
+      "distinct_order_ids": 58,
+      "distinct_order_count": 58
+    }
+  },
+  {
+    "question_id": "S05",
+    "category": "semantic_item_discovery",
+    "text": "Find the stainless aluminium billet item in the catalog",
+    "assessment": {
+      "assessment": "seeds_fully_recovered",
+      "expected_units_hit": [
+        "entity:Item:GITM-0001"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [
+        {
+          "entity_type": "Item",
+          "entity_id": "GITM-0001"
+        }
+      ],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 1,
+      "n_excluded_claims": 0
+    },
+    "wall_ms": 2325.576,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Exact match for the requested item name 'stainless aluminium billet'.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:GITM-0001"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Item",
+        "entity_id": "GITM-0001",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Item:GITM-0001"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "excluded_claims": [],
+    "aggregated_answer_summary": {
+      "operation": "semantic_entity_discovery"
+    }
+  },
+  {
+    "question_id": "S06",
+    "category": "named_entity_vs_concept",
+    "text": "What does Umbra Hamilton Foundry produce?",
+    "assessment": {
+      "assessment": "seeds_fully_recovered",
+      "expected_units_hit": [
+        "entity:Facility:GFAC-000201"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [
+        {
+          "entity_type": "Facility",
+          "entity_id": "GFAC-000201"
+        }
+      ],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 1,
+      "n_excluded_claims": 0
+    },
+    "wall_ms": 1893.925,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected the facility entity and assertions directly stating what Umbra Hamilton Foundry produces.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Facility:GFAC-000201",
+        "assertion:GDOC089:A1",
+        "assertion:GDOC019:A1",
+        "assertion:GDOC089:A2"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "GFAC-000201",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Facility:GFAC-000201",
+          "assertion:GDOC089:A1",
+          "assertion:GDOC019:A1",
+          "assertion:GDOC089:A2"
+        ],
+        "matched_fact_ids": [
+          "FACT-GFAC-000201-GITM-0166-PRODUCES",
+          "FACT-GFAC-000201-GITM-0043-PRODUCES",
+          "FACT-GFAC-000201-GITM-0196-PRODUCES"
+        ],
+        "matched_predicates": [
+          "PRODUCES"
+        ],
+        "matched_assertion_uids": [
+          "GDOC089:A1",
+          "GDOC019:A1",
+          "GDOC089:A2"
+        ],
+        "notes": [
+          "facility_from_produces_assertion"
+        ]
+      }
+    ],
+    "excluded_claims": [],
+    "aggregated_answer_summary": {
+      "operation": "facility_production",
+      "distinct_item_ids": 3
+    }
+  },
+  {
+    "question_id": "S07",
+    "category": "negative_assertion",
+    "text": "Is low-noise control board produced at Nordic Malmo Foundry?",
+    "assessment": {
+      "assessment": "correct_claim_or_exclusion",
+      "expected_units_hit": [
+        "assertion:GDOC016:A1"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 2,
+      "n_excluded_claims": 1
+    },
+    "wall_ms": 2118.025,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected the target item, the queried facility, and the directly relevant negative production assertion.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:GITM-0131",
+        "entity:Facility:GFAC-003301",
+        "assertion:GDOC016:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "GFAC-003301",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Facility:GFAC-003301"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": [
+          "entity_hit_under_claim_retrieval"
+        ]
+      },
+      {
+        "entity_type": "Item",
+        "entity_id": "GITM-0131",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Item:GITM-0131"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": [
+          "entity_hit_under_claim_retrieval"
+        ]
+      }
+    ],
+    "excluded_claims": [
+      {
+        "assertion_uid": "GDOC016:A1",
+        "reason": "disposition:negative_assertion",
+        "disposition": "negative_assertion",
+        "support_role": "negative",
+        "materialization_status": "withheld",
+        "fact_id": "FACT-GFAC-003301-GITM-0131-PRODUCES",
+        "subject_id": "GFAC-003301",
+        "object_id": "GITM-0131",
+        "metadata": {
+          "predicate": "PRODUCES",
+          "polarity": "negative",
+          "modality": "asserted",
+          "unit_id": "assertion:GDOC016:A1",
+          "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+        }
+      }
+    ],
+    "aggregated_answer_summary": {
+      "operation": "claim_retrieval"
+    }
+  },
+  {
+    "question_id": "S08",
+    "category": "rejected_claim",
+    "text": "Was Solace Dresden Campus affected by flooding?",
+    "assessment": {
+      "assessment": "correct_exclusion_no_positive_seed",
+      "expected_units_hit": [
+        "assertion:GDOC071:A1"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 0,
+      "n_excluded_claims": 1
+    },
+    "wall_ms": 1990.039,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "The facility unit matches Solace Dresden Campus directly.",
+        "The assertion unit is directly about whether Solace Dresden Campus had been affected by flooding, including a rejected earlier report.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Facility:GFAC-000501",
+        "assertion:GDOC071:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [],
+    "excluded_claims": [
+      {
+        "assertion_uid": "GDOC071:A1",
+        "reason": "disposition:rejected_or_unendorsed",
+        "disposition": "rejected_or_unendorsed",
+        "support_role": "relates_non_supporting",
+        "materialization_status": "withheld",
+        "fact_id": "FACT-DOCINC-GDOC071-EV1-GFAC-000501",
+        "subject_id": "DOCINC-GDOC071-EV1",
+        "object_id": "GFAC-000501",
+        "metadata": {
+          "predicate": "AFFECTS",
+          "polarity": "positive",
+          "modality": "asserted",
+          "unit_id": "assertion:GDOC071:A1",
+          "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+        }
+      }
+    ],
+    "aggregated_answer_summary": {
+      "operation": "exposed_pending_orders",
+      "empty_seeds": true,
+      "note": "No positive canonical seeds after epistemic filtering."
+    }
+  },
+  {
+    "question_id": "S09",
+    "category": "unresolved_assertion",
+    "text": "Where is heavy-duty power inverter produced according to the Halbrook Eskerfield note?",
+    "assessment": {
+      "assessment": "not_fully_assessable",
+      "expected_units_hit": [
+        "assertion:GDOC003:A1"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 1,
+      "n_excluded_claims": 1
+    },
+    "wall_ms": 1598.289,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "The question asks where the heavy-duty power inverter is produced; the item identity and the production assertion are the relevant candidates.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:GITM-0118",
+        "assertion:GDOC003:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Item",
+        "entity_id": "GITM-0118",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Item:GITM-0118"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": [
+          "entity_hit_under_claim_retrieval"
+        ]
+      }
+    ],
+    "excluded_claims": [
+      {
+        "assertion_uid": "GDOC003:A1",
+        "reason": "disposition:unresolved_entity",
+        "disposition": "unresolved_entity",
+        "support_role": "unresolved",
+        "materialization_status": "withheld",
+        "fact_id": null,
+        "subject_id": null,
+        "object_id": "GITM-0118",
+        "metadata": {
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "unit_id": "assertion:GDOC003:A1",
+          "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+        }
+      }
+    ],
+    "aggregated_answer_summary": {
+      "operation": "claim_retrieval"
+    }
+  },
+  {
+    "question_id": "S10",
+    "category": "deep_dependency",
+    "text": "What items depend on stainless aluminium billet through the BOM?",
+    "assessment": {
+      "assessment": "seeds_fully_recovered",
+      "expected_units_hit": [
+        "entity:Item:GITM-0001"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [
+        {
+          "entity_type": "Item",
+          "entity_id": "GITM-0001"
+        }
+      ],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 1,
+      "n_excluded_claims": 0
+    },
+    "wall_ms": 1743.874,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected the exact queried item as relevant.",
+        "Marked similar aluminium billet variants as ambiguous because they may be related by BOM/item family but are not exact matches.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:GITM-0001"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Item:GITM-0169",
+        "entity:Item:GITM-0085"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Item",
+        "entity_id": "GITM-0001",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Item:GITM-0001"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "excluded_claims": [],
+    "aggregated_answer_summary": {
+      "operation": "transitive_dependencies",
+      "distinct_dependent_ids": 0
+    }
+  },
+  {
+    "question_id": "S11",
+    "category": "alternative_sourcing",
+    "text": "Are there known alternative production facilities for items affected by the Ember Malmo storm?",
+    "assessment": {
+      "assessment": "seeds_fully_recovered",
+      "expected_units_hit": [
+        "entity:Incident:DOCINC-GDOC013-EV1"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [
+        {
+          "entity_type": "Incident",
+          "entity_id": "DOCINC-GDOC013-EV1"
+        }
+      ],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 2,
+      "n_excluded_claims": 0
+    },
+    "wall_ms": 2085.274,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Relevant to the storm incident and possible alternative production facilities in Malmo.",
+        "Included facilities in Malmo that may serve as alternate sources.",
+        "Included related disruption assertions for another incident involving facilities in Malmo.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Incident:DOCINC-GDOC013-EV1",
+        "entity:Facility:GFAC-004002",
+        "entity:Facility:GFAC-002001",
+        "entity:Facility:GFAC-000502",
+        "entity:Facility:GFAC-003301",
+        "assertion:GDOC058:A1",
+        "assertion:GDOC058:A2"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC013-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-GDOC013-EV1"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC058-EV1",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:GDOC058:A1",
+          "assertion:GDOC058:A2"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-GDOC058-EV1-GFAC-001402",
+          "FACT-DOCINC-GDOC058-EV1-GFAC-003301"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "GDOC058:A1",
+          "GDOC058:A2"
+        ],
+        "notes": [
+          "incident_from_affects_assertion"
+        ]
+      }
+    ],
+    "excluded_claims": [],
+    "aggregated_answer_summary": {
+      "operation": "alternative_sources",
+      "distinct_item_ids": 9
+    }
+  },
+  {
+    "question_id": "S12",
+    "category": "attribute_conflict",
+    "text": "What lead time was claimed for the compact compressor unit at Prism Bilbao Campus?",
+    "assessment": {
+      "assessment": "correct_conflict_claim_retained",
+      "expected_units_hit": [
+        "assertion:GDOC011:A1"
+      ],
+      "expected_units_missed": [],
+      "expected_seeds_hit": [],
+      "expected_seeds_missed": [],
+      "n_selected_seeds": 0,
+      "n_excluded_claims": 1
+    },
+    "wall_ms": 1976.989,
+    "has_query_vector": true,
+    "query_vector_dims": 1536,
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "The question asks for the lead time claimed for the compact compressor unit at Prism Bilbao Campus; the matching assertion states 29 days.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "assertion:GDOC011:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [],
+    "excluded_claims": [
+      {
+        "assertion_uid": "GDOC011:A1",
+        "reason": "disposition:attribute_conflict",
+        "disposition": "attribute_conflict",
+        "support_role": "relates_non_supporting",
+        "materialization_status": "withheld",
+        "fact_id": "FACT-GFAC-003201-GITM-0108-PRODUCES",
+        "subject_id": "GFAC-003201",
+        "object_id": "GITM-0108",
+        "metadata": {
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "unit_id": "assertion:GDOC011:A1",
+          "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+        }
+      }
+    ],
+    "aggregated_answer_summary": {
+      "operation": "claim_retrieval"
+    }
+  }
+]

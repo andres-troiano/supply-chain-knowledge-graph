@@ -1,0 +1,196 @@
+{
+  "entity_samples": [
+    {
+      "unit_id": "entity:Supplier:GSUP-0001",
+      "collection": "entities",
+      "embedding_text": "Entity type: Supplier. Name: Meridian Systems S.A..",
+      "source_text_hash": "e09f1e154a9923c18a6e745c5bedcc133e929b4b937484127e2ea03d43490f69",
+      "metadata": {
+        "name": "Meridian Systems S.A.",
+        "descriptive_richness": "name_only",
+        "entity_type": "Supplier",
+        "entity_id": "GSUP-0001",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    },
+    {
+      "unit_id": "entity:Supplier:GSUP-0002",
+      "collection": "entities",
+      "embedding_text": "Entity type: Supplier. Name: Umbra Precision Parts LLC.",
+      "source_text_hash": "9bbd344c22be97ea83f62a639556d017a925fd12ea482fa57c24b305e01cf05e",
+      "metadata": {
+        "name": "Umbra Precision Parts LLC",
+        "descriptive_richness": "name_only",
+        "entity_type": "Supplier",
+        "entity_id": "GSUP-0002",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    },
+    {
+      "unit_id": "entity:Supplier:GSUP-0003",
+      "collection": "entities",
+      "embedding_text": "Entity type: Supplier. Name: Nordic Components LLC.",
+      "source_text_hash": "8c800fe7fa5bb0b405b197bcee1c052c8ad5cee19028ecd220db2703bd55895d",
+      "metadata": {
+        "name": "Nordic Components LLC",
+        "descriptive_richness": "name_only",
+        "entity_type": "Supplier",
+        "entity_id": "GSUP-0003",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    },
+    {
+      "unit_id": "entity:Item:GITM-0001",
+      "collection": "entities",
+      "embedding_text": "Entity type: Item. Name: stainless aluminium billet. Also known as: aluminium billet, stainless type; aluminium billet. Category: raw_material. Item code: GITM-0001.",
+      "source_text_hash": "120aee7adc5a5975b2f1b917475e6e896708dc7eed86026f11c27e95726a9035",
+      "metadata": {
+        "graph_name": "Item-0001-raw_material",
+        "canonical_name": "stainless aluminium billet",
+        "aliases": [
+          "aluminium billet, stainless type",
+          "aluminium billet"
+        ],
+        "category": "raw_material",
+        "descriptive_richness": "catalog",
+        "entity_type": "Item",
+        "entity_id": "GITM-0001",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    },
+    {
+      "unit_id": "entity:Item:GITM-0002",
+      "collection": "entities",
+      "embedding_text": "Entity type: Item. Name: stainless hydraulic seal. Also known as: hydraulic seal, stainless type; hydraulic seal. Category: component. Item code: GITM-0002.",
+      "source_text_hash": "b106c2b1a87239f6b41bf56f6c7131438dd2ec59324ecb8dd4e5662001d3b455",
+      "metadata": {
+        "graph_name": "Item-0002-component",
+        "canonical_name": "stainless hydraulic seal",
+        "aliases": [
+          "hydraulic seal, stainless type",
+          "hydraulic seal"
+        ],
+        "category": "component",
+        "descriptive_richness": "catalog",
+        "entity_type": "Item",
+        "entity_id": "GITM-0002",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    },
+    {
+      "unit_id": "entity:Incident:GINC-003",
+      "collection": "entities",
+      "embedding_text": "Entity type: Incident. Known attributes: type=quality_issue, status=open, start_date=2026-03-26.",
+      "source_text_hash": "60eb73601b37324a0d0e8002033109a746197f50e606da92e5912c02e0ae9a4f",
+      "metadata": {
+        "type": "quality_issue",
+        "status": "open",
+        "start_date": "2026-03-26",
+        "has_description": false,
+        "descriptive_richness": "categorical",
+        "entity_type": "Incident",
+        "entity_id": "GINC-003",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    },
+    {
+      "unit_id": "entity:Incident:GINC-004",
+      "collection": "entities",
+      "embedding_text": "Entity type: Incident. Known attributes: type=quality_issue, status=open, start_date=2026-02-24.",
+      "source_text_hash": "b10434cffd5ff4b068801147f0458ae456c19e31ab901075eb178dc0c29344d4",
+      "metadata": {
+        "type": "quality_issue",
+        "status": "open",
+        "start_date": "2026-02-24",
+        "has_description": false,
+        "descriptive_richness": "categorical",
+        "entity_type": "Incident",
+        "entity_id": "GINC-004",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    }
+  ],
+  "assertion_samples": [
+    {
+      "unit_id": "assertion:GDOC013:A1",
+      "collection": "assertions",
+      "embedding_text": "Evidence: Production at Ember Malmo Factory has been disrupted by a storm (reported 24 February 2026). Qualifiers: predicate=AFFECTS; polarity=positive; modality=asserted; source_stance=endorsed.",
+      "source_text_hash": "3cec66d4418364167e834371481b09d06fe9293b59f12450f9dc20243247e1c1",
+      "metadata": {
+        "document_id": "GDOC013",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "disposition": "eligible_novel_fact",
+        "support_role": "supports",
+        "materialization_status": "accepted",
+        "eligible_for_materialization": true,
+        "subject_canonical_id": "DOCINC-GDOC013-EV1",
+        "object_canonical_id": "GFAC-001101",
+        "fact_id": "FACT-DOCINC-GDOC013-EV1-GFAC-001101",
+        "decision_uid": "DEC-GDOC013:A1",
+        "evidence_quotes": [
+          "Production at Ember Malmo Factory has been disrupted by a storm (reported 24 February 2026)."
+        ],
+        "descriptive_richness": "evidence_quote",
+        "assertion_uid": "GDOC013:A1",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    },
+    {
+      "unit_id": "assertion:GDOC016:A1",
+      "collection": "assertions",
+      "embedding_text": "Evidence: Low-noise control board is not produced at Nordic Malmo Foundry. Qualifiers: predicate=PRODUCES; polarity=negative; modality=asserted; source_stance=endorsed.",
+      "source_text_hash": "6a05771fb94e22255f257ced00a1b4ee328c24efd47bcee65d88af02705b3468",
+      "metadata": {
+        "document_id": "GDOC016",
+        "predicate": "PRODUCES",
+        "polarity": "negative",
+        "modality": "asserted",
+        "source_stance": "endorsed",
+        "disposition": "negative_assertion",
+        "support_role": "negative",
+        "materialization_status": "withheld",
+        "eligible_for_materialization": false,
+        "subject_canonical_id": "GFAC-003301",
+        "object_canonical_id": "GITM-0131",
+        "fact_id": "FACT-GFAC-003301-GITM-0131-PRODUCES",
+        "decision_uid": "DEC-GDOC016:A1",
+        "evidence_quotes": [
+          "Low-noise control board is not produced at Nordic Malmo Foundry."
+        ],
+        "descriptive_richness": "evidence_quote",
+        "assertion_uid": "GDOC016:A1",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    },
+    {
+      "unit_id": "assertion:GDOC071:A1",
+      "collection": "assertions",
+      "embedding_text": "Evidence: Earlier reports claimed that Solace Dresden Campus had been affected by flooding. Qualifiers: predicate=AFFECTS; polarity=positive; modality=asserted; source_stance=rejected; attributed_to=earlier reports.",
+      "source_text_hash": "9468c7973c29271f08d8024ce1a568a31c74ea1e868d4fc8ce4c04bb5edefc9f",
+      "metadata": {
+        "document_id": "GDOC071",
+        "predicate": "AFFECTS",
+        "polarity": "positive",
+        "modality": "asserted",
+        "source_stance": "rejected",
+        "disposition": "rejected_or_unendorsed",
+        "support_role": "relates_non_supporting",
+        "materialization_status": "withheld",
+        "eligible_for_materialization": false,
+        "subject_canonical_id": "DOCINC-GDOC071-EV1",
+        "object_canonical_id": "GFAC-000501",
+        "fact_id": "FACT-DOCINC-GDOC071-EV1-GFAC-000501",
+        "decision_uid": "DEC-GDOC071:A1",
+        "evidence_quotes": [
+          "Earlier reports claimed that Solace Dresden Campus had been affected by flooding."
+        ],
+        "descriptive_richness": "evidence_quote",
+        "assertion_uid": "GDOC071:A1",
+        "representation_version": "m5.3-embed-text-v1"
+      }
+    }
+  ]
+}

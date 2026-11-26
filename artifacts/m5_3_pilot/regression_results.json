@@ -1,0 +1,23 @@
+{
+  "unit": {
+    "passed": 382,
+    "failed": 0,
+    "skipped": 0,
+    "command": "uv run --locked pytest tests/unit -q"
+  },
+  "integration": {
+    "passed": 96,
+    "failed": 0,
+    "skipped": 0,
+    "errors_without_docker_socket": 94,
+    "command": "uv run --locked pytest tests/integration -q",
+    "note": "Requires Docker socket access for sckg-neo4j-test identity guard."
+  },
+  "total_passed": 478,
+  "m5_3a_verification_gap": "M5.3a reported 382 unit + 8 semantic integration only; historical M5.1/M5.2/provenance integration suites were not re-run in that pass. M5.2 closure had reported 450 total unit+integration before M5.3 tests were added.",
+  "post_integration_rematerialize": "M5.0 rematerialized onto neo4j-test after full integration suite (which loads M1 fixtures).",
+  "offline_replay": {
+    "full_matches": "12/12",
+    "artifact": "retrieval_output/semantic/pilot_m5_3/offline_replay.json"
+  }
+}

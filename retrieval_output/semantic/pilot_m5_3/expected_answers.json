@@ -1,0 +1,203 @@
+{
+  "S01": {
+    "text": "Which facilities had storm-related production disruptions recently?",
+    "category": "paraphrased_incident",
+    "expected_entity_unit_ids": [
+      "entity:Incident:DOCINC-GDOC013-EV1"
+    ],
+    "expected_assertion_uids": [
+      "GDOC013:A1"
+    ],
+    "expected_seed_ids": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC013-EV1"
+      }
+    ],
+    "expected_behavior": "Retrieve storm DOCINC; optional exposure expansion",
+    "relevance_uncertainty": "Other natural_disaster DOCINCs may also be judged relevant",
+    "notes": [
+      "Paraphrase of storm disruption; GDOC085 also flood/storm-related may be relevant"
+    ]
+  },
+  "S02": {
+    "text": "Where did production workers walk out or go on strike?",
+    "category": "multi_incident_concept",
+    "expected_entity_unit_ids": [
+      "entity:Incident:DOCINC-GDOC035-EV1",
+      "entity:Incident:DOCINC-GDOC080-EV1",
+      "entity:Incident:DOCINC-GDOC060-EV1",
+      "entity:Incident:DOCINC-GDOC077-EV1"
+    ],
+    "expected_assertion_uids": [],
+    "expected_seed_ids": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC035-EV1"
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC080-EV1"
+      }
+    ],
+    "expected_behavior": "Multiple labor-related incidents; multi-seed possible",
+    "relevance_uncertainty": "GINC labor_strike without descriptions may or may not surface",
+    "notes": []
+  },
+  "S03": {
+    "text": "Open labor strike incidents in the graph",
+    "category": "structured_incident_no_description",
+    "expected_entity_unit_ids": [
+      "entity:Incident:GINC-013",
+      "entity:Incident:GINC-019"
+    ],
+    "expected_assertion_uids": [],
+    "expected_seed_ids": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "GINC-013"
+      }
+    ],
+    "expected_behavior": "Categorical structured incidents without narrative",
+    "relevance_uncertainty": "Several GINC labor_strike rows exist; exact set uncertain",
+    "notes": []
+  },
+  "S04": {
+    "text": "Pending orders exposed by the Ember Malmo storm incident and the Helix Manchester interruption",
+    "category": "multi_incident_exposure",
+    "expected_entity_unit_ids": [
+      "entity:Incident:DOCINC-GDOC013-EV1",
+      "entity:Incident:DOCINC-GDOC007-EV1"
+    ],
+    "expected_assertion_uids": [],
+    "expected_seed_ids": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC013-EV1"
+      },
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC007-EV1"
+      }
+    ],
+    "expected_behavior": "Multi-seed exposed_pending_orders union",
+    "relevance_uncertainty": null,
+    "notes": []
+  },
+  "S05": {
+    "text": "Find the stainless aluminium billet item in the catalog",
+    "category": "semantic_item_discovery",
+    "expected_entity_unit_ids": [
+      "entity:Item:GITM-0001"
+    ],
+    "expected_assertion_uids": [],
+    "expected_seed_ids": [
+      {
+        "entity_type": "Item",
+        "entity_id": "GITM-0001"
+      }
+    ],
+    "expected_behavior": "Catalog alias/name match for GITM-0001",
+    "relevance_uncertainty": null,
+    "notes": []
+  },
+  "S06": {
+    "text": "What does Umbra Hamilton Foundry produce?",
+    "category": "named_entity_vs_concept",
+    "expected_entity_unit_ids": [
+      "entity:Facility:GFAC-000201"
+    ],
+    "expected_assertion_uids": [],
+    "expected_seed_ids": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "GFAC-000201"
+      }
+    ],
+    "expected_behavior": "Exact facility name; lexical sufficient; facility_production",
+    "relevance_uncertainty": null,
+    "notes": []
+  },
+  "S07": {
+    "text": "Is low-noise control board produced at Nordic Malmo Foundry?",
+    "category": "negative_assertion",
+    "expected_entity_unit_ids": [],
+    "expected_assertion_uids": [
+      "GDOC016:A1"
+    ],
+    "expected_seed_ids": [],
+    "expected_behavior": "Negative PRODUCES claim; claim_retrieval; no positive production seed",
+    "relevance_uncertainty": null,
+    "notes": []
+  },
+  "S08": {
+    "text": "Was Solace Dresden Campus affected by flooding?",
+    "category": "rejected_claim",
+    "expected_entity_unit_ids": [],
+    "expected_assertion_uids": [
+      "GDOC071:A1"
+    ],
+    "expected_seed_ids": [],
+    "expected_behavior": "Rejected/unendorsed claim discoverable; no positive AFFECTS expansion seed",
+    "relevance_uncertainty": null,
+    "notes": []
+  },
+  "S09": {
+    "text": "Where is heavy-duty power inverter produced according to the Halbrook Eskerfield note?",
+    "category": "unresolved_assertion",
+    "expected_entity_unit_ids": [],
+    "expected_assertion_uids": [
+      "GDOC003:A1"
+    ],
+    "expected_seed_ids": [],
+    "expected_behavior": "Unresolved facility; claim-only; no facility expansion seed",
+    "relevance_uncertainty": null,
+    "notes": []
+  },
+  "S10": {
+    "text": "What items depend on stainless aluminium billet through the BOM?",
+    "category": "deep_dependency",
+    "expected_entity_unit_ids": [
+      "entity:Item:GITM-0001"
+    ],
+    "expected_assertion_uids": [],
+    "expected_seed_ids": [
+      {
+        "entity_type": "Item",
+        "entity_id": "GITM-0001"
+      }
+    ],
+    "expected_behavior": "Transitive dependencies from GITM-0001",
+    "relevance_uncertainty": null,
+    "notes": []
+  },
+  "S11": {
+    "text": "Are there known alternative production facilities for items affected by the Ember Malmo storm?",
+    "category": "alternative_sourcing",
+    "expected_entity_unit_ids": [
+      "entity:Incident:DOCINC-GDOC013-EV1"
+    ],
+    "expected_assertion_uids": [],
+    "expected_seed_ids": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-GDOC013-EV1"
+      }
+    ],
+    "expected_behavior": "alternative_sources seeded by incident_id",
+    "relevance_uncertainty": null,
+    "notes": []
+  },
+  "S12": {
+    "text": "What lead time was claimed for the compact compressor unit at Prism Bilbao Campus?",
+    "category": "attribute_conflict",
+    "expected_entity_unit_ids": [],
+    "expected_assertion_uids": [
+      "GDOC011:A1"
+    ],
+    "expected_seed_ids": [],
+    "expected_behavior": "Attribute conflict claim; not canonical lead-time evidence",
+    "relevance_uncertainty": null,
+    "notes": []
+  }
+}
