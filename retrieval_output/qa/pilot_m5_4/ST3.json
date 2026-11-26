@@ -1,0 +1,109 @@
+{
+  "case_id": "ST3",
+  "mode": "e2e",
+  "strategy": "structured",
+  "category": "e2e_structured_unsupported_composition",
+  "question": "Compare exposure for every storm and also rewrite the BOM graph in one answer.",
+  "wall_ms": 1669.33,
+  "qa": {
+    "question": "Compare exposure for every storm and also rewrite the BOM graph in one answer.",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "Compare exposure for every storm and also rewrite the BOM graph in one answer.",
+      "structured_selection": {
+        "question": "Compare exposure for every storm and also rewrite the BOM graph in one answer.",
+        "status": "unsupported_composition",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [],
+        "assumptions": [],
+        "entity_candidates": [],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_composition",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [],
+          "assumptions": [],
+          "notes": [
+            "The request combines multiple unsupported operations: comparing exposure for every storm and rewriting the BOM graph.",
+            "No single catalog operation can satisfy both tasks, and graph rewrite is not supported."
+          ]
+        },
+        "validation_errors": [
+          "The request combines multiple unsupported operations: comparing exposure for every storm and rewriting the BOM graph.",
+          "No single catalog operation can satisfy both tasks, and graph rewrite is not supported."
+        ],
+        "notes": [
+          "The request combines multiple unsupported operations: comparing exposure for every storm and rewriting the BOM graph.",
+          "No single catalog operation can satisfy both tasks, and graph rewrite is not supported."
+        ],
+        "source": "simulated"
+      },
+      "selection_failed": true,
+      "op_select_diagnostics": {
+        "cache_status": "miss_paid",
+        "latency_ms": 1574.678,
+        "cost_usd": 0.0018945,
+        "input_tokens": 2100,
+        "output_tokens": 71,
+        "kind": "op_select",
+        "raw": {
+          "status": "unsupported_composition",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [],
+          "assumptions": [],
+          "notes": [
+            "The request combines multiple unsupported operations: comparing exposure for every storm and rewriting the BOM graph.",
+            "No single catalog operation can satisfy both tasks, and graph rewrite is not supported."
+          ]
+        }
+      }
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The request combines multiple unsupported operations: comparing exposure for every storm and rewriting the BOM graph.; No single catalog operation can satisfy both tasks, and graph rewrite is not supported.\n\nQualifications:\n- The request combines multiple unsupported operations: comparing exposure for every storm and rewriting the BOM graph.\n- No single catalog operation can satisfy both tasks, and graph rewrite is not supported.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The request combines multiple unsupported operations: comparing exposure for every storm and rewriting the BOM graph.",
+        "No single catalog operation can satisfy both tasks, and graph rewrite is not supported."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "assessment": {
+    "retrieval_assessment": "selection_abstained_or_failed",
+    "context_assessment": "not_assessed",
+    "raw_generation_assessment": "not_assessed",
+    "final_answer_assessment": "deterministic_non_answer",
+    "citation_assessment": "not_assessed",
+    "fallback_or_limitation": null,
+    "notes": [
+      "Abstain unsupported_composition; no strategy fallback."
+    ]
+  },
+  "ledger": {
+    "estimated_spend_usd": 0.05497200000000001,
+    "paid_requests": 12,
+    "by_kind": {
+      "answer_gen": 9,
+      "op_select": 3
+    },
+    "input_tokens": 58008,
+    "output_tokens": 2548,
+    "model": "gpt-5.4-mini-2026-03-17"
+  }
+}

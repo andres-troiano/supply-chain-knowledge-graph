@@ -1,0 +1,576 @@
+{
+  "case_id": "T2",
+  "mode": "e2e",
+  "strategy": "text_to_cypher",
+  "category": "e2e_t2c_aggregation",
+  "question": "How many distinct pending orders are structurally exposed to incident GINC-013?",
+  "wall_ms": 4633.544,
+  "qa": {
+    "question": "How many distinct pending orders are structurally exposed to incident GINC-013?",
+    "strategy": "text_to_cypher",
+    "retrieval_trace": {
+      "strategy": "text_to_cypher",
+      "question": "How many distinct pending orders are structurally exposed to incident GINC-013?",
+      "retrieval_source": "provided_retrieval_result"
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "How many distinct pending orders are structurally exposed to incident GINC-013?",
+        "cypher": "MATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)-[:USED_IN*0..17]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'}) RETURN count(DISTINCT o.id) AS distinct_order_count",
+        "parameters": {
+          "incident_id": "GINC-013"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "How many distinct pending orders are structurally exposed to incident GINC-013?",
+          "mode": "known_entities",
+          "known_entities": [
+            {
+              "entity_type": "Incident",
+              "entity_id": "GINC-013",
+              "name": null,
+              "role": null
+            }
+          ],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)-[:USED_IN*0..17]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'}) RETURN count(DISTINCT o.id) AS distinct_order_count",
+              "parameters": {
+                "incident_id": "GINC-013"
+              },
+              "expected_result_type": "scalar",
+              "selected_entity_ids": [
+                "GINC-013"
+              ],
+              "assumptions": [
+                "Structural exposure is interpreted via the incident-facility-produced item-BOM-order chain.",
+                "Pending orders are filtered with Order.status = 'pending' as required."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (inc:Incident {id: $incident_id})-[:AFFECTS]->(:Facility)-[:PRODUCES]->(affected:Item)-[:USED_IN*0..17]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'}) RETURN count(DISTINCT o.id) AS distinct_order_count",
+                "parameters": [
+                  {
+                    "name": "incident_id",
+                    "value_type": "string",
+                    "string_value": "GINC-013",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "scalar",
+                "selected_entity_ids": [
+                  "GINC-013"
+                ],
+                "assumptions": [
+                  "Structural exposure is interpreted via the incident-facility-produced item-BOM-order chain.",
+                  "Pending orders are filtered with Order.status = 'pending' as required."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Use DISTINCT orders, not path counts.",
+                  "USED_IN traversal is bounded to the maximum allowed depth."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Incident",
+              "Item",
+              "Order"
+            ],
+            "relationship_types_found": [
+              "AFFECTS",
+              "PRODUCES",
+              "REQUIRED_BY",
+              "USED_IN"
+            ],
+            "properties_found": [
+              "id",
+              "status"
+            ],
+            "max_variable_length_observed": 17,
+            "explain_query_type": "r",
+            "explain_ms": 220.7972919968597
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "distinct_order_count"
+            ],
+            "rows": [
+              {
+                "distinct_order_count": 168
+              }
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 63.00333299805061,
+            "serialized_bytes": 31,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 0.0,
+            "known_entity_errors": [],
+            "validation_ms": 221.39,
+            "execution_ms": 63.033,
+            "enrichment_ms": 0.014,
+            "total_ms": 2570.202
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "distinct_order_count"
+          ],
+          "rows": [
+            {
+              "distinct_order_count": 168
+            }
+          ],
+          "row_count": 1,
+          "expected_result_type": "scalar",
+          "assumptions": [
+            "Structural exposure is interpreted via the incident-facility-produced item-BOM-order chain.",
+            "Pending orders are filtered with Order.status = 'pending' as required."
+          ],
+          "selected_entity_ids": [
+            "GINC-013"
+          ]
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 1,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success",
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "text_to_cypher",
+      "question": "How many distinct pending orders are structurally exposed to incident GINC-013?",
+      "computed_results": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "strategy": "text_to_cypher",
+        "payload": {
+          "columns": [
+            "distinct_order_count"
+          ],
+          "rows": [
+            {
+              "distinct_order_count": 168
+            }
+          ],
+          "row_count": 1,
+          "expected_result_type": "scalar",
+          "assumptions": [
+            "Structural exposure is interpreted via the incident-facility-produced item-BOM-order chain.",
+            "Pending orders are filtered with Order.status = 'pending' as required."
+          ],
+          "selected_entity_ids": [
+            "GINC-013"
+          ]
+        },
+        "counts": {
+          "row_count": 1
+        }
+      },
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 320,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": "success",
+        "validation_outcome": "accepted",
+        "generation_status": "query_generated",
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.08,
+        "original_retrieval_result_bytes": 5455,
+        "assembled_context_bytes": 2419,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "text_to_cypher",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "text_to_cypher",
+            "counts": {
+              "row_count": 1
+            },
+            "found": true
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Semantic correctness is not_assessed for dynamically generated queries.",
+          "payload": {
+            "text": "Semantic correctness is not_assessed for dynamically generated queries."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Executed Cypher is a computational trace, not original source evidence.",
+          "payload": {
+            "text": "Executed Cypher is a computational trace, not original source evidence."
+          }
+        },
+        "Q3": {
+          "ref_id": "Q3",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Unknown attributes must not be interpreted as zero.",
+          "payload": {
+            "text": "Unknown attributes must not be interpreted as zero."
+          }
+        },
+        "Q4": {
+          "ref_id": "Q4",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Supporting fact-level provenance for this dynamic query result is not established.",
+          "payload": {
+            "text": "Supporting fact-level provenance for this dynamic query result is not established."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "168 distinct pending orders are structurally exposed to incident GINC-013.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "This is the authoritative computed result from the supplied dynamic query trace. The context indicates the query was accepted and returned a scalar distinct_order_count of 168 for incident GINC-013, with pending orders filtered by status and structural exposure interpreted via the incident-facility-produced item-BOM-order chain.",
+      "explanation_references": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q4"
+      ],
+      "limitations": [
+        "Semantic correctness is not assessed for the dynamically generated query.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_field_echo": {
+        "row_count": "1"
+      },
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "168 distinct pending orders are structurally exposed to incident GINC-013.",
+        "references": [
+          "R1"
+        ],
+        "explanation": "This is the authoritative computed result from the supplied dynamic query trace. The context indicates the query was accepted and returned a scalar distinct_order_count of 168 for incident GINC-013, with pending orders filtered by status and structural exposure interpreted via the incident-facility-produced item-BOM-order chain.",
+        "explanation_references": [
+          "R1",
+          "Q1",
+          "Q2",
+          "Q4"
+        ],
+        "limitations": [
+          "Semantic correctness is not assessed for the dynamically generated query.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Supporting fact-level provenance for this dynamic query result is not established."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "row_count",
+            "value": "1"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Semantic correctness is not_assessed for dynamic",
+        "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.021"
+      ]
+    },
+    "rendered": {
+      "text": "168 distinct pending orders are structurally exposed to incident GINC-013.\n\nThis is the authoritative computed result from the supplied dynamic query trace. The context indicates the query was accepted and returned a scalar distinct_order_count of 168 for incident GINC-013, with pending orders filtered by status and structural exposure interpreted via the incident-facility-produced item-BOM-order chain.\n\nReferences: R1, Q1, Q2, Q4\n\nLimitations:\n- Semantic correctness is not assessed for the dynamically generated query.\n- Executed Cypher is a computational trace, not original source evidence.\n- Supporting fact-level provenance for this dynamic query result is not established.\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Unknown attributes must not be interpreted as zero.\n\nAuthoritative computed values: row_count=1",
+      "status": "answered_with_qualifications",
+      "references_cited": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q4"
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_values_injected": {
+        "row_count": 1
+      },
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.08,
+        "original_retrieval_result_bytes": 5455,
+        "assembled_context_bytes": 2419,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2060.629,
+        "cost_usd": 0.0020325,
+        "input_tokens": 1648,
+        "output_tokens": 177,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "168 distinct pending orders are structurally exposed to incident GINC-013.",
+          "references": [
+            "R1"
+          ],
+          "explanation": "This is the authoritative computed result from the supplied dynamic query trace. The context indicates the query was accepted and returned a scalar distinct_order_count of 168 for incident GINC-013, with pending orders filtered by status and structural exposure interpreted via the incident-facility-produced item-BOM-order chain.",
+          "explanation_references": [
+            "R1",
+            "Q1",
+            "Q2",
+            "Q4"
+          ],
+          "limitations": [
+            "Semantic correctness is not assessed for the dynamically generated query.",
+            "Executed Cypher is a computational trace, not original source evidence.",
+            "Supporting fact-level provenance for this dynamic query result is not established."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "row_count",
+              "value": "1"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 5012
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": false,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [
+          "missing_mandatory_qualification_in_generation:Semantic correctness is not_assessed for dynamic",
+          "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+        ],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.021"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 50
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "assessment": {
+    "retrieval_assessment": "result_present",
+    "context_assessment": "retained",
+    "raw_generation_assessment": "schema_ok",
+    "final_answer_assessment": "generated_rendered",
+    "citation_assessment": "refs_valid",
+    "fallback_or_limitation": null,
+    "notes": [
+      "Aggregation may lack recoverable fact-level provenance."
+    ]
+  },
+  "ledger": {
+    "estimated_spend_usd": 0.06391275,
+    "paid_requests": 16,
+    "by_kind": {
+      "answer_gen": 11,
+      "op_select": 3,
+      "unknown": 2
+    },
+    "input_tokens": 65543,
+    "output_tokens": 3279,
+    "model": "gpt-5.4-mini-2026-03-17"
+  }
+}

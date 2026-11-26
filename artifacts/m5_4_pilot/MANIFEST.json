@@ -1,0 +1,36 @@
+{
+  "artifact_dir": "artifacts/m5_4_pilot",
+  "contents": [
+    "MANIFEST.json",
+    "analysis.json",
+    "offline_replay.json",
+    "pilot_run",
+    "regression_results.json",
+    "usage_ledger_sanitized.json"
+  ],
+  "spend_usd": 0.08867175000000001,
+  "paid_requests": 20,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "secrets_excluded": true,
+  "offline_replay": {
+    "n": 17,
+    "n_with_generation": 14,
+    "validation_issues_matches": 11,
+    "fallback_matches": 11
+  },
+  "regression": {
+    "unit": {
+      "passed": 393,
+      "failed": 0,
+      "skipped": 0
+    },
+    "integration": {
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0
+    },
+    "total_passed": 497,
+    "freeze_aggregate_sha256": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+    "post_suite_rematerialize": "M5.0 rematerialized on neo4j-test after integration suite"
+  }
+}

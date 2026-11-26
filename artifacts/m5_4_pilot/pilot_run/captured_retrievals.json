@@ -1,0 +1,37 @@
+{
+  "GINC-013_exposure": {
+    "operation": "exposed_pending_orders",
+    "found": true,
+    "payload_keys": [
+      "incident_id",
+      "max_bom_depth",
+      "distinct_order_count",
+      "order_ids",
+      "orders",
+      "diagnostics_ms_answer"
+    ]
+  },
+  "fact_evidence_lead_time": {
+    "operation": "fact_evidence",
+    "found": true,
+    "payload_keys": [
+      "fact_id",
+      "edge",
+      "fact",
+      "n_evidence",
+      "n_alternate_claims",
+      "n_non_accepted"
+    ]
+  },
+  "entity_unknown_attrs": {
+    "operation": "entity",
+    "found": true,
+    "payload_keys": [
+      "entity_type",
+      "entity_id",
+      "attributes",
+      "unknown_attributes",
+      "attribute_provenance"
+    ]
+  }
+}

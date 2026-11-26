@@ -1,0 +1,46 @@
+{
+  "baseline_distinct_order_count": 26,
+  "assembled_diagnostics": {
+    "assembly_ms": 1.065,
+    "original_retrieval_result_bytes": 37941,
+    "assembled_context_bytes": 14384,
+    "n_facts_retained": 16,
+    "n_paths_retained": 3,
+    "n_evidence_retained": 0,
+    "n_references": 26,
+    "policy_version": "m5.4-context-assemble-v1"
+  },
+  "budget": {
+    "max_context_tokens": 3500,
+    "estimated_context_tokens": 3184,
+    "token_estimator": "chars_div_4",
+    "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+    "notes": [
+      "budget_trimmed:supporting_evidence:removed=8",
+      "budget_trimmed:supporting_evidence:removed=4",
+      "budget_trimmed:supporting_evidence:removed=2",
+      "budget_trimmed:supporting_evidence:removed=1",
+      "budget_trimmed:supporting_evidence:removed=1",
+      "budget_trimmed:supporting_evidence:removed=1",
+      "budget_trimmed:supporting_paths:removed=2"
+    ]
+  },
+  "truncation": {
+    "result_ids_truncated": true,
+    "omitted_result_id_count": 6,
+    "omitted_units": {
+      "facts": 0,
+      "paths": 5,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 6,
+      "supporting_evidence": 17,
+      "supporting_paths": 2
+    },
+    "paths_exhaustive": false,
+    "context_truncated_flag": true,
+    "result_truncated_flag": false
+  },
+  "note": "Simulated generation; counts from actual graph retrieval."
+}

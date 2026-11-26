@@ -1,0 +1,4868 @@
+{
+  "case_id": "G08",
+  "mode": "generation_only",
+  "strategy": "structured",
+  "category": "large_bounded_context_list_question",
+  "question": "List the pending orders structurally exposed by GINC-013.",
+  "wall_ms": 2877.168,
+  "qa": {
+    "question": "List the pending orders structurally exposed by GINC-013.",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "List the pending orders structurally exposed by GINC-013.",
+      "retrieval_source": "provided_retrieval_result"
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "exposed_pending_orders",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": "GINC-013",
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": 10,
+        "attribute_name": null,
+        "context": {
+          "include_paths": true,
+          "include_provenance": true,
+          "include_non_accepted": true,
+          "max_explained_entities": 8,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": 10,
+        "strategy": null,
+        "question": null,
+        "cypher": null,
+        "parameters": null,
+        "generation_status": null,
+        "generation_trace": null
+      },
+      "answer": {
+        "operation": "exposed_pending_orders",
+        "found": true,
+        "payload": {
+          "incident_id": "GINC-013",
+          "max_bom_depth": 10,
+          "distinct_order_count": 168,
+          "order_ids": [
+            "GORD-0001",
+            "GORD-0003",
+            "GORD-0005",
+            "GORD-0006",
+            "GORD-0007",
+            "GORD-0008",
+            "GORD-0011",
+            "GORD-0012",
+            "GORD-0013",
+            "GORD-0014",
+            "GORD-0015",
+            "GORD-0017",
+            "GORD-0018",
+            "GORD-0019",
+            "GORD-0021",
+            "GORD-0026",
+            "GORD-0027",
+            "GORD-0028",
+            "GORD-0029",
+            "GORD-0032",
+            "GORD-0034",
+            "GORD-0038",
+            "GORD-0041",
+            "GORD-0043",
+            "GORD-0045",
+            "GORD-0047",
+            "GORD-0049",
+            "GORD-0051",
+            "GORD-0053",
+            "GORD-0054",
+            "GORD-0056",
+            "GORD-0063",
+            "GORD-0064",
+            "GORD-0066",
+            "GORD-0068",
+            "GORD-0072",
+            "GORD-0074",
+            "GORD-0076",
+            "GORD-0081",
+            "GORD-0083",
+            "GORD-0085",
+            "GORD-0087",
+            "GORD-0088",
+            "GORD-0090",
+            "GORD-0094",
+            "GORD-0096",
+            "GORD-0098",
+            "GORD-0099",
+            "GORD-0103",
+            "GORD-0104",
+            "GORD-0106",
+            "GORD-0108",
+            "GORD-0109",
+            "GORD-0110",
+            "GORD-0111",
+            "GORD-0114",
+            "GORD-0115",
+            "GORD-0117",
+            "GORD-0122",
+            "GORD-0124",
+            "GORD-0129",
+            "GORD-0131",
+            "GORD-0132",
+            "GORD-0136",
+            "GORD-0137",
+            "GORD-0138",
+            "GORD-0140",
+            "GORD-0148",
+            "GORD-0149",
+            "GORD-0151",
+            "GORD-0156",
+            "GORD-0157",
+            "GORD-0160",
+            "GORD-0167",
+            "GORD-0170",
+            "GORD-0173",
+            "GORD-0174",
+            "GORD-0176",
+            "GORD-0177",
+            "GORD-0178",
+            "GORD-0179",
+            "GORD-0180",
+            "GORD-0184",
+            "GORD-0185",
+            "GORD-0186",
+            "GORD-0188",
+            "GORD-0189",
+            "GORD-0191",
+            "GORD-0194",
+            "GORD-0195",
+            "GORD-0196",
+            "GORD-0197",
+            "GORD-0198",
+            "GORD-0199",
+            "GORD-0200",
+            "GORD-0201",
+            "GORD-0203",
+            "GORD-0204",
+            "GORD-0206",
+            "GORD-0207",
+            "GORD-0208",
+            "GORD-0209",
+            "GORD-0210",
+            "GORD-0211",
+            "GORD-0213",
+            "GORD-0216",
+            "GORD-0217",
+            "GORD-0219",
+            "GORD-0220",
+            "GORD-0225",
+            "GORD-0226",
+            "GORD-0227",
+            "GORD-0229",
+            "GORD-0230",
+            "GORD-0231",
+            "GORD-0233",
+            "GORD-0234",
+            "GORD-0237",
+            "GORD-0243",
+            "GORD-0245",
+            "GORD-0248",
+            "GORD-0249",
+            "GORD-0258",
+            "GORD-0260",
+            "GORD-0262",
+            "GORD-0266",
+            "GORD-0267",
+            "GORD-0272",
+            "GORD-0274",
+            "GORD-0280",
+            "GORD-0283",
+            "GORD-0286",
+            "GORD-0289",
+            "GORD-0290",
+            "GORD-0293",
+            "GORD-0294",
+            "GORD-0295",
+            "GORD-0298",
+            "GORD-0299",
+            "GORD-0300",
+            "GORD-0301",
+            "GORD-0302",
+            "GORD-0303",
+            "GORD-0304",
+            "GORD-0308",
+            "GORD-0309",
+            "GORD-0310",
+            "GORD-0312",
+            "GORD-0313",
+            "GORD-0314",
+            "GORD-0317",
+            "GORD-0318",
+            "GORD-0319",
+            "GORD-0324",
+            "GORD-0326",
+            "GORD-0327",
+            "GORD-0330",
+            "GORD-0331",
+            "GORD-0332",
+            "GORD-0334",
+            "GORD-0335",
+            "GORD-0337",
+            "GORD-0338",
+            "GORD-0341",
+            "GORD-0343",
+            "GORD-0346",
+            "GORD-0347",
+            "GORD-0349"
+          ],
+          "orders": [
+            {
+              "order_id": "GORD-0001",
+              "status": "pending",
+              "due_date": "2026-01-24"
+            },
+            {
+              "order_id": "GORD-0003",
+              "status": "pending",
+              "due_date": "2026-05-20"
+            },
+            {
+              "order_id": "GORD-0005",
+              "status": "pending",
+              "due_date": "2026-01-24"
+            },
+            {
+              "order_id": "GORD-0006",
+              "status": "pending",
+              "due_date": "2026-05-12"
+            },
+            {
+              "order_id": "GORD-0007",
+              "status": "pending",
+              "due_date": "2026-07-16"
+            },
+            {
+              "order_id": "GORD-0008",
+              "status": "pending",
+              "due_date": "2026-05-24"
+            },
+            {
+              "order_id": "GORD-0011",
+              "status": "pending",
+              "due_date": "2026-03-23"
+            },
+            {
+              "order_id": "GORD-0012",
+              "status": "pending",
+              "due_date": "2026-02-13"
+            },
+            {
+              "order_id": "GORD-0013",
+              "status": "pending",
+              "due_date": "2026-05-31"
+            },
+            {
+              "order_id": "GORD-0014",
+              "status": "pending",
+              "due_date": "2026-01-01"
+            },
+            {
+              "order_id": "GORD-0015",
+              "status": "pending",
+              "due_date": "2026-02-20"
+            },
+            {
+              "order_id": "GORD-0017",
+              "status": "pending",
+              "due_date": "2026-02-21"
+            },
+            {
+              "order_id": "GORD-0018",
+              "status": "pending",
+              "due_date": "2026-02-05"
+            },
+            {
+              "order_id": "GORD-0019",
+              "status": "pending",
+              "due_date": "2026-07-07"
+            },
+            {
+              "order_id": "GORD-0021",
+              "status": "pending",
+              "due_date": "2026-04-25"
+            },
+            {
+              "order_id": "GORD-0026",
+              "status": "pending",
+              "due_date": "2026-06-26"
+            },
+            {
+              "order_id": "GORD-0027",
+              "status": "pending",
+              "due_date": "2026-06-24"
+            },
+            {
+              "order_id": "GORD-0028",
+              "status": "pending",
+              "due_date": "2026-07-17"
+            },
+            {
+              "order_id": "GORD-0029",
+              "status": "pending",
+              "due_date": "2026-03-07"
+            },
+            {
+              "order_id": "GORD-0032",
+              "status": "pending",
+              "due_date": "2026-01-06"
+            },
+            {
+              "order_id": "GORD-0034",
+              "status": "pending",
+              "due_date": "2026-01-18"
+            },
+            {
+              "order_id": "GORD-0038",
+              "status": "pending",
+              "due_date": "2026-01-10"
+            },
+            {
+              "order_id": "GORD-0041",
+              "status": "pending",
+              "due_date": "2026-07-12"
+            },
+            {
+              "order_id": "GORD-0043",
+              "status": "pending",
+              "due_date": "2026-07-11"
+            },
+            {
+              "order_id": "GORD-0045",
+              "status": "pending",
+              "due_date": "2026-05-03"
+            },
+            {
+              "order_id": "GORD-0047",
+              "status": "pending",
+              "due_date": "2026-05-29"
+            },
+            {
+              "order_id": "GORD-0049",
+              "status": "pending",
+              "due_date": "2026-06-26"
+            },
+            {
+              "order_id": "GORD-0051",
+              "status": "pending",
+              "due_date": "2026-02-24"
+            },
+            {
+              "order_id": "GORD-0053",
+              "status": "pending",
+              "due_date": "2026-07-03"
+            },
+            {
+              "order_id": "GORD-0054",
+              "status": "pending",
+              "due_date": "2026-06-16"
+            },
+            {
+              "order_id": "GORD-0056",
+              "status": "pending",
+              "due_date": "2026-04-13"
+            },
+            {
+              "order_id": "GORD-0063",
+              "status": "pending",
+              "due_date": "2026-05-04"
+            },
+            {
+              "order_id": "GORD-0064",
+              "status": "pending",
+              "due_date": "2026-06-02"
+            },
+            {
+              "order_id": "GORD-0066",
+              "status": "pending",
+              "due_date": "2026-07-20"
+            },
+            {
+              "order_id": "GORD-0068",
+              "status": "pending",
+              "due_date": "2026-01-03"
+            },
+            {
+              "order_id": "GORD-0072",
+              "status": "pending",
+              "due_date": "2026-06-17"
+            },
+            {
+              "order_id": "GORD-0074",
+              "status": "pending",
+              "due_date": "2026-05-25"
+            },
+            {
+              "order_id": "GORD-0076",
+              "status": "pending",
+              "due_date": "2026-04-13"
+            },
+            {
+              "order_id": "GORD-0081",
+              "status": "pending",
+              "due_date": "2026-02-28"
+            },
+            {
+              "order_id": "GORD-0083",
+              "status": "pending",
+              "due_date": "2026-01-06"
+            },
+            {
+              "order_id": "GORD-0085",
+              "status": "pending",
+              "due_date": "2026-03-18"
+            },
+            {
+              "order_id": "GORD-0087",
+              "status": "pending",
+              "due_date": "2026-03-21"
+            },
+            {
+              "order_id": "GORD-0088",
+              "status": "pending",
+              "due_date": "2026-07-04"
+            },
+            {
+              "order_id": "GORD-0090",
+              "status": "pending",
+              "due_date": "2026-03-01"
+            },
+            {
+              "order_id": "GORD-0094",
+              "status": "pending",
+              "due_date": "2026-07-10"
+            },
+            {
+              "order_id": "GORD-0096",
+              "status": "pending",
+              "due_date": "2026-03-27"
+            },
+            {
+              "order_id": "GORD-0098",
+              "status": "pending",
+              "due_date": "2026-01-19"
+            },
+            {
+              "order_id": "GORD-0099",
+              "status": "pending",
+              "due_date": "2026-02-14"
+            },
+            {
+              "order_id": "GORD-0103",
+              "status": "pending",
+              "due_date": "2026-03-01"
+            },
+            {
+              "order_id": "GORD-0104",
+              "status": "pending",
+              "due_date": "2026-01-08"
+            },
+            {
+              "order_id": "GORD-0106",
+              "status": "pending",
+              "due_date": "2026-07-09"
+            },
+            {
+              "order_id": "GORD-0108",
+              "status": "pending",
+              "due_date": "2026-03-30"
+            },
+            {
+              "order_id": "GORD-0109",
+              "status": "pending",
+              "due_date": "2026-05-01"
+            },
+            {
+              "order_id": "GORD-0110",
+              "status": "pending",
+              "due_date": "2026-04-01"
+            },
+            {
+              "order_id": "GORD-0111",
+              "status": "pending",
+              "due_date": "2026-07-15"
+            },
+            {
+              "order_id": "GORD-0114",
+              "status": "pending",
+              "due_date": "2026-01-12"
+            },
+            {
+              "order_id": "GORD-0115",
+              "status": "pending",
+              "due_date": "2026-05-02"
+            },
+            {
+              "order_id": "GORD-0117",
+              "status": "pending",
+              "due_date": "2026-04-20"
+            },
+            {
+              "order_id": "GORD-0122",
+              "status": "pending",
+              "due_date": "2026-05-31"
+            },
+            {
+              "order_id": "GORD-0124",
+              "status": "pending",
+              "due_date": "2026-02-07"
+            },
+            {
+              "order_id": "GORD-0129",
+              "status": "pending",
+              "due_date": "2026-02-02"
+            },
+            {
+              "order_id": "GORD-0131",
+              "status": "pending",
+              "due_date": "2026-04-01"
+            },
+            {
+              "order_id": "GORD-0132",
+              "status": "pending",
+              "due_date": "2026-01-05"
+            },
+            {
+              "order_id": "GORD-0136",
+              "status": "pending",
+              "due_date": "2026-04-28"
+            },
+            {
+              "order_id": "GORD-0137",
+              "status": "pending",
+              "due_date": "2026-07-04"
+            },
+            {
+              "order_id": "GORD-0138",
+              "status": "pending",
+              "due_date": "2026-02-22"
+            },
+            {
+              "order_id": "GORD-0140",
+              "status": "pending",
+              "due_date": "2026-07-16"
+            },
+            {
+              "order_id": "GORD-0148",
+              "status": "pending",
+              "due_date": "2026-01-06"
+            },
+            {
+              "order_id": "GORD-0149",
+              "status": "pending",
+              "due_date": "2026-03-13"
+            },
+            {
+              "order_id": "GORD-0151",
+              "status": "pending",
+              "due_date": "2026-05-10"
+            },
+            {
+              "order_id": "GORD-0156",
+              "status": "pending",
+              "due_date": "2026-02-11"
+            },
+            {
+              "order_id": "GORD-0157",
+              "status": "pending",
+              "due_date": "2026-03-18"
+            },
+            {
+              "order_id": "GORD-0160",
+              "status": "pending",
+              "due_date": "2026-01-12"
+            },
+            {
+              "order_id": "GORD-0167",
+              "status": "pending",
+              "due_date": "2026-03-21"
+            },
+            {
+              "order_id": "GORD-0170",
+              "status": "pending",
+              "due_date": "2026-02-01"
+            },
+            {
+              "order_id": "GORD-0173",
+              "status": "pending",
+              "due_date": "2026-06-20"
+            },
+            {
+              "order_id": "GORD-0174",
+              "status": "pending",
+              "due_date": "2026-02-18"
+            },
+            {
+              "order_id": "GORD-0176",
+              "status": "pending",
+              "due_date": "2026-07-03"
+            },
+            {
+              "order_id": "GORD-0177",
+              "status": "pending",
+              "due_date": "2026-02-28"
+            },
+            {
+              "order_id": "GORD-0178",
+              "status": "pending",
+              "due_date": "2026-03-03"
+            },
+            {
+              "order_id": "GORD-0179",
+              "status": "pending",
+              "due_date": "2026-03-14"
+            },
+            {
+              "order_id": "GORD-0180",
+              "status": "pending",
+              "due_date": "2026-06-30"
+            },
+            {
+              "order_id": "GORD-0184",
+              "status": "pending",
+              "due_date": "2026-04-27"
+            },
+            {
+              "order_id": "GORD-0185",
+              "status": "pending",
+              "due_date": "2026-04-20"
+            },
+            {
+              "order_id": "GORD-0186",
+              "status": "pending",
+              "due_date": "2026-05-05"
+            },
+            {
+              "order_id": "GORD-0188",
+              "status": "pending",
+              "due_date": "2026-06-29"
+            },
+            {
+              "order_id": "GORD-0189",
+              "status": "pending",
+              "due_date": "2026-04-17"
+            },
+            {
+              "order_id": "GORD-0191",
+              "status": "pending",
+              "due_date": "2026-06-21"
+            },
+            {
+              "order_id": "GORD-0194",
+              "status": "pending",
+              "due_date": "2026-04-07"
+            },
+            {
+              "order_id": "GORD-0195",
+              "status": "pending",
+              "due_date": "2026-01-15"
+            },
+            {
+              "order_id": "GORD-0196",
+              "status": "pending",
+              "due_date": "2026-03-30"
+            },
+            {
+              "order_id": "GORD-0197",
+              "status": "pending",
+              "due_date": "2026-02-11"
+            },
+            {
+              "order_id": "GORD-0198",
+              "status": "pending",
+              "due_date": "2026-01-22"
+            },
+            {
+              "order_id": "GORD-0199",
+              "status": "pending",
+              "due_date": "2026-03-15"
+            },
+            {
+              "order_id": "GORD-0200",
+              "status": "pending",
+              "due_date": "2026-02-09"
+            },
+            {
+              "order_id": "GORD-0201",
+              "status": "pending",
+              "due_date": "2026-04-07"
+            },
+            {
+              "order_id": "GORD-0203",
+              "status": "pending",
+              "due_date": "2026-05-11"
+            },
+            {
+              "order_id": "GORD-0204",
+              "status": "pending",
+              "due_date": "2026-04-15"
+            },
+            {
+              "order_id": "GORD-0206",
+              "status": "pending",
+              "due_date": "2026-01-06"
+            },
+            {
+              "order_id": "GORD-0207",
+              "status": "pending",
+              "due_date": "2026-04-08"
+            },
+            {
+              "order_id": "GORD-0208",
+              "status": "pending",
+              "due_date": "2026-06-30"
+            },
+            {
+              "order_id": "GORD-0209",
+              "status": "pending",
+              "due_date": "2026-03-13"
+            },
+            {
+              "order_id": "GORD-0210",
+              "status": "pending",
+              "due_date": "2026-07-09"
+            },
+            {
+              "order_id": "GORD-0211",
+              "status": "pending",
+              "due_date": "2026-07-08"
+            },
+            {
+              "order_id": "GORD-0213",
+              "status": "pending",
+              "due_date": "2026-05-31"
+            },
+            {
+              "order_id": "GORD-0216",
+              "status": "pending",
+              "due_date": "2026-07-02"
+            },
+            {
+              "order_id": "GORD-0217",
+              "status": "pending",
+              "due_date": "2026-07-18"
+            },
+            {
+              "order_id": "GORD-0219",
+              "status": "pending",
+              "due_date": "2026-02-02"
+            },
+            {
+              "order_id": "GORD-0220",
+              "status": "pending",
+              "due_date": "2026-06-17"
+            },
+            {
+              "order_id": "GORD-0225",
+              "status": "pending",
+              "due_date": "2026-05-13"
+            },
+            {
+              "order_id": "GORD-0226",
+              "status": "pending",
+              "due_date": "2026-04-04"
+            },
+            {
+              "order_id": "GORD-0227",
+              "status": "pending",
+              "due_date": "2026-05-27"
+            },
+            {
+              "order_id": "GORD-0229",
+              "status": "pending",
+              "due_date": "2026-04-05"
+            },
+            {
+              "order_id": "GORD-0230",
+              "status": "pending",
+              "due_date": "2026-02-16"
+            },
+            {
+              "order_id": "GORD-0231",
+              "status": "pending",
+              "due_date": "2026-01-17"
+            },
+            {
+              "order_id": "GORD-0233",
+              "status": "pending",
+              "due_date": "2026-02-18"
+            },
+            {
+              "order_id": "GORD-0234",
+              "status": "pending",
+              "due_date": "2026-04-08"
+            },
+            {
+              "order_id": "GORD-0237",
+              "status": "pending",
+              "due_date": "2026-04-21"
+            },
+            {
+              "order_id": "GORD-0243",
+              "status": "pending",
+              "due_date": "2026-02-20"
+            },
+            {
+              "order_id": "GORD-0245",
+              "status": "pending",
+              "due_date": "2026-05-02"
+            },
+            {
+              "order_id": "GORD-0248",
+              "status": "pending",
+              "due_date": "2026-01-28"
+            },
+            {
+              "order_id": "GORD-0249",
+              "status": "pending",
+              "due_date": "2026-05-23"
+            },
+            {
+              "order_id": "GORD-0258",
+              "status": "pending",
+              "due_date": "2026-02-15"
+            },
+            {
+              "order_id": "GORD-0260",
+              "status": "pending",
+              "due_date": "2026-07-02"
+            },
+            {
+              "order_id": "GORD-0262",
+              "status": "pending",
+              "due_date": "2026-01-31"
+            },
+            {
+              "order_id": "GORD-0266",
+              "status": "pending",
+              "due_date": "2026-05-13"
+            },
+            {
+              "order_id": "GORD-0267",
+              "status": "pending",
+              "due_date": "2026-04-23"
+            },
+            {
+              "order_id": "GORD-0272",
+              "status": "pending",
+              "due_date": "2026-05-21"
+            },
+            {
+              "order_id": "GORD-0274",
+              "status": "pending",
+              "due_date": "2026-06-08"
+            },
+            {
+              "order_id": "GORD-0280",
+              "status": "pending",
+              "due_date": "2026-02-06"
+            },
+            {
+              "order_id": "GORD-0283",
+              "status": "pending",
+              "due_date": "2026-06-23"
+            },
+            {
+              "order_id": "GORD-0286",
+              "status": "pending",
+              "due_date": "2026-04-05"
+            },
+            {
+              "order_id": "GORD-0289",
+              "status": "pending",
+              "due_date": "2026-04-15"
+            },
+            {
+              "order_id": "GORD-0290",
+              "status": "pending",
+              "due_date": "2026-05-26"
+            },
+            {
+              "order_id": "GORD-0293",
+              "status": "pending",
+              "due_date": "2026-07-18"
+            },
+            {
+              "order_id": "GORD-0294",
+              "status": "pending",
+              "due_date": "2026-02-20"
+            },
+            {
+              "order_id": "GORD-0295",
+              "status": "pending",
+              "due_date": "2026-05-16"
+            },
+            {
+              "order_id": "GORD-0298",
+              "status": "pending",
+              "due_date": "2026-03-19"
+            },
+            {
+              "order_id": "GORD-0299",
+              "status": "pending",
+              "due_date": "2026-04-18"
+            },
+            {
+              "order_id": "GORD-0300",
+              "status": "pending",
+              "due_date": "2026-07-02"
+            },
+            {
+              "order_id": "GORD-0301",
+              "status": "pending",
+              "due_date": "2026-02-23"
+            },
+            {
+              "order_id": "GORD-0302",
+              "status": "pending",
+              "due_date": "2026-03-27"
+            },
+            {
+              "order_id": "GORD-0303",
+              "status": "pending",
+              "due_date": "2026-01-22"
+            },
+            {
+              "order_id": "GORD-0304",
+              "status": "pending",
+              "due_date": "2026-04-25"
+            },
+            {
+              "order_id": "GORD-0308",
+              "status": "pending",
+              "due_date": "2026-05-19"
+            },
+            {
+              "order_id": "GORD-0309",
+              "status": "pending",
+              "due_date": "2026-01-17"
+            },
+            {
+              "order_id": "GORD-0310",
+              "status": "pending",
+              "due_date": "2026-05-31"
+            },
+            {
+              "order_id": "GORD-0312",
+              "status": "pending",
+              "due_date": "2026-02-08"
+            },
+            {
+              "order_id": "GORD-0313",
+              "status": "pending",
+              "due_date": "2026-01-23"
+            },
+            {
+              "order_id": "GORD-0314",
+              "status": "pending",
+              "due_date": "2026-06-07"
+            },
+            {
+              "order_id": "GORD-0317",
+              "status": "pending",
+              "due_date": "2026-02-13"
+            },
+            {
+              "order_id": "GORD-0318",
+              "status": "pending",
+              "due_date": "2026-05-23"
+            },
+            {
+              "order_id": "GORD-0319",
+              "status": "pending",
+              "due_date": "2026-05-28"
+            },
+            {
+              "order_id": "GORD-0324",
+              "status": "pending",
+              "due_date": "2026-02-11"
+            },
+            {
+              "order_id": "GORD-0326",
+              "status": "pending",
+              "due_date": "2026-05-21"
+            },
+            {
+              "order_id": "GORD-0327",
+              "status": "pending",
+              "due_date": "2026-05-29"
+            },
+            {
+              "order_id": "GORD-0330",
+              "status": "pending",
+              "due_date": "2026-05-05"
+            },
+            {
+              "order_id": "GORD-0331",
+              "status": "pending",
+              "due_date": "2026-05-14"
+            },
+            {
+              "order_id": "GORD-0332",
+              "status": "pending",
+              "due_date": "2026-01-11"
+            },
+            {
+              "order_id": "GORD-0334",
+              "status": "pending",
+              "due_date": "2026-03-05"
+            },
+            {
+              "order_id": "GORD-0335",
+              "status": "pending",
+              "due_date": "2026-06-23"
+            },
+            {
+              "order_id": "GORD-0337",
+              "status": "pending",
+              "due_date": "2026-02-19"
+            },
+            {
+              "order_id": "GORD-0338",
+              "status": "pending",
+              "due_date": "2026-04-30"
+            },
+            {
+              "order_id": "GORD-0341",
+              "status": "pending",
+              "due_date": "2026-06-13"
+            },
+            {
+              "order_id": "GORD-0343",
+              "status": "pending",
+              "due_date": "2026-02-18"
+            },
+            {
+              "order_id": "GORD-0346",
+              "status": "pending",
+              "due_date": "2026-07-15"
+            },
+            {
+              "order_id": "GORD-0347",
+              "status": "pending",
+              "due_date": "2026-06-14"
+            },
+            {
+              "order_id": "GORD-0349",
+              "status": "pending",
+              "due_date": "2026-03-01"
+            }
+          ],
+          "diagnostics_ms_answer": 7.444
+        },
+        "qualifications": [
+          "Structural exposure only; not proof of operational disruption.",
+          "Incident status is not an automatic filter.",
+          "Computed order set is independent of explanatory path limits."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {
+          "FACT-GINC-013-GFAC-002001": {
+            "fact_id": "FACT-GINC-013-GFAC-002001",
+            "predicate": "AFFECTS",
+            "subject_id": "GINC-013",
+            "object_id": "GFAC-002001",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          },
+          "FACT-GFAC-002001-GITM-0139-PRODUCES": {
+            "fact_id": "FACT-GFAC-002001-GITM-0139-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-002001",
+            "object_id": "GITM-0139",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 11
+            }
+          },
+          "FACT-GITM-0139-GITM-0142-USED_IN": {
+            "fact_id": "FACT-GITM-0139-GITM-0142-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0139",
+            "object_id": "GITM-0142",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0142-GITM-0150-USED_IN": {
+            "fact_id": "FACT-GITM-0142-GITM-0150-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0142",
+            "object_id": "GITM-0150",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0150-GORD-0001-REQUIRED_BY": {
+            "fact_id": "FACT-GITM-0150-GORD-0001-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0150",
+            "object_id": "GORD-0001",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 8.0
+            }
+          },
+          "FACT-GINC-013-GFAC-001901": {
+            "fact_id": "FACT-GINC-013-GFAC-001901",
+            "predicate": "AFFECTS",
+            "subject_id": "GINC-013",
+            "object_id": "GFAC-001901",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          },
+          "FACT-GFAC-001901-GITM-0005-PRODUCES": {
+            "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-001901",
+            "object_id": "GITM-0005",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 4
+            }
+          },
+          "FACT-GITM-0005-GITM-0009-USED_IN": {
+            "fact_id": "FACT-GITM-0005-GITM-0009-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0005",
+            "object_id": "GITM-0009",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          },
+          "FACT-GITM-0009-GITM-0014-USED_IN": {
+            "fact_id": "FACT-GITM-0009-GITM-0014-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0009",
+            "object_id": "GITM-0014",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 3.0
+            }
+          },
+          "FACT-GITM-0014-GITM-0027-USED_IN": {
+            "fact_id": "FACT-GITM-0014-GITM-0027-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0014",
+            "object_id": "GITM-0027",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0027-GITM-0028-USED_IN": {
+            "fact_id": "FACT-GITM-0027-GITM-0028-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0027",
+            "object_id": "GITM-0028",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0028-GITM-0042-USED_IN": {
+            "fact_id": "FACT-GITM-0028-GITM-0042-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0028",
+            "object_id": "GITM-0042",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0042-GORD-0003-REQUIRED_BY": {
+            "fact_id": "FACT-GITM-0042-GORD-0003-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0042",
+            "object_id": "GORD-0003",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          },
+          "FACT-GITM-0005-GITM-0174-USED_IN": {
+            "fact_id": "FACT-GITM-0005-GITM-0174-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0005",
+            "object_id": "GITM-0174",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0174-GORD-0005-REQUIRED_BY": {
+            "fact_id": "FACT-GITM-0174-GORD-0005-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0174",
+            "object_id": "GORD-0005",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 12.0
+            }
+          },
+          "FACT-GITM-0150-GORD-0006-REQUIRED_BY": {
+            "fact_id": "FACT-GITM-0150-GORD-0006-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0150",
+            "object_id": "GORD-0006",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 5.0
+            }
+          },
+          "FACT-GITM-0009-GITM-0022-USED_IN": {
+            "fact_id": "FACT-GITM-0009-GITM-0022-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0009",
+            "object_id": "GITM-0022",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0022-GITM-0024-USED_IN": {
+            "fact_id": "FACT-GITM-0022-GITM-0024-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0022",
+            "object_id": "GITM-0024",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0024-GORD-0007-REQUIRED_BY": {
+            "fact_id": "FACT-GITM-0024-GORD-0007-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0024",
+            "object_id": "GORD-0007",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 5.0
+            }
+          },
+          "FACT-GFAC-002001-GITM-0011-PRODUCES": {
+            "fact_id": "FACT-GFAC-002001-GITM-0011-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-002001",
+            "object_id": "GITM-0011",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          },
+          "FACT-GITM-0011-GITM-0012-USED_IN": {
+            "fact_id": "FACT-GITM-0011-GITM-0012-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0011",
+            "object_id": "GITM-0012",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0012-GITM-0019-USED_IN": {
+            "fact_id": "FACT-GITM-0012-GITM-0019-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0012",
+            "object_id": "GITM-0019",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 3.0
+            }
+          },
+          "FACT-GITM-0019-GITM-0025-USED_IN": {
+            "fact_id": "FACT-GITM-0019-GITM-0025-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0019",
+            "object_id": "GITM-0025",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          },
+          "FACT-GITM-0025-GITM-0038-USED_IN": {
+            "fact_id": "FACT-GITM-0025-GITM-0038-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0025",
+            "object_id": "GITM-0038",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0038-GITM-0041-USED_IN": {
+            "fact_id": "FACT-GITM-0038-GITM-0041-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0038",
+            "object_id": "GITM-0041",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0041-GITM-0048-USED_IN": {
+            "fact_id": "FACT-GITM-0041-GITM-0048-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0041",
+            "object_id": "GITM-0048",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0048-GORD-0008-REQUIRED_BY": {
+            "fact_id": "FACT-GITM-0048-GORD-0008-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0048",
+            "object_id": "GORD-0008",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          },
+          "FACT-GITM-0025-GITM-0026-USED_IN": {
+            "fact_id": "FACT-GITM-0025-GITM-0026-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0025",
+            "object_id": "GITM-0026",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0026-GITM-0040-USED_IN": {
+            "fact_id": "FACT-GITM-0026-GITM-0040-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0026",
+            "object_id": "GITM-0040",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0040-GITM-0111-USED_IN": {
+            "fact_id": "FACT-GITM-0040-GITM-0111-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0040",
+            "object_id": "GITM-0111",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0111-GITM-0114-USED_IN": {
+            "fact_id": "FACT-GITM-0111-GITM-0114-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0111",
+            "object_id": "GITM-0114",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0114-GORD-0011-REQUIRED_BY": {
+            "fact_id": "FACT-GITM-0114-GORD-0011-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0114",
+            "object_id": "GORD-0011",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 6.0
+            }
+          },
+          "FACT-GITM-0014-GITM-0015-USED_IN": {
+            "fact_id": "FACT-GITM-0014-GITM-0015-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0014",
+            "object_id": "GITM-0015",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0015-GITM-0063-USED_IN": {
+            "fact_id": "FACT-GITM-0015-GITM-0063-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0015",
+            "object_id": "GITM-0063",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-GITM-0063-GITM-0119-USED_IN": {
+            "fact_id": "FACT-GITM-0063-GITM-0119-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0063",
+            "object_id": "GITM-0119",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0119-GITM-0126-USED_IN": {
+            "fact_id": "FACT-GITM-0119-GITM-0126-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0119",
+            "object_id": "GITM-0126",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-GITM-0126-GORD-0012-REQUIRED_BY": {
+            "fact_id": "FACT-GITM-0126-GORD-0012-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0126",
+            "object_id": "GORD-0012",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 12.0
+            }
+          }
+        },
+        "paths": [
+          {
+            "path_id": "path:GINC-013:GORD-0001:GFAC-002001:GITM-0139:0",
+            "node_ids": [
+              "GINC-013",
+              "GFAC-002001",
+              "GITM-0139",
+              "GITM-0142",
+              "GITM-0150",
+              "GORD-0001"
+            ],
+            "node_types": [
+              "Incident",
+              "Facility",
+              "Item",
+              "Item",
+              "Item",
+              "Order"
+            ],
+            "hops": [
+              {
+                "from_id": "GINC-013",
+                "from_type": "Incident",
+                "to_id": "GFAC-002001",
+                "to_type": "Facility",
+                "relationship_type": "AFFECTS",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GINC-013-GFAC-002001",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GFAC-002001",
+                "from_type": "Facility",
+                "to_id": "GITM-0139",
+                "to_type": "Item",
+                "relationship_type": "PRODUCES",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GFAC-002001-GITM-0139-PRODUCES",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0139",
+                "from_type": "Item",
+                "to_id": "GITM-0142",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0139-GITM-0142-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0142",
+                "from_type": "Item",
+                "to_id": "GITM-0150",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0142-GITM-0150-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0150",
+                "from_type": "Item",
+                "to_id": "GORD-0001",
+                "to_type": "Order",
+                "relationship_type": "REQUIRED_BY",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GITM-0150-GORD-0001-REQUIRED_BY",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 5,
+            "bom_hops": 2,
+            "explained_entity_id": "GORD-0001",
+            "start_facility_id": "GFAC-002001",
+            "start_produced_item_id": "GITM-0139"
+          },
+          {
+            "path_id": "path:GINC-013:GORD-0003:GFAC-001901:GITM-0005:0",
+            "node_ids": [
+              "GINC-013",
+              "GFAC-001901",
+              "GITM-0005",
+              "GITM-0009",
+              "GITM-0014",
+              "GITM-0027",
+              "GITM-0028",
+              "GITM-0042",
+              "GORD-0003"
+            ],
+            "node_types": [
+              "Incident",
+              "Facility",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Order"
+            ],
+            "hops": [
+              {
+                "from_id": "GINC-013",
+                "from_type": "Incident",
+                "to_id": "GFAC-001901",
+                "to_type": "Facility",
+                "relationship_type": "AFFECTS",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GINC-013-GFAC-001901",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GFAC-001901",
+                "from_type": "Facility",
+                "to_id": "GITM-0005",
+                "to_type": "Item",
+                "relationship_type": "PRODUCES",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0005",
+                "from_type": "Item",
+                "to_id": "GITM-0009",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 4.0
+                },
+                "fact_id": "FACT-GITM-0005-GITM-0009-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0009",
+                "from_type": "Item",
+                "to_id": "GITM-0014",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 3.0
+                },
+                "fact_id": "FACT-GITM-0009-GITM-0014-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0014",
+                "from_type": "Item",
+                "to_id": "GITM-0027",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0014-GITM-0027-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0027",
+                "from_type": "Item",
+                "to_id": "GITM-0028",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0027-GITM-0028-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0028",
+                "from_type": "Item",
+                "to_id": "GITM-0042",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0028-GITM-0042-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0042",
+                "from_type": "Item",
+                "to_id": "GORD-0003",
+                "to_type": "Order",
+                "relationship_type": "REQUIRED_BY",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GITM-0042-GORD-0003-REQUIRED_BY",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 8,
+            "bom_hops": 5,
+            "explained_entity_id": "GORD-0003",
+            "start_facility_id": "GFAC-001901",
+            "start_produced_item_id": "GITM-0005"
+          },
+          {
+            "path_id": "path:GINC-013:GORD-0005:GFAC-001901:GITM-0005:0",
+            "node_ids": [
+              "GINC-013",
+              "GFAC-001901",
+              "GITM-0005",
+              "GITM-0174",
+              "GORD-0005"
+            ],
+            "node_types": [
+              "Incident",
+              "Facility",
+              "Item",
+              "Item",
+              "Order"
+            ],
+            "hops": [
+              {
+                "from_id": "GINC-013",
+                "from_type": "Incident",
+                "to_id": "GFAC-001901",
+                "to_type": "Facility",
+                "relationship_type": "AFFECTS",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GINC-013-GFAC-001901",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GFAC-001901",
+                "from_type": "Facility",
+                "to_id": "GITM-0005",
+                "to_type": "Item",
+                "relationship_type": "PRODUCES",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0005",
+                "from_type": "Item",
+                "to_id": "GITM-0174",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0005-GITM-0174-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0174",
+                "from_type": "Item",
+                "to_id": "GORD-0005",
+                "to_type": "Order",
+                "relationship_type": "REQUIRED_BY",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GITM-0174-GORD-0005-REQUIRED_BY",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 4,
+            "bom_hops": 1,
+            "explained_entity_id": "GORD-0005",
+            "start_facility_id": "GFAC-001901",
+            "start_produced_item_id": "GITM-0005"
+          },
+          {
+            "path_id": "path:GINC-013:GORD-0006:GFAC-002001:GITM-0139:0",
+            "node_ids": [
+              "GINC-013",
+              "GFAC-002001",
+              "GITM-0139",
+              "GITM-0142",
+              "GITM-0150",
+              "GORD-0006"
+            ],
+            "node_types": [
+              "Incident",
+              "Facility",
+              "Item",
+              "Item",
+              "Item",
+              "Order"
+            ],
+            "hops": [
+              {
+                "from_id": "GINC-013",
+                "from_type": "Incident",
+                "to_id": "GFAC-002001",
+                "to_type": "Facility",
+                "relationship_type": "AFFECTS",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GINC-013-GFAC-002001",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GFAC-002001",
+                "from_type": "Facility",
+                "to_id": "GITM-0139",
+                "to_type": "Item",
+                "relationship_type": "PRODUCES",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GFAC-002001-GITM-0139-PRODUCES",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0139",
+                "from_type": "Item",
+                "to_id": "GITM-0142",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0139-GITM-0142-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0142",
+                "from_type": "Item",
+                "to_id": "GITM-0150",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0142-GITM-0150-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0150",
+                "from_type": "Item",
+                "to_id": "GORD-0006",
+                "to_type": "Order",
+                "relationship_type": "REQUIRED_BY",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GITM-0150-GORD-0006-REQUIRED_BY",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 5,
+            "bom_hops": 2,
+            "explained_entity_id": "GORD-0006",
+            "start_facility_id": "GFAC-002001",
+            "start_produced_item_id": "GITM-0139"
+          },
+          {
+            "path_id": "path:GINC-013:GORD-0007:GFAC-001901:GITM-0005:0",
+            "node_ids": [
+              "GINC-013",
+              "GFAC-001901",
+              "GITM-0005",
+              "GITM-0009",
+              "GITM-0022",
+              "GITM-0024",
+              "GORD-0007"
+            ],
+            "node_types": [
+              "Incident",
+              "Facility",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Order"
+            ],
+            "hops": [
+              {
+                "from_id": "GINC-013",
+                "from_type": "Incident",
+                "to_id": "GFAC-001901",
+                "to_type": "Facility",
+                "relationship_type": "AFFECTS",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GINC-013-GFAC-001901",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GFAC-001901",
+                "from_type": "Facility",
+                "to_id": "GITM-0005",
+                "to_type": "Item",
+                "relationship_type": "PRODUCES",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0005",
+                "from_type": "Item",
+                "to_id": "GITM-0009",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 4.0
+                },
+                "fact_id": "FACT-GITM-0005-GITM-0009-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0009",
+                "from_type": "Item",
+                "to_id": "GITM-0022",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0009-GITM-0022-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0022",
+                "from_type": "Item",
+                "to_id": "GITM-0024",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0022-GITM-0024-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0024",
+                "from_type": "Item",
+                "to_id": "GORD-0007",
+                "to_type": "Order",
+                "relationship_type": "REQUIRED_BY",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GITM-0024-GORD-0007-REQUIRED_BY",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 6,
+            "bom_hops": 3,
+            "explained_entity_id": "GORD-0007",
+            "start_facility_id": "GFAC-001901",
+            "start_produced_item_id": "GITM-0005"
+          },
+          {
+            "path_id": "path:GINC-013:GORD-0008:GFAC-002001:GITM-0011:0",
+            "node_ids": [
+              "GINC-013",
+              "GFAC-002001",
+              "GITM-0011",
+              "GITM-0012",
+              "GITM-0019",
+              "GITM-0025",
+              "GITM-0038",
+              "GITM-0041",
+              "GITM-0048",
+              "GORD-0008"
+            ],
+            "node_types": [
+              "Incident",
+              "Facility",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Order"
+            ],
+            "hops": [
+              {
+                "from_id": "GINC-013",
+                "from_type": "Incident",
+                "to_id": "GFAC-002001",
+                "to_type": "Facility",
+                "relationship_type": "AFFECTS",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GINC-013-GFAC-002001",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GFAC-002001",
+                "from_type": "Facility",
+                "to_id": "GITM-0011",
+                "to_type": "Item",
+                "relationship_type": "PRODUCES",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GFAC-002001-GITM-0011-PRODUCES",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0011",
+                "from_type": "Item",
+                "to_id": "GITM-0012",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0011-GITM-0012-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0012",
+                "from_type": "Item",
+                "to_id": "GITM-0019",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 3.0
+                },
+                "fact_id": "FACT-GITM-0012-GITM-0019-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0019",
+                "from_type": "Item",
+                "to_id": "GITM-0025",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 4.0
+                },
+                "fact_id": "FACT-GITM-0019-GITM-0025-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0025",
+                "from_type": "Item",
+                "to_id": "GITM-0038",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0025-GITM-0038-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0038",
+                "from_type": "Item",
+                "to_id": "GITM-0041",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0038-GITM-0041-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0041",
+                "from_type": "Item",
+                "to_id": "GITM-0048",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0041-GITM-0048-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0048",
+                "from_type": "Item",
+                "to_id": "GORD-0008",
+                "to_type": "Order",
+                "relationship_type": "REQUIRED_BY",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GITM-0048-GORD-0008-REQUIRED_BY",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 9,
+            "bom_hops": 6,
+            "explained_entity_id": "GORD-0008",
+            "start_facility_id": "GFAC-002001",
+            "start_produced_item_id": "GITM-0011"
+          },
+          {
+            "path_id": "path:GINC-013:GORD-0011:GFAC-002001:GITM-0011:0",
+            "node_ids": [
+              "GINC-013",
+              "GFAC-002001",
+              "GITM-0011",
+              "GITM-0012",
+              "GITM-0019",
+              "GITM-0025",
+              "GITM-0026",
+              "GITM-0040",
+              "GITM-0111",
+              "GITM-0114",
+              "GORD-0011"
+            ],
+            "node_types": [
+              "Incident",
+              "Facility",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Order"
+            ],
+            "hops": [
+              {
+                "from_id": "GINC-013",
+                "from_type": "Incident",
+                "to_id": "GFAC-002001",
+                "to_type": "Facility",
+                "relationship_type": "AFFECTS",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GINC-013-GFAC-002001",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GFAC-002001",
+                "from_type": "Facility",
+                "to_id": "GITM-0011",
+                "to_type": "Item",
+                "relationship_type": "PRODUCES",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GFAC-002001-GITM-0011-PRODUCES",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0011",
+                "from_type": "Item",
+                "to_id": "GITM-0012",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0011-GITM-0012-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0012",
+                "from_type": "Item",
+                "to_id": "GITM-0019",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 3.0
+                },
+                "fact_id": "FACT-GITM-0012-GITM-0019-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0019",
+                "from_type": "Item",
+                "to_id": "GITM-0025",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 4.0
+                },
+                "fact_id": "FACT-GITM-0019-GITM-0025-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0025",
+                "from_type": "Item",
+                "to_id": "GITM-0026",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0025-GITM-0026-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0026",
+                "from_type": "Item",
+                "to_id": "GITM-0040",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0026-GITM-0040-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0040",
+                "from_type": "Item",
+                "to_id": "GITM-0111",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0040-GITM-0111-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0111",
+                "from_type": "Item",
+                "to_id": "GITM-0114",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0111-GITM-0114-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0114",
+                "from_type": "Item",
+                "to_id": "GORD-0011",
+                "to_type": "Order",
+                "relationship_type": "REQUIRED_BY",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GITM-0114-GORD-0011-REQUIRED_BY",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 10,
+            "bom_hops": 7,
+            "explained_entity_id": "GORD-0011",
+            "start_facility_id": "GFAC-002001",
+            "start_produced_item_id": "GITM-0011"
+          },
+          {
+            "path_id": "path:GINC-013:GORD-0012:GFAC-001901:GITM-0005:0",
+            "node_ids": [
+              "GINC-013",
+              "GFAC-001901",
+              "GITM-0005",
+              "GITM-0009",
+              "GITM-0014",
+              "GITM-0015",
+              "GITM-0063",
+              "GITM-0119",
+              "GITM-0126",
+              "GORD-0012"
+            ],
+            "node_types": [
+              "Incident",
+              "Facility",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Order"
+            ],
+            "hops": [
+              {
+                "from_id": "GINC-013",
+                "from_type": "Incident",
+                "to_id": "GFAC-001901",
+                "to_type": "Facility",
+                "relationship_type": "AFFECTS",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GINC-013-GFAC-001901",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GFAC-001901",
+                "from_type": "Facility",
+                "to_id": "GITM-0005",
+                "to_type": "Item",
+                "relationship_type": "PRODUCES",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0005",
+                "from_type": "Item",
+                "to_id": "GITM-0009",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 4.0
+                },
+                "fact_id": "FACT-GITM-0005-GITM-0009-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0009",
+                "from_type": "Item",
+                "to_id": "GITM-0014",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 3.0
+                },
+                "fact_id": "FACT-GITM-0009-GITM-0014-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0014",
+                "from_type": "Item",
+                "to_id": "GITM-0015",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0014-GITM-0015-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0015",
+                "from_type": "Item",
+                "to_id": "GITM-0063",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-GITM-0015-GITM-0063-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0063",
+                "from_type": "Item",
+                "to_id": "GITM-0119",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0063-GITM-0119-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0119",
+                "from_type": "Item",
+                "to_id": "GITM-0126",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-GITM-0119-GITM-0126-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "GITM-0126",
+                "from_type": "Item",
+                "to_id": "GORD-0012",
+                "to_type": "Order",
+                "relationship_type": "REQUIRED_BY",
+                "traversal_direction": "forward",
+                "relationship_attributes": {},
+                "fact_id": "FACT-GITM-0126-GORD-0012-REQUIRED_BY",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 9,
+            "bom_hops": 6,
+            "explained_entity_id": "GORD-0012",
+            "start_facility_id": "GFAC-001901",
+            "start_produced_item_id": "GITM-0005"
+          }
+        ],
+        "evidence": {
+          "src:SRC-m5_development-procurement-sourcing-PS-381232:GITM-0005": {
+            "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-381232:GITM-0005",
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-381232:GITM-0005",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-381232:GITM-0005",
+              "content_json": "{\"item_code\": \"GITM-0005\", \"production_lead_time_days\": 4, \"site_id\": \"PS-381232\"}",
+              "mapping_canonical_id": "GITM-0005",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "asrt:GDOC044:A1": {
+            "evidence_id": "asrt:GDOC044:A1",
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "decision_uid": "DEC-GDOC044:A1",
+              "disposition": "eligible_attribute_corroboration",
+              "reason_codes_json": "[\"attribute_corroboration\"]",
+              "policy_version": "m4.1-promotion-1.0.0",
+              "assertion_uid": "GDOC044:A1",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "temporal_scope": "current_at_publication",
+              "source_stance": "endorsed",
+              "evidence_spans_json": "[{\"end\": 154, \"quote\": \"The output at Keystone Bilbao Plant continues to include stainless control board.\", \"start\": 73}, {\"end\": 198, \"quote\": \"Customers can expect a lead time of 4 days.\", \"start\": 155}]",
+              "document_id": "GDOC044",
+              "content_hash": "c8334d1077fd372fc7c79941a41510d60abf3322b21c124ed9381973457da230",
+              "title": "Supply continuity: stainless control board",
+              "resolved_evidence_spans": [
+                {
+                  "quote": "The output at Keystone Bilbao Plant continues to include stainless control board.",
+                  "start": 73,
+                  "end": 154,
+                  "resolution": "span_resolved"
+                },
+                {
+                  "quote": "Customers can expect a lead time of 4 days.",
+                  "start": 155,
+                  "end": 198,
+                  "resolution": "span_resolved"
+                }
+              ],
+              "evidence_spans": [
+                {
+                  "end": 154,
+                  "quote": "The output at Keystone Bilbao Plant continues to include stainless control board.",
+                  "start": 73
+                },
+                {
+                  "end": 198,
+                  "quote": "Customers can expect a lead time of 4 days.",
+                  "start": 155
+                }
+              ]
+            }
+          },
+          "attr-support:FACT-GFAC-001901-GITM-0005-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-001901-GITM-0005-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 4,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-001901-GITM-0005-PRODUCES-lead_time_days-4",
+              "value": "4",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [
+                {
+                  "assertion_uid": "GDOC044:A1",
+                  "document_id": "GDOC044",
+                  "evidence_spans_json": "[{\"end\": 154, \"quote\": \"The output at Keystone Bilbao Plant continues to include stainless control board.\", \"start\": 73}, {\"end\": 198, \"quote\": \"Customers can expect a lead time of 4 days.\", \"start\": 155}]",
+                  "kind": "decision",
+                  "decision_uid": "DEC-GDOC044:A1"
+                }
+              ],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"GITM-0005\", \"production_lead_time_days\": 4, \"site_id\": \"PS-381232\"}",
+                  "record_key": "PS-381232:GITM-0005",
+                  "record_uid": "SRC-m5_development-procurement-sourcing-PS-381232:GITM-0005",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "asrt:GDOC032:A1": {
+            "evidence_id": "asrt:GDOC032:A1",
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-002001-GITM-0011-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "decision_uid": "DEC-GDOC032:A1",
+              "disposition": "eligible_novel_fact",
+              "reason_codes_json": "[\"eligible_novel_produces\"]",
+              "policy_version": "m4.1-promotion-1.0.0",
+              "assertion_uid": "GDOC032:A1",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "temporal_scope": "current_at_publication",
+              "source_stance": "endorsed",
+              "evidence_spans_json": "[{\"end\": 207, \"quote\": \"Customers can now source stainless actuator module from Ivory Malmo Factory, where it is produced in-house. No lead time has been quoted so far.\", \"start\": 63}]",
+              "document_id": "GDOC032",
+              "content_hash": "63870df8461188602dcad58516f8a69c45884fee7240f7fe9f7b0e872a915f2c",
+              "title": "Ivory Malmo Factory adds stainless actuator module",
+              "resolved_evidence_spans": [
+                {
+                  "quote": "Customers can now source stainless actuator module from Ivory Malmo Factory, where it is produced in-house. No lead time has been quoted so far.",
+                  "start": 63,
+                  "end": 207,
+                  "resolution": "span_resolved"
+                }
+              ],
+              "evidence_spans": [
+                {
+                  "end": 207,
+                  "quote": "Customers can now source stainless actuator module from Ivory Malmo Factory, where it is produced in-house. No lead time has been quoted so far.",
+                  "start": 63
+                }
+              ]
+            }
+          },
+          "src:SRC-m5_development-procurement-sourcing-PS-705449:GITM-0139": {
+            "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-705449:GITM-0139",
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-002001-GITM-0139-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-705449:GITM-0139",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-705449:GITM-0139",
+              "content_json": "{\"item_code\": \"GITM-0139\", \"production_lead_time_days\": 11, \"site_id\": \"PS-705449\"}",
+              "mapping_canonical_id": "GITM-0139",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-GFAC-002001-GITM-0139-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-002001-GITM-0139-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-002001-GITM-0139-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 11,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-002001-GITM-0139-PRODUCES-lead_time_days-11",
+              "value": "11",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"GITM-0139\", \"production_lead_time_days\": 11, \"site_id\": \"PS-705449\"}",
+                  "record_key": "PS-705449:GITM-0139",
+                  "record_uid": "SRC-m5_development-procurement-sourcing-PS-705449:GITM-0139",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m5_development-risk-impact-GINC-013:RL-634093": {
+            "evidence_id": "src:SRC-m5_development-risk-impact-GINC-013:RL-634093",
+            "kind": "structured_source",
+            "fact_id": "FACT-GINC-013-GFAC-001901",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-risk-impact-GINC-013:RL-634093",
+              "source_system": "risk",
+              "record_type": "impact",
+              "record_key": "GINC-013:RL-634093",
+              "content_json": "{\"incident_ref\": \"GINC-013\", \"location_id\": \"RL-634093\"}",
+              "mapping_canonical_id": "GFAC-001901",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-risk-impact-GINC-013:RL-362296": {
+            "evidence_id": "src:SRC-m5_development-risk-impact-GINC-013:RL-362296",
+            "kind": "structured_source",
+            "fact_id": "FACT-GINC-013-GFAC-002001",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-risk-impact-GINC-013:RL-362296",
+              "source_system": "risk",
+              "record_type": "impact",
+              "record_key": "GINC-013:RL-362296",
+              "content_json": "{\"incident_ref\": \"GINC-013\", \"location_id\": \"RL-362296\"}",
+              "mapping_canonical_id": "GFAC-002001",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0005:GITM-0009": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0005:GITM-0009",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0005-GITM-0009-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0005:GITM-0009",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0005:GITM-0009",
+              "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"GITM-0005:GITM-0009\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0005:GITM-0174": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0005:GITM-0174",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0005-GITM-0174-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0005:GITM-0174",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0005:GITM-0174",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0005:GITM-0174\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0009:GITM-0014": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0009:GITM-0014",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0009-GITM-0014-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0009:GITM-0014",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0009:GITM-0014",
+              "content_json": "{\"quantity\": \"3.0\", \"record_key\": \"GITM-0009:GITM-0014\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0009:GITM-0022": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0009:GITM-0022",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0009-GITM-0022-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0009:GITM-0022",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0009:GITM-0022",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0009:GITM-0022\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0011:GITM-0012": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0011:GITM-0012",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0011-GITM-0012-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0011:GITM-0012",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0011:GITM-0012",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0011:GITM-0012\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0012:GITM-0019": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0012:GITM-0019",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0012-GITM-0019-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0012:GITM-0019",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0012:GITM-0019",
+              "content_json": "{\"quantity\": \"3.0\", \"record_key\": \"GITM-0012:GITM-0019\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0014:GITM-0015": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0014:GITM-0015",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0014-GITM-0015-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0014:GITM-0015",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0014:GITM-0015",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0014:GITM-0015\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0014:GITM-0027": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0014:GITM-0027",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0014-GITM-0027-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0014:GITM-0027",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0014:GITM-0027",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0014:GITM-0027\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0015:GITM-0063": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0015:GITM-0063",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0015-GITM-0063-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0015:GITM-0063",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0015:GITM-0063",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0015:GITM-0063\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0019:GITM-0025": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0019:GITM-0025",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0019-GITM-0025-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0019:GITM-0025",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0019:GITM-0025",
+              "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"GITM-0019:GITM-0025\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0022:GITM-0024": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0022:GITM-0024",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0022-GITM-0024-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0022:GITM-0024",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0022:GITM-0024",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0022:GITM-0024\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-order_line-GORD-0007:GITM-0024": {
+            "evidence_id": "src:SRC-m5_development-erp-order_line-GORD-0007:GITM-0024",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0024-GORD-0007-REQUIRED_BY",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-order_line-GORD-0007:GITM-0024",
+              "source_system": "erp",
+              "record_type": "order_line",
+              "record_key": "GORD-0007:GITM-0024",
+              "content_json": "{\"quantity\": \"5.0\", \"record_key\": \"GORD-0007:GITM-0024\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0025:GITM-0026": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0025:GITM-0026",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0025-GITM-0026-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0025:GITM-0026",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0025:GITM-0026",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0025:GITM-0026\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0025:GITM-0038": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0025:GITM-0038",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0025-GITM-0038-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0025:GITM-0038",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0025:GITM-0038",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0025:GITM-0038\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0026:GITM-0040": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0026:GITM-0040",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0026-GITM-0040-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0026:GITM-0040",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0026:GITM-0040",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0026:GITM-0040\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0027:GITM-0028": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0027:GITM-0028",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0027-GITM-0028-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0027:GITM-0028",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0027:GITM-0028",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0027:GITM-0028\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0028:GITM-0042": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0028:GITM-0042",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0028-GITM-0042-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0028:GITM-0042",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0028:GITM-0042",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0028:GITM-0042\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0038:GITM-0041": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0038:GITM-0041",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0038-GITM-0041-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0038:GITM-0041",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0038:GITM-0041",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0038:GITM-0041\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0040:GITM-0111": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0040:GITM-0111",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0040-GITM-0111-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0040:GITM-0111",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0040:GITM-0111",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0040:GITM-0111\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0041:GITM-0048": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0041:GITM-0048",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0041-GITM-0048-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0041:GITM-0048",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0041:GITM-0048",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0041:GITM-0048\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-order_line-GORD-0003:GITM-0042": {
+            "evidence_id": "src:SRC-m5_development-erp-order_line-GORD-0003:GITM-0042",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0042-GORD-0003-REQUIRED_BY",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-order_line-GORD-0003:GITM-0042",
+              "source_system": "erp",
+              "record_type": "order_line",
+              "record_key": "GORD-0003:GITM-0042",
+              "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"GORD-0003:GITM-0042\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-order_line-GORD-0008:GITM-0048": {
+            "evidence_id": "src:SRC-m5_development-erp-order_line-GORD-0008:GITM-0048",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0048-GORD-0008-REQUIRED_BY",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-order_line-GORD-0008:GITM-0048",
+              "source_system": "erp",
+              "record_type": "order_line",
+              "record_key": "GORD-0008:GITM-0048",
+              "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"GORD-0008:GITM-0048\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0063:GITM-0119": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0063:GITM-0119",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0063-GITM-0119-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0063:GITM-0119",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0063:GITM-0119",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0063:GITM-0119\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0111:GITM-0114": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0111:GITM-0114",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0111-GITM-0114-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0111:GITM-0114",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0111:GITM-0114",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0111:GITM-0114\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-order_line-GORD-0011:GITM-0114": {
+            "evidence_id": "src:SRC-m5_development-erp-order_line-GORD-0011:GITM-0114",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0114-GORD-0011-REQUIRED_BY",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-order_line-GORD-0011:GITM-0114",
+              "source_system": "erp",
+              "record_type": "order_line",
+              "record_key": "GORD-0011:GITM-0114",
+              "content_json": "{\"quantity\": \"6.0\", \"record_key\": \"GORD-0011:GITM-0114\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0119:GITM-0126": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0119:GITM-0126",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0119-GITM-0126-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0119:GITM-0126",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0119:GITM-0126",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"GITM-0119:GITM-0126\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-order_line-GORD-0012:GITM-0126": {
+            "evidence_id": "src:SRC-m5_development-erp-order_line-GORD-0012:GITM-0126",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0126-GORD-0012-REQUIRED_BY",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-order_line-GORD-0012:GITM-0126",
+              "source_system": "erp",
+              "record_type": "order_line",
+              "record_key": "GORD-0012:GITM-0126",
+              "content_json": "{\"quantity\": \"12.0\", \"record_key\": \"GORD-0012:GITM-0126\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0139:GITM-0142": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0139:GITM-0142",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0139-GITM-0142-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0139:GITM-0142",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0139:GITM-0142",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0139:GITM-0142\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-bom-GITM-0142:GITM-0150": {
+            "evidence_id": "src:SRC-m5_development-erp-bom-GITM-0142:GITM-0150",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0142-GITM-0150-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-bom-GITM-0142:GITM-0150",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "GITM-0142:GITM-0150",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"GITM-0142:GITM-0150\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-order_line-GORD-0001:GITM-0150": {
+            "evidence_id": "src:SRC-m5_development-erp-order_line-GORD-0001:GITM-0150",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0150-GORD-0001-REQUIRED_BY",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-order_line-GORD-0001:GITM-0150",
+              "source_system": "erp",
+              "record_type": "order_line",
+              "record_key": "GORD-0001:GITM-0150",
+              "content_json": "{\"quantity\": \"8.0\", \"record_key\": \"GORD-0001:GITM-0150\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-order_line-GORD-0006:GITM-0150": {
+            "evidence_id": "src:SRC-m5_development-erp-order_line-GORD-0006:GITM-0150",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0150-GORD-0006-REQUIRED_BY",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-order_line-GORD-0006:GITM-0150",
+              "source_system": "erp",
+              "record_type": "order_line",
+              "record_key": "GORD-0006:GITM-0150",
+              "content_json": "{\"quantity\": \"5.0\", \"record_key\": \"GORD-0006:GITM-0150\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "src:SRC-m5_development-erp-order_line-GORD-0005:GITM-0174": {
+            "evidence_id": "src:SRC-m5_development-erp-order_line-GORD-0005:GITM-0174",
+            "kind": "structured_source",
+            "fact_id": "FACT-GITM-0174-GORD-0005-REQUIRED_BY",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-erp-order_line-GORD-0005:GITM-0174",
+              "source_system": "erp",
+              "record_type": "order_line",
+              "record_key": "GORD-0005:GITM-0174",
+              "content_json": "{\"quantity\": \"12.0\", \"record_key\": \"GORD-0005:GITM-0174\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          }
+        },
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": [
+          "GORD-0001",
+          "GORD-0003",
+          "GORD-0005",
+          "GORD-0006",
+          "GORD-0007",
+          "GORD-0008",
+          "GORD-0011",
+          "GORD-0012"
+        ]
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 168,
+        "answer_entities_with_paths": 8,
+        "supporting_paths_returned": 8,
+        "supporting_paths_exhaustive": false,
+        "path_selection_policy": "multi_source_bfs_shortest_then_stable",
+        "max_bom_depth": 10,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "full",
+        "context_truncated": true,
+        "structural_exposure_only": true,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "Path enumeration is bounded; not all supporting paths are returned.",
+          "diagnostics_ms_paths=80.498",
+          "diagnostics_ms_evidence=139.101; provenance_calls=37"
+        ],
+        "execution_complete": null,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": null,
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "structured",
+      "question": "List the pending orders structurally exposed by GINC-013.",
+      "computed_results": {
+        "operation": "exposed_pending_orders",
+        "found": true,
+        "strategy": null,
+        "payload": {
+          "incident_id": "GINC-013",
+          "max_bom_depth": 10,
+          "distinct_order_count": 168,
+          "order_ids": [
+            "GORD-0001",
+            "GORD-0003",
+            "GORD-0005",
+            "GORD-0006",
+            "GORD-0007",
+            "GORD-0008",
+            "GORD-0011",
+            "GORD-0012",
+            "GORD-0013",
+            "GORD-0014",
+            "GORD-0015",
+            "GORD-0017",
+            "GORD-0018",
+            "GORD-0019",
+            "GORD-0021"
+          ],
+          "orders": [
+            {
+              "order_id": "GORD-0001",
+              "status": "pending",
+              "due_date": "2026-01-24"
+            },
+            {
+              "order_id": "GORD-0003",
+              "status": "pending",
+              "due_date": "2026-05-20"
+            },
+            {
+              "order_id": "GORD-0005",
+              "status": "pending",
+              "due_date": "2026-01-24"
+            },
+            {
+              "order_id": "GORD-0006",
+              "status": "pending",
+              "due_date": "2026-05-12"
+            },
+            {
+              "order_id": "GORD-0007",
+              "status": "pending",
+              "due_date": "2026-07-16"
+            },
+            {
+              "order_id": "GORD-0008",
+              "status": "pending",
+              "due_date": "2026-05-24"
+            },
+            {
+              "order_id": "GORD-0011",
+              "status": "pending",
+              "due_date": "2026-03-23"
+            },
+            {
+              "order_id": "GORD-0012",
+              "status": "pending",
+              "due_date": "2026-02-13"
+            },
+            {
+              "order_id": "GORD-0013",
+              "status": "pending",
+              "due_date": "2026-05-31"
+            },
+            {
+              "order_id": "GORD-0014",
+              "status": "pending",
+              "due_date": "2026-01-01"
+            },
+            {
+              "order_id": "GORD-0015",
+              "status": "pending",
+              "due_date": "2026-02-20"
+            },
+            {
+              "order_id": "GORD-0017",
+              "status": "pending",
+              "due_date": "2026-02-21"
+            },
+            {
+              "order_id": "GORD-0018",
+              "status": "pending",
+              "due_date": "2026-02-05"
+            },
+            {
+              "order_id": "GORD-0019",
+              "status": "pending",
+              "due_date": "2026-07-07"
+            },
+            {
+              "order_id": "GORD-0021",
+              "status": "pending",
+              "due_date": "2026-04-25"
+            }
+          ],
+          "diagnostics_ms_answer": 7.444,
+          "order_ids_truncated": true,
+          "order_ids_total": 168,
+          "order_ids_omitted_count": 153,
+          "orders_truncated": true,
+          "orders_total": 168,
+          "orders_omitted_count": 153
+        },
+        "counts": {
+          "distinct_order_count": 168,
+          "result_id_total": 168,
+          "result_id_in_context": 15,
+          "result_id_omitted": 153
+        }
+      },
+      "supporting_facts": [
+        {
+          "ref_id": "F1",
+          "fact_id": "FACT-GINC-013-GFAC-002001",
+          "predicate": "AFFECTS",
+          "subject_id": "GINC-013",
+          "object_id": "GFAC-002001",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        },
+        {
+          "ref_id": "F2",
+          "fact_id": "FACT-GFAC-002001-GITM-0139-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-002001",
+          "object_id": "GITM-0139",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 11
+          }
+        },
+        {
+          "ref_id": "F3",
+          "fact_id": "FACT-GITM-0139-GITM-0142-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0139",
+          "object_id": "GITM-0142",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        {
+          "ref_id": "F4",
+          "fact_id": "FACT-GITM-0142-GITM-0150-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0142",
+          "object_id": "GITM-0150",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        {
+          "ref_id": "F5",
+          "fact_id": "FACT-GITM-0150-GORD-0001-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "GITM-0150",
+          "object_id": "GORD-0001",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 8.0
+          }
+        },
+        {
+          "ref_id": "F6",
+          "fact_id": "FACT-GINC-013-GFAC-001901",
+          "predicate": "AFFECTS",
+          "subject_id": "GINC-013",
+          "object_id": "GFAC-001901",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        },
+        {
+          "ref_id": "F7",
+          "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-001901",
+          "object_id": "GITM-0005",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 4
+          }
+        },
+        {
+          "ref_id": "F8",
+          "fact_id": "FACT-GITM-0005-GITM-0009-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0005",
+          "object_id": "GITM-0009",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        {
+          "ref_id": "F9",
+          "fact_id": "FACT-GITM-0009-GITM-0014-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0009",
+          "object_id": "GITM-0014",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 3.0
+          }
+        },
+        {
+          "ref_id": "F10",
+          "fact_id": "FACT-GITM-0014-GITM-0027-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0014",
+          "object_id": "GITM-0027",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        {
+          "ref_id": "F11",
+          "fact_id": "FACT-GITM-0027-GITM-0028-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0027",
+          "object_id": "GITM-0028",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F12",
+          "fact_id": "FACT-GITM-0028-GITM-0042-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0028",
+          "object_id": "GITM-0042",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F13",
+          "fact_id": "FACT-GITM-0042-GORD-0003-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "GITM-0042",
+          "object_id": "GORD-0003",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        {
+          "ref_id": "F14",
+          "fact_id": "FACT-GITM-0005-GITM-0174-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0005",
+          "object_id": "GITM-0174",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F15",
+          "fact_id": "FACT-GITM-0174-GORD-0005-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "GITM-0174",
+          "object_id": "GORD-0005",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 12.0
+          }
+        },
+        {
+          "ref_id": "F16",
+          "fact_id": "FACT-GITM-0150-GORD-0006-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "GITM-0150",
+          "object_id": "GORD-0006",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 5.0
+          }
+        },
+        {
+          "ref_id": "F17",
+          "fact_id": "FACT-GITM-0009-GITM-0022-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0009",
+          "object_id": "GITM-0022",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F18",
+          "fact_id": "FACT-GITM-0022-GITM-0024-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0022",
+          "object_id": "GITM-0024",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F19",
+          "fact_id": "FACT-GITM-0024-GORD-0007-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "GITM-0024",
+          "object_id": "GORD-0007",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 5.0
+          }
+        },
+        {
+          "ref_id": "F20",
+          "fact_id": "FACT-GFAC-002001-GITM-0011-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-002001",
+          "object_id": "GITM-0011",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        },
+        {
+          "ref_id": "F21",
+          "fact_id": "FACT-GITM-0011-GITM-0012-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0011",
+          "object_id": "GITM-0012",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F22",
+          "fact_id": "FACT-GITM-0012-GITM-0019-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0012",
+          "object_id": "GITM-0019",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 3.0
+          }
+        },
+        {
+          "ref_id": "F23",
+          "fact_id": "FACT-GITM-0019-GITM-0025-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0019",
+          "object_id": "GITM-0025",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        {
+          "ref_id": "F24",
+          "fact_id": "FACT-GITM-0025-GITM-0038-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0025",
+          "object_id": "GITM-0038",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        {
+          "ref_id": "F25",
+          "fact_id": "FACT-GITM-0038-GITM-0041-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0038",
+          "object_id": "GITM-0041",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        {
+          "ref_id": "F26",
+          "fact_id": "FACT-GITM-0041-GITM-0048-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0041",
+          "object_id": "GITM-0048",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        {
+          "ref_id": "F27",
+          "fact_id": "FACT-GITM-0048-GORD-0008-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "GITM-0048",
+          "object_id": "GORD-0008",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        {
+          "ref_id": "F28",
+          "fact_id": "FACT-GITM-0025-GITM-0026-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0025",
+          "object_id": "GITM-0026",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F29",
+          "fact_id": "FACT-GITM-0026-GITM-0040-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0026",
+          "object_id": "GITM-0040",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F30",
+          "fact_id": "FACT-GITM-0040-GITM-0111-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "GITM-0040",
+          "object_id": "GITM-0111",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        }
+      ],
+      "supporting_paths": [
+        {
+          "ref_id": "P1",
+          "path_id": "path:GINC-013:GORD-0001:GFAC-002001:GITM-0139:0",
+          "node_ids": [
+            "GINC-013",
+            "GFAC-002001",
+            "GITM-0139",
+            "GITM-0142",
+            "GITM-0150",
+            "GORD-0001"
+          ],
+          "node_types": [
+            "Incident",
+            "Facility",
+            "Item",
+            "Item",
+            "Item",
+            "Order"
+          ],
+          "hops": [
+            {
+              "from_id": "GINC-013",
+              "from_type": "Incident",
+              "to_id": "GFAC-002001",
+              "to_type": "Facility",
+              "relationship_type": "AFFECTS",
+              "traversal_direction": "forward",
+              "relationship_attributes": {},
+              "fact_id": "FACT-GINC-013-GFAC-002001",
+              "edge_exists": true
+            },
+            {
+              "from_id": "GFAC-002001",
+              "from_type": "Facility",
+              "to_id": "GITM-0139",
+              "to_type": "Item",
+              "relationship_type": "PRODUCES",
+              "traversal_direction": "forward",
+              "relationship_attributes": {},
+              "fact_id": "FACT-GFAC-002001-GITM-0139-PRODUCES",
+              "edge_exists": true
+            },
+            {
+              "from_id": "GITM-0139",
+              "from_type": "Item",
+              "to_id": "GITM-0142",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-GITM-0139-GITM-0142-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "GITM-0142",
+              "from_type": "Item",
+              "to_id": "GITM-0150",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-GITM-0142-GITM-0150-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "GITM-0150",
+              "from_type": "Item",
+              "to_id": "GORD-0001",
+              "to_type": "Order",
+              "relationship_type": "REQUIRED_BY",
+              "traversal_direction": "forward",
+              "relationship_attributes": {},
+              "fact_id": "FACT-GITM-0150-GORD-0001-REQUIRED_BY",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 5,
+          "bom_hops": 2,
+          "explained_entity_id": "GORD-0001",
+          "start_facility_id": "GFAC-002001",
+          "start_produced_item_id": "GITM-0139"
+        }
+      ],
+      "supporting_evidence": [],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure only; not proof of operational disruption.",
+        "Incident status is not an automatic filter.",
+        "Computed order set is independent of explanatory path limits."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure only; not proof of operational disruption.",
+        "Incident status is not an automatic filter.",
+        "Computed order set is independent of explanatory path limits.",
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Selected supporting paths may be representative rather than exhaustive.",
+        "Retrieval or explanatory context was truncated."
+      ],
+      "truncation": {
+        "result_ids_truncated": true,
+        "omitted_result_id_count": 153,
+        "omitted_units": {
+          "facts": 7,
+          "paths": 3,
+          "evidence": 20,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 153,
+          "supporting_evidence": 20,
+          "supporting_paths": 4
+        },
+        "paths_exhaustive": false,
+        "context_truncated_flag": true,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [
+        "GORD-0001",
+        "GORD-0003",
+        "GORD-0005",
+        "GORD-0006",
+        "GORD-0007",
+        "GORD-0008",
+        "GORD-0011",
+        "GORD-0012",
+        "GORD-0013",
+        "GORD-0014",
+        "GORD-0015",
+        "GORD-0017",
+        "GORD-0018",
+        "GORD-0019",
+        "GORD-0021"
+      ],
+      "omitted_result_ids": [
+        "GORD-0026",
+        "GORD-0027",
+        "GORD-0028",
+        "GORD-0029",
+        "GORD-0032",
+        "GORD-0034",
+        "GORD-0038",
+        "GORD-0041",
+        "GORD-0043",
+        "GORD-0045",
+        "GORD-0047",
+        "GORD-0049",
+        "GORD-0051",
+        "GORD-0053",
+        "GORD-0054",
+        "GORD-0056",
+        "GORD-0063",
+        "GORD-0064",
+        "GORD-0066",
+        "GORD-0068",
+        "GORD-0072",
+        "GORD-0074",
+        "GORD-0076",
+        "GORD-0081",
+        "GORD-0083",
+        "GORD-0085",
+        "GORD-0087",
+        "GORD-0088",
+        "GORD-0090",
+        "GORD-0094",
+        "GORD-0096",
+        "GORD-0098",
+        "GORD-0099",
+        "GORD-0103",
+        "GORD-0104",
+        "GORD-0106",
+        "GORD-0108",
+        "GORD-0109",
+        "GORD-0110",
+        "GORD-0111",
+        "GORD-0114",
+        "GORD-0115",
+        "GORD-0117",
+        "GORD-0122",
+        "GORD-0124",
+        "GORD-0129",
+        "GORD-0131",
+        "GORD-0132",
+        "GORD-0136",
+        "GORD-0137",
+        "GORD-0138",
+        "GORD-0140",
+        "GORD-0148",
+        "GORD-0149",
+        "GORD-0151",
+        "GORD-0156",
+        "GORD-0157",
+        "GORD-0160",
+        "GORD-0167",
+        "GORD-0170",
+        "GORD-0173",
+        "GORD-0174",
+        "GORD-0176",
+        "GORD-0177",
+        "GORD-0178",
+        "GORD-0179",
+        "GORD-0180",
+        "GORD-0184",
+        "GORD-0185",
+        "GORD-0186",
+        "GORD-0188",
+        "GORD-0189",
+        "GORD-0191",
+        "GORD-0194",
+        "GORD-0195",
+        "GORD-0196",
+        "GORD-0197",
+        "GORD-0198",
+        "GORD-0199",
+        "GORD-0200",
+        "GORD-0201",
+        "GORD-0203",
+        "GORD-0204",
+        "GORD-0206",
+        "GORD-0207",
+        "GORD-0208",
+        "GORD-0209",
+        "GORD-0210",
+        "GORD-0211",
+        "GORD-0213",
+        "GORD-0216",
+        "GORD-0217",
+        "GORD-0219",
+        "GORD-0220",
+        "GORD-0225",
+        "GORD-0226",
+        "GORD-0227",
+        "GORD-0229",
+        "GORD-0230",
+        "GORD-0231",
+        "GORD-0233",
+        "GORD-0234",
+        "GORD-0237",
+        "GORD-0243",
+        "GORD-0245",
+        "GORD-0248",
+        "GORD-0249",
+        "GORD-0258",
+        "GORD-0260",
+        "GORD-0262",
+        "GORD-0266",
+        "GORD-0267",
+        "GORD-0272",
+        "GORD-0274",
+        "GORD-0280",
+        "GORD-0283",
+        "GORD-0286",
+        "GORD-0289",
+        "GORD-0290",
+        "GORD-0293",
+        "GORD-0294",
+        "GORD-0295",
+        "GORD-0298",
+        "GORD-0299",
+        "GORD-0300",
+        "GORD-0301",
+        "GORD-0302",
+        "GORD-0303",
+        "GORD-0304",
+        "GORD-0308",
+        "GORD-0309",
+        "GORD-0310",
+        "GORD-0312",
+        "GORD-0313",
+        "GORD-0314",
+        "GORD-0317",
+        "GORD-0318",
+        "GORD-0319",
+        "GORD-0324",
+        "GORD-0326",
+        "GORD-0327",
+        "GORD-0330",
+        "GORD-0331",
+        "GORD-0332",
+        "GORD-0334",
+        "GORD-0335",
+        "GORD-0337",
+        "GORD-0338",
+        "GORD-0341",
+        "GORD-0343",
+        "GORD-0346",
+        "GORD-0347",
+        "GORD-0349"
+      ],
+      "omitted_units": {
+        "facts": 7,
+        "paths": 3,
+        "evidence": 20,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 153,
+        "supporting_evidence": 20,
+        "supporting_paths": 4
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 3080,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": [
+          "budget_trimmed:supporting_evidence:removed=10",
+          "budget_trimmed:supporting_evidence:removed=5",
+          "budget_trimmed:supporting_evidence:removed=2",
+          "budget_trimmed:supporting_evidence:removed=1",
+          "budget_trimmed:supporting_evidence:removed=1",
+          "budget_trimmed:supporting_evidence:removed=1",
+          "budget_trimmed:supporting_paths:removed=2",
+          "budget_trimmed:supporting_paths:removed=1",
+          "budget_trimmed:supporting_paths:removed=1"
+        ]
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": null,
+        "validation_outcome": null,
+        "generation_status": null,
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "full",
+        "context_truncated": true,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 3.391,
+        "original_retrieval_result_bytes": 71747,
+        "assembled_context_bytes": 15811,
+        "n_facts_retained": 30,
+        "n_paths_retained": 1,
+        "n_evidence_retained": 0,
+        "n_references": 38,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "exposed_pending_orders",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "exposed_pending_orders",
+            "counts": {
+              "distinct_order_count": 168,
+              "result_id_total": 168,
+              "result_id_in_context": 15,
+              "result_id_omitted": 153
+            },
+            "found": true
+          }
+        },
+        "F1": {
+          "ref_id": "F1",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GINC-013-GFAC-002001",
+          "summary": "AFFECTS GINC-013->GFAC-002001",
+          "payload": {
+            "fact_id": "FACT-GINC-013-GFAC-002001",
+            "predicate": "AFFECTS",
+            "subject_id": "GINC-013",
+            "object_id": "GFAC-002001",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          }
+        },
+        "F2": {
+          "ref_id": "F2",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GFAC-002001-GITM-0139-PRODUCES",
+          "summary": "PRODUCES GFAC-002001->GITM-0139",
+          "payload": {
+            "fact_id": "FACT-GFAC-002001-GITM-0139-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-002001",
+            "object_id": "GITM-0139",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 11
+            }
+          }
+        },
+        "F3": {
+          "ref_id": "F3",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0139-GITM-0142-USED_IN",
+          "summary": "USED_IN GITM-0139->GITM-0142",
+          "payload": {
+            "fact_id": "FACT-GITM-0139-GITM-0142-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0139",
+            "object_id": "GITM-0142",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "F4": {
+          "ref_id": "F4",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0142-GITM-0150-USED_IN",
+          "summary": "USED_IN GITM-0142->GITM-0150",
+          "payload": {
+            "fact_id": "FACT-GITM-0142-GITM-0150-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0142",
+            "object_id": "GITM-0150",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "F5": {
+          "ref_id": "F5",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0150-GORD-0001-REQUIRED_BY",
+          "summary": "REQUIRED_BY GITM-0150->GORD-0001",
+          "payload": {
+            "fact_id": "FACT-GITM-0150-GORD-0001-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0150",
+            "object_id": "GORD-0001",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 8.0
+            }
+          }
+        },
+        "F6": {
+          "ref_id": "F6",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GINC-013-GFAC-001901",
+          "summary": "AFFECTS GINC-013->GFAC-001901",
+          "payload": {
+            "fact_id": "FACT-GINC-013-GFAC-001901",
+            "predicate": "AFFECTS",
+            "subject_id": "GINC-013",
+            "object_id": "GFAC-001901",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          }
+        },
+        "F7": {
+          "ref_id": "F7",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+          "summary": "PRODUCES GFAC-001901->GITM-0005",
+          "payload": {
+            "fact_id": "FACT-GFAC-001901-GITM-0005-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-001901",
+            "object_id": "GITM-0005",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 4
+            }
+          }
+        },
+        "F8": {
+          "ref_id": "F8",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0005-GITM-0009-USED_IN",
+          "summary": "USED_IN GITM-0005->GITM-0009",
+          "payload": {
+            "fact_id": "FACT-GITM-0005-GITM-0009-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0005",
+            "object_id": "GITM-0009",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          }
+        },
+        "F9": {
+          "ref_id": "F9",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0009-GITM-0014-USED_IN",
+          "summary": "USED_IN GITM-0009->GITM-0014",
+          "payload": {
+            "fact_id": "FACT-GITM-0009-GITM-0014-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0009",
+            "object_id": "GITM-0014",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 3.0
+            }
+          }
+        },
+        "F10": {
+          "ref_id": "F10",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0014-GITM-0027-USED_IN",
+          "summary": "USED_IN GITM-0014->GITM-0027",
+          "payload": {
+            "fact_id": "FACT-GITM-0014-GITM-0027-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0014",
+            "object_id": "GITM-0027",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "F11": {
+          "ref_id": "F11",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0027-GITM-0028-USED_IN",
+          "summary": "USED_IN GITM-0027->GITM-0028",
+          "payload": {
+            "fact_id": "FACT-GITM-0027-GITM-0028-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0027",
+            "object_id": "GITM-0028",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F12": {
+          "ref_id": "F12",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0028-GITM-0042-USED_IN",
+          "summary": "USED_IN GITM-0028->GITM-0042",
+          "payload": {
+            "fact_id": "FACT-GITM-0028-GITM-0042-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0028",
+            "object_id": "GITM-0042",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F13": {
+          "ref_id": "F13",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0042-GORD-0003-REQUIRED_BY",
+          "summary": "REQUIRED_BY GITM-0042->GORD-0003",
+          "payload": {
+            "fact_id": "FACT-GITM-0042-GORD-0003-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0042",
+            "object_id": "GORD-0003",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          }
+        },
+        "F14": {
+          "ref_id": "F14",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0005-GITM-0174-USED_IN",
+          "summary": "USED_IN GITM-0005->GITM-0174",
+          "payload": {
+            "fact_id": "FACT-GITM-0005-GITM-0174-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0005",
+            "object_id": "GITM-0174",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F15": {
+          "ref_id": "F15",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0174-GORD-0005-REQUIRED_BY",
+          "summary": "REQUIRED_BY GITM-0174->GORD-0005",
+          "payload": {
+            "fact_id": "FACT-GITM-0174-GORD-0005-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0174",
+            "object_id": "GORD-0005",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 12.0
+            }
+          }
+        },
+        "F16": {
+          "ref_id": "F16",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0150-GORD-0006-REQUIRED_BY",
+          "summary": "REQUIRED_BY GITM-0150->GORD-0006",
+          "payload": {
+            "fact_id": "FACT-GITM-0150-GORD-0006-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0150",
+            "object_id": "GORD-0006",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 5.0
+            }
+          }
+        },
+        "F17": {
+          "ref_id": "F17",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0009-GITM-0022-USED_IN",
+          "summary": "USED_IN GITM-0009->GITM-0022",
+          "payload": {
+            "fact_id": "FACT-GITM-0009-GITM-0022-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0009",
+            "object_id": "GITM-0022",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F18": {
+          "ref_id": "F18",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0022-GITM-0024-USED_IN",
+          "summary": "USED_IN GITM-0022->GITM-0024",
+          "payload": {
+            "fact_id": "FACT-GITM-0022-GITM-0024-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0022",
+            "object_id": "GITM-0024",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F19": {
+          "ref_id": "F19",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0024-GORD-0007-REQUIRED_BY",
+          "summary": "REQUIRED_BY GITM-0024->GORD-0007",
+          "payload": {
+            "fact_id": "FACT-GITM-0024-GORD-0007-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0024",
+            "object_id": "GORD-0007",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 5.0
+            }
+          }
+        },
+        "F20": {
+          "ref_id": "F20",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GFAC-002001-GITM-0011-PRODUCES",
+          "summary": "PRODUCES GFAC-002001->GITM-0011",
+          "payload": {
+            "fact_id": "FACT-GFAC-002001-GITM-0011-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-002001",
+            "object_id": "GITM-0011",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          }
+        },
+        "F21": {
+          "ref_id": "F21",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0011-GITM-0012-USED_IN",
+          "summary": "USED_IN GITM-0011->GITM-0012",
+          "payload": {
+            "fact_id": "FACT-GITM-0011-GITM-0012-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0011",
+            "object_id": "GITM-0012",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F22": {
+          "ref_id": "F22",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0012-GITM-0019-USED_IN",
+          "summary": "USED_IN GITM-0012->GITM-0019",
+          "payload": {
+            "fact_id": "FACT-GITM-0012-GITM-0019-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0012",
+            "object_id": "GITM-0019",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 3.0
+            }
+          }
+        },
+        "F23": {
+          "ref_id": "F23",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0019-GITM-0025-USED_IN",
+          "summary": "USED_IN GITM-0019->GITM-0025",
+          "payload": {
+            "fact_id": "FACT-GITM-0019-GITM-0025-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0019",
+            "object_id": "GITM-0025",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          }
+        },
+        "F24": {
+          "ref_id": "F24",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0025-GITM-0038-USED_IN",
+          "summary": "USED_IN GITM-0025->GITM-0038",
+          "payload": {
+            "fact_id": "FACT-GITM-0025-GITM-0038-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0025",
+            "object_id": "GITM-0038",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "F25": {
+          "ref_id": "F25",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0038-GITM-0041-USED_IN",
+          "summary": "USED_IN GITM-0038->GITM-0041",
+          "payload": {
+            "fact_id": "FACT-GITM-0038-GITM-0041-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0038",
+            "object_id": "GITM-0041",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "F26": {
+          "ref_id": "F26",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0041-GITM-0048-USED_IN",
+          "summary": "USED_IN GITM-0041->GITM-0048",
+          "payload": {
+            "fact_id": "FACT-GITM-0041-GITM-0048-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0041",
+            "object_id": "GITM-0048",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "F27": {
+          "ref_id": "F27",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0048-GORD-0008-REQUIRED_BY",
+          "summary": "REQUIRED_BY GITM-0048->GORD-0008",
+          "payload": {
+            "fact_id": "FACT-GITM-0048-GORD-0008-REQUIRED_BY",
+            "predicate": "REQUIRED_BY",
+            "subject_id": "GITM-0048",
+            "object_id": "GORD-0008",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          }
+        },
+        "F28": {
+          "ref_id": "F28",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0025-GITM-0026-USED_IN",
+          "summary": "USED_IN GITM-0025->GITM-0026",
+          "payload": {
+            "fact_id": "FACT-GITM-0025-GITM-0026-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0025",
+            "object_id": "GITM-0026",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F29": {
+          "ref_id": "F29",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0026-GITM-0040-USED_IN",
+          "summary": "USED_IN GITM-0026->GITM-0040",
+          "payload": {
+            "fact_id": "FACT-GITM-0026-GITM-0040-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0026",
+            "object_id": "GITM-0040",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F30": {
+          "ref_id": "F30",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GITM-0040-GITM-0111-USED_IN",
+          "summary": "USED_IN GITM-0040->GITM-0111",
+          "payload": {
+            "fact_id": "FACT-GITM-0040-GITM-0111-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "GITM-0040",
+            "object_id": "GITM-0111",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "P1": {
+          "ref_id": "P1",
+          "kind": "path",
+          "role": "related_context",
+          "original_identity": "path:GINC-013:GORD-0001:GFAC-002001:GITM-0139:0",
+          "summary": "path len=5 explained=GORD-0001",
+          "payload": {
+            "path_id": "path:GINC-013:GORD-0001:GFAC-002001:GITM-0139:0",
+            "node_ids": [
+              "GINC-013",
+              "GFAC-002001",
+              "GITM-0139",
+              "GITM-0142",
+              "GITM-0150",
+              "GORD-0001"
+            ],
+            "hop_fact_ids": [
+              "FACT-GINC-013-GFAC-002001",
+              "FACT-GFAC-002001-GITM-0139-PRODUCES",
+              "FACT-GITM-0139-GITM-0142-USED_IN",
+              "FACT-GITM-0142-GITM-0150-USED_IN",
+              "FACT-GITM-0150-GORD-0001-REQUIRED_BY"
+            ]
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Structural exposure only; not proof of operational disruption.",
+          "payload": {
+            "text": "Structural exposure only; not proof of operational disruption."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Incident status is not an automatic filter.",
+          "payload": {
+            "text": "Incident status is not an automatic filter."
+          }
+        },
+        "Q3": {
+          "ref_id": "Q3",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Computed order set is independent of explanatory path limits.",
+          "payload": {
+            "text": "Computed order set is independent of explanatory path limits."
+          }
+        },
+        "Q4": {
+          "ref_id": "Q4",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Structural exposure does not imply actual production or delivery delays.",
+          "payload": {
+            "text": "Structural exposure does not imply actual production or delivery delays."
+          }
+        },
+        "Q5": {
+          "ref_id": "Q5",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Selected supporting paths may be representative rather than exhaustive.",
+          "payload": {
+            "text": "Selected supporting paths may be representative rather than exhaustive."
+          }
+        },
+        "Q6": {
+          "ref_id": "Q6",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Retrieval or explanatory context was truncated.",
+          "payload": {
+            "text": "Retrieval or explanatory context was truncated."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "The pending orders structurally exposed by GINC-013 are: GORD-0001, GORD-0003, GORD-0005, GORD-0006, GORD-0007, GORD-0008, GORD-0011, GORD-0012, GORD-0013, GORD-0014, GORD-0015, GORD-0017, GORD-0018, GORD-0019, and GORD-0021.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "This is the authoritative computed result for the exposed pending orders query. The context also indicates the result set is truncated, so the list above reflects the pending orders included in-context, not necessarily the full set of 168 exposed orders.",
+      "explanation_references": [
+        "R1"
+      ],
+      "limitations": [
+        "Structural exposure only; not proof of operational disruption.",
+        "Incident status is not an automatic filter.",
+        "Computed order set is independent of explanatory path limits.",
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Selected supporting paths may be representative rather than exhaustive.",
+        "Retrieval or explanatory context was truncated."
+      ],
+      "computed_field_echo": {
+        "distinct_order_count": "168",
+        "result_id_total": "168",
+        "result_id_in_context": "15",
+        "result_id_omitted": "153"
+      },
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The pending orders structurally exposed by GINC-013 are: GORD-0001, GORD-0003, GORD-0005, GORD-0006, GORD-0007, GORD-0008, GORD-0011, GORD-0012, GORD-0013, GORD-0014, GORD-0015, GORD-0017, GORD-0018, GORD-0019, and GORD-0021.",
+        "references": [
+          "R1"
+        ],
+        "explanation": "This is the authoritative computed result for the exposed pending orders query. The context also indicates the result set is truncated, so the list above reflects the pending orders included in-context, not necessarily the full set of 168 exposed orders.",
+        "explanation_references": [
+          "R1"
+        ],
+        "limitations": [
+          "Structural exposure only; not proof of operational disruption.",
+          "Incident status is not an automatic filter.",
+          "Computed order set is independent of explanatory path limits.",
+          "Structural exposure does not imply actual production or delivery delays.",
+          "Selected supporting paths may be representative rather than exhaustive.",
+          "Retrieval or explanatory context was truncated."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "distinct_order_count",
+            "value": "168"
+          },
+          {
+            "key": "result_id_total",
+            "value": "168"
+          },
+          {
+            "key": "result_id_in_context",
+            "value": "15"
+          },
+          {
+            "key": "result_id_omitted",
+            "value": "153"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": true,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.032"
+      ]
+    },
+    "rendered": {
+      "text": "The pending orders structurally exposed by GINC-013 are: GORD-0001, GORD-0003, GORD-0005, GORD-0006, GORD-0007, GORD-0008, GORD-0011, GORD-0012, GORD-0013, GORD-0014, GORD-0015, GORD-0017, GORD-0018, GORD-0019, and GORD-0021.\n\nThis is the authoritative computed result for the exposed pending orders query. The context also indicates the result set is truncated, so the list above reflects the pending orders included in-context, not necessarily the full set of 168 exposed orders.\n\nReferences: R1\n\nLimitations:\n- Structural exposure only; not proof of operational disruption.\n- Incident status is not an automatic filter.\n- Computed order set is independent of explanatory path limits.\n- Structural exposure does not imply actual production or delivery delays.\n- Selected supporting paths may be representative rather than exhaustive.\n- Retrieval or explanatory context was truncated.\n\nNote: the complete computed identity set is retained in the structured answer; only a bounded subset was included in the generation context.\n\nAuthoritative computed values: distinct_order_count=168, result_id_total=168, result_id_in_context=15, result_id_omitted=153",
+      "status": "answered_with_qualifications",
+      "references_cited": [
+        "R1"
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure only; not proof of operational disruption.",
+        "Incident status is not an automatic filter.",
+        "Computed order set is independent of explanatory path limits.",
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Selected supporting paths may be representative rather than exhaustive.",
+        "Retrieval or explanatory context was truncated."
+      ],
+      "computed_values_injected": {
+        "distinct_order_count": 168,
+        "result_id_total": 168,
+        "result_id_in_context": 15,
+        "result_id_omitted": 153
+      },
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 3.391,
+        "original_retrieval_result_bytes": 71747,
+        "assembled_context_bytes": 15811,
+        "n_facts_retained": 30,
+        "n_paths_retained": 1,
+        "n_evidence_retained": 0,
+        "n_references": 38,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2867.634,
+        "cost_usd": 0.00780225,
+        "input_tokens": 8621,
+        "output_tokens": 297,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The pending orders structurally exposed by GINC-013 are: GORD-0001, GORD-0003, GORD-0005, GORD-0006, GORD-0007, GORD-0008, GORD-0011, GORD-0012, GORD-0013, GORD-0014, GORD-0015, GORD-0017, GORD-0018, GORD-0019, and GORD-0021.",
+          "references": [
+            "R1"
+          ],
+          "explanation": "This is the authoritative computed result for the exposed pending orders query. The context also indicates the result set is truncated, so the list above reflects the pending orders included in-context, not necessarily the full set of 168 exposed orders.",
+          "explanation_references": [
+            "R1"
+          ],
+          "limitations": [
+            "Structural exposure only; not proof of operational disruption.",
+            "Incident status is not an automatic filter.",
+            "Computed order set is independent of explanatory path limits.",
+            "Structural exposure does not imply actual production or delivery delays.",
+            "Selected supporting paths may be representative rather than exhaustive.",
+            "Retrieval or explanatory context was truncated."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "distinct_order_count",
+              "value": "168"
+            },
+            {
+              "key": "result_id_total",
+              "value": "168"
+            },
+            {
+              "key": "result_id_in_context",
+              "value": "15"
+            },
+            {
+              "key": "result_id_omitted",
+              "value": "153"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 23513
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": true,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.032"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 52
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "assessment": {
+    "retrieval_assessment": "result_present",
+    "context_assessment": "truncated_disclosed",
+    "raw_generation_assessment": "preserves_count",
+    "final_answer_assessment": "generated_rendered",
+    "citation_assessment": "refs_valid",
+    "fallback_or_limitation": null,
+    "notes": [
+      "List question with truncated context; must not claim exhaustive enumeration in prose.",
+      "Authoritative full order set remains in structured answer."
+    ]
+  },
+  "ledger": {
+    "estimated_spend_usd": 0.03572325,
+    "paid_requests": 7,
+    "by_kind": {
+      "answer_gen": 7
+    },
+    "input_tokens": 37779,
+    "output_tokens": 1642,
+    "model": "gpt-5.4-mini-2026-03-17"
+  }
+}

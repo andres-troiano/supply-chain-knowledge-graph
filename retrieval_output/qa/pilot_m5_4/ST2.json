@@ -1,0 +1,1180 @@
+{
+  "case_id": "ST2",
+  "mode": "e2e",
+  "strategy": "structured",
+  "category": "e2e_structured_facility_production",
+  "question": "What items does facility GFAC-000201 produce?",
+  "wall_ms": 3471.506,
+  "qa": {
+    "question": "What items does facility GFAC-000201 produce?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "What items does facility GFAC-000201 produce?",
+      "structured_selection": {
+        "question": "What items does facility GFAC-000201 produce?",
+        "status": "operation_selected",
+        "operation": "facility_production",
+        "parameters": {
+          "facility_id": "GFAC-000201"
+        },
+        "selected_entity_ids": [
+          "GFAC-000201"
+        ],
+        "assumptions": [],
+        "entity_candidates": [
+          {
+            "entity_id": "GFAC-000201",
+            "entity_type": "Facility",
+            "canonical_name": "Umbra Hamilton Foundry",
+            "description": null,
+            "matched_surface": "GFAC-000201",
+            "match_method": "exact_id",
+            "match_score": 100.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "operation_selected",
+          "operation": "facility_production",
+          "parameters": [
+            {
+              "key": "facility_id",
+              "value": "GFAC-000201"
+            }
+          ],
+          "selected_entity_ids": [
+            "GFAC-000201"
+          ],
+          "assumptions": [],
+          "notes": []
+        },
+        "validation_errors": [],
+        "notes": [],
+        "source": "simulated"
+      },
+      "op_select_diagnostics": {
+        "cache_status": "miss_paid",
+        "latency_ms": 1072.979,
+        "cost_usd": 0.00187425,
+        "input_tokens": 2157,
+        "output_tokens": 57,
+        "kind": "op_select",
+        "raw": {
+          "status": "operation_selected",
+          "operation": "facility_production",
+          "parameters": [
+            {
+              "key": "facility_id",
+              "value": "GFAC-000201"
+            }
+          ],
+          "selected_entity_ids": [
+            "GFAC-000201"
+          ],
+          "assumptions": [],
+          "notes": []
+        }
+      }
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "facility_production",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": "GFAC-000201",
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": true,
+          "include_provenance": true,
+          "include_non_accepted": true,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "structured",
+        "question": "What items does facility GFAC-000201 produce?",
+        "cypher": null,
+        "parameters": null,
+        "generation_status": null,
+        "generation_trace": null
+      },
+      "answer": {
+        "operation": "facility_production",
+        "found": true,
+        "payload": {
+          "facility_id": "GFAC-000201",
+          "items": [
+            {
+              "item_id": "GITM-0043",
+              "item_name": "Item-0043-raw_material",
+              "category": "raw_material",
+              "lead_time_days": 7
+            },
+            {
+              "item_id": "GITM-0166",
+              "item_name": "Item-0166-subassembly",
+              "category": "subassembly",
+              "lead_time_days": 36
+            },
+            {
+              "item_id": "GITM-0196",
+              "item_name": "Item-0196-subassembly",
+              "category": "subassembly",
+              "lead_time_days": 38
+            }
+          ],
+          "item_ids": [
+            "GITM-0043",
+            "GITM-0166",
+            "GITM-0196"
+          ],
+          "diagnostics_ms_answer": 3.044
+        },
+        "qualifications": [
+          "Null lead_time_days means unknown, not zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {
+          "FACT-GFAC-000201-GITM-0043-PRODUCES": {
+            "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000201",
+            "object_id": "GITM-0043",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 7
+            }
+          },
+          "FACT-GFAC-000201-GITM-0166-PRODUCES": {
+            "fact_id": "FACT-GFAC-000201-GITM-0166-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000201",
+            "object_id": "GITM-0166",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 36
+            }
+          },
+          "FACT-GFAC-000201-GITM-0196-PRODUCES": {
+            "fact_id": "FACT-GFAC-000201-GITM-0196-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000201",
+            "object_id": "GITM-0196",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 38
+            }
+          }
+        },
+        "paths": [],
+        "evidence": {
+          "src:SRC-m5_development-procurement-sourcing-PS-325297:GITM-0043": {
+            "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-325297:GITM-0043",
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-325297:GITM-0043",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-325297:GITM-0043",
+              "content_json": "{\"item_code\": \"GITM-0043\", \"production_lead_time_days\": 7, \"site_id\": \"PS-325297\"}",
+              "mapping_canonical_id": "GITM-0043",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "asrt:GDOC019:A1": {
+            "evidence_id": "asrt:GDOC019:A1",
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "decision_uid": "DEC-GDOC019:A1",
+              "disposition": "eligible_attribute_corroboration",
+              "reason_codes_json": "[\"attribute_corroboration\"]",
+              "policy_version": "m4.1-promotion-1.0.0",
+              "assertion_uid": "GDOC019:A1",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "temporal_scope": "current_at_publication",
+              "source_stance": "endorsed",
+              "evidence_spans_json": "[{\"end\": 147, \"quote\": \"The output at Umbra Hamilton Foundry continues to include stainless glass fibre mat.\", \"start\": 63}, {\"end\": 191, \"quote\": \"Customers can expect a lead time of 7 days.\", \"start\": 148}]",
+              "document_id": "GDOC019",
+              "content_hash": "f29284b66e14a181b1522fecd9acc8bc435b0ba5c919c31695488fc5c7b730c6",
+              "title": "Supply continuity: stainless glass fibre mat",
+              "resolved_evidence_spans": [
+                {
+                  "quote": "The output at Umbra Hamilton Foundry continues to include stainless glass fibre mat.",
+                  "start": 63,
+                  "end": 147,
+                  "resolution": "span_resolved"
+                },
+                {
+                  "quote": "Customers can expect a lead time of 7 days.",
+                  "start": 148,
+                  "end": 191,
+                  "resolution": "span_resolved"
+                }
+              ],
+              "evidence_spans": [
+                {
+                  "end": 147,
+                  "quote": "The output at Umbra Hamilton Foundry continues to include stainless glass fibre mat.",
+                  "start": 63
+                },
+                {
+                  "end": 191,
+                  "quote": "Customers can expect a lead time of 7 days.",
+                  "start": 148
+                }
+              ]
+            }
+          },
+          "attr-support:FACT-GFAC-000201-GITM-0043-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-000201-GITM-0043-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 7,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-000201-GITM-0043-PRODUCES-lead_time_days-7",
+              "value": "7",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [
+                {
+                  "assertion_uid": "GDOC019:A1",
+                  "document_id": "GDOC019",
+                  "evidence_spans_json": "[{\"end\": 147, \"quote\": \"The output at Umbra Hamilton Foundry continues to include stainless glass fibre mat.\", \"start\": 63}, {\"end\": 191, \"quote\": \"Customers can expect a lead time of 7 days.\", \"start\": 148}]",
+                  "kind": "decision",
+                  "decision_uid": "DEC-GDOC019:A1"
+                }
+              ],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"GITM-0043\", \"production_lead_time_days\": 7, \"site_id\": \"PS-325297\"}",
+                  "record_key": "PS-325297:GITM-0043",
+                  "record_uid": "SRC-m5_development-procurement-sourcing-PS-325297:GITM-0043",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "asrt:GDOC089:A1": {
+            "evidence_id": "asrt:GDOC089:A1",
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-000201-GITM-0166-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "decision_uid": "DEC-GDOC089:A1",
+              "disposition": "eligible_novel_fact",
+              "reason_codes_json": "[\"eligible_novel_produces\"]",
+              "policy_version": "m4.1-promotion-1.0.0",
+              "assertion_uid": "GDOC089:A1",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "temporal_scope": "current_at_publication",
+              "source_stance": "endorsed",
+              "evidence_spans_json": "[{\"end\": 117, \"quote\": \"Umbra Hamilton Foundry has begun manufacturing low-noise filter housing. Customers can expect a lead time of 36 days.\", \"start\": 0}]",
+              "document_id": "GDOC089",
+              "content_hash": "c0ed700558d41f0b71d0cff305aac467fd939b021960c263e772dcecdd1d12f3",
+              "title": "Combined site update",
+              "resolved_evidence_spans": [
+                {
+                  "quote": "Umbra Hamilton Foundry has begun manufacturing low-noise filter housing. Customers can expect a lead time of 36 days.",
+                  "start": 0,
+                  "end": 117,
+                  "resolution": "span_resolved"
+                }
+              ],
+              "evidence_spans": [
+                {
+                  "end": 117,
+                  "quote": "Umbra Hamilton Foundry has begun manufacturing low-noise filter housing. Customers can expect a lead time of 36 days.",
+                  "start": 0
+                }
+              ]
+            }
+          },
+          "attr-support:FACT-GFAC-000201-GITM-0166-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-000201-GITM-0166-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000201-GITM-0166-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 36,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-000201-GITM-0166-PRODUCES-lead_time_days-36",
+              "value": "36",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [
+                {
+                  "assertion_uid": "GDOC089:A1",
+                  "document_id": "GDOC089",
+                  "evidence_spans_json": "[{\"end\": 117, \"quote\": \"Umbra Hamilton Foundry has begun manufacturing low-noise filter housing. Customers can expect a lead time of 36 days.\", \"start\": 0}]",
+                  "kind": "decision",
+                  "decision_uid": "DEC-GDOC089:A1"
+                }
+              ],
+              "structured_evidence": []
+            }
+          },
+          "asrt:GDOC089:A2": {
+            "evidence_id": "asrt:GDOC089:A2",
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-000201-GITM-0196-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "decision_uid": "DEC-GDOC089:A2",
+              "disposition": "eligible_novel_fact",
+              "reason_codes_json": "[\"eligible_novel_produces\"]",
+              "policy_version": "m4.1-promotion-1.0.0",
+              "assertion_uid": "GDOC089:A2",
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "temporal_scope": "current_at_publication",
+              "source_stance": "endorsed",
+              "evidence_spans_json": "[{\"end\": 257, \"quote\": \"Customers can now source precision sensor array from Umbra Hamilton Foundry, where it is produced in-house. Standard lead time is 38 days.\", \"start\": 119}]",
+              "document_id": "GDOC089",
+              "content_hash": "c0ed700558d41f0b71d0cff305aac467fd939b021960c263e772dcecdd1d12f3",
+              "title": "Combined site update",
+              "resolved_evidence_spans": [
+                {
+                  "quote": "Customers can now source precision sensor array from Umbra Hamilton Foundry, where it is produced in-house. Standard lead time is 38 days.",
+                  "start": 119,
+                  "end": 257,
+                  "resolution": "span_resolved"
+                }
+              ],
+              "evidence_spans": [
+                {
+                  "end": 257,
+                  "quote": "Customers can now source precision sensor array from Umbra Hamilton Foundry, where it is produced in-house. Standard lead time is 38 days.",
+                  "start": 119
+                }
+              ]
+            }
+          },
+          "attr-support:FACT-GFAC-000201-GITM-0196-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-000201-GITM-0196-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000201-GITM-0196-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 38,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-000201-GITM-0196-PRODUCES-lead_time_days-38",
+              "value": "38",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [
+                {
+                  "assertion_uid": "GDOC089:A2",
+                  "document_id": "GDOC089",
+                  "evidence_spans_json": "[{\"end\": 257, \"quote\": \"Customers can now source precision sensor array from Umbra Hamilton Foundry, where it is produced in-house. Standard lead time is 38 days.\", \"start\": 119}]",
+                  "kind": "decision",
+                  "decision_uid": "DEC-GDOC089:A2"
+                }
+              ],
+              "structured_evidence": []
+            }
+          }
+        },
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 3,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "full",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": "Known PRODUCES relationships in the current graph.",
+        "notes": [
+          "provenance_calls=3"
+        ],
+        "execution_complete": null,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": null,
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "structured",
+      "question": "What items does facility GFAC-000201 produce?",
+      "computed_results": {
+        "operation": "facility_production",
+        "found": true,
+        "strategy": "structured",
+        "payload": {
+          "facility_id": "GFAC-000201",
+          "items": [
+            {
+              "item_id": "GITM-0043",
+              "item_name": "Item-0043-raw_material",
+              "category": "raw_material",
+              "lead_time_days": 7
+            },
+            {
+              "item_id": "GITM-0166",
+              "item_name": "Item-0166-subassembly",
+              "category": "subassembly",
+              "lead_time_days": 36
+            },
+            {
+              "item_id": "GITM-0196",
+              "item_name": "Item-0196-subassembly",
+              "category": "subassembly",
+              "lead_time_days": 38
+            }
+          ],
+          "item_ids": [
+            "GITM-0043",
+            "GITM-0166",
+            "GITM-0196"
+          ],
+          "diagnostics_ms_answer": 3.044
+        },
+        "counts": {
+          "result_id_total": 3,
+          "result_id_in_context": 3,
+          "result_id_omitted": 0
+        }
+      },
+      "supporting_facts": [
+        {
+          "ref_id": "F1",
+          "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-000201",
+          "object_id": "GITM-0043",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 7
+          }
+        },
+        {
+          "ref_id": "F2",
+          "fact_id": "FACT-GFAC-000201-GITM-0166-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-000201",
+          "object_id": "GITM-0166",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 36
+          }
+        },
+        {
+          "ref_id": "F3",
+          "fact_id": "FACT-GFAC-000201-GITM-0196-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-000201",
+          "object_id": "GITM-0196",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 38
+          }
+        }
+      ],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "E1",
+          "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-325297:GITM-0043",
+          "kind": "structured_source",
+          "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m5_development-procurement-sourcing-PS-325297:GITM-0043",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-325297:GITM-0043",
+            "content_json": "{\"item_code\": \"GITM-0043\", \"production_lead_time_days\": 7, \"site_id\": \"PS-325297\"}",
+            "mapping_canonical_id": "GITM-0043",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        {
+          "ref_id": "E2",
+          "evidence_id": "asrt:GDOC019:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-GDOC019:A1",
+            "disposition": "eligible_attribute_corroboration",
+            "reason_codes_json": "[\"attribute_corroboration\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "GDOC019:A1",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 147, \"quote\": \"The output at Umbra Hamilton Foundry continues to include stainless glass fibre mat.\", \"start\": 63}, {\"end\": 191, \"quote\": \"Customers can expect a lead time of 7 days.\", \"start\": 148}]",
+            "document_id": "GDOC019",
+            "content_hash": "f29284b66e14a181b1522fecd9acc8bc435b0ba5c919c31695488fc5c7b730c6",
+            "title": "Supply continuity: stainless glass fibre mat",
+            "resolved_evidence_spans": [
+              {
+                "quote": "The output at Umbra Hamilton Foundry continues to include stainless glass fibre mat.",
+                "start": 63,
+                "end": 147,
+                "resolution": "span_resolved"
+              },
+              {
+                "quote": "Customers can expect a lead time of 7 days.",
+                "start": 148,
+                "end": 191,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 147,
+                "quote": "The output at Umbra Hamilton Foundry continues to include stainless glass fibre mat.",
+                "start": 63
+              },
+              {
+                "end": 191,
+                "quote": "Customers can expect a lead time of 7 days.",
+                "start": 148
+              }
+            ]
+          }
+        },
+        {
+          "ref_id": "E3",
+          "evidence_id": "attr-support:FACT-GFAC-000201-GITM-0043-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 7,
+            "attr_fact_id": "ATTR-fact-FACT-GFAC-000201-GITM-0043-PRODUCES-lead_time_days-7",
+            "value": "7",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [
+              {
+                "assertion_uid": "GDOC019:A1",
+                "document_id": "GDOC019",
+                "evidence_spans_json": "[{\"end\": 147, \"quote\": \"The output at Umbra Hamilton Foundry continues to include stainless glass fibre mat.\", \"start\": 63}, {\"end\": 191, \"quote\": \"Customers can expect a lead time of 7 days.\", \"start\": 148}]",
+                "kind": "decision",
+                "decision_uid": "DEC-GDOC019:A1"
+              }
+            ],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"GITM-0043\", \"production_lead_time_days\": 7, \"site_id\": \"PS-325297\"}",
+                "record_key": "PS-325297:GITM-0043",
+                "record_uid": "SRC-m5_development-procurement-sourcing-PS-325297:GITM-0043",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        {
+          "ref_id": "E4",
+          "evidence_id": "asrt:GDOC089:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-GFAC-000201-GITM-0166-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-GDOC089:A1",
+            "disposition": "eligible_novel_fact",
+            "reason_codes_json": "[\"eligible_novel_produces\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "GDOC089:A1",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 117, \"quote\": \"Umbra Hamilton Foundry has begun manufacturing low-noise filter housing. Customers can expect a lead time of 36 days.\", \"start\": 0}]",
+            "document_id": "GDOC089",
+            "content_hash": "c0ed700558d41f0b71d0cff305aac467fd939b021960c263e772dcecdd1d12f3",
+            "title": "Combined site update",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Umbra Hamilton Foundry has begun manufacturing low-noise filter housing. Customers can expect a lead time of 36 days.",
+                "start": 0,
+                "end": 117,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 117,
+                "quote": "Umbra Hamilton Foundry has begun manufacturing low-noise filter housing. Customers can expect a lead time of 36 days.",
+                "start": 0
+              }
+            ]
+          }
+        },
+        {
+          "ref_id": "E5",
+          "evidence_id": "attr-support:FACT-GFAC-000201-GITM-0166-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-GFAC-000201-GITM-0166-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 36,
+            "attr_fact_id": "ATTR-fact-FACT-GFAC-000201-GITM-0166-PRODUCES-lead_time_days-36",
+            "value": "36",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [
+              {
+                "assertion_uid": "GDOC089:A1",
+                "document_id": "GDOC089",
+                "evidence_spans_json": "[{\"end\": 117, \"quote\": \"Umbra Hamilton Foundry has begun manufacturing low-noise filter housing. Customers can expect a lead time of 36 days.\", \"start\": 0}]",
+                "kind": "decision",
+                "decision_uid": "DEC-GDOC089:A1"
+              }
+            ],
+            "structured_evidence": []
+          }
+        },
+        {
+          "ref_id": "E6",
+          "evidence_id": "asrt:GDOC089:A2",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-GFAC-000201-GITM-0196-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-GDOC089:A2",
+            "disposition": "eligible_novel_fact",
+            "reason_codes_json": "[\"eligible_novel_produces\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "GDOC089:A2",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 257, \"quote\": \"Customers can now source precision sensor array from Umbra Hamilton Foundry, where it is produced in-house. Standard lead time is 38 days.\", \"start\": 119}]",
+            "document_id": "GDOC089",
+            "content_hash": "c0ed700558d41f0b71d0cff305aac467fd939b021960c263e772dcecdd1d12f3",
+            "title": "Combined site update",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Customers can now source precision sensor array from Umbra Hamilton Foundry, where it is produced in-house. Standard lead time is 38 days.",
+                "start": 119,
+                "end": 257,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 257,
+                "quote": "Customers can now source precision sensor array from Umbra Hamilton Foundry, where it is produced in-house. Standard lead time is 38 days.",
+                "start": 119
+              }
+            ]
+          }
+        },
+        {
+          "ref_id": "E7",
+          "evidence_id": "attr-support:FACT-GFAC-000201-GITM-0196-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-GFAC-000201-GITM-0196-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 38,
+            "attr_fact_id": "ATTR-fact-FACT-GFAC-000201-GITM-0196-PRODUCES-lead_time_days-38",
+            "value": "38",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [
+              {
+                "assertion_uid": "GDOC089:A2",
+                "document_id": "GDOC089",
+                "evidence_spans_json": "[{\"end\": 257, \"quote\": \"Customers can now source precision sensor array from Umbra Hamilton Foundry, where it is produced in-house. Standard lead time is 38 days.\", \"start\": 119}]",
+                "kind": "decision",
+                "decision_uid": "DEC-GDOC089:A2"
+              }
+            ],
+            "structured_evidence": []
+          }
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Null lead_time_days means unknown, not zero."
+      ],
+      "mandatory_qualifications": [
+        "Null lead_time_days means unknown, not zero."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [
+        "GITM-0043",
+        "GITM-0166",
+        "GITM-0196"
+      ],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 2388,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": null,
+        "validation_outcome": null,
+        "generation_status": null,
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "full",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.532,
+        "original_retrieval_result_bytes": 10927,
+        "assembled_context_bytes": 10459,
+        "n_facts_retained": 3,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 7,
+        "n_references": 12,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "facility_production",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "facility_production",
+            "counts": {
+              "result_id_total": 3,
+              "result_id_in_context": 3,
+              "result_id_omitted": 0
+            },
+            "found": true
+          }
+        },
+        "F1": {
+          "ref_id": "F1",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+          "summary": "PRODUCES GFAC-000201->GITM-0043",
+          "payload": {
+            "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000201",
+            "object_id": "GITM-0043",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 7
+            }
+          }
+        },
+        "F2": {
+          "ref_id": "F2",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GFAC-000201-GITM-0166-PRODUCES",
+          "summary": "PRODUCES GFAC-000201->GITM-0166",
+          "payload": {
+            "fact_id": "FACT-GFAC-000201-GITM-0166-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000201",
+            "object_id": "GITM-0166",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 36
+            }
+          }
+        },
+        "F3": {
+          "ref_id": "F3",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GFAC-000201-GITM-0196-PRODUCES",
+          "summary": "PRODUCES GFAC-000201->GITM-0196",
+          "payload": {
+            "fact_id": "FACT-GFAC-000201-GITM-0196-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000201",
+            "object_id": "GITM-0196",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 38
+            }
+          }
+        },
+        "E1": {
+          "ref_id": "E1",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "src:SRC-m5_development-procurement-sourcing-PS-325297:GITM-0043",
+          "summary": "structured_source fact=FACT-GFAC-000201-GITM-0043-PRODUCES",
+          "payload": {
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES"
+          }
+        },
+        "E2": {
+          "ref_id": "E2",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "asrt:GDOC019:A1",
+          "summary": "documentary_assertion fact=FACT-GFAC-000201-GITM-0043-PRODUCES",
+          "payload": {
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES"
+          }
+        },
+        "E3": {
+          "ref_id": "E3",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "attr-support:FACT-GFAC-000201-GITM-0043-PRODUCES:lead_time_days:None",
+          "summary": "attribute_support fact=FACT-GFAC-000201-GITM-0043-PRODUCES",
+          "payload": {
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000201-GITM-0043-PRODUCES"
+          }
+        },
+        "E4": {
+          "ref_id": "E4",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "asrt:GDOC089:A1",
+          "summary": "documentary_assertion fact=FACT-GFAC-000201-GITM-0166-PRODUCES",
+          "payload": {
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-000201-GITM-0166-PRODUCES"
+          }
+        },
+        "E5": {
+          "ref_id": "E5",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "attr-support:FACT-GFAC-000201-GITM-0166-PRODUCES:lead_time_days:None",
+          "summary": "attribute_support fact=FACT-GFAC-000201-GITM-0166-PRODUCES",
+          "payload": {
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000201-GITM-0166-PRODUCES"
+          }
+        },
+        "E6": {
+          "ref_id": "E6",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "asrt:GDOC089:A2",
+          "summary": "documentary_assertion fact=FACT-GFAC-000201-GITM-0196-PRODUCES",
+          "payload": {
+            "kind": "documentary_assertion",
+            "fact_id": "FACT-GFAC-000201-GITM-0196-PRODUCES"
+          }
+        },
+        "E7": {
+          "ref_id": "E7",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "attr-support:FACT-GFAC-000201-GITM-0196-PRODUCES:lead_time_days:None",
+          "summary": "attribute_support fact=FACT-GFAC-000201-GITM-0196-PRODUCES",
+          "payload": {
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000201-GITM-0196-PRODUCES"
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Null lead_time_days means unknown, not zero.",
+          "payload": {
+            "text": "Null lead_time_days means unknown, not zero."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered",
+      "answer": "Facility GFAC-000201 produces three items: GITM-0043 (Item-0043-raw_material), GITM-0166 (Item-0166-subassembly), and GITM-0196 (Item-0196-subassembly).",
+      "references": [
+        "F1",
+        "F2",
+        "F3",
+        "R1"
+      ],
+      "explanation": "The assembled context includes an authoritative computed result for facility_production with three included item IDs for GFAC-000201, supported by canonical facts F1-F3.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "limitations": [
+        "Null lead_time_days means unknown, not zero."
+      ],
+      "computed_field_echo": {
+        "result_id_total": "3",
+        "result_id_in_context": "3",
+        "result_id_omitted": "0"
+      },
+      "raw": {
+        "status": "answered",
+        "answer": "Facility GFAC-000201 produces three items: GITM-0043 (Item-0043-raw_material), GITM-0166 (Item-0166-subassembly), and GITM-0196 (Item-0196-subassembly).",
+        "references": [
+          "F1",
+          "F2",
+          "F3",
+          "R1"
+        ],
+        "explanation": "The assembled context includes an authoritative computed result for facility_production with three included item IDs for GFAC-000201, supported by canonical facts F1-F3.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "limitations": [
+          "Null lead_time_days means unknown, not zero."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "result_id_total",
+            "value": "3"
+          },
+          {
+            "key": "result_id_in_context",
+            "value": "3"
+          },
+          {
+            "key": "result_id_omitted",
+            "value": "0"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": true,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.025"
+      ]
+    },
+    "rendered": {
+      "text": "Facility GFAC-000201 produces three items: GITM-0043 (Item-0043-raw_material), GITM-0166 (Item-0166-subassembly), and GITM-0196 (Item-0196-subassembly).\n\nThe assembled context includes an authoritative computed result for facility_production with three included item IDs for GFAC-000201, supported by canonical facts F1-F3.\n\nReferences: F1, F2, F3, R1\n\nLimitations:\n- Null lead_time_days means unknown, not zero.\n\nAuthoritative computed values: result_id_total=3, result_id_in_context=3, result_id_omitted=0",
+      "status": "answered",
+      "references_cited": [
+        "F1",
+        "F2",
+        "F3",
+        "R1"
+      ],
+      "mandatory_qualifications": [
+        "Null lead_time_days means unknown, not zero."
+      ],
+      "computed_values_injected": {
+        "result_id_total": 3,
+        "result_id_in_context": 3,
+        "result_id_omitted": 0
+      },
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.532,
+        "original_retrieval_result_bytes": 10927,
+        "assembled_context_bytes": 10459,
+        "n_facts_retained": 3,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 7,
+        "n_references": 12,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2254.454,
+        "cost_usd": 0.0044835000000000005,
+        "input_tokens": 4826,
+        "output_tokens": 192,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered",
+          "answer": "Facility GFAC-000201 produces three items: GITM-0043 (Item-0043-raw_material), GITM-0166 (Item-0166-subassembly), and GITM-0196 (Item-0196-subassembly).",
+          "references": [
+            "F1",
+            "F2",
+            "F3",
+            "R1"
+          ],
+          "explanation": "The assembled context includes an authoritative computed result for facility_production with three included item IDs for GFAC-000201, supported by canonical facts F1-F3.",
+          "explanation_references": [
+            "R1",
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "limitations": [
+            "Null lead_time_days means unknown, not zero."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "result_id_total",
+              "value": "3"
+            },
+            {
+              "key": "result_id_in_context",
+              "value": "3"
+            },
+            {
+              "key": "result_id_omitted",
+              "value": "0"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 14376
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": true,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.025"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 52
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "assessment": {
+    "retrieval_assessment": "result_present",
+    "context_assessment": "retained",
+    "raw_generation_assessment": "schema_ok",
+    "final_answer_assessment": "generated_rendered",
+    "citation_assessment": "refs_valid",
+    "fallback_or_limitation": null,
+    "notes": [
+      "Model selects facility_production."
+    ]
+  },
+  "ledger": {
+    "estimated_spend_usd": 0.05307750000000001,
+    "paid_requests": 11,
+    "by_kind": {
+      "answer_gen": 9,
+      "op_select": 2
+    },
+    "input_tokens": 55908,
+    "output_tokens": 2477,
+    "model": "gpt-5.4-mini-2026-03-17"
+  }
+}

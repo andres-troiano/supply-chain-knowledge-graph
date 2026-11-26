@@ -133,6 +133,13 @@ When a production facility is disrupted, which products, pending customer orders
 - Bounded real-embedding/LLM pilot executed (12 questions; offline replay artifacts)
 - Docs: [`docs/m5_3_semantic_graphrag.md`](docs/m5_3_semantic_graphrag.md) · Closure: [`docs/m5_3_closure_report.md`](docs/m5_3_closure_report.md) · Artifacts: `artifacts/m5_3_pilot/`
 
+### M5.4 — Question Answering (complete; pending owner review)
+
+- Explicit-strategy QA over structured / Text-to-Cypher / semantic GraphRAG
+- NL selection of predefined M5.1 operations; deterministic context assembly + references
+- Shared grounded answer generation; deterministic validation/rendering; authorized real-model pilot executed
+- Docs: [`docs/m5_4_question_answering.md`](docs/m5_4_question_answering.md) · Closure: [`docs/m5_4_closure_report.md`](docs/m5_4_closure_report.md) · Artifacts: `artifacts/m5_4_pilot/`
+
 ### Next milestones (reduced scope)
 
 | Milestone | Objective | Status |
@@ -144,6 +151,7 @@ When a production facility is disrupted, which products, pending customer orders
 | **M5.1** | Graph retrieval foundation (deterministic structured retrieval) | **Complete** (pending owner review) |
 | **M5.2** | Controlled Text-to-Cypher | **Complete** (pending owner review) |
 | **M5.3** | Semantic retrieval + typed graph expansion | **Complete** (pending owner review) |
+| **M5.4** | NL integration + grounded answer generation | **Complete** (pending owner review) |
 | **M6** | Comparative evaluation of GraphRAG vs simpler baselines | Later |
 | **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Later |
 
@@ -209,6 +217,7 @@ supply-chain-knowledge-graph/
 │   ├── retrieval/                  # M5.1 structured retrieval foundation
 │   ├── text_to_cypher/             # M5.2 controlled Text-to-Cypher
 │   ├── semantic/                   # M5.3 semantic GraphRAG
+│   ├── qa/                         # M5.4 question answering
 │   ├── integration/                # M2 source schemas, adapters, reconstruction
 │   ├── entity_resolution/          # M2 matching
 │   └── evaluation/
@@ -373,6 +382,7 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 - M5.1 graph retrieval / closure: [`docs/m5_1_graph_retrieval.md`](docs/m5_1_graph_retrieval.md), [`docs/m5_1_closure_report.md`](docs/m5_1_closure_report.md)
 - M5.2 Text-to-Cypher / pilot / closure: [`docs/m5_2_text_to_cypher.md`](docs/m5_2_text_to_cypher.md), [`docs/m5_2_pilot_proposal.md`](docs/m5_2_pilot_proposal.md), [`docs/m5_2_closure_report.md`](docs/m5_2_closure_report.md)
 - M5.3 semantic GraphRAG / pilot / closure: [`docs/m5_3_semantic_graphrag.md`](docs/m5_3_semantic_graphrag.md), [`docs/m5_3b_pilot_proposal.md`](docs/m5_3b_pilot_proposal.md), [`docs/m5_3_closure_report.md`](docs/m5_3_closure_report.md)
+- M5.4 question answering / pilot / closure: [`docs/m5_4_question_answering.md`](docs/m5_4_question_answering.md), [`docs/m5_4b_pilot_proposal.md`](docs/m5_4b_pilot_proposal.md), [`docs/m5_4_closure_report.md`](docs/m5_4_closure_report.md)
 
 ## Current limitations
 
@@ -392,6 +402,7 @@ Authoritative roadmap: [`docs/architecture_retrospective_m3.md`](docs/architectu
 - **M5.1** — Deterministic graph retrieval foundation (complete; pending owner review)
 - **M5.2** — Controlled Text-to-Cypher (complete; pending owner review)
 - **M5.3** — Semantic GraphRAG (complete; pending owner review)
+- **M5.4** — Question answering (complete; pending owner review); functional M5 closed
 - **M6** — Comparative evaluation vs simpler baselines
 - **M7** — Bounded semantic ontologies / standards exploration (not wholesale migration)
 

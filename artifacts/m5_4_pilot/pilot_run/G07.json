@@ -1,0 +1,311 @@
+{
+  "case_id": "G07",
+  "mode": "generation_only",
+  "strategy": "text_to_cypher",
+  "category": "non_answerable_unresolved",
+  "question": "What items are produced at the Manchester plant?",
+  "wall_ms": 0.52,
+  "qa": {
+    "question": "What items are produced at the Manchester plant?",
+    "strategy": "text_to_cypher",
+    "retrieval_trace": {
+      "strategy": "text_to_cypher",
+      "question": "What items are produced at the Manchester plant?",
+      "retrieval_source": "provided_retrieval_result"
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "What items are produced at the Manchester plant?",
+        "cypher": null,
+        "parameters": null,
+        "generation_status": "unresolved_entity",
+        "generation_trace": {
+          "question": "What items are produced at the Manchester plant?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "unresolved_entity",
+              "cypher": null,
+              "parameters": {},
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [],
+              "abstention_reason": "The question refers to 'the Manchester plant', but no facility entity with that identity is provided or resolvable from the available graph context.",
+              "unresolved_mentions": [
+                "Manchester plant"
+              ],
+              "raw": {
+                "status": "unresolved_entity",
+                "cypher": null,
+                "parameters": [],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [],
+                "abstention_reason": "The question refers to 'the Manchester plant', but no facility entity with that identity is provided or resolvable from the available graph context.",
+                "unresolved_mentions": [
+                  "Manchester plant"
+                ],
+                "notes": [
+                  "Multiple facilities could match a Manchester plant name or location; a unique facility cannot be selected safely."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": null,
+          "execution": null,
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 34.263,
+            "known_entity_errors": []
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "payload": {
+          "status": "unresolved_entity",
+          "reason": "The question refers to 'the Manchester plant', but no facility entity with that identity is provided or resolvable from the available graph context."
+        },
+        "qualifications": [
+          "No Cypher was executed for this abstention/unsupported outcome."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": null,
+        "answer_entities_total": null,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": false,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "The question refers to 'the Manchester plant', but no facility entity with that identity is provided or resolvable from the available graph context."
+        ],
+        "execution_complete": false,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": "not_executed",
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "text_to_cypher",
+      "question": "What items are produced at the Manchester plant?",
+      "computed_results": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "strategy": "text_to_cypher",
+        "payload": {
+          "status": "unresolved_entity",
+          "reason": "The question refers to 'the Manchester plant', but no facility entity with that identity is provided or resolvable from the available graph context."
+        },
+        "counts": {}
+      },
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "No Cypher was executed for this abstention/unsupported outcome."
+      ],
+      "mandatory_qualifications": [
+        "No Cypher was executed for this abstention/unsupported outcome.",
+        "Query execution did not complete successfully."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 231,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": false,
+        "empty_result_set": true,
+        "execution_outcome": "not_executed",
+        "validation_outcome": null,
+        "generation_status": "unresolved_entity",
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.109,
+        "original_retrieval_result_bytes": 3601,
+        "assembled_context_bytes": 1906,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 3,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "text_to_cypher",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "text_to_cypher",
+            "counts": {},
+            "found": false
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "No Cypher was executed for this abstention/unsupported outcome.",
+          "payload": {
+            "text": "No Cypher was executed for this abstention/unsupported outcome."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Query execution did not complete successfully.",
+          "payload": {
+            "text": "Query execution did not complete successfully."
+          }
+        }
+      }
+    },
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Prior retrieval status=unresolved_entity; validation=None; execution=not_executed. No answer-generation call was made.\n\nQualifications:\n- No Cypher was executed for this abstention/unsupported outcome.",
+      "status": "abstained_unresolved",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "No Cypher was executed for this abstention/unsupported outcome."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.109,
+        "original_retrieval_result_bytes": 3601,
+        "assembled_context_bytes": 1906,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 3,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "assessment": {
+    "retrieval_assessment": "prior_abstention_or_failure_preserved",
+    "context_assessment": "not_assessed",
+    "raw_generation_assessment": "not_assessed",
+    "final_answer_assessment": "deterministic_non_answer",
+    "citation_assessment": "not_assessed",
+    "fallback_or_limitation": "no_answer_generation_call",
+    "notes": [
+      "Deterministic abstention; do not invent a factual facility answer."
+    ]
+  },
+  "ledger": {
+    "estimated_spend_usd": 0.027920999999999998,
+    "paid_requests": 6,
+    "by_kind": {
+      "answer_gen": 6
+    },
+    "input_tokens": 29158,
+    "output_tokens": 1345,
+    "model": "gpt-5.4-mini-2026-03-17"
+  }
+}

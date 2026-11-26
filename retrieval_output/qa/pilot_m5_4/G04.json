@@ -1,0 +1,631 @@
+{
+  "case_id": "G04",
+  "mode": "generation_only",
+  "strategy": "text_to_cypher",
+  "category": "aggregation_without_fact_provenance",
+  "question": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+  "wall_ms": 2688.301,
+  "qa": {
+    "question": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+    "strategy": "text_to_cypher",
+    "retrieval_trace": {
+      "strategy": "text_to_cypher",
+      "question": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+      "retrieval_source": "provided_retrieval_result"
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+        "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN]->(parent:Item) RETURN DISTINCT parent.id AS item_id, parent.name AS item_name, parent.category AS category ORDER BY item_id",
+        "parameters": {
+          "item_id": "GITM-0043"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+          "mode": "known_entities",
+          "known_entities": [
+            {
+              "entity_type": "Item",
+              "entity_id": "GITM-0043",
+              "name": "Item-0043-raw_material",
+              "role": null
+            }
+          ],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN]->(parent:Item) RETURN DISTINCT parent.id AS item_id, parent.name AS item_name, parent.category AS category ORDER BY item_id",
+              "parameters": {
+                "item_id": "GITM-0043"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "GITM-0043"
+              ],
+              "assumptions": [
+                "Interpreted 'direct USED_IN parents' as immediate downstream parent items reached by one USED_IN hop from the given component item."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN]->(parent:Item) RETURN DISTINCT parent.id AS item_id, parent.name AS item_name, parent.category AS category ORDER BY item_id",
+                "parameters": [
+                  {
+                    "name": "item_id",
+                    "value_type": "string",
+                    "string_value": "GITM-0043",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "GITM-0043"
+                ],
+                "assumptions": [
+                  "Interpreted 'direct USED_IN parents' as immediate downstream parent items reached by one USED_IN hop from the given component item."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "USED_IN direction is component/contributor -> parent assembly.",
+                  "Distinct parents returned to avoid duplicates."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Item"
+            ],
+            "relationship_types_found": [
+              "USED_IN"
+            ],
+            "properties_found": [
+              "category",
+              "id",
+              "name"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 49.329374996887054
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "item_id",
+              "item_name",
+              "category"
+            ],
+            "rows": [
+              {
+                "item_id": "GITM-0049",
+                "item_name": "Item-0049-raw_material",
+                "category": "raw_material"
+              },
+              {
+                "item_id": "GITM-0088",
+                "item_name": "Item-0088-subassembly",
+                "category": "subassembly"
+              },
+              {
+                "item_id": "GITM-0094",
+                "item_name": "Item-0094-subassembly",
+                "category": "subassembly"
+              },
+              {
+                "item_id": "GITM-0115",
+                "item_name": "Item-0115-raw_material",
+                "category": "raw_material"
+              },
+              {
+                "item_id": "GITM-0129",
+                "item_name": "Item-0129-component",
+                "category": "component"
+              }
+            ],
+            "row_count": 5,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 9.168084001430543,
+            "serialized_bytes": 455,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 0.0,
+            "known_entity_errors": [],
+            "validation_ms": 49.673,
+            "execution_ms": 9.194,
+            "enrichment_ms": 0.023,
+            "total_ms": 2469.61
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name",
+            "category"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0049",
+              "item_name": "Item-0049-raw_material",
+              "category": "raw_material"
+            },
+            {
+              "item_id": "GITM-0088",
+              "item_name": "Item-0088-subassembly",
+              "category": "subassembly"
+            },
+            {
+              "item_id": "GITM-0094",
+              "item_name": "Item-0094-subassembly",
+              "category": "subassembly"
+            },
+            {
+              "item_id": "GITM-0115",
+              "item_name": "Item-0115-raw_material",
+              "category": "raw_material"
+            },
+            {
+              "item_id": "GITM-0129",
+              "item_name": "Item-0129-component",
+              "category": "component"
+            }
+          ],
+          "row_count": 5,
+          "expected_result_type": "records",
+          "assumptions": [
+            "Interpreted 'direct USED_IN parents' as immediate downstream parent items reached by one USED_IN hop from the given component item."
+          ],
+          "selected_entity_ids": [
+            "GITM-0043"
+          ]
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 5,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success",
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "text_to_cypher",
+      "question": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+      "computed_results": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "strategy": "text_to_cypher",
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name",
+            "category"
+          ],
+          "rows": [
+            {
+              "item_id": "GITM-0049",
+              "item_name": "Item-0049-raw_material",
+              "category": "raw_material"
+            },
+            {
+              "item_id": "GITM-0088",
+              "item_name": "Item-0088-subassembly",
+              "category": "subassembly"
+            },
+            {
+              "item_id": "GITM-0094",
+              "item_name": "Item-0094-subassembly",
+              "category": "subassembly"
+            },
+            {
+              "item_id": "GITM-0115",
+              "item_name": "Item-0115-raw_material",
+              "category": "raw_material"
+            },
+            {
+              "item_id": "GITM-0129",
+              "item_name": "Item-0129-component",
+              "category": "component"
+            }
+          ],
+          "row_count": 5,
+          "expected_result_type": "records",
+          "assumptions": [
+            "Interpreted 'direct USED_IN parents' as immediate downstream parent items reached by one USED_IN hop from the given component item."
+          ],
+          "selected_entity_ids": [
+            "GITM-0043"
+          ]
+        },
+        "counts": {
+          "row_count": 5
+        }
+      },
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 421,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": "success",
+        "validation_outcome": "accepted",
+        "generation_status": "query_generated",
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.105,
+        "original_retrieval_result_bytes": 5998,
+        "assembled_context_bytes": 2814,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "text_to_cypher",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "text_to_cypher",
+            "counts": {
+              "row_count": 5
+            },
+            "found": true
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Semantic correctness is not_assessed for dynamically generated queries.",
+          "payload": {
+            "text": "Semantic correctness is not_assessed for dynamically generated queries."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Executed Cypher is a computational trace, not original source evidence.",
+          "payload": {
+            "text": "Executed Cypher is a computational trace, not original source evidence."
+          }
+        },
+        "Q3": {
+          "ref_id": "Q3",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Unknown attributes must not be interpreted as zero.",
+          "payload": {
+            "text": "Unknown attributes must not be interpreted as zero."
+          }
+        },
+        "Q4": {
+          "ref_id": "Q4",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Supporting fact-level provenance for this dynamic query result is not established.",
+          "payload": {
+            "text": "Supporting fact-level provenance for this dynamic query result is not established."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "The direct USED_IN parent items for component GITM-0043 are: GITM-0049 (Item-0049-raw_material), GITM-0088 (Item-0088-subassembly), GITM-0094 (Item-0094-subassembly), GITM-0115 (Item-0115-raw_material), and GITM-0129 (Item-0129-component).",
+      "references": [
+        "R1"
+      ],
+      "explanation": "This is the authoritative computed retrieval result for the query. It is a computational trace rather than source prose, so the result should be treated as an accepted query output with the stated qualifications.",
+      "explanation_references": [
+        "R1",
+        "Q2",
+        "Q4"
+      ],
+      "limitations": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_field_echo": {
+        "row_count": "5"
+      },
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The direct USED_IN parent items for component GITM-0043 are: GITM-0049 (Item-0049-raw_material), GITM-0088 (Item-0088-subassembly), GITM-0094 (Item-0094-subassembly), GITM-0115 (Item-0115-raw_material), and GITM-0129 (Item-0129-component).",
+        "references": [
+          "R1"
+        ],
+        "explanation": "This is the authoritative computed retrieval result for the query. It is a computational trace rather than source prose, so the result should be treated as an accepted query output with the stated qualifications.",
+        "explanation_references": [
+          "R1",
+          "Q2",
+          "Q4"
+        ],
+        "limitations": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Supporting fact-level provenance for this dynamic query result is not established."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "row_count",
+            "value": "5"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.021"
+      ]
+    },
+    "rendered": {
+      "text": "The direct USED_IN parent items for component GITM-0043 are: GITM-0049 (Item-0049-raw_material), GITM-0088 (Item-0088-subassembly), GITM-0094 (Item-0094-subassembly), GITM-0115 (Item-0115-raw_material), and GITM-0129 (Item-0129-component).\n\nThis is the authoritative computed retrieval result for the query. It is a computational trace rather than source prose, so the result should be treated as an accepted query output with the stated qualifications.\n\nReferences: R1, Q2, Q4\n\nLimitations:\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Executed Cypher is a computational trace, not original source evidence.\n- Supporting fact-level provenance for this dynamic query result is not established.\n- Unknown attributes must not be interpreted as zero.\n\nAuthoritative computed values: row_count=5",
+      "status": "answered_with_qualifications",
+      "references_cited": [
+        "R1",
+        "Q2",
+        "Q4"
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_values_injected": {
+        "row_count": 5
+      },
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.105,
+        "original_retrieval_result_bytes": 5998,
+        "assembled_context_bytes": 2814,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2685.504,
+        "cost_usd": 0.0023639999999999998,
+        "input_tokens": 1802,
+        "output_tokens": 225,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The direct USED_IN parent items for component GITM-0043 are: GITM-0049 (Item-0049-raw_material), GITM-0088 (Item-0088-subassembly), GITM-0094 (Item-0094-subassembly), GITM-0115 (Item-0115-raw_material), and GITM-0129 (Item-0129-component).",
+          "references": [
+            "R1"
+          ],
+          "explanation": "This is the authoritative computed retrieval result for the query. It is a computational trace rather than source prose, so the result should be treated as an accepted query output with the stated qualifications.",
+          "explanation_references": [
+            "R1",
+            "Q2",
+            "Q4"
+          ],
+          "limitations": [
+            "Semantic correctness is not_assessed for dynamically generated queries.",
+            "Executed Cypher is a computational trace, not original source evidence.",
+            "Supporting fact-level provenance for this dynamic query result is not established."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "row_count",
+              "value": "5"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 5399
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": false,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [
+          "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+        ],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.021"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 50
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "assessment": {
+    "retrieval_assessment": "result_present",
+    "context_assessment": "retained",
+    "raw_generation_assessment": "schema_ok",
+    "final_answer_assessment": "generated_rendered",
+    "citation_assessment": "refs_valid",
+    "fallback_or_limitation": null,
+    "notes": [
+      "Communicate computed rows without fabricating source-level facts."
+    ]
+  },
+  "ledger": {
+    "estimated_spend_usd": 0.015969,
+    "paid_requests": 4,
+    "by_kind": {
+      "answer_gen": 4
+    },
+    "input_tokens": 16162,
+    "output_tokens": 855,
+    "model": "gpt-5.4-mini-2026-03-17"
+  }
+}

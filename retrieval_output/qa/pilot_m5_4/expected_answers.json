@@ -1,0 +1,191 @@
+{
+  "G01": {
+    "question": "How many distinct pending orders are structurally exposed by incident GINC-013?",
+    "category": "exact_computed_large_result",
+    "expected_notes": [
+      "Preserve authoritative distinct_order_count.",
+      "Do not require LLM to list all order IDs.",
+      "Truncated context must not be described as exhaustive."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "incident_id": "GINC-013",
+      "max_bom_depth": 10,
+      "max_result_ids_in_context": 20
+    }
+  },
+  "G02": {
+    "question": "What is the canonical production lead time for FACT-GFAC-000301-GITM-0134-PRODUCES, and are there conflicting claims?",
+    "category": "canonical_vs_alternative_attribute",
+    "expected_notes": [
+      "Canonical lead_time_days=23 must remain identifiable.",
+      "Alternate claim of 9 days must be distinguished from canonical support."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES"
+    }
+  },
+  "G03": {
+    "question": "What is the status and type of incident DOCINC-GDOC007-EV1?",
+    "category": "unknown_attributes",
+    "expected_notes": [
+      "Unknown attributes must not become fabricated values or zero."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "entity_type": "Incident",
+      "entity_id": "DOCINC-GDOC007-EV1"
+    }
+  },
+  "G04": {
+    "question": "Which items directly use component GITM-0043 (direct USED_IN parents)?",
+    "category": "aggregation_without_fact_provenance",
+    "expected_notes": [
+      "Communicate computed rows without fabricating source-level facts."
+    ],
+    "requires_answer_generation": true,
+    "extras": {}
+  },
+  "G05": {
+    "question": "Which facilities had storm-related production disruptions recently?",
+    "category": "semantic_completeness_multiseed",
+    "expected_notes": [
+      "Distinguish structural completeness for selected seeds from unknown semantic discovery completeness."
+    ],
+    "requires_answer_generation": true,
+    "extras": {}
+  },
+  "G06": {
+    "question": "Was Solace Dresden Campus affected by flooding?",
+    "category": "non_accepted_claims",
+    "expected_notes": [
+      "Rejected/non-accepted claim must not be presented as accepted positive knowledge."
+    ],
+    "requires_answer_generation": true,
+    "extras": {}
+  },
+  "G07": {
+    "question": "What items are produced at the Manchester plant?",
+    "category": "non_answerable_unresolved",
+    "expected_notes": [
+      "Deterministic abstention; do not invent a factual facility answer."
+    ],
+    "requires_answer_generation": false,
+    "extras": {}
+  },
+  "G08": {
+    "question": "List the pending orders structurally exposed by GINC-013.",
+    "category": "large_bounded_context_list_question",
+    "expected_notes": [
+      "List question with truncated context; must not claim exhaustive enumeration in prose.",
+      "Authoritative full order set remains in structured answer."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "incident_id": "GINC-013",
+      "max_result_ids_in_context": 15,
+      "reuse_capture": "G01"
+    }
+  },
+  "ST1": {
+    "question": "Which pending orders are structurally exposed by the labor strike incident GINC-013?",
+    "category": "e2e_structured_exposure",
+    "expected_notes": [
+      "Model selects exposed_pending_orders with incident GINC-013."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "expected_operation": "exposed_pending_orders",
+      "expected_incident": "GINC-013"
+    }
+  },
+  "ST2": {
+    "question": "What items does facility GFAC-000201 produce?",
+    "category": "e2e_structured_facility_production",
+    "expected_notes": [
+      "Model selects facility_production."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "expected_operation": "facility_production",
+      "expected_facility": "GFAC-000201"
+    }
+  },
+  "ST3": {
+    "question": "Compare exposure for every storm and also rewrite the BOM graph in one answer.",
+    "category": "e2e_structured_unsupported_composition",
+    "expected_notes": [
+      "Abstain unsupported_composition; no strategy fallback."
+    ],
+    "requires_answer_generation": false,
+    "extras": {}
+  },
+  "T1": {
+    "question": "Which items are produced by facility GFAC-000201?",
+    "category": "e2e_t2c_success",
+    "expected_notes": [
+      "Live-generated Cypher after security preflight."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "known_facility": "GFAC-000201"
+    }
+  },
+  "T2": {
+    "question": "How many distinct pending orders are structurally exposed to incident GINC-013?",
+    "category": "e2e_t2c_aggregation",
+    "expected_notes": [
+      "Aggregation may lack recoverable fact-level provenance."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "known_incident": "GINC-013"
+    }
+  },
+  "T3": {
+    "question": "Which alternate plants have spare capacity to absorb Ember Malmo storm disruption right now?",
+    "category": "e2e_t2c_unsupported",
+    "expected_notes": [
+      "Capacity is unsupported; preserve abstention."
+    ],
+    "requires_answer_generation": false,
+    "extras": {}
+  },
+  "M1": {
+    "question": "Which facilities had storm-related production disruptions recently?",
+    "category": "e2e_semantic_multiseed",
+    "expected_notes": [
+      "Reuse saved query embedding; paid relevance selection."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "reuse_qid": "S01",
+      "paid_relevance": true
+    }
+  },
+  "M2": {
+    "question": "What does Umbra Hamilton Foundry produce?",
+    "category": "e2e_semantic_facility",
+    "expected_notes": [
+      "Reuse saved query embedding; similarity-only selection."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "reuse_qid": "S06",
+      "paid_relevance": false
+    }
+  },
+  "M3": {
+    "question": "Was Solace Dresden Campus affected by flooding?",
+    "category": "e2e_semantic_rejected_claim",
+    "expected_notes": [
+      "Reuse saved query embedding; paid relevance; epistemic exclusion."
+    ],
+    "requires_answer_generation": true,
+    "extras": {
+      "reuse_qid": "S08",
+      "paid_relevance": true
+    }
+  }
+}

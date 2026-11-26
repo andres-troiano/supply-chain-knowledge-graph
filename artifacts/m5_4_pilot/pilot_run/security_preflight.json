@@ -1,0 +1,43 @@
+{
+  "steps": [
+    {
+      "action": "enable_readonly_overlay",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": " Container sckg-neo4j-test Recreate \n Container sckg-neo4j-test Recreated \n Container sckg-neo4j-test Starting \n Container sckg-neo4j-test Started \n"
+    },
+    {
+      "action": "restore_writable_neo4j_test",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": " Container sckg-neo4j-test Recreate \n Container sckg-neo4j-test Recreated \n Container sckg-neo4j-test Starting \n Container sckg-neo4j-test Started \n"
+    }
+  ],
+  "probe_before_overlay": {
+    "write_probe": "allowed",
+    "write_rejected": false,
+    "error": null,
+    "notes": [
+      "Neo4j Community 5.26.4: enable server.databases.default_to_read_only=true on a disposable/test instance after materialization for DB-level enforcement.",
+      "Do not enable read-only on the shared development database without owner approval."
+    ]
+  },
+  "readonly_probe": {
+    "write_probe": "rejected",
+    "write_rejected": true,
+    "error": "Neo.ClientError.General.WriteOnReadOnlyAccessDatabase:No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance.",
+    "notes": [
+      "Neo4j Community 5.26.4: enable server.databases.default_to_read_only=true on a disposable/test instance after materialization for DB-level enforcement.",
+      "Do not enable read-only on the shared development database without owner approval."
+    ]
+  },
+  "probe_after_restore": {
+    "write_probe": "allowed",
+    "write_rejected": false,
+    "error": null,
+    "notes": [
+      "Neo4j Community 5.26.4: enable server.databases.default_to_read_only=true on a disposable/test instance after materialization for DB-level enforcement.",
+      "Do not enable read-only on the shared development database without owner approval."
+    ]
+  }
+}

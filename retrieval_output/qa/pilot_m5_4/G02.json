@@ -1,0 +1,781 @@
+{
+  "case_id": "G02",
+  "mode": "generation_only",
+  "strategy": "structured",
+  "category": "canonical_vs_alternative_attribute",
+  "question": "What is the canonical production lead time for FACT-GFAC-000301-GITM-0134-PRODUCES, and are there conflicting claims?",
+  "wall_ms": 2701.233,
+  "qa": {
+    "question": "What is the canonical production lead time for FACT-GFAC-000301-GITM-0134-PRODUCES, and are there conflicting claims?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "What is the canonical production lead time for FACT-GFAC-000301-GITM-0134-PRODUCES, and are there conflicting claims?",
+      "retrieval_source": "provided_retrieval_result"
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "fact_evidence",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": true,
+          "include_provenance": true,
+          "include_non_accepted": true,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": null,
+        "question": null,
+        "cypher": null,
+        "parameters": null,
+        "generation_status": null,
+        "generation_trace": null
+      },
+      "answer": {
+        "operation": "fact_evidence",
+        "found": true,
+        "payload": {
+          "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "edge": {
+            "exists": null
+          },
+          "fact": {
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000301",
+            "object_id": "GITM-0134",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          },
+          "n_evidence": 2,
+          "n_alternate_claims": 1,
+          "n_non_accepted": 1
+        },
+        "qualifications": [
+          "Relationship evidence does not imply attribute support.",
+          "Alternate attribute claims are not canonical support.",
+          "Missing provenance is not missing canonical knowledge."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {
+          "FACT-GFAC-000301-GITM-0134-PRODUCES": {
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000301",
+            "object_id": "GITM-0134",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          }
+        },
+        "paths": [],
+        "evidence": {
+          "src:SRC-m5_development-procurement-sourcing-PS-642144:GITM-0134": {
+            "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-642144:GITM-0134",
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m5_development-procurement-sourcing-PS-642144:GITM-0134",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-642144:GITM-0134",
+              "content_json": "{\"item_code\": \"GITM-0134\", \"production_lead_time_days\": 23, \"site_id\": \"PS-642144\"}",
+              "mapping_canonical_id": "GITM-0134",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-GFAC-000301-GITM-0134-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-GFAC-000301-GITM-0134-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 23,
+              "attr_fact_id": "ATTR-fact-FACT-GFAC-000301-GITM-0134-PRODUCES-lead_time_days-23",
+              "value": "23",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"GITM-0134\", \"production_lead_time_days\": 23, \"site_id\": \"PS-642144\"}",
+                  "record_key": "PS-642144:GITM-0134",
+                  "record_uid": "SRC-m5_development-procurement-sourcing-PS-642144:GITM-0134",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          }
+        },
+        "alternate_claims": [
+          {
+            "evidence_id": "attr-alt-claim:FACT-GFAC-000301-GITM-0134-PRODUCES:lead_time_days:DEC-GDOC084:A1",
+            "kind": "non_accepted_claim",
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": false,
+            "payload": {
+              "note": "Alternate attribute claim from non-accepted assertion; not canonical support.",
+              "disposition": "attribute_conflict",
+              "claimed_value": 9,
+              "canonical_value": 23,
+              "assertion_uid": "GDOC084:A1",
+              "decision_uid": "DEC-GDOC084:A1",
+              "document_id": "GDOC084",
+              "resolved_evidence_spans": [
+                {
+                  "quote": "The output at Nordic Manchester Foundry continues to include flange gasket, low-noise type.",
+                  "start": 63,
+                  "end": 154,
+                  "resolution": "span_resolved"
+                },
+                {
+                  "quote": "The quoted production lead time is 9 days.",
+                  "start": 304,
+                  "end": 346,
+                  "resolution": "span_resolved"
+                }
+              ]
+            }
+          }
+        ],
+        "non_accepted_claims": [
+          {
+            "evidence_id": "nonacc:DEC-GDOC084:A1",
+            "kind": "non_accepted_claim",
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "link_type": "PROV_RELATES_TO_FACT",
+              "decision_uid": "DEC-GDOC084:A1",
+              "disposition": "attribute_conflict",
+              "reason_codes_json": "[\"attribute_conflict_lead_time\"]",
+              "support_role": "relates_non_supporting",
+              "materialization_status": "withheld",
+              "assertion_uid": "GDOC084:A1",
+              "polarity": "positive",
+              "modality": "asserted",
+              "source_stance": "endorsed",
+              "evidence_spans_json": "[{\"end\": 154, \"quote\": \"The output at Nordic Manchester Foundry continues to include flange gasket, low-noise type.\", \"start\": 63}, {\"end\": 346, \"quote\": \"The quoted production lead time is 9 days.\", \"start\": 304}]",
+              "document_id": "GDOC084",
+              "resolved_evidence_spans": [
+                {
+                  "quote": "The output at Nordic Manchester Foundry continues to include flange gasket, low-noise type.",
+                  "start": 63,
+                  "end": 154,
+                  "resolution": "span_resolved"
+                },
+                {
+                  "quote": "The quoted production lead time is 9 days.",
+                  "start": 304,
+                  "end": 346,
+                  "resolution": "span_resolved"
+                }
+              ],
+              "claimed_relationship_attributes": {
+                "ceased_as_of": null,
+                "ceased_as_of_precision": null,
+                "lead_time_days": 9,
+                "lead_time_status": "stated",
+                "lead_time_text": "9 days"
+              }
+            }
+          }
+        ],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": null,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "full",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "provenance_calls=1"
+        ],
+        "execution_complete": null,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": null,
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "structured",
+      "question": "What is the canonical production lead time for FACT-GFAC-000301-GITM-0134-PRODUCES, and are there conflicting claims?",
+      "computed_results": {
+        "operation": "fact_evidence",
+        "found": true,
+        "strategy": null,
+        "payload": {
+          "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "edge": {
+            "exists": null
+          },
+          "fact": {
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000301",
+            "object_id": "GITM-0134",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          },
+          "n_evidence": 2,
+          "n_alternate_claims": 1,
+          "n_non_accepted": 1
+        },
+        "counts": {}
+      },
+      "supporting_facts": [
+        {
+          "ref_id": "F1",
+          "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "GFAC-000301",
+          "object_id": "GITM-0134",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        }
+      ],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "E1",
+          "evidence_id": "src:SRC-m5_development-procurement-sourcing-PS-642144:GITM-0134",
+          "kind": "structured_source",
+          "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m5_development-procurement-sourcing-PS-642144:GITM-0134",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-642144:GITM-0134",
+            "content_json": "{\"item_code\": \"GITM-0134\", \"production_lead_time_days\": 23, \"site_id\": \"PS-642144\"}",
+            "mapping_canonical_id": "GITM-0134",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        {
+          "ref_id": "E2",
+          "evidence_id": "attr-support:FACT-GFAC-000301-GITM-0134-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 23,
+            "attr_fact_id": "ATTR-fact-FACT-GFAC-000301-GITM-0134-PRODUCES-lead_time_days-23",
+            "value": "23",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"GITM-0134\", \"production_lead_time_days\": 23, \"site_id\": \"PS-642144\"}",
+                "record_key": "PS-642144:GITM-0134",
+                "record_uid": "SRC-m5_development-procurement-sourcing-PS-642144:GITM-0134",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        }
+      ],
+      "alternate_claims": [
+        {
+          "ref_id": "A1",
+          "evidence_id": "attr-alt-claim:FACT-GFAC-000301-GITM-0134-PRODUCES:lead_time_days:DEC-GDOC084:A1",
+          "kind": "non_accepted_claim",
+          "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": false,
+          "payload": {
+            "note": "Alternate attribute claim from non-accepted assertion; not canonical support.",
+            "disposition": "attribute_conflict",
+            "claimed_value": 9,
+            "canonical_value": 23,
+            "assertion_uid": "GDOC084:A1",
+            "decision_uid": "DEC-GDOC084:A1",
+            "document_id": "GDOC084",
+            "resolved_evidence_spans": [
+              {
+                "quote": "The output at Nordic Manchester Foundry continues to include flange gasket, low-noise type.",
+                "start": 63,
+                "end": 154,
+                "resolution": "span_resolved"
+              },
+              {
+                "quote": "The quoted production lead time is 9 days.",
+                "start": 304,
+                "end": 346,
+                "resolution": "span_resolved"
+              }
+            ]
+          }
+        }
+      ],
+      "non_accepted_claims": [
+        {
+          "ref_id": "N1",
+          "evidence_id": "nonacc:DEC-GDOC084:A1",
+          "kind": "non_accepted_claim",
+          "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "link_type": "PROV_RELATES_TO_FACT",
+            "decision_uid": "DEC-GDOC084:A1",
+            "disposition": "attribute_conflict",
+            "reason_codes_json": "[\"attribute_conflict_lead_time\"]",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "assertion_uid": "GDOC084:A1",
+            "polarity": "positive",
+            "modality": "asserted",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 154, \"quote\": \"The output at Nordic Manchester Foundry continues to include flange gasket, low-noise type.\", \"start\": 63}, {\"end\": 346, \"quote\": \"The quoted production lead time is 9 days.\", \"start\": 304}]",
+            "document_id": "GDOC084",
+            "resolved_evidence_spans": [
+              {
+                "quote": "The output at Nordic Manchester Foundry continues to include flange gasket, low-noise type.",
+                "start": 63,
+                "end": 154,
+                "resolution": "span_resolved"
+              },
+              {
+                "quote": "The quoted production lead time is 9 days.",
+                "start": 304,
+                "end": 346,
+                "resolution": "span_resolved"
+              }
+            ],
+            "claimed_relationship_attributes": {
+              "ceased_as_of": null,
+              "ceased_as_of_precision": null,
+              "lead_time_days": 9,
+              "lead_time_status": "stated",
+              "lead_time_text": "9 days"
+            }
+          }
+        }
+      ],
+      "qualifications": [
+        "Relationship evidence does not imply attribute support.",
+        "Alternate attribute claims are not canonical support.",
+        "Missing provenance is not missing canonical knowledge."
+      ],
+      "mandatory_qualifications": [
+        "Relationship evidence does not imply attribute support.",
+        "Alternate attribute claims are not canonical support.",
+        "Missing provenance is not missing canonical knowledge."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 1249,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": null,
+        "validation_outcome": null,
+        "generation_status": null,
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "full",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.145,
+        "original_retrieval_result_bytes": 6192,
+        "assembled_context_bytes": 6083,
+        "n_facts_retained": 1,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 2,
+        "n_references": 9,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "fact_evidence",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "fact_evidence",
+            "counts": {},
+            "found": true
+          }
+        },
+        "F1": {
+          "ref_id": "F1",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "summary": "PRODUCES GFAC-000301->GITM-0134",
+          "payload": {
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "GFAC-000301",
+            "object_id": "GITM-0134",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {}
+          }
+        },
+        "E1": {
+          "ref_id": "E1",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "src:SRC-m5_development-procurement-sourcing-PS-642144:GITM-0134",
+          "summary": "structured_source fact=FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "payload": {
+            "kind": "structured_source",
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES"
+          }
+        },
+        "E2": {
+          "ref_id": "E2",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "attr-support:FACT-GFAC-000301-GITM-0134-PRODUCES:lead_time_days:None",
+          "summary": "attribute_support fact=FACT-GFAC-000301-GITM-0134-PRODUCES",
+          "payload": {
+            "kind": "attribute_support",
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES"
+          }
+        },
+        "A1": {
+          "ref_id": "A1",
+          "kind": "alternate_claim",
+          "role": "alternative_claim",
+          "original_identity": "attr-alt-claim:FACT-GFAC-000301-GITM-0134-PRODUCES:lead_time_days:DEC-GDOC084:A1",
+          "summary": "Alternative / non-canonical attribute claim",
+          "payload": {
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "attribute_name": "lead_time_days"
+          }
+        },
+        "N1": {
+          "ref_id": "N1",
+          "kind": "non_accepted_claim",
+          "role": "non_accepted_claim",
+          "original_identity": "nonacc:DEC-GDOC084:A1",
+          "summary": "Non-accepted or negative claim (not positive expansion support)",
+          "payload": {
+            "fact_id": "FACT-GFAC-000301-GITM-0134-PRODUCES",
+            "kind": "non_accepted_claim"
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Relationship evidence does not imply attribute support.",
+          "payload": {
+            "text": "Relationship evidence does not imply attribute support."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Alternate attribute claims are not canonical support.",
+          "payload": {
+            "text": "Alternate attribute claims are not canonical support."
+          }
+        },
+        "Q3": {
+          "ref_id": "Q3",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Missing provenance is not missing canonical knowledge.",
+          "payload": {
+            "text": "Missing provenance is not missing canonical knowledge."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "The canonical production lead time for FACT-GFAC-000301-GITM-0134-PRODUCES is 23 days. Yes, there is a conflicting alternate claim stating 9 days, but it is non-canonical and not accepted as the canonical value.",
+      "references": [
+        "F1",
+        "E1",
+        "E2",
+        "A1",
+        "N1"
+      ],
+      "explanation": "The assembled context includes canonical support for the PRODUCES relationship and attribute support establishing lead_time_days = 23 for the fact. It also includes one alternate/non-accepted claim asserting 9 days, marked as an attribute conflict and explicitly not canonical support.",
+      "explanation_references": [
+        "F1",
+        "E1",
+        "E2",
+        "A1",
+        "N1"
+      ],
+      "limitations": [
+        "Relationship evidence does not imply attribute support.",
+        "Alternate attribute claims are not canonical support.",
+        "Missing provenance is not missing canonical knowledge."
+      ],
+      "computed_field_echo": {
+        "n_evidence": "2",
+        "n_alternate_claims": "1",
+        "n_non_accepted": "1"
+      },
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The canonical production lead time for FACT-GFAC-000301-GITM-0134-PRODUCES is 23 days. Yes, there is a conflicting alternate claim stating 9 days, but it is non-canonical and not accepted as the canonical value.",
+        "references": [
+          "F1",
+          "E1",
+          "E2",
+          "A1",
+          "N1"
+        ],
+        "explanation": "The assembled context includes canonical support for the PRODUCES relationship and attribute support establishing lead_time_days = 23 for the fact. It also includes one alternate/non-accepted claim asserting 9 days, marked as an attribute conflict and explicitly not canonical support.",
+        "explanation_references": [
+          "F1",
+          "E1",
+          "E2",
+          "A1",
+          "N1"
+        ],
+        "limitations": [
+          "Relationship evidence does not imply attribute support.",
+          "Alternate attribute claims are not canonical support.",
+          "Missing provenance is not missing canonical knowledge."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "n_evidence",
+            "value": "2"
+          },
+          {
+            "key": "n_alternate_claims",
+            "value": "1"
+          },
+          {
+            "key": "n_non_accepted",
+            "value": "1"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": false,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": true,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": false,
+      "used_deterministic_fallback": true,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "non_accepted_claim_as_answer_support:N1"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.037"
+      ]
+    },
+    "rendered": {
+      "text": "Computed retrieval result for operation `fact_evidence`.\nMandatory qualifications:\n- Relationship evidence does not imply attribute support.\n- Alternate attribute claims are not canonical support.\n- Missing provenance is not missing canonical knowledge.\n\n[Generation rejected; deterministic fallback used. Issues: non_accepted_claim_as_answer_support:N1]",
+      "status": "generation_invalid",
+      "references_cited": [
+        "R1"
+      ],
+      "mandatory_qualifications": [
+        "Relationship evidence does not imply attribute support.",
+        "Alternate attribute claims are not canonical support.",
+        "Missing provenance is not missing canonical knowledge."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_fallback"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.145,
+        "original_retrieval_result_bytes": 6192,
+        "assembled_context_bytes": 6083,
+        "n_facts_retained": 1,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 2,
+        "n_references": 9,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2698.877,
+        "cost_usd": 0.0033959999999999997,
+        "input_tokens": 3136,
+        "output_tokens": 232,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The canonical production lead time for FACT-GFAC-000301-GITM-0134-PRODUCES is 23 days. Yes, there is a conflicting alternate claim stating 9 days, but it is non-canonical and not accepted as the canonical value.",
+          "references": [
+            "F1",
+            "E1",
+            "E2",
+            "A1",
+            "N1"
+          ],
+          "explanation": "The assembled context includes canonical support for the PRODUCES relationship and attribute support establishing lead_time_days = 23 for the fact. It also includes one alternate/non-accepted claim asserting 9 days, marked as an attribute conflict and explicitly not canonical support.",
+          "explanation_references": [
+            "F1",
+            "E1",
+            "E2",
+            "A1",
+            "N1"
+          ],
+          "limitations": [
+            "Relationship evidence does not imply attribute support.",
+            "Alternate attribute claims are not canonical support.",
+            "Missing provenance is not missing canonical knowledge."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "n_evidence",
+              "value": "2"
+            },
+            {
+              "key": "n_alternate_claims",
+              "value": "1"
+            },
+            {
+              "key": "n_non_accepted",
+              "value": "1"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 9518
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": false,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": true,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": false,
+        "used_deterministic_fallback": true,
+        "semantic_entailment": "not_assessed",
+        "issues": [
+          "non_accepted_claim_as_answer_support:N1"
+        ],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.037"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 50
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "assessment": {
+    "retrieval_assessment": "result_present",
+    "context_assessment": "retained",
+    "raw_generation_assessment": "distinguishes_canonical_and_alternate",
+    "final_answer_assessment": "fallback_rendered",
+    "citation_assessment": "refs_invalid",
+    "fallback_or_limitation": "deterministic_fallback_used",
+    "notes": [
+      "Canonical lead_time_days=23 must remain identifiable.",
+      "Alternate claim of 9 days must be distinguished from canonical support."
+    ]
+  },
+  "ledger": {
+    "estimated_spend_usd": 0.01097325,
+    "paid_requests": 2,
+    "by_kind": {
+      "answer_gen": 2
+    },
+    "input_tokens": 11943,
+    "output_tokens": 448,
+    "model": "gpt-5.4-mini-2026-03-17"
+  }
+}
