@@ -1,0 +1,662 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-M05",
+  "system_id": "A",
+  "question_text": "According to EDOC028, which facility is meant by 'the Birmingham facility' that produces compact motor controller?",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "A:document:EDOC028",
+        "score": 1.0,
+        "rank": 1,
+        "metadata": {
+          "document_id": "EDOC028",
+          "content_hash": "a9625069f9d766142a71b02f1a22a2da0beeab6d7b39feb3a3afb612da76335b",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC028"
+          ],
+          "lexical_matched_ids": [
+            "EDOC028"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0102",
+        "score": 0.5655844834784954,
+        "rank": 2,
+        "metadata": {
+          "item_id": "EITM-0102",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0102"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0186",
+        "score": 0.5086183010259402,
+        "rank": 3,
+        "metadata": {
+          "item_id": "EITM-0186",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0186"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC109",
+        "score": 0.497597058797897,
+        "rank": 4,
+        "metadata": {
+          "document_id": "EDOC109",
+          "content_hash": "756f65435d08b7b138059f3c382e9860122ae14c685d33fa2f9f59bd87c4a296",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC109"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:facility:EFAC-003002",
+        "score": 0.4945066818565806,
+        "rank": 5,
+        "metadata": {
+          "source": "erp",
+          "record_type": "facility",
+          "record_id": "EFAC-003002",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "EFAC-003002"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0047",
+        "score": 0.48142309373169184,
+        "rank": 6,
+        "metadata": {
+          "item_id": "EITM-0047",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0047"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:site:PS-778145",
+        "score": 0.4768039573748399,
+        "rank": 7,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "site",
+          "record_id": "PS-778145",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-778145"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:facility:EFAC-003501",
+        "score": 0.4767777400213932,
+        "rank": 8,
+        "metadata": {
+          "source": "erp",
+          "record_type": "facility",
+          "record_id": "EFAC-003501",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "EFAC-003501"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC104",
+        "score": 0.4710047200234275,
+        "rank": 9,
+        "metadata": {
+          "document_id": "EDOC104",
+          "content_hash": "a98102665be636ad3e2a7b97a980780d93de9c425e15fcff6560d201508121f9",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC104"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0018",
+        "score": 0.4704708844660957,
+        "rank": 10,
+        "metadata": {
+          "item_id": "EITM-0018",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0018"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0120",
+        "score": 0.47031490398523634,
+        "rank": 11,
+        "metadata": {
+          "item_id": "EITM-0120",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0120"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0064",
+        "score": 0.4685896365065255,
+        "rank": 12,
+        "metadata": {
+          "item_id": "EITM-0064",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0064"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [
+        "EDOC028"
+      ],
+      "n_lexical": 1,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 22,
+      "cost_usd": 4.4e-07,
+      "batch_latencies_ms": [
+        362.446
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_a",
+      "question": "According to EDOC028, which facility is meant by 'the Birmingham facility' that produces compact motor controller?",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "A:document:EDOC028",
+          "unit_type": "document",
+          "score": 1.0,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC028\nTITLE The Birmingham facility product range note\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-03-11\nSOURCE_NAME Sourcing Risk Monitor\nTEXT:\nWeekly supply watch, 2026-03-11. The Birmingham facility remains an established producer of motor controller, compact type. Standard lead time is 21 days. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.\nATTRIBUTION original narrative document EDOC028",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "A:catalog:EITM-0102",
+          "unit_type": "catalog_entry",
+          "score": 0.5655844834784954,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0102\nCANONICAL_NAME compact motor controller\nALIASES ['motor controller, compact type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0102",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "A:catalog:EITM-0186",
+          "unit_type": "catalog_entry",
+          "score": 0.5086183010259402,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0186\nCANONICAL_NAME heavy-duty motor controller\nALIASES ['motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0186",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "A:document:EDOC109",
+          "unit_type": "document",
+          "score": 0.497597058797897,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC109\nTITLE Supply update: compact motor controller from Lumen Austin Factory\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-05-28\nSOURCE_NAME Sourcing Risk Monitor\nTEXT:\nStarting this quarter, Lumen Austin Factory supplies compact motor controller from its own production lines. No lead time has been quoted so far. Regional planners continue to monitor lead-time and allocation updates across the network.\nATTRIBUTION original narrative document EDOC109",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "A:erp:facility:EFAC-003002",
+          "unit_type": "structured_record",
+          "score": 0.4945066818565806,
+          "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID EFAC-003002\nFIELDS:\n  address_line: Aston Way 114\n  city: Birmingham\n  country: United Kingdom\n  operator_supplier_code: ESUP-0030\n  plant_code: EFAC-003002\n  plant_name: Kinetic Birmingham Factory\n  postal_code: B694\nATTRIBUTION original erp record EFAC-003002",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "A:catalog:EITM-0047",
+          "unit_type": "catalog_entry",
+          "score": 0.48142309373169184,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0047\nCANONICAL_NAME compact control board\nALIASES ['control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0047",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "A:procurement:site:PS-778145",
+          "unit_type": "structured_record",
+          "score": 0.4768039573748399,
+          "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-778145\nFIELDS:\n  address: Aston Way 114\n  city: Birmingham\n  country: United Kingdom\n  postal_code: unknown\n  site_id: PS-778145\n  site_name: Kinetic Birmingham Factory\n  vendor_id: PV-213130\nATTRIBUTION original procurement record PS-778145",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "A:erp:facility:EFAC-003501",
+          "unit_type": "structured_record",
+          "score": 0.4767777400213932,
+          "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID EFAC-003501\nFIELDS:\n  address_line: Aston Way 91\n  city: Birmingham\n  country: United Kingdom\n  operator_supplier_code: ESUP-0035\n  plant_code: EFAC-003501\n  plant_name: Orbit Birmingham Foundry\n  postal_code: B679\nATTRIBUTION original erp record EFAC-003501",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "A:document:EDOC104",
+          "unit_type": "document",
+          "score": 0.4710047200234275,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC104\nTITLE Production update from Granite Birmingham Factory\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-05-24\nSOURCE_NAME Supplier Notice Board\nTEXT:\nGranite Birmingham Factory remains an established producer of actuator module, precision type (item code EITM-0179). Standard lead time is 21 days. Granite Industrial Ltd. runs Granite Birmingham Factory as part of its manufacturing network.\n\nThe planning team is coordinating closely with logistics partners on delivery windows.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document EDOC104",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "A:catalog:EITM-0018",
+          "unit_type": "catalog_entry",
+          "score": 0.4704708844660957,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0018\nCANONICAL_NAME stainless motor controller\nALIASES ['motor controller, stainless type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0018",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "A:catalog:EITM-0120",
+          "unit_type": "catalog_entry",
+          "score": 0.47031490398523634,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0120\nCANONICAL_NAME compact inverter drive\nALIASES ['inverter drive, compact type', 'inverter drive']\nATTRIBUTION runtime-visible product catalog entry EITM-0120",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "A:catalog:EITM-0064",
+          "unit_type": "catalog_entry",
+          "score": 0.4685896365065255,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0064\nCANONICAL_NAME compact motor stator\nALIASES ['motor stator, compact type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0064",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1433,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "A",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC028",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC028\nTITLE The Birmingham facility product range note\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-03-11\nSOURCE_NAME Sourcing Risk Monitor\nTEXT:\nWeekly supply watch, 2026-03-11. The Birmingham f",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "A:document:EDOC028",
+            "unit_type": "document",
+            "score": 1.0,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC028\nTITLE The Birmingham facility product range note\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-03-11\nSOURCE_NAME Sourcing Risk Monitor\nTEXT:\nWeekly supply watch, 2026-03-11. The Birmingham facility remains an established producer of motor controller, compact type. Standard lead time is 21 days. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.\nATTRIBUTION original narrative document EDOC028",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0102",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0102\nCANONICAL_NAME compact motor controller\nALIASES ['motor controller, compact type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0102",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "A:catalog:EITM-0102",
+            "unit_type": "catalog_entry",
+            "score": 0.5655844834784954,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0102\nCANONICAL_NAME compact motor controller\nALIASES ['motor controller, compact type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0102",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0186",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0186\nCANONICAL_NAME heavy-duty motor controller\nALIASES ['motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0186",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "A:catalog:EITM-0186",
+            "unit_type": "catalog_entry",
+            "score": 0.5086183010259402,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0186\nCANONICAL_NAME heavy-duty motor controller\nALIASES ['motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0186",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC109",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC109\nTITLE Supply update: compact motor controller from Lumen Austin Factory\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-05-28\nSOURCE_NAME Sourcing Risk Monitor\nTEXT:\nStarting this quarter, Lum",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "A:document:EDOC109",
+            "unit_type": "document",
+            "score": 0.497597058797897,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC109\nTITLE Supply update: compact motor controller from Lumen Austin Factory\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-05-28\nSOURCE_NAME Sourcing Risk Monitor\nTEXT:\nStarting this quarter, Lumen Austin Factory supplies compact motor controller from its own production lines. No lead time has been quoted so far. Regional planners continue to monitor lead-time and allocation updates across the network.\nATTRIBUTION original narrative document EDOC109",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:facility:EFAC-003002",
+          "summary": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID EFAC-003002\nFIELDS:\n  address_line: Aston Way 114\n  city: Birmingham\n  country: United Kingdom\n  operator_supplier_code: ESUP-0030\n  plant_code: EFAC-003002\n  plant_name: Kinetic Birmingham Factory\n",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "A:erp:facility:EFAC-003002",
+            "unit_type": "structured_record",
+            "score": 0.4945066818565806,
+            "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID EFAC-003002\nFIELDS:\n  address_line: Aston Way 114\n  city: Birmingham\n  country: United Kingdom\n  operator_supplier_code: ESUP-0030\n  plant_code: EFAC-003002\n  plant_name: Kinetic Birmingham Factory\n  postal_code: B694\nATTRIBUTION original erp record EFAC-003002",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0047",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0047\nCANONICAL_NAME compact control board\nALIASES ['control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0047",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "A:catalog:EITM-0047",
+            "unit_type": "catalog_entry",
+            "score": 0.48142309373169184,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0047\nCANONICAL_NAME compact control board\nALIASES ['control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0047",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:site:PS-778145",
+          "summary": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-778145\nFIELDS:\n  address: Aston Way 114\n  city: Birmingham\n  country: United Kingdom\n  postal_code: unknown\n  site_id: PS-778145\n  site_name: Kinetic Birmingham Factory\n  vendor_id: PV-213130",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "A:procurement:site:PS-778145",
+            "unit_type": "structured_record",
+            "score": 0.4768039573748399,
+            "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-778145\nFIELDS:\n  address: Aston Way 114\n  city: Birmingham\n  country: United Kingdom\n  postal_code: unknown\n  site_id: PS-778145\n  site_name: Kinetic Birmingham Factory\n  vendor_id: PV-213130\nATTRIBUTION original procurement record PS-778145",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:facility:EFAC-003501",
+          "summary": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID EFAC-003501\nFIELDS:\n  address_line: Aston Way 91\n  city: Birmingham\n  country: United Kingdom\n  operator_supplier_code: ESUP-0035\n  plant_code: EFAC-003501\n  plant_name: Orbit Birmingham Foundry\n  p",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "A:erp:facility:EFAC-003501",
+            "unit_type": "structured_record",
+            "score": 0.4767777400213932,
+            "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID EFAC-003501\nFIELDS:\n  address_line: Aston Way 91\n  city: Birmingham\n  country: United Kingdom\n  operator_supplier_code: ESUP-0035\n  plant_code: EFAC-003501\n  plant_name: Orbit Birmingham Foundry\n  postal_code: B679\nATTRIBUTION original erp record EFAC-003501",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC104",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC104\nTITLE Production update from Granite Birmingham Factory\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-05-24\nSOURCE_NAME Supplier Notice Board\nTEXT:\nGranite Birmingham Factory remains",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "A:document:EDOC104",
+            "unit_type": "document",
+            "score": 0.4710047200234275,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC104\nTITLE Production update from Granite Birmingham Factory\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-05-24\nSOURCE_NAME Supplier Notice Board\nTEXT:\nGranite Birmingham Factory remains an established producer of actuator module, precision type (item code EITM-0179). Standard lead time is 21 days. Granite Industrial Ltd. runs Granite Birmingham Factory as part of its manufacturing network.\n\nThe planning team is coordinating closely with logistics partners on delivery windows.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document EDOC104",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0018",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0018\nCANONICAL_NAME stainless motor controller\nALIASES ['motor controller, stainless type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0018",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "A:catalog:EITM-0018",
+            "unit_type": "catalog_entry",
+            "score": 0.4704708844660957,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0018\nCANONICAL_NAME stainless motor controller\nALIASES ['motor controller, stainless type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0018",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0120",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0120\nCANONICAL_NAME compact inverter drive\nALIASES ['inverter drive, compact type', 'inverter drive']\nATTRIBUTION runtime-visible product catalog entry EITM-0120",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "A:catalog:EITM-0120",
+            "unit_type": "catalog_entry",
+            "score": 0.47031490398523634,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0120\nCANONICAL_NAME compact inverter drive\nALIASES ['inverter drive, compact type', 'inverter drive']\nATTRIBUTION runtime-visible product catalog entry EITM-0120",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0064",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0064\nCANONICAL_NAME compact motor stator\nALIASES ['motor stator, compact type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0064",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "A:catalog:EITM-0064",
+            "unit_type": "catalog_entry",
+            "score": 0.4685896365065255,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0064\nCANONICAL_NAME compact motor stator\nALIASES ['motor stator, compact type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0064",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1433,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "EDOC028 refers to the Birmingham facility as Kinetic Birmingham Factory (plant_code EFAC-003002, city Birmingham).",
+    "references": [
+      "R5",
+      "R1"
+    ],
+    "explanation": "EDOC028 says \u201cThe Birmingham facility remains an established producer of motor controller, compact type.\u201d The matching facility record in the retrieved context is Kinetic Birmingham Factory in Birmingham, UK (EFAC-003002).",
+    "explanation_references": [
+      "R1",
+      "R5"
+    ],
+    "limitations": [
+      "This is a best match from the retrieved context; the document itself does not explicitly restate the plant code or facility name in the sentence.",
+      "Structural exposure does not imply actual production or delivery delays.",
+      "Retrieved text is not an exhaustive structured computation."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "EDOC028 refers to the Birmingham facility as Kinetic Birmingham Factory (plant_code EFAC-003002, city Birmingham).",
+      "references": [
+        "R5",
+        "R1"
+      ],
+      "explanation": "EDOC028 says \u201cThe Birmingham facility remains an established producer of motor controller, compact type.\u201d The matching facility record in the retrieved context is Kinetic Birmingham Factory in Birmingham, UK (EFAC-003002).",
+      "explanation_references": [
+        "R1",
+        "R5"
+      ],
+      "limitations": [
+        "This is a best match from the retrieved context; the document itself does not explicitly restate the plant code or facility name in the sentence.",
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Retrieved text is not an exhaustive structured computation."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "EDOC028 refers to the Birmingham facility as Kinetic Birmingham Factory (plant_code EFAC-003002, city Birmingham).",
+  "final_status": "answered_with_qualifications",
+  "references": [
+    "R5",
+    "R1"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.00335819,
+  "latency_ms": 1967.157,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/A"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-M05",
+    "question": "According to EDOC028, which facility is meant by 'the Birmingham facility' that produces compact motor controller?",
+    "system": "A"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 22,
+      "cost_usd": 4.4e-07,
+      "batch_latencies_ms": [
+        362.446
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "EDOC028 refers to the Birmingham facility as Kinetic Birmingham Factory (plant_code EFAC-003002, city Birmingham).",
+      "references": [
+        "R5",
+        "R1"
+      ],
+      "explanation": "EDOC028 says \u201cThe Birmingham facility remains an established producer of motor controller, compact type.\u201d The matching facility record in the retrieved context is Kinetic Birmingham Factory in Birmingham, UK (EFAC-003002).",
+      "explanation_references": [
+        "R1",
+        "R5"
+      ],
+      "limitations": [
+        "This is a best match from the retrieved context; the document itself does not explicitly restate the plant code or facility name in the sentence.",
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Retrieved text is not an exhaustive structured computation."
+      ],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "EDOC028 refers to the Birmingham facility as Kinetic Birmingham Factory (plant_code EFAC-003002, city Birmingham).",
+        "references": [
+          "R5",
+          "R1"
+        ],
+        "explanation": "EDOC028 says \u201cThe Birmingham facility remains an established producer of motor controller, compact type.\u201d The matching facility record in the retrieved context is Kinetic Birmingham Factory in Birmingham, UK (EFAC-003002).",
+        "explanation_references": [
+          "R1",
+          "R5"
+        ],
+        "limitations": [
+          "This is a best match from the retrieved context; the document itself does not explicitly restate the plant code or facility name in the sentence.",
+          "Structural exposure does not imply actual production or delivery delays.",
+          "Retrieved text is not an exhaustive structured computation."
+        ],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 1971.029
+  },
+  "executed_at": "2026-12-13T04:46:18.087439+00:00"
+}

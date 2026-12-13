@@ -1,8 +1,10 @@
 {
   "version": "m6.1-benchmark-manifest-1.0.0",
-  "status": "proposed_not_frozen_after_owner_review_corrections",
+  "status": "frozen",
   "world_freeze_aggregate_sha256_expected": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
-  "built_at": "2026-11-26T05:14:00.927841+00:00",
+  "benchmark_freeze_path": "BENCHMARK_FREEZE.json",
+  "benchmark_aggregate_sha256": "ae895c445da1bcd5357b971057fd81a124ea5e6a14d31902fa7f681f6544b1fe",
+  "built_at": "2026-12-13T04:35:30.264404+00:00",
   "n_files": 60,
   "files": {
     "corrections_changelog.json": "ea39f6c0f4bbf972050b182f629832497260dbde9ecc7aa589f019fbd55e2df2",
@@ -66,9 +68,8 @@
     "unit_test_results.log": "5f1ca270bc0f6b789a2d075858d1fe9e5c5661e2eeadc8e8d81216d995b5376b",
     "validation_report.json": "5b54bf133114be6c2b188a53c6827965afc3e6109e4301fbff3d18ffea6aa9b7"
   },
-  "aggregate_sha256": "ae895c445da1bcd5357b971057fd81a124ea5e6a14d31902fa7f681f6544b1fe",
   "notes": [
-    "Separate from world FREEZE",
-    "Targeted owner-review corrections applied; not finally frozen"
+    "Separate from data/m6_world FREEZE.json / integrity_manifest.json",
+    "Benchmark frozen after owner approval of M6.1 review package"
   ]
 }

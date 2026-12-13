@@ -1,0 +1,216 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-L06",
+  "system_id": "C1",
+  "question_text": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-L06",
+    "question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+    "structured_selection": {
+      "question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+      "status": "unsupported_composition",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "EFAC-003502"
+      ],
+      "assumptions": [],
+      "entity_candidates": [
+        {
+          "entity_id": "EFAC-003502",
+          "entity_type": "Facility",
+          "canonical_name": "Orbit Busan Plant",
+          "description": null,
+          "matched_surface": "Orbit Busan Plant",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        },
+        {
+          "entity_id": "GITM-0079",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "magnesium plate",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0163",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "magnesium plate",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_composition",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "EFAC-003502"
+        ],
+        "assumptions": [],
+        "notes": [
+          "The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.",
+          "Orbit Busan Plant is unambiguously matched to EFAC-003502.",
+          "The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously."
+        ]
+      },
+      "validation_errors": [
+        "The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.",
+        "Orbit Busan Plant is unambiguously matched to EFAC-003502.",
+        "The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously."
+      ],
+      "notes": [
+        "The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.",
+        "Orbit Busan Plant is unambiguously matched to EFAC-003502.",
+        "The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.; Orbit Busan Plant is unambiguously matched to EFAC-003502.; The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously.\n\nQualifications:\n- The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.\n- Orbit Busan Plant is unambiguously matched to EFAC-003502.\n- The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.; Orbit Busan Plant is unambiguously matched to EFAC-003502.; The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously.\n\nQualifications:\n- The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.\n- Orbit Busan Plant is unambiguously matched to EFAC-003502.\n- The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.",
+      "Orbit Busan Plant is unambiguously matched to EFAC-003502.",
+      "The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+      "structured_selection": {
+        "question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+        "status": "unsupported_composition",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "EFAC-003502"
+        ],
+        "assumptions": [],
+        "entity_candidates": [
+          {
+            "entity_id": "EFAC-003502",
+            "entity_type": "Facility",
+            "canonical_name": "Orbit Busan Plant",
+            "description": null,
+            "matched_surface": "Orbit Busan Plant",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          },
+          {
+            "entity_id": "GITM-0079",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "magnesium plate",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0163",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "magnesium plate",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_composition",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "EFAC-003502"
+          ],
+          "assumptions": [],
+          "notes": [
+            "The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.",
+            "Orbit Busan Plant is unambiguously matched to EFAC-003502.",
+            "The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously."
+          ]
+        },
+        "validation_errors": [
+          "The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.",
+          "Orbit Busan Plant is unambiguously matched to EFAC-003502.",
+          "The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously."
+        ],
+        "notes": [
+          "The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.",
+          "Orbit Busan Plant is unambiguously matched to EFAC-003502.",
+          "The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.; Orbit Busan Plant is unambiguously matched to EFAC-003502.; The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously.\n\nQualifications:\n- The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.\n- Orbit Busan Plant is unambiguously matched to EFAC-003502.\n- The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The question asks both whether a facility manufactures an item and for a quoted lead time from a supplier announcement, which would require composing facility production with fact/evidence retrieval or another follow-up operation. The catalog only allows exactly one operation per request.",
+        "Orbit Busan Plant is unambiguously matched to EFAC-003502.",
+        "The item mention 'compact magnesium plate' is ambiguous across GITM-0079 and GITM-0163; no single item id can be selected unambiguously."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1529.287,
+  "ledger_spend_usd_after": 0.37489000000000006,
+  "executed_at": "2026-12-13T04:48:27.684631+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

@@ -1,0 +1,705 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-M04",
+  "system_id": "A",
+  "question_text": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "A:catalog:EITM-0188",
+        "score": 0.5113363713775911,
+        "rank": 1,
+        "metadata": {
+          "item_id": "EITM-0188",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0188"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0104",
+        "score": 0.5057945094016083,
+        "rank": 2,
+        "metadata": {
+          "item_id": "EITM-0104",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0104"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0146",
+        "score": 0.5040278532702445,
+        "rank": 3,
+        "metadata": {
+          "item_id": "EITM-0146",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0146"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0062",
+        "score": 0.5000760034211135,
+        "rank": 4,
+        "metadata": {
+          "item_id": "EITM-0062",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0062"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0020",
+        "score": 0.4940401392169105,
+        "rank": 5,
+        "metadata": {
+          "item_id": "EITM-0020",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0020"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0126",
+        "score": 0.4472252170563926,
+        "rank": 6,
+        "metadata": {
+          "item_id": "EITM-0126",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0126"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0042",
+        "score": 0.4366208955626406,
+        "rank": 7,
+        "metadata": {
+          "item_id": "EITM-0042",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0042"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC007",
+        "score": 0.4334937660334448,
+        "rank": 8,
+        "metadata": {
+          "document_id": "EDOC007",
+          "content_hash": "052b135b57beac59b8776daa93c4f8fbace14c413c04c61d047a1d57768078ca",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC007"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC026",
+        "score": 0.427728755732305,
+        "rank": 9,
+        "metadata": {
+          "document_id": "EDOC026",
+          "content_hash": "a267521aad78c08aa6cbee78300b931450c0646674d212255fbfeb670b136d56",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC026"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC042",
+        "score": 0.4193393417262224,
+        "rank": 10,
+        "metadata": {
+          "document_id": "EDOC042",
+          "content_hash": "b2558f26765824fa752553bfeda76fd585cb545cf60513868d59beb486b986fc",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC042"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0108",
+        "score": 0.3914969516804006,
+        "rank": 11,
+        "metadata": {
+          "item_id": "EITM-0108",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0108"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0143",
+        "score": 0.38833103575962413,
+        "rank": 12,
+        "metadata": {
+          "item_id": "EITM-0143",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0143"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [],
+      "n_lexical": 0,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 30,
+      "cost_usd": 6e-07,
+      "batch_latencies_ms": [
+        363.086
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_a",
+      "question": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "A:catalog:EITM-0188",
+          "unit_type": "catalog_entry",
+          "score": 0.5113363713775911,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0188\nCANONICAL_NAME precision cooling fan\nALIASES ['cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0188",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "A:catalog:EITM-0104",
+          "unit_type": "catalog_entry",
+          "score": 0.5057945094016083,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0104\nCANONICAL_NAME heavy-duty cooling fan\nALIASES ['cooling fan, heavy-duty type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0104",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "A:catalog:EITM-0146",
+          "unit_type": "catalog_entry",
+          "score": 0.5040278532702445,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0146\nCANONICAL_NAME low-noise cooling fan\nALIASES ['cooling fan, low-noise type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0146",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "A:catalog:EITM-0062",
+          "unit_type": "catalog_entry",
+          "score": 0.5000760034211135,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0062\nCANONICAL_NAME compact cooling fan\nALIASES ['cooling fan, compact type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0062",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "A:catalog:EITM-0020",
+          "unit_type": "catalog_entry",
+          "score": 0.4940401392169105,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0020\nCANONICAL_NAME stainless cooling fan\nALIASES ['cooling fan, stainless type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0020",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "A:catalog:EITM-0126",
+          "unit_type": "catalog_entry",
+          "score": 0.4472252170563926,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0126\nCANONICAL_NAME compact cooling module\nALIASES ['cooling module, compact type', 'cooling module']\nATTRIBUTION runtime-visible product catalog entry EITM-0126",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "A:catalog:EITM-0042",
+          "unit_type": "catalog_entry",
+          "score": 0.4366208955626406,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0042\nCANONICAL_NAME stainless cooling module\nALIASES ['cooling module, stainless type', 'cooling module']\nATTRIBUTION runtime-visible product catalog entry EITM-0042",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "A:document:EDOC007",
+          "unit_type": "document",
+          "score": 0.4334937660334448,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC007\nTITLE Product range clarification\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-02-22\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nPlease find below the latest changes to our supply footprint.\n\nContrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan.\n\nStandard commercial terms apply and no change to existing contracts is intended.\n\nPlanning teams are encouraged to review their forecasts accordingly.\nATTRIBUTION original narrative document EDOC007",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "A:document:EDOC026",
+          "unit_type": "document",
+          "score": 0.427728755732305,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC026\nTITLE Outlook: cooling fan, low-noise type at Nova Busan Works\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-10\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nA short update for purchasing and planning teams follows.\n\nNova Busan Works is scheduled to begin manufacturing cooling fan, low-noise type in the autumn.\n\nRegular supplier performance reviews will continue as planned. Our commercial teams continue to review capacity allocation across the wider network. Quality documentation and certificates for all affected product families remain available on request.\n\nQuestions can be directed to the customer service team.\nATTRIBUTION original narrative document EDOC026",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "A:document:EDOC042",
+          "unit_type": "document",
+          "score": 0.4193393417262224,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC042\nTITLE Nimbus Munich Works adds stainless cooling fan\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-21\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nNimbus Munich Works has begun manufacturing stainless cooling fan. Details on lead times will follow.\n\nThe planning team is coordinating closely with logistics partners on delivery windows. Standard commercial terms apply and no change to existing contracts is intended.\n\nA previously announced automation investment of EUR 25 million remains on schedule for later this year.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document EDOC042",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "A:catalog:EITM-0108",
+          "unit_type": "catalog_entry",
+          "score": 0.3914969516804006,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0108\nCANONICAL_NAME compact compressor unit\nALIASES ['compressor unit']\nATTRIBUTION runtime-visible product catalog entry EITM-0108",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "A:catalog:EITM-0143",
+          "unit_type": "catalog_entry",
+          "score": 0.38833103575962413,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0143\nCANONICAL_NAME low-noise heat exchanger\nALIASES ['heat exchanger']\nATTRIBUTION runtime-visible product catalog entry EITM-0143",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1410,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "A",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0188",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0188\nCANONICAL_NAME precision cooling fan\nALIASES ['cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0188",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "A:catalog:EITM-0188",
+            "unit_type": "catalog_entry",
+            "score": 0.5113363713775911,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0188\nCANONICAL_NAME precision cooling fan\nALIASES ['cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0188",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0104",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0104\nCANONICAL_NAME heavy-duty cooling fan\nALIASES ['cooling fan, heavy-duty type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0104",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "A:catalog:EITM-0104",
+            "unit_type": "catalog_entry",
+            "score": 0.5057945094016083,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0104\nCANONICAL_NAME heavy-duty cooling fan\nALIASES ['cooling fan, heavy-duty type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0104",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0146",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0146\nCANONICAL_NAME low-noise cooling fan\nALIASES ['cooling fan, low-noise type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0146",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "A:catalog:EITM-0146",
+            "unit_type": "catalog_entry",
+            "score": 0.5040278532702445,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0146\nCANONICAL_NAME low-noise cooling fan\nALIASES ['cooling fan, low-noise type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0146",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0062",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0062\nCANONICAL_NAME compact cooling fan\nALIASES ['cooling fan, compact type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0062",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "A:catalog:EITM-0062",
+            "unit_type": "catalog_entry",
+            "score": 0.5000760034211135,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0062\nCANONICAL_NAME compact cooling fan\nALIASES ['cooling fan, compact type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0062",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0020",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0020\nCANONICAL_NAME stainless cooling fan\nALIASES ['cooling fan, stainless type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0020",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "A:catalog:EITM-0020",
+            "unit_type": "catalog_entry",
+            "score": 0.4940401392169105,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0020\nCANONICAL_NAME stainless cooling fan\nALIASES ['cooling fan, stainless type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0020",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0126",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0126\nCANONICAL_NAME compact cooling module\nALIASES ['cooling module, compact type', 'cooling module']\nATTRIBUTION runtime-visible product catalog entry EITM-0126",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "A:catalog:EITM-0126",
+            "unit_type": "catalog_entry",
+            "score": 0.4472252170563926,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0126\nCANONICAL_NAME compact cooling module\nALIASES ['cooling module, compact type', 'cooling module']\nATTRIBUTION runtime-visible product catalog entry EITM-0126",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0042",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0042\nCANONICAL_NAME stainless cooling module\nALIASES ['cooling module, stainless type', 'cooling module']\nATTRIBUTION runtime-visible product catalog entry EITM-0042",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "A:catalog:EITM-0042",
+            "unit_type": "catalog_entry",
+            "score": 0.4366208955626406,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0042\nCANONICAL_NAME stainless cooling module\nALIASES ['cooling module, stainless type', 'cooling module']\nATTRIBUTION runtime-visible product catalog entry EITM-0042",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC007",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC007\nTITLE Product range clarification\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-02-22\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nPlease find below the latest changes to our supp",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "A:document:EDOC007",
+            "unit_type": "document",
+            "score": 0.4334937660334448,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC007\nTITLE Product range clarification\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-02-22\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nPlease find below the latest changes to our supply footprint.\n\nContrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan.\n\nStandard commercial terms apply and no change to existing contracts is intended.\n\nPlanning teams are encouraged to review their forecasts accordingly.\nATTRIBUTION original narrative document EDOC007",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC026",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC026\nTITLE Outlook: cooling fan, low-noise type at Nova Busan Works\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-10\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nA short update for p",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "A:document:EDOC026",
+            "unit_type": "document",
+            "score": 0.427728755732305,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC026\nTITLE Outlook: cooling fan, low-noise type at Nova Busan Works\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-10\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nA short update for purchasing and planning teams follows.\n\nNova Busan Works is scheduled to begin manufacturing cooling fan, low-noise type in the autumn.\n\nRegular supplier performance reviews will continue as planned. Our commercial teams continue to review capacity allocation across the wider network. Quality documentation and certificates for all affected product families remain available on request.\n\nQuestions can be directed to the customer service team.\nATTRIBUTION original narrative document EDOC026",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC042",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC042\nTITLE Nimbus Munich Works adds stainless cooling fan\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-21\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nNimbus Munich Works has begun ",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "A:document:EDOC042",
+            "unit_type": "document",
+            "score": 0.4193393417262224,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC042\nTITLE Nimbus Munich Works adds stainless cooling fan\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-21\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nNimbus Munich Works has begun manufacturing stainless cooling fan. Details on lead times will follow.\n\nThe planning team is coordinating closely with logistics partners on delivery windows. Standard commercial terms apply and no change to existing contracts is intended.\n\nA previously announced automation investment of EUR 25 million remains on schedule for later this year.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document EDOC042",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0108",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0108\nCANONICAL_NAME compact compressor unit\nALIASES ['compressor unit']\nATTRIBUTION runtime-visible product catalog entry EITM-0108",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "A:catalog:EITM-0108",
+            "unit_type": "catalog_entry",
+            "score": 0.3914969516804006,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0108\nCANONICAL_NAME compact compressor unit\nALIASES ['compressor unit']\nATTRIBUTION runtime-visible product catalog entry EITM-0108",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0143",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0143\nCANONICAL_NAME low-noise heat exchanger\nALIASES ['heat exchanger']\nATTRIBUTION runtime-visible product catalog entry EITM-0143",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "A:catalog:EITM-0143",
+            "unit_type": "catalog_entry",
+            "score": 0.38833103575962413,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0143\nCANONICAL_NAME low-noise heat exchanger\nALIASES ['heat exchanger']\nATTRIBUTION runtime-visible product catalog entry EITM-0143",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1410,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "Mentions with surface form including head noun \u201ccooling fan\u201d and their product mappings:\n- \u201ccooling fan\u201d \u2192 precision cooling fan (uniquely resolvable: no; the same surface form also aliases multiple other catalog items)\n- \u201ccooling fan, low-noise type\u201d \u2192 low-noise cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201cstainless cooling fan\u201d \u2192 stainless cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201ccompact cooling fan\u201d \u2192 compact cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)",
+    "references": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R8",
+      "R9",
+      "R10"
+    ],
+    "explanation": "The catalog shows five distinct cooling-fan products that all share the alias \u201ccooling fan\u201d (precision, heavy-duty, low-noise, compact, stainless). The documents mention three more specific surface forms: \u201ccooling fan, low-noise type,\u201d \u201cstainless cooling fan,\u201d and \u201ccompact cooling fan.\u201d Because the shared alias is present across multiple catalog entries, these mentions are not uniquely resolvable from the retrieved context alone.",
+    "explanation_references": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R8",
+      "R9",
+      "R10"
+    ],
+    "limitations": [
+      "The retrieved context does not provide a document mentioning \u201ccooling fan\u201d alone beyond the catalog alias, so that mention cannot be tied to a single product.",
+      "Uniqueness is assessed only from the retrieved catalog aliases and document text; no external disambiguation is available.",
+      "Computed results were not supplied, so no authoritative resolution beyond the retrieved text can be asserted."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "Mentions with surface form including head noun \u201ccooling fan\u201d and their product mappings:\n- \u201ccooling fan\u201d \u2192 precision cooling fan (uniquely resolvable: no; the same surface form also aliases multiple other catalog items)\n- \u201ccooling fan, low-noise type\u201d \u2192 low-noise cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201cstainless cooling fan\u201d \u2192 stainless cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201ccompact cooling fan\u201d \u2192 compact cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)",
+      "references": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "explanation": "The catalog shows five distinct cooling-fan products that all share the alias \u201ccooling fan\u201d (precision, heavy-duty, low-noise, compact, stainless). The documents mention three more specific surface forms: \u201ccooling fan, low-noise type,\u201d \u201cstainless cooling fan,\u201d and \u201ccompact cooling fan.\u201d Because the shared alias is present across multiple catalog entries, these mentions are not uniquely resolvable from the retrieved context alone.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "limitations": [
+        "The retrieved context does not provide a document mentioning \u201ccooling fan\u201d alone beyond the catalog alias, so that mention cannot be tied to a single product.",
+        "Uniqueness is assessed only from the retrieved catalog aliases and document text; no external disambiguation is available.",
+        "Computed results were not supplied, so no authoritative resolution beyond the retrieved text can be asserted."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "Mentions with surface form including head noun \u201ccooling fan\u201d and their product mappings:\n- \u201ccooling fan\u201d \u2192 precision cooling fan (uniquely resolvable: no; the same surface form also aliases multiple other catalog items)\n- \u201ccooling fan, low-noise type\u201d \u2192 low-noise cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201cstainless cooling fan\u201d \u2192 stainless cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201ccompact cooling fan\u201d \u2192 compact cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)",
+  "final_status": "answered_with_qualifications",
+  "references": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R8",
+    "R9",
+    "R10"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.0044211,
+  "latency_ms": 3563.728,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/A"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-M04",
+    "question": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+    "system": "A"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 30,
+      "cost_usd": 6e-07,
+      "batch_latencies_ms": [
+        363.086
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "Mentions with surface form including head noun \u201ccooling fan\u201d and their product mappings:\n- \u201ccooling fan\u201d \u2192 precision cooling fan (uniquely resolvable: no; the same surface form also aliases multiple other catalog items)\n- \u201ccooling fan, low-noise type\u201d \u2192 low-noise cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201cstainless cooling fan\u201d \u2192 stainless cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201ccompact cooling fan\u201d \u2192 compact cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)",
+      "references": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "explanation": "The catalog shows five distinct cooling-fan products that all share the alias \u201ccooling fan\u201d (precision, heavy-duty, low-noise, compact, stainless). The documents mention three more specific surface forms: \u201ccooling fan, low-noise type,\u201d \u201cstainless cooling fan,\u201d and \u201ccompact cooling fan.\u201d Because the shared alias is present across multiple catalog entries, these mentions are not uniquely resolvable from the retrieved context alone.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "limitations": [
+        "The retrieved context does not provide a document mentioning \u201ccooling fan\u201d alone beyond the catalog alias, so that mention cannot be tied to a single product.",
+        "Uniqueness is assessed only from the retrieved catalog aliases and document text; no external disambiguation is available.",
+        "Computed results were not supplied, so no authoritative resolution beyond the retrieved text can be asserted."
+      ],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "Mentions with surface form including head noun \u201ccooling fan\u201d and their product mappings:\n- \u201ccooling fan\u201d \u2192 precision cooling fan (uniquely resolvable: no; the same surface form also aliases multiple other catalog items)\n- \u201ccooling fan, low-noise type\u201d \u2192 low-noise cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201cstainless cooling fan\u201d \u2192 stainless cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)\n- \u201ccompact cooling fan\u201d \u2192 compact cooling fan (uniquely resolvable: no; the surface form still matches the shared alias \u201ccooling fan\u201d across multiple catalog items)",
+        "references": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R8",
+          "R9",
+          "R10"
+        ],
+        "explanation": "The catalog shows five distinct cooling-fan products that all share the alias \u201ccooling fan\u201d (precision, heavy-duty, low-noise, compact, stainless). The documents mention three more specific surface forms: \u201ccooling fan, low-noise type,\u201d \u201cstainless cooling fan,\u201d and \u201ccompact cooling fan.\u201d Because the shared alias is present across multiple catalog entries, these mentions are not uniquely resolvable from the retrieved context alone.",
+        "explanation_references": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R8",
+          "R9",
+          "R10"
+        ],
+        "limitations": [
+          "The retrieved context does not provide a document mentioning \u201ccooling fan\u201d alone beyond the catalog alias, so that mention cannot be tied to a single product.",
+          "Uniqueness is assessed only from the retrieved catalog aliases and document text; no external disambiguation is available.",
+          "Computed results were not supplied, so no authoritative resolution beyond the retrieved text can be asserted."
+        ],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 3568.688
+  },
+  "executed_at": "2026-12-13T04:46:16.114455+00:00"
+}

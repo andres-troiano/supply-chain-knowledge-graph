@@ -64,6 +64,7 @@ def retrieve_text_to_cypher(
     generator: CypherGenerator | None = None,
     fixed_generation: dict[str, Any] | None = None,
     source_is_model_generated: bool | None = None,
+    generator_max_variable_length_depth: int | None = None,
 ) -> RetrievalResult:
     """Translate a natural-language question into controlled Cypher retrieval.
 
@@ -73,6 +74,11 @@ def retrieve_text_to_cypher(
     limits = execution_limits or ExecutionLimits()
     ctx_limits = context_limits or ContextLimits(include_paths=False)
     gen = generator or CypherGenerator(config=TextToCypherConfig(mode="simulated"))
+    generator_depth = (
+        limits.max_variable_length_depth
+        if generator_max_variable_length_depth is None
+        else generator_max_variable_length_depth
+    )
     t0 = time.perf_counter()
 
     mode = "known_entities" if known_entities else "natural_language"
@@ -134,7 +140,7 @@ def retrieve_text_to_cypher(
             question,
             known_entities=verified or None,
             candidates=candidates or None,
-            max_variable_length_depth=limits.max_variable_length_depth,
+            max_variable_length_depth=generator_depth,
         )
         is_model = source_is_model_generated
         if is_model is None:
@@ -172,7 +178,7 @@ def retrieve_text_to_cypher(
             repair_feedback=feedback,
             attempt_index=1,
             repair_of_attempt=0,
-            max_variable_length_depth=limits.max_variable_length_depth,
+            max_variable_length_depth=generator_depth,
         )
         trace.generation_attempts.append(repair)
         if repair.status == GenerationStatus.QUERY_GENERATED.value and repair.cypher:

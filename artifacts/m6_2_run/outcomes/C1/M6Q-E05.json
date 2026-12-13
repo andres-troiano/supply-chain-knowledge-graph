@@ -1,0 +1,266 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-E05",
+  "system_id": "C1",
+  "question_text": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-E05",
+    "question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+    "structured_selection": {
+      "question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+      "status": "unsupported_constraint",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "EFAC-000601",
+        "GITM-0022"
+      ],
+      "assumptions": [],
+      "entity_candidates": [
+        {
+          "entity_id": "EFAC-000601",
+          "entity_type": "Facility",
+          "canonical_name": "Nordic Graz Campus",
+          "description": null,
+          "matched_surface": "Nordic Graz Campus",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        },
+        {
+          "entity_id": "GITM-0022",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0064",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0106",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0148",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0190",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "EFAC-000601",
+          "GITM-0022"
+        ],
+        "assumptions": [],
+        "notes": [
+          "The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.",
+          "Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone."
+        ]
+      },
+      "validation_errors": [
+        "The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.",
+        "Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone."
+      ],
+      "notes": [
+        "The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.",
+        "Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.; Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone.\n\nQualifications:\n- The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.\n- Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.; Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone.\n\nQualifications:\n- The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.\n- Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.",
+      "Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+      "structured_selection": {
+        "question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "EFAC-000601",
+          "GITM-0022"
+        ],
+        "assumptions": [],
+        "entity_candidates": [
+          {
+            "entity_id": "EFAC-000601",
+            "entity_type": "Facility",
+            "canonical_name": "Nordic Graz Campus",
+            "description": null,
+            "matched_surface": "Nordic Graz Campus",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          },
+          {
+            "entity_id": "GITM-0022",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0064",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0106",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0148",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0190",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_constraint",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "EFAC-000601",
+            "GITM-0022"
+          ],
+          "assumptions": [],
+          "notes": [
+            "The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.",
+            "Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone."
+          ]
+        },
+        "validation_errors": [
+          "The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.",
+          "Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone."
+        ],
+        "notes": [
+          "The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.",
+          "Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.; Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone.\n\nQualifications:\n- The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.\n- Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The request asks for source support plus distinction from a conflicting documentary claim in EDOC036, which would require evidence retrieval and document comparison not expressible as a single allowlisted operation.",
+        "Facility and item mentions are individually unambiguous, but the exact item id among multiple 'motor stator' candidates is not uniquely resolved from the prompt alone."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1240.927,
+  "ledger_spend_usd_after": 0.4809302500000002,
+  "executed_at": "2026-12-13T04:49:19.215218+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

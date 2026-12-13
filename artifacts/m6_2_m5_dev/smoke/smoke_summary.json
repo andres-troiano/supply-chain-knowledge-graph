@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "n_runs": 12,
+  "bindings": {
+    "facility_id": "GFAC-000101",
+    "facility_name": "Meridian Graz Factory",
+    "site_id": "PS-156569",
+    "item_id": "GITM-0007",
+    "doc_id": "GDOC001"
+  },
+  "all_computed_empty": true,
+  "all_budget_ok": true,
+  "results": [
+    {
+      "question_id": "M5SMOKE-01",
+      "system_id": "A",
+      "final_status": "answered",
+      "final_answer_text": "The registered supplier name for Meridian Graz Factory (GFAC-000101) is GSUP-0001.",
+      "n_hits": 12,
+      "used_tokens": 1370,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-01",
+      "system_id": "B",
+      "final_status": "answered",
+      "final_answer_text": "The registered supplier name for Meridian Graz Factory (GFAC-000101) is not explicitly given in the retrieved context; only the supplier ID GSUP-0001 is provided.",
+      "n_hits": 12,
+      "used_tokens": 1820,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-02",
+      "system_id": "A",
+      "final_status": "answered",
+      "final_answer_text": "39 days",
+      "n_hits": 12,
+      "used_tokens": 1212,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-02",
+      "system_id": "B",
+      "final_status": "answered",
+      "final_answer_text": "The recorded production lead time for site PS-156569 producing item GITM-0007 is 39 days.",
+      "n_hits": 12,
+      "used_tokens": 1916,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-03",
+      "system_id": "A",
+      "final_status": "answered",
+      "final_answer_text": "Graz.",
+      "n_hits": 12,
+      "used_tokens": 1451,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-03",
+      "system_id": "B",
+      "final_status": "answered",
+      "final_answer_text": "Graz.",
+      "n_hits": 12,
+      "used_tokens": 1152,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-04",
+      "system_id": "A",
+      "final_status": "answered",
+      "final_answer_text": "Ivory Tokyo Works.",
+      "n_hits": 12,
+      "used_tokens": 2664,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-04",
+      "system_id": "B",
+      "final_status": "answered_with_qualifications",
+      "final_answer_text": "Document GDOC001 is not present in the retrieved context, so I cannot determine which plant it describes as interrupted. The closest supported interruption mentions are Helix Manchester Factory and Forge Tokyo Plant, but neither is linked to GDOC001 in the provided material.",
+      "n_hits": 12,
+      "used_tokens": 2266,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-05",
+      "system_id": "A",
+      "final_status": "abstained_insufficient_context",
+      "final_answer_text": "GDOC001 does not report a specific lead-time value in the provided context. It only says planners are monitoring lead-time and allocation updates. Because no lead-time value is stated, there is no accepted canonical lead-time value to confirm for GDOC001.",
+      "n_hits": 12,
+      "used_tokens": 1925,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-05",
+      "system_id": "B",
+      "final_status": "answered_with_qualifications",
+      "final_answer_text": "GDOC001 is not present in the supplied context, so I cannot verify whether it reports a lead time. The context does include other documents that state lead times, but none of those establish GDOC001\u2019s lead time. Therefore, the lead time value for GDOC001 is unknown from this context and cannot be treated as accepted canonical knowledge.",
+      "n_hits": 12,
+      "used_tokens": 2893,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-06",
+      "system_id": "A",
+      "final_status": "abstained_insufficient_context",
+      "final_answer_text": "I can\u2019t determine the disruption date for Meridian Graz Factory from the provided context. GDOC001 is about Ivory Tokyo Works and gives the disruption date as February 2, 2026, not Meridian Graz Factory.",
+      "n_hits": 12,
+      "used_tokens": 3262,
+      "computed_results_empty": true,
+      "error": null
+    },
+    {
+      "question_id": "M5SMOKE-06",
+      "system_id": "B",
+      "final_status": "abstained_insufficient_context",
+      "final_answer_text": "I can\u2019t determine the disruption date for Meridian Graz Factory from the retrieved context. No retrieved evidence mentions GDOC001 or Meridian Graz Factory specifically.",
+      "n_hits": 12,
+      "used_tokens": 2113,
+      "computed_results_empty": true,
+      "error": null
+    }
+  ],
+  "built_at": "2026-12-13T04:37:55.858396+00:00"
+}

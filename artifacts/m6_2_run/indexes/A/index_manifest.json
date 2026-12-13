@@ -1,0 +1,29 @@
+{
+  "embedding_model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "representation_version": "m6.2-rag-unit-text-v1",
+  "n_units": 2507,
+  "similarity": "exact_cosine",
+  "planned_batches": {
+    "n_units": 2507,
+    "batch_size": 2048,
+    "planned_primary_batches": 2,
+    "max_batches_including_retries": 5,
+    "openai_max_inputs_per_request": 2048,
+    "note": "Prefer a single embeddings.create call for the 480-unit M5.0 corpus. Ceiling 5 batches including bounded retries."
+  },
+  "embed_diagnostics": {
+    "paid_batches": 2,
+    "cache_hits": 0,
+    "misses": 2507,
+    "tokens": 188141,
+    "cost_usd": 0.00376282,
+    "batch_latencies_ms": [
+      4832.633,
+      1214.587
+    ],
+    "model": "text-embedding-3-small",
+    "dimensions": 1536
+  },
+  "frozen_at": "2026-12-13T04:44:54.234837+00:00"
+}

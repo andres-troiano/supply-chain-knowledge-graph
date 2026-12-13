@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from supply_chain_kg.config import portable_repo_path
 from supply_chain_kg.knowledge_extraction.budget import UsageLedger
 from supply_chain_kg.knowledge_extraction.models import Document
 from supply_chain_kg.knowledge_extraction.pricing import (
@@ -85,7 +86,7 @@ def build_extraction_runner_plan(
         model_snapshot=DEFAULT_MODEL_SNAPSHOT,
         prompt_id=M5_PROMPT_ID,
         mode_default="paid",
-        ledger_path=str(ledger_path),
+        ledger_path=portable_repo_path(ledger_path),
         max_cumulative_usd=max_cumulative_usd,
         max_paid_requests=max_paid_requests,
         max_output_tokens=4096,

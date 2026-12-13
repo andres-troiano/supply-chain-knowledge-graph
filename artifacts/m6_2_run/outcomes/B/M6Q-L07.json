@@ -1,0 +1,619 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-L07",
+  "system_id": "B",
+  "question_text": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "B:catalog:EITM-0020",
+        "score": 0.7785500503008673,
+        "rank": 1,
+        "metadata": {
+          "item_id": "EITM-0020",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0020"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0188",
+        "score": 0.7277756719395804,
+        "rank": 2,
+        "metadata": {
+          "item_id": "EITM-0188",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0188"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0042",
+        "score": 0.7100904506845229,
+        "rank": 3,
+        "metadata": {
+          "item_id": "EITM-0042",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0042"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0104",
+        "score": 0.7079546004600946,
+        "rank": 4,
+        "metadata": {
+          "item_id": "EITM-0104",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0104"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0062",
+        "score": 0.7075356092763456,
+        "rank": 5,
+        "metadata": {
+          "item_id": "EITM-0062",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0062"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0146",
+        "score": 0.6997097946604204,
+        "rank": 6,
+        "metadata": {
+          "item_id": "EITM-0146",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0146"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0024",
+        "score": 0.689374436920605,
+        "rank": 7,
+        "metadata": {
+          "item_id": "EITM-0024",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0024"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0022",
+        "score": 0.6760969746313464,
+        "rank": 8,
+        "metadata": {
+          "item_id": "EITM-0022",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0022"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0005",
+        "score": 0.6707110514403873,
+        "rank": 9,
+        "metadata": {
+          "item_id": "EITM-0005",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0005"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0018",
+        "score": 0.6646101658388693,
+        "rank": 10,
+        "metadata": {
+          "item_id": "EITM-0018",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0018"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0017",
+        "score": 0.6610345066104835,
+        "rank": 11,
+        "metadata": {
+          "item_id": "EITM-0017",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0017"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0006",
+        "score": 0.6593532577929262,
+        "rank": 12,
+        "metadata": {
+          "item_id": "EITM-0006",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0006"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [],
+      "n_lexical": 0,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_b",
+      "question": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "B:catalog:EITM-0020",
+          "unit_type": "catalog_entry",
+          "score": 0.7785500503008673,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0020\nCANONICAL_NAME stainless cooling fan\nALIASES ['cooling fan, stainless type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0020",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "B:catalog:EITM-0188",
+          "unit_type": "catalog_entry",
+          "score": 0.7277756719395804,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0188\nCANONICAL_NAME precision cooling fan\nALIASES ['cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0188",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "B:catalog:EITM-0042",
+          "unit_type": "catalog_entry",
+          "score": 0.7100904506845229,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0042\nCANONICAL_NAME stainless cooling module\nALIASES ['cooling module, stainless type', 'cooling module']\nATTRIBUTION runtime-visible product catalog entry EITM-0042",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "B:catalog:EITM-0104",
+          "unit_type": "catalog_entry",
+          "score": 0.7079546004600946,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0104\nCANONICAL_NAME heavy-duty cooling fan\nALIASES ['cooling fan, heavy-duty type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0104",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "B:catalog:EITM-0062",
+          "unit_type": "catalog_entry",
+          "score": 0.7075356092763456,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0062\nCANONICAL_NAME compact cooling fan\nALIASES ['cooling fan, compact type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0062",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "B:catalog:EITM-0146",
+          "unit_type": "catalog_entry",
+          "score": 0.6997097946604204,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0146\nCANONICAL_NAME low-noise cooling fan\nALIASES ['cooling fan, low-noise type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0146",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "B:catalog:EITM-0024",
+          "unit_type": "catalog_entry",
+          "score": 0.689374436920605,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0024\nCANONICAL_NAME stainless compressor unit\nALIASES ['compressor unit, stainless type', 'compressor unit']\nATTRIBUTION runtime-visible product catalog entry EITM-0024",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "B:catalog:EITM-0022",
+          "unit_type": "catalog_entry",
+          "score": 0.6760969746313464,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0022\nCANONICAL_NAME stainless motor stator\nALIASES ['motor stator, stainless type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0022",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "B:catalog:EITM-0005",
+          "unit_type": "catalog_entry",
+          "score": 0.6707110514403873,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0005\nCANONICAL_NAME stainless control board\nALIASES ['control board, stainless type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0005",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "B:catalog:EITM-0018",
+          "unit_type": "catalog_entry",
+          "score": 0.6646101658388693,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0018\nCANONICAL_NAME stainless motor controller\nALIASES ['motor controller, stainless type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0018",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "B:catalog:EITM-0017",
+          "unit_type": "catalog_entry",
+          "score": 0.6610345066104835,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0017\nCANONICAL_NAME stainless heat exchanger\nALIASES ['heat exchanger, stainless type', 'heat exchanger']\nATTRIBUTION runtime-visible product catalog entry EITM-0017",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "B:catalog:EITM-0006",
+          "unit_type": "catalog_entry",
+          "score": 0.6593532577929262,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0006\nCANONICAL_NAME stainless centrifugal pump\nALIASES ['centrifugal pump, stainless type', 'centrifugal pump']\nATTRIBUTION runtime-visible product catalog entry EITM-0006",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1065,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "B",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0020",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0020\nCANONICAL_NAME stainless cooling fan\nALIASES ['cooling fan, stainless type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0020",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "B:catalog:EITM-0020",
+            "unit_type": "catalog_entry",
+            "score": 0.7785500503008673,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0020\nCANONICAL_NAME stainless cooling fan\nALIASES ['cooling fan, stainless type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0020",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0188",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0188\nCANONICAL_NAME precision cooling fan\nALIASES ['cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0188",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "B:catalog:EITM-0188",
+            "unit_type": "catalog_entry",
+            "score": 0.7277756719395804,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0188\nCANONICAL_NAME precision cooling fan\nALIASES ['cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0188",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0042",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0042\nCANONICAL_NAME stainless cooling module\nALIASES ['cooling module, stainless type', 'cooling module']\nATTRIBUTION runtime-visible product catalog entry EITM-0042",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "B:catalog:EITM-0042",
+            "unit_type": "catalog_entry",
+            "score": 0.7100904506845229,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0042\nCANONICAL_NAME stainless cooling module\nALIASES ['cooling module, stainless type', 'cooling module']\nATTRIBUTION runtime-visible product catalog entry EITM-0042",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0104",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0104\nCANONICAL_NAME heavy-duty cooling fan\nALIASES ['cooling fan, heavy-duty type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0104",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "B:catalog:EITM-0104",
+            "unit_type": "catalog_entry",
+            "score": 0.7079546004600946,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0104\nCANONICAL_NAME heavy-duty cooling fan\nALIASES ['cooling fan, heavy-duty type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0104",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0062",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0062\nCANONICAL_NAME compact cooling fan\nALIASES ['cooling fan, compact type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0062",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "B:catalog:EITM-0062",
+            "unit_type": "catalog_entry",
+            "score": 0.7075356092763456,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0062\nCANONICAL_NAME compact cooling fan\nALIASES ['cooling fan, compact type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0062",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0146",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0146\nCANONICAL_NAME low-noise cooling fan\nALIASES ['cooling fan, low-noise type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0146",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "B:catalog:EITM-0146",
+            "unit_type": "catalog_entry",
+            "score": 0.6997097946604204,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0146\nCANONICAL_NAME low-noise cooling fan\nALIASES ['cooling fan, low-noise type', 'cooling fan']\nATTRIBUTION runtime-visible product catalog entry EITM-0146",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0024",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0024\nCANONICAL_NAME stainless compressor unit\nALIASES ['compressor unit, stainless type', 'compressor unit']\nATTRIBUTION runtime-visible product catalog entry EITM-0024",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "B:catalog:EITM-0024",
+            "unit_type": "catalog_entry",
+            "score": 0.689374436920605,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0024\nCANONICAL_NAME stainless compressor unit\nALIASES ['compressor unit, stainless type', 'compressor unit']\nATTRIBUTION runtime-visible product catalog entry EITM-0024",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0022",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0022\nCANONICAL_NAME stainless motor stator\nALIASES ['motor stator, stainless type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0022",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "B:catalog:EITM-0022",
+            "unit_type": "catalog_entry",
+            "score": 0.6760969746313464,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0022\nCANONICAL_NAME stainless motor stator\nALIASES ['motor stator, stainless type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0022",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0005",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0005\nCANONICAL_NAME stainless control board\nALIASES ['control board, stainless type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0005",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "B:catalog:EITM-0005",
+            "unit_type": "catalog_entry",
+            "score": 0.6707110514403873,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0005\nCANONICAL_NAME stainless control board\nALIASES ['control board, stainless type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0005",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0018",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0018\nCANONICAL_NAME stainless motor controller\nALIASES ['motor controller, stainless type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0018",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "B:catalog:EITM-0018",
+            "unit_type": "catalog_entry",
+            "score": 0.6646101658388693,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0018\nCANONICAL_NAME stainless motor controller\nALIASES ['motor controller, stainless type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0018",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0017",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0017\nCANONICAL_NAME stainless heat exchanger\nALIASES ['heat exchanger, stainless type', 'heat exchanger']\nATTRIBUTION runtime-visible product catalog entry EITM-0017",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "B:catalog:EITM-0017",
+            "unit_type": "catalog_entry",
+            "score": 0.6610345066104835,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0017\nCANONICAL_NAME stainless heat exchanger\nALIASES ['heat exchanger, stainless type', 'heat exchanger']\nATTRIBUTION runtime-visible product catalog entry EITM-0017",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0006",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0006\nCANONICAL_NAME stainless centrifugal pump\nALIASES ['centrifugal pump, stainless type', 'centrifugal pump']\nATTRIBUTION runtime-visible product catalog entry EITM-0006",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "B:catalog:EITM-0006",
+            "unit_type": "catalog_entry",
+            "score": 0.6593532577929262,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0006\nCANONICAL_NAME stainless centrifugal pump\nALIASES ['centrifugal pump, stainless type', 'centrifugal pump']\nATTRIBUTION runtime-visible product catalog entry EITM-0006",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1065,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "answered",
+    "answer": "EITM-0020",
+    "references": [
+      "R1"
+    ],
+    "explanation": "The catalog entry whose canonical name is exactly 'stainless cooling fan' has ITEM_ID EITM-0020.",
+    "explanation_references": [
+      "R1"
+    ],
+    "limitations": [],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered",
+      "answer": "EITM-0020",
+      "references": [
+        "R1"
+      ],
+      "explanation": "The catalog entry whose canonical name is exactly 'stainless cooling fan' has ITEM_ID EITM-0020.",
+      "explanation_references": [
+        "R1"
+      ],
+      "limitations": [],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "EITM-0020",
+  "final_status": "answered",
+  "references": [
+    "R1"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.0026752499999999997,
+  "latency_ms": 1222.567,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/B"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-L07",
+    "question": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+    "system": "B"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "answered",
+      "answer": "EITM-0020",
+      "references": [
+        "R1"
+      ],
+      "explanation": "The catalog entry whose canonical name is exactly 'stainless cooling fan' has ITEM_ID EITM-0020.",
+      "explanation_references": [
+        "R1"
+      ],
+      "limitations": [],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "answered",
+        "answer": "EITM-0020",
+        "references": [
+          "R1"
+        ],
+        "explanation": "The catalog entry whose canonical name is exactly 'stainless cooling fan' has ITEM_ID EITM-0020.",
+        "explanation_references": [
+          "R1"
+        ],
+        "limitations": [],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 1227.083
+  },
+  "executed_at": "2026-12-13T04:47:05.048268+00:00"
+}

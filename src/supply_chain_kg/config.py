@@ -10,6 +10,19 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+def portable_repo_path(path: Path | str) -> str:
+    """Serialize a filesystem path without machine-specific repository prefixes."""
+    candidate = Path(path)
+    try:
+        resolved = candidate.resolve()
+    except OSError:
+        resolved = candidate
+    try:
+        return resolved.relative_to(REPO_ROOT.resolve()).as_posix()
+    except ValueError:
+        return candidate.as_posix()
+
+
 class Settings(BaseSettings):
     """Runtime settings for Neo4j connectivity and dataset location."""
 

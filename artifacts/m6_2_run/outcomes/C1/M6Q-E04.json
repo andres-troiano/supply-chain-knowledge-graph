@@ -1,0 +1,270 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-E04",
+  "system_id": "C1",
+  "question_text": "Quote the evidence span supporting the claim that Summit Eindhoven Factory does not produce compact cooling fan.",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-E04",
+    "question": "Quote the evidence span supporting the claim that Summit Eindhoven Factory does not produce compact cooling fan.",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "Quote the evidence span supporting the claim that Summit Eindhoven Factory does not produce compact cooling fan.",
+    "structured_selection": {
+      "question": "Quote the evidence span supporting the claim that Summit Eindhoven Factory does not produce compact cooling fan.",
+      "status": "unsupported_constraint",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "EFAC-003801"
+      ],
+      "assumptions": [],
+      "entity_candidates": [
+        {
+          "entity_id": "EFAC-003801",
+          "entity_type": "Facility",
+          "canonical_name": "Summit Eindhoven Factory",
+          "description": null,
+          "matched_surface": "Summit Eindhoven Factory",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        },
+        {
+          "entity_id": "GITM-0020",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0062",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0104",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0146",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0188",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "EFAC-003801"
+        ],
+        "assumptions": [],
+        "notes": [
+          "The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.",
+          "`facility_production` can show known produced items, but it does not provide an evidence span for absence.",
+          "`fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier."
+        ]
+      },
+      "validation_errors": [
+        "The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.",
+        "`facility_production` can show known produced items, but it does not provide an evidence span for absence.",
+        "`fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier."
+      ],
+      "notes": [
+        "The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.",
+        "`facility_production` can show known produced items, but it does not provide an evidence span for absence.",
+        "`fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.; `facility_production` can show known produced items, but it does not provide an evidence span for absence.; `fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier.\n\nQualifications:\n- The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.\n- `facility_production` can show known produced items, but it does not provide an evidence span for absence.\n- `fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.; `facility_production` can show known produced items, but it does not provide an evidence span for absence.; `fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier.\n\nQualifications:\n- The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.\n- `facility_production` can show known produced items, but it does not provide an evidence span for absence.\n- `fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.",
+      "`facility_production` can show known produced items, but it does not provide an evidence span for absence.",
+      "`fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "Quote the evidence span supporting the claim that Summit Eindhoven Factory does not produce compact cooling fan.",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "Quote the evidence span supporting the claim that Summit Eindhoven Factory does not produce compact cooling fan.",
+      "structured_selection": {
+        "question": "Quote the evidence span supporting the claim that Summit Eindhoven Factory does not produce compact cooling fan.",
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "EFAC-003801"
+        ],
+        "assumptions": [],
+        "entity_candidates": [
+          {
+            "entity_id": "EFAC-003801",
+            "entity_type": "Facility",
+            "canonical_name": "Summit Eindhoven Factory",
+            "description": null,
+            "matched_surface": "Summit Eindhoven Factory",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          },
+          {
+            "entity_id": "GITM-0020",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0062",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0104",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0146",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0188",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_constraint",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "EFAC-003801"
+          ],
+          "assumptions": [],
+          "notes": [
+            "The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.",
+            "`facility_production` can show known produced items, but it does not provide an evidence span for absence.",
+            "`fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier."
+          ]
+        },
+        "validation_errors": [
+          "The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.",
+          "`facility_production` can show known produced items, but it does not provide an evidence span for absence.",
+          "`fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier."
+        ],
+        "notes": [
+          "The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.",
+          "`facility_production` can show known produced items, but it does not provide an evidence span for absence.",
+          "`fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.; `facility_production` can show known produced items, but it does not provide an evidence span for absence.; `fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier.\n\nQualifications:\n- The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.\n- `facility_production` can show known produced items, but it does not provide an evidence span for absence.\n- `fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The requested claim is a negative production statement and the catalog lacks an operation to retrieve facility-item non-production evidence directly.",
+        "`facility_production` can show known produced items, but it does not provide an evidence span for absence.",
+        "`fact_evidence` could support a specific fact if the fact id or predicate/subject/object were known, but the question asks for an evidence span for non-production without a corresponding fact identifier."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1463.703,
+  "ledger_spend_usd_after": 0.4785632500000002,
+  "executed_at": "2026-12-13T04:49:17.970158+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

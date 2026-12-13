@@ -1,0 +1,608 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M5SMOKE-03",
+  "system_id": "A",
+  "question_text": "Which city is Meridian Graz Factory located in?",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "A:procurement:site:PS-156569",
+        "score": 0.532418569536114,
+        "rank": 1,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "site",
+          "record_id": "PS-156569",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-156569"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:facility:GFAC-000101",
+        "score": 0.5065880581819651,
+        "rank": 2,
+        "metadata": {
+          "source": "erp",
+          "record_type": "facility",
+          "record_id": "GFAC-000101",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "GFAC-000101"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:GDOC095",
+        "score": 0.46330474118293463,
+        "rank": 3,
+        "metadata": {
+          "document_id": "GDOC095",
+          "content_hash": "e7ed5817bbd8f3f1577b9467d96dae0bcf4fef52bfc6ab44892b974586aaa23d",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "GDOC095"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:facility:GFAC-002201",
+        "score": 0.4576949886272634,
+        "rank": 4,
+        "metadata": {
+          "source": "erp",
+          "record_type": "facility",
+          "record_id": "GFAC-002201",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "GFAC-002201"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:facility:GFAC-002101",
+        "score": 0.45754275408655065,
+        "rank": 5,
+        "metadata": {
+          "source": "erp",
+          "record_type": "facility",
+          "record_id": "GFAC-002101",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "GFAC-002101"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:facility:GFAC-001401",
+        "score": 0.4472016673196866,
+        "rank": 6,
+        "metadata": {
+          "source": "erp",
+          "record_type": "facility",
+          "record_id": "GFAC-001401",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "GFAC-001401"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:site:PS-357628",
+        "score": 0.43985790044155765,
+        "rank": 7,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "site",
+          "record_id": "PS-357628",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-357628"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:site:PS-867644",
+        "score": 0.4287829586029232,
+        "rank": 8,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "site",
+          "record_id": "PS-867644",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-867644"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:risk:facility:RL-772603",
+        "score": 0.4227819801632086,
+        "rank": 9,
+        "metadata": {
+          "source": "risk",
+          "record_type": "facility",
+          "record_id": "RL-772603",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "RL-772603"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:site:PS-901902",
+        "score": 0.4203316089119838,
+        "rank": 10,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "site",
+          "record_id": "PS-901902",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-901902"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:risk:facility:RL-755771",
+        "score": 0.4200374484165478,
+        "rank": 11,
+        "metadata": {
+          "source": "risk",
+          "record_type": "facility",
+          "record_id": "RL-755771",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "RL-755771"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:site:PS-969862",
+        "score": 0.41176018860214136,
+        "rank": 12,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "site",
+          "record_id": "PS-969862",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-969862"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [],
+      "n_lexical": 0,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 10,
+      "cost_usd": 2e-07,
+      "batch_latencies_ms": [
+        415.808
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_a",
+      "question": "Which city is Meridian Graz Factory located in?",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "A:procurement:site:PS-156569",
+          "unit_type": "structured_record",
+          "score": 0.532418569536114,
+          "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-156569\nFIELDS:\n  address: Werksweg 24\n  city: Graz\n  country: Austria\n  postal_code: 80295\n  site_id: PS-156569\n  site_name: Meridian Factory Gvaz Co\n  vendor_id: PV-407473\nATTRIBUTION original procurement record PS-156569",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "A:erp:facility:GFAC-000101",
+          "unit_type": "structured_record",
+          "score": 0.5065880581819651,
+          "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-000101\nFIELDS:\n  address_line: Werksweg 24\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0001\n  plant_code: GFAC-000101\n  plant_name: Meridian Graz Factory\n  postal_code: 80295\nATTRIBUTION original erp record GFAC-000101",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "A:document:GDOC095",
+          "unit_type": "document",
+          "score": 0.46330474118293463,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID GDOC095\nTITLE Network update\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-05-13\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nWe would like to share an update on our manufacturing network.\n\nThe output at Meridian Graz Factory continues to include stainless titanium bar.\n\nMeridian Graz Factory remains an established producer of precision drive shaft.\n\nRegular supplier performance reviews will continue as planned. Technical data sheets can be requested through the usual channels.\n\nA routine safety audit across the region is scheduled for later this year.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document GDOC095",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "A:erp:facility:GFAC-002201",
+          "unit_type": "structured_record",
+          "score": 0.4576949886272634,
+          "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-002201\nFIELDS:\n  address_line: Werksweg 56\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0022\n  plant_code: GFAC-002201\n  plant_name: Nova Graz Foundry\n  postal_code: 80229\nATTRIBUTION original erp record GFAC-002201",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "A:erp:facility:GFAC-002101",
+          "unit_type": "structured_record",
+          "score": 0.45754275408655065,
+          "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-002101\nFIELDS:\n  address_line: Werksweg 113\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0021\n  plant_code: GFAC-002101\n  plant_name: Granite Graz Campus\n  postal_code: 80224\nATTRIBUTION original erp record GFAC-002101",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "A:erp:facility:GFAC-001401",
+          "unit_type": "structured_record",
+          "score": 0.4472016673196866,
+          "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-001401\nFIELDS:\n  address_line: Werksweg 45\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0014\n  plant_code: GFAC-001401\n  plant_name: Cipher Graz Foundry\n  postal_code: 80297\nATTRIBUTION original erp record GFAC-001401",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "A:procurement:site:PS-357628",
+          "unit_type": "structured_record",
+          "score": 0.43985790044155765,
+          "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-357628\nFIELDS:\n  address: Werksweg 56\n  city: Graz\n  country: Austria\n  postal_code: 80229\n  site_id: PS-357628\n  site_name: Nova Graz Foundry\n  vendor_id: PV-738587\nATTRIBUTION original procurement record PS-357628",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "A:procurement:site:PS-867644",
+          "unit_type": "structured_record",
+          "score": 0.4287829586029232,
+          "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-867644\nFIELDS:\n  address: Werksweg 113\n  city: Graz\n  country: Austria\n  postal_code: 80224\n  site_id: PS-867644\n  site_name: Granite Graz Campus\n  vendor_id: PV-957437\nATTRIBUTION original procurement record PS-867644",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "A:risk:facility:RL-772603",
+          "unit_type": "structured_record",
+          "score": 0.4227819801632086,
+          "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-772603\nFIELDS:\n  address: Werksweg 113\n  city: Graz\n  country: Austria\n  location_id: RL-772603\n  location_name: Grnite Graz Campus\n  org_id: RO-851018\n  postal_code: 80224\nATTRIBUTION original risk record RL-772603",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "A:procurement:site:PS-901902",
+          "unit_type": "structured_record",
+          "score": 0.4203316089119838,
+          "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-901902\nFIELDS:\n  address: Alt Street 46\n  city: Graz\n  country: Austria\n  postal_code: X736\n  site_id: PS-901902\n  site_name: Granite Graz Depot\n  vendor_id: PV-214837\nATTRIBUTION original procurement record PS-901902",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "A:risk:facility:RL-755771",
+          "unit_type": "structured_record",
+          "score": 0.4200374484165478,
+          "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-755771\nFIELDS:\n  address: Werksweg 56\n  city: Graz\n  country: unknown\n  location_id: RL-755771\n  location_name: NOVA GRAZ FOUNDRY\n  org_id: RO-828582\n  postal_code: 80229\nATTRIBUTION original risk record RL-755771",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "A:procurement:site:PS-969862",
+          "unit_type": "structured_record",
+          "score": 0.41176018860214136,
+          "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-969862\nFIELDS:\n  address: Werksweg 45\n  city: Graz\n  country: France\n  postal_code: 80297\n  site_id: PS-969862\n  site_name: Cipher Graz Foundry\n  vendor_id: PV-396417\nATTRIBUTION original procurement record PS-969862",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1451,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "A",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:site:PS-156569",
+          "summary": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-156569\nFIELDS:\n  address: Werksweg 24\n  city: Graz\n  country: Austria\n  postal_code: 80295\n  site_id: PS-156569\n  site_name: Meridian Factory Gvaz Co\n  vendor_id: PV-407473\nATTRIBUTION origin",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "A:procurement:site:PS-156569",
+            "unit_type": "structured_record",
+            "score": 0.532418569536114,
+            "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-156569\nFIELDS:\n  address: Werksweg 24\n  city: Graz\n  country: Austria\n  postal_code: 80295\n  site_id: PS-156569\n  site_name: Meridian Factory Gvaz Co\n  vendor_id: PV-407473\nATTRIBUTION original procurement record PS-156569",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:facility:GFAC-000101",
+          "summary": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-000101\nFIELDS:\n  address_line: Werksweg 24\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0001\n  plant_code: GFAC-000101\n  plant_name: Meridian Graz Factory\n  postal_code: 80295",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "A:erp:facility:GFAC-000101",
+            "unit_type": "structured_record",
+            "score": 0.5065880581819651,
+            "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-000101\nFIELDS:\n  address_line: Werksweg 24\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0001\n  plant_code: GFAC-000101\n  plant_name: Meridian Graz Factory\n  postal_code: 80295\nATTRIBUTION original erp record GFAC-000101",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:GDOC095",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID GDOC095\nTITLE Network update\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-05-13\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nWe would like to share an update on our manufacturing network",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "A:document:GDOC095",
+            "unit_type": "document",
+            "score": 0.46330474118293463,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID GDOC095\nTITLE Network update\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-05-13\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nWe would like to share an update on our manufacturing network.\n\nThe output at Meridian Graz Factory continues to include stainless titanium bar.\n\nMeridian Graz Factory remains an established producer of precision drive shaft.\n\nRegular supplier performance reviews will continue as planned. Technical data sheets can be requested through the usual channels.\n\nA routine safety audit across the region is scheduled for later this year.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document GDOC095",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:facility:GFAC-002201",
+          "summary": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-002201\nFIELDS:\n  address_line: Werksweg 56\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0022\n  plant_code: GFAC-002201\n  plant_name: Nova Graz Foundry\n  postal_code: 80229\nATT",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "A:erp:facility:GFAC-002201",
+            "unit_type": "structured_record",
+            "score": 0.4576949886272634,
+            "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-002201\nFIELDS:\n  address_line: Werksweg 56\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0022\n  plant_code: GFAC-002201\n  plant_name: Nova Graz Foundry\n  postal_code: 80229\nATTRIBUTION original erp record GFAC-002201",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:facility:GFAC-002101",
+          "summary": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-002101\nFIELDS:\n  address_line: Werksweg 113\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0021\n  plant_code: GFAC-002101\n  plant_name: Granite Graz Campus\n  postal_code: 80224\n",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "A:erp:facility:GFAC-002101",
+            "unit_type": "structured_record",
+            "score": 0.45754275408655065,
+            "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-002101\nFIELDS:\n  address_line: Werksweg 113\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0021\n  plant_code: GFAC-002101\n  plant_name: Granite Graz Campus\n  postal_code: 80224\nATTRIBUTION original erp record GFAC-002101",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:facility:GFAC-001401",
+          "summary": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-001401\nFIELDS:\n  address_line: Werksweg 45\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0014\n  plant_code: GFAC-001401\n  plant_name: Cipher Graz Foundry\n  postal_code: 80297\nA",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "A:erp:facility:GFAC-001401",
+            "unit_type": "structured_record",
+            "score": 0.4472016673196866,
+            "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID GFAC-001401\nFIELDS:\n  address_line: Werksweg 45\n  city: Graz\n  country: Austria\n  operator_supplier_code: GSUP-0014\n  plant_code: GFAC-001401\n  plant_name: Cipher Graz Foundry\n  postal_code: 80297\nATTRIBUTION original erp record GFAC-001401",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:site:PS-357628",
+          "summary": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-357628\nFIELDS:\n  address: Werksweg 56\n  city: Graz\n  country: Austria\n  postal_code: 80229\n  site_id: PS-357628\n  site_name: Nova Graz Foundry\n  vendor_id: PV-738587\nATTRIBUTION original proc",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "A:procurement:site:PS-357628",
+            "unit_type": "structured_record",
+            "score": 0.43985790044155765,
+            "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-357628\nFIELDS:\n  address: Werksweg 56\n  city: Graz\n  country: Austria\n  postal_code: 80229\n  site_id: PS-357628\n  site_name: Nova Graz Foundry\n  vendor_id: PV-738587\nATTRIBUTION original procurement record PS-357628",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:site:PS-867644",
+          "summary": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-867644\nFIELDS:\n  address: Werksweg 113\n  city: Graz\n  country: Austria\n  postal_code: 80224\n  site_id: PS-867644\n  site_name: Granite Graz Campus\n  vendor_id: PV-957437\nATTRIBUTION original p",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "A:procurement:site:PS-867644",
+            "unit_type": "structured_record",
+            "score": 0.4287829586029232,
+            "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-867644\nFIELDS:\n  address: Werksweg 113\n  city: Graz\n  country: Austria\n  postal_code: 80224\n  site_id: PS-867644\n  site_name: Granite Graz Campus\n  vendor_id: PV-957437\nATTRIBUTION original procurement record PS-867644",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:risk:facility:RL-772603",
+          "summary": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-772603\nFIELDS:\n  address: Werksweg 113\n  city: Graz\n  country: Austria\n  location_id: RL-772603\n  location_name: Grnite Graz Campus\n  org_id: RO-851018\n  postal_code: 80224\nATTRIBUTION original ",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "A:risk:facility:RL-772603",
+            "unit_type": "structured_record",
+            "score": 0.4227819801632086,
+            "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-772603\nFIELDS:\n  address: Werksweg 113\n  city: Graz\n  country: Austria\n  location_id: RL-772603\n  location_name: Grnite Graz Campus\n  org_id: RO-851018\n  postal_code: 80224\nATTRIBUTION original risk record RL-772603",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:site:PS-901902",
+          "summary": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-901902\nFIELDS:\n  address: Alt Street 46\n  city: Graz\n  country: Austria\n  postal_code: X736\n  site_id: PS-901902\n  site_name: Granite Graz Depot\n  vendor_id: PV-214837\nATTRIBUTION original pr",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "A:procurement:site:PS-901902",
+            "unit_type": "structured_record",
+            "score": 0.4203316089119838,
+            "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-901902\nFIELDS:\n  address: Alt Street 46\n  city: Graz\n  country: Austria\n  postal_code: X736\n  site_id: PS-901902\n  site_name: Granite Graz Depot\n  vendor_id: PV-214837\nATTRIBUTION original procurement record PS-901902",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:risk:facility:RL-755771",
+          "summary": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-755771\nFIELDS:\n  address: Werksweg 56\n  city: Graz\n  country: unknown\n  location_id: RL-755771\n  location_name: NOVA GRAZ FOUNDRY\n  org_id: RO-828582\n  postal_code: 80229\nATTRIBUTION original ri",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "A:risk:facility:RL-755771",
+            "unit_type": "structured_record",
+            "score": 0.4200374484165478,
+            "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-755771\nFIELDS:\n  address: Werksweg 56\n  city: Graz\n  country: unknown\n  location_id: RL-755771\n  location_name: NOVA GRAZ FOUNDRY\n  org_id: RO-828582\n  postal_code: 80229\nATTRIBUTION original risk record RL-755771",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:site:PS-969862",
+          "summary": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-969862\nFIELDS:\n  address: Werksweg 45\n  city: Graz\n  country: France\n  postal_code: 80297\n  site_id: PS-969862\n  site_name: Cipher Graz Foundry\n  vendor_id: PV-396417\nATTRIBUTION original pro",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "A:procurement:site:PS-969862",
+            "unit_type": "structured_record",
+            "score": 0.41176018860214136,
+            "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-969862\nFIELDS:\n  address: Werksweg 45\n  city: Graz\n  country: France\n  postal_code: 80297\n  site_id: PS-969862\n  site_name: Cipher Graz Foundry\n  vendor_id: PV-396417\nATTRIBUTION original procurement record PS-969862",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1451,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "answered",
+    "answer": "Graz.",
+    "references": [
+      "R2"
+    ],
+    "explanation": "The ERP facility record for Meridian Graz Factory lists the city as Graz.",
+    "explanation_references": [
+      "R2"
+    ],
+    "limitations": [
+      "The answer is based on the provided retrieved context only.",
+      "Known alternative or conflicting records were not needed to answer the location question."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered",
+      "answer": "Graz.",
+      "references": [
+        "R2"
+      ],
+      "explanation": "The ERP facility record for Meridian Graz Factory lists the city as Graz.",
+      "explanation_references": [
+        "R2"
+      ],
+      "limitations": [
+        "The answer is based on the provided retrieved context only.",
+        "Known alternative or conflicting records were not needed to answer the location question."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "Graz.",
+  "final_status": "answered",
+  "references": [
+    "R2"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.00329345,
+  "latency_ms": 1790.8,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_m5_dev/index_a"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "checks": {
+    "computed_results_empty": true,
+    "budget_ok": true,
+    "raw_generation_present": true,
+    "no_graph_fallback": true
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-E02",
+  "system_id": "C1",
+  "question_text": "Is the rumored flooding at Bluepeak Osaka Factory accepted as an endorsed fact in EDOC022?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-E02",
+    "question": "Is the rumored flooding at Bluepeak Osaka Factory accepted as an endorsed fact in EDOC022?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "Is the rumored flooding at Bluepeak Osaka Factory accepted as an endorsed fact in EDOC022?",
+    "structured_selection": {
+      "question": "Is the rumored flooding at Bluepeak Osaka Factory accepted as an endorsed fact in EDOC022?",
+      "status": "unsupported_constraint",
+      "operation": "fact_evidence",
+      "parameters": {},
+      "selected_entity_ids": [
+        "EFAC-003101"
+      ],
+      "assumptions": [
+        "Bluepeak Osaka Factory refers to facility id EFAC-003101."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "EFAC-003101",
+          "entity_type": "Facility",
+          "canonical_name": "Bluepeak Osaka Factory",
+          "description": null,
+          "matched_surface": "Bluepeak Osaka Factory",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_constraint",
+        "operation": "fact_evidence",
+        "parameters": [],
+        "selected_entity_ids": [
+          "EFAC-003101"
+        ],
+        "assumptions": [
+          "Bluepeak Osaka Factory refers to facility id EFAC-003101."
+        ],
+        "notes": [
+          "The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.",
+          "fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022."
+        ]
+      },
+      "validation_errors": [
+        "The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.",
+        "fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022."
+      ],
+      "notes": [
+        "The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.",
+        "fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.; fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022.\n\nQualifications:\n- The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.\n- fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.; fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022.\n\nQualifications:\n- The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.\n- fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.",
+      "fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "Is the rumored flooding at Bluepeak Osaka Factory accepted as an endorsed fact in EDOC022?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "Is the rumored flooding at Bluepeak Osaka Factory accepted as an endorsed fact in EDOC022?",
+      "structured_selection": {
+        "question": "Is the rumored flooding at Bluepeak Osaka Factory accepted as an endorsed fact in EDOC022?",
+        "status": "unsupported_constraint",
+        "operation": "fact_evidence",
+        "parameters": {},
+        "selected_entity_ids": [
+          "EFAC-003101"
+        ],
+        "assumptions": [
+          "Bluepeak Osaka Factory refers to facility id EFAC-003101."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "EFAC-003101",
+            "entity_type": "Facility",
+            "canonical_name": "Bluepeak Osaka Factory",
+            "description": null,
+            "matched_surface": "Bluepeak Osaka Factory",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_constraint",
+          "operation": "fact_evidence",
+          "parameters": [],
+          "selected_entity_ids": [
+            "EFAC-003101"
+          ],
+          "assumptions": [
+            "Bluepeak Osaka Factory refers to facility id EFAC-003101."
+          ],
+          "notes": [
+            "The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.",
+            "fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022."
+          ]
+        },
+        "validation_errors": [
+          "The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.",
+          "fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022."
+        ],
+        "notes": [
+          "The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.",
+          "fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.; fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022.\n\nQualifications:\n- The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.\n- fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The question asks whether a rumored flooding claim is accepted as an endorsed fact in EDOC022, which requires fact endorsement/status information not directly supported by the allowlisted operations for a specific document-scoped fact check.",
+        "fact_evidence can retrieve evidence, but the catalog provides no operation for verifying endorsement within a specific document like EDOC022."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1326.08,
+  "ledger_spend_usd_after": 0.4742552500000002,
+  "executed_at": "2026-12-13T04:49:15.505668+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

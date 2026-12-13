@@ -1,0 +1,637 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-M02",
+  "system_id": "B",
+  "question_text": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "B:entity:Incident:DOCINC-EDOC001-EV1",
+        "score": 0.3793568092578847,
+        "rank": 1,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "DOCINC-EDOC001-EV1",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "DOCINC-EDOC001-EV1"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0118",
+        "score": 0.3575451931268564,
+        "rank": 2,
+        "metadata": {
+          "item_id": "EITM-0118",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0118"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Incident:DOCINC-EDOC002-EV1",
+        "score": 0.354317146308584,
+        "rank": 3,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "DOCINC-EDOC002-EV1",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "DOCINC-EDOC002-EV1"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0076",
+        "score": 0.33812582642102995,
+        "rank": 4,
+        "metadata": {
+          "item_id": "EITM-0076",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0076"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Incident:DOCINC-EDOC040-EV1",
+        "score": 0.3377910456564142,
+        "rank": 5,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "DOCINC-EDOC040-EV1",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "DOCINC-EDOC040-EV1"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0089",
+        "score": 0.3359341627665933,
+        "rank": 6,
+        "metadata": {
+          "item_id": "EITM-0089",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0089"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0034",
+        "score": 0.33079580705400946,
+        "rank": 7,
+        "metadata": {
+          "item_id": "EITM-0034",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0034"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Incident:DOCINC-EDOC041-EV1",
+        "score": 0.3306536459083707,
+        "rank": 8,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "DOCINC-EDOC041-EV1",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "DOCINC-EDOC041-EV1"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0160",
+        "score": 0.33042887627110956,
+        "rank": 9,
+        "metadata": {
+          "item_id": "EITM-0160",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0160"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0120",
+        "score": 0.3223842152558648,
+        "rank": 10,
+        "metadata": {
+          "item_id": "EITM-0120",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0120"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC082:A1",
+        "score": 0.31900635027194923,
+        "rank": 11,
+        "metadata": {
+          "assertion_uid": "EDOC082:A1",
+          "disposition": "eligible_attribute_corroboration",
+          "epistemic_status": "non_accepted",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC082:A1",
+            "EDOC082",
+            "EFAC-003502",
+            "EITM-0014"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0047",
+        "score": 0.3184168439915284,
+        "rank": 12,
+        "metadata": {
+          "item_id": "EITM-0047",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0047"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [],
+      "n_lexical": 0,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_b",
+      "question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "B:entity:Incident:DOCINC-EDOC001-EV1",
+          "unit_type": "entity_card",
+          "score": 0.3793568092578847,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC001-EV1\nATTRIBUTES:\n  description: Prolonged loss of mains power at Helix Basel Campus interrupted production\n  id: DOCINC-EDOC001-EV1\n  start_date: 2026-02-06\n  status: \n  type: \nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "B:catalog:EITM-0118",
+          "unit_type": "catalog_entry",
+          "score": 0.3575451931268564,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0118\nCANONICAL_NAME heavy-duty power inverter\nALIASES ['power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0118",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "B:entity:Incident:DOCINC-EDOC002-EV1",
+          "unit_type": "entity_card",
+          "score": 0.354317146308584,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC002-EV1\nATTRIBUTES:\n  description: Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.\n  id: DOCINC-EDOC002-EV1\n  start_date: 2026-02-05\n  status: open\n  type: \nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "B:catalog:EITM-0076",
+          "unit_type": "catalog_entry",
+          "score": 0.33812582642102995,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0076\nCANONICAL_NAME compact power inverter\nALIASES ['power inverter, compact type', 'power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0076",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "B:entity:Incident:DOCINC-EDOC040-EV1",
+          "unit_type": "entity_card",
+          "score": 0.3377910456564142,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC040-EV1\nATTRIBUTES:\n  description: A storm struck Delta Osaka Plant, interrupting production and causing disruption.\n  id: DOCINC-EDOC040-EV1\n  start_date: 2026-03-13\n  status: \n  type: natural_disaster\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "B:catalog:EITM-0089",
+          "unit_type": "catalog_entry",
+          "score": 0.3359341627665933,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0089\nCANONICAL_NAME heavy-duty control board\nALIASES ['control board, heavy-duty type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0089",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "B:catalog:EITM-0034",
+          "unit_type": "catalog_entry",
+          "score": 0.33079580705400946,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0034\nCANONICAL_NAME stainless power inverter\nALIASES ['power inverter, stainless type', 'power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0034",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "B:entity:Incident:DOCINC-EDOC041-EV1",
+          "unit_type": "entity_card",
+          "score": 0.3306536459083707,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC041-EV1\nATTRIBUTES:\n  description: Interruption to production at Cipher Manchester Plant\n  id: DOCINC-EDOC041-EV1\n  start_date: 2026-03-19\n  status: \n  type: \nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "B:catalog:EITM-0160",
+          "unit_type": "catalog_entry",
+          "score": 0.33042887627110956,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0160\nCANONICAL_NAME low-noise power inverter\nALIASES ['power inverter, low-noise type', 'power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0160",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "B:catalog:EITM-0120",
+          "unit_type": "catalog_entry",
+          "score": 0.3223842152558648,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0120\nCANONICAL_NAME compact inverter drive\nALIASES ['inverter drive, compact type', 'inverter drive']\nATTRIBUTION runtime-visible product catalog entry EITM-0120",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "B:assertion:EDOC082:A1",
+          "unit_type": "assertion_card",
+          "score": 0.31900635027194923,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC082:A1\nDOCUMENT_ID EDOC082\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-003502\nOBJECT_CANONICAL_ID EITM-0014\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_attribute_corroboration\nMATERIALIZATION_STATUS corroboration_only\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": 12, \"lead_time_status\": \"stated\", \"lead_time_text\": \"12 days\"}\nEVIDENCE:\n- Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "B:catalog:EITM-0047",
+          "unit_type": "catalog_entry",
+          "score": 0.3184168439915284,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0047\nCANONICAL_NAME compact control board\nALIASES ['control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0047",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [
+        {
+          "ref_id": "R11",
+          "unit_id": "B:assertion:EDOC082:A1",
+          "unit_type": "assertion_card",
+          "score": 0.31900635027194923,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC082:A1\nDOCUMENT_ID EDOC082\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-003502\nOBJECT_CANONICAL_ID EITM-0014\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_attribute_corroboration\nMATERIALIZATION_STATUS corroboration_only\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": 12, \"lead_time_status\": \"stated\", \"lead_time_text\": \"12 days\"}\nEVIDENCE:\n- Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        }
+      ],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1321,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "B",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:DOCINC-EDOC001-EV1",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC001-EV1\nATTRIBUTES:\n  description: Prolonged loss of mains power at Helix Basel Campus interrupted production\n  id: DOCINC-EDOC001-EV1\n  start_date: 2026-02-06\n  status: \n  type: ",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "B:entity:Incident:DOCINC-EDOC001-EV1",
+            "unit_type": "entity_card",
+            "score": 0.3793568092578847,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC001-EV1\nATTRIBUTES:\n  description: Prolonged loss of mains power at Helix Basel Campus interrupted production\n  id: DOCINC-EDOC001-EV1\n  start_date: 2026-02-06\n  status: \n  type: \nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0118",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0118\nCANONICAL_NAME heavy-duty power inverter\nALIASES ['power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0118",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "B:catalog:EITM-0118",
+            "unit_type": "catalog_entry",
+            "score": 0.3575451931268564,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0118\nCANONICAL_NAME heavy-duty power inverter\nALIASES ['power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0118",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:DOCINC-EDOC002-EV1",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC002-EV1\nATTRIBUTES:\n  description: Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.\n  id: DOCINC-EDOC002-",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "B:entity:Incident:DOCINC-EDOC002-EV1",
+            "unit_type": "entity_card",
+            "score": 0.354317146308584,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC002-EV1\nATTRIBUTES:\n  description: Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.\n  id: DOCINC-EDOC002-EV1\n  start_date: 2026-02-05\n  status: open\n  type: \nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0076",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0076\nCANONICAL_NAME compact power inverter\nALIASES ['power inverter, compact type', 'power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0076",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "B:catalog:EITM-0076",
+            "unit_type": "catalog_entry",
+            "score": 0.33812582642102995,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0076\nCANONICAL_NAME compact power inverter\nALIASES ['power inverter, compact type', 'power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0076",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:DOCINC-EDOC040-EV1",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC040-EV1\nATTRIBUTES:\n  description: A storm struck Delta Osaka Plant, interrupting production and causing disruption.\n  id: DOCINC-EDOC040-EV1\n  start_date: 2026-03-13\n  status: \n ",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "B:entity:Incident:DOCINC-EDOC040-EV1",
+            "unit_type": "entity_card",
+            "score": 0.3377910456564142,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC040-EV1\nATTRIBUTES:\n  description: A storm struck Delta Osaka Plant, interrupting production and causing disruption.\n  id: DOCINC-EDOC040-EV1\n  start_date: 2026-03-13\n  status: \n  type: natural_disaster\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0089",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0089\nCANONICAL_NAME heavy-duty control board\nALIASES ['control board, heavy-duty type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0089",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "B:catalog:EITM-0089",
+            "unit_type": "catalog_entry",
+            "score": 0.3359341627665933,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0089\nCANONICAL_NAME heavy-duty control board\nALIASES ['control board, heavy-duty type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0089",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0034",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0034\nCANONICAL_NAME stainless power inverter\nALIASES ['power inverter, stainless type', 'power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0034",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "B:catalog:EITM-0034",
+            "unit_type": "catalog_entry",
+            "score": 0.33079580705400946,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0034\nCANONICAL_NAME stainless power inverter\nALIASES ['power inverter, stainless type', 'power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0034",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:DOCINC-EDOC041-EV1",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC041-EV1\nATTRIBUTES:\n  description: Interruption to production at Cipher Manchester Plant\n  id: DOCINC-EDOC041-EV1\n  start_date: 2026-03-19\n  status: \n  type: \nSTATUS accepted_cano",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "B:entity:Incident:DOCINC-EDOC041-EV1",
+            "unit_type": "entity_card",
+            "score": 0.3306536459083707,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC041-EV1\nATTRIBUTES:\n  description: Interruption to production at Cipher Manchester Plant\n  id: DOCINC-EDOC041-EV1\n  start_date: 2026-03-19\n  status: \n  type: \nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0160",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0160\nCANONICAL_NAME low-noise power inverter\nALIASES ['power inverter, low-noise type', 'power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0160",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "B:catalog:EITM-0160",
+            "unit_type": "catalog_entry",
+            "score": 0.33042887627110956,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0160\nCANONICAL_NAME low-noise power inverter\nALIASES ['power inverter, low-noise type', 'power inverter']\nATTRIBUTION runtime-visible product catalog entry EITM-0160",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0120",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0120\nCANONICAL_NAME compact inverter drive\nALIASES ['inverter drive, compact type', 'inverter drive']\nATTRIBUTION runtime-visible product catalog entry EITM-0120",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "B:catalog:EITM-0120",
+            "unit_type": "catalog_entry",
+            "score": 0.3223842152558648,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0120\nCANONICAL_NAME compact inverter drive\nALIASES ['inverter drive, compact type', 'inverter drive']\nATTRIBUTION runtime-visible product catalog entry EITM-0120",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC082:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC082:A1\nDOCUMENT_ID EDOC082\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-003502\nOBJECT_CANONICAL_ID E",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "B:assertion:EDOC082:A1",
+            "unit_type": "assertion_card",
+            "score": 0.31900635027194923,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC082:A1\nDOCUMENT_ID EDOC082\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-003502\nOBJECT_CANONICAL_ID EITM-0014\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_attribute_corroboration\nMATERIALIZATION_STATUS corroboration_only\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": 12, \"lead_time_status\": \"stated\", \"lead_time_text\": \"12 days\"}\nEVIDENCE:\n- Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "non_accepted"
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0047",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0047\nCANONICAL_NAME compact control board\nALIASES ['control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0047",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "B:catalog:EITM-0047",
+            "unit_type": "catalog_entry",
+            "score": 0.3184168439915284,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0047\nCANONICAL_NAME compact control board\nALIASES ['control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0047",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1321,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "answered",
+    "answer": "Helix Basel Campus.",
+    "references": [
+      "R1"
+    ],
+    "explanation": "The retrieved incident card says that on 2026-02-06 there was a prolonged loss of mains power at Helix Basel Campus that interrupted production.",
+    "explanation_references": [
+      "R1"
+    ],
+    "limitations": [],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered",
+      "answer": "Helix Basel Campus.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "The retrieved incident card says that on 2026-02-06 there was a prolonged loss of mains power at Helix Basel Campus that interrupted production.",
+      "explanation_references": [
+        "R1"
+      ],
+      "limitations": [],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "Helix Basel Campus.",
+  "final_status": "answered",
+  "references": [
+    "R1"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.003216,
+  "latency_ms": 1432.863,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/B"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-M02",
+    "question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+    "system": "B"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "answered",
+      "answer": "Helix Basel Campus.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "The retrieved incident card says that on 2026-02-06 there was a prolonged loss of mains power at Helix Basel Campus that interrupted production.",
+      "explanation_references": [
+        "R1"
+      ],
+      "limitations": [],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "answered",
+        "answer": "Helix Basel Campus.",
+        "references": [
+          "R1"
+        ],
+        "explanation": "The retrieved incident card says that on 2026-02-06 there was a prolonged loss of mains power at Helix Basel Campus that interrupted production.",
+        "explanation_references": [
+          "R1"
+        ],
+        "limitations": [],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 1437.745
+  },
+  "executed_at": "2026-12-13T04:47:35.052426+00:00"
+}

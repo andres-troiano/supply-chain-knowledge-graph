@@ -1,0 +1,1116 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-M03",
+  "system_id": "C2",
+  "question_text": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-M03",
+    "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+    "strategy": "text_to_cypher"
+  },
+  "interpretation_and_selection": {
+    "strategy": "text_to_cypher",
+    "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+    "text_to_cypher": {
+      "generation_status": "query_generated",
+      "validation_outcome": "accepted",
+      "execution_outcome": "empty"
+    }
+  },
+  "complete_retrieval_result": {
+    "query": {
+      "operation": "text_to_cypher",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": false,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "text_to_cypher",
+      "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+      "cypher": "MATCH (s:Supplier {id: $supplier_id})-[:OPERATES]->(f:Facility)\nWHERE f.city = $city\nMATCH (f)-[:PRODUCES]->(seed:Item)\nMATCH (seed)-[:USED_IN*0..10]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN DISTINCT o.id AS order_id, o.due_date AS due_date, o.status AS status\nORDER BY order_id",
+      "parameters": {
+        "supplier_id": "ESUP-0002",
+        "city": "Austin"
+      },
+      "generation_status": "query_generated",
+      "generation_trace": {
+        "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+        "mode": "natural_language",
+        "known_entities": [],
+        "candidates": [
+          {
+            "entity_id": "ESUP-0002",
+            "entity_type": "Supplier",
+            "canonical_name": "Nordic Sensors Inc.",
+            "description": null,
+            "matched_surface": "Nordic Sensors Inc.",
+            "match_method": "substring_name",
+            "match_score": 85.0
+          }
+        ],
+        "generation_attempts": [
+          {
+            "attempt_index": 0,
+            "status": "query_generated",
+            "cypher": "MATCH (s:Supplier {id: $supplier_id})-[:OPERATES]->(f:Facility)\nWHERE f.city = $city\nMATCH (f)-[:PRODUCES]->(seed:Item)\nMATCH (seed)-[:USED_IN*0..10]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN DISTINCT o.id AS order_id, o.due_date AS due_date, o.status AS status\nORDER BY order_id",
+            "parameters": {
+              "supplier_id": "ESUP-0002",
+              "city": "Austin"
+            },
+            "expected_result_type": "records",
+            "selected_entity_ids": [
+              "ESUP-0002"
+            ],
+            "assumptions": [
+              "The phrase 'Austin campus of Nordic Sensors' is interpreted as a Facility operated by supplier ESUP-0002 with city = 'Austin'.",
+              "Structural exposure is modeled only through BOM reachability from items produced at that facility; no incident node is used."
+            ],
+            "abstention_reason": null,
+            "unresolved_mentions": [],
+            "raw": {
+              "status": "query_generated",
+              "cypher": "MATCH (s:Supplier {id: $supplier_id})-[:OPERATES]->(f:Facility)\nWHERE f.city = $city\nMATCH (f)-[:PRODUCES]->(seed:Item)\nMATCH (seed)-[:USED_IN*0..10]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN DISTINCT o.id AS order_id, o.due_date AS due_date, o.status AS status\nORDER BY order_id",
+              "parameters": [
+                {
+                  "name": "supplier_id",
+                  "value_type": "string",
+                  "string_value": "ESUP-0002",
+                  "int_value": null,
+                  "float_value": null,
+                  "bool_value": null
+                },
+                {
+                  "name": "city",
+                  "value_type": "string",
+                  "string_value": "Austin",
+                  "int_value": null,
+                  "float_value": null,
+                  "bool_value": null
+                }
+              ],
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "ESUP-0002"
+              ],
+              "assumptions": [
+                "The phrase 'Austin campus of Nordic Sensors' is interpreted as a Facility operated by supplier ESUP-0002 with city = 'Austin'.",
+                "Structural exposure is modeled only through BOM reachability from items produced at that facility; no incident node is used."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "notes": [
+                "Pending-order filter required.",
+                "Using DISTINCT orders to avoid duplicate paths.",
+                "Zero BOM hops are included because an item produced at the facility may itself be directly ordered."
+              ]
+            },
+            "cache_status": "miss_paid",
+            "repair_of_attempt": null,
+            "error": null
+          }
+        ],
+        "validation": {
+          "outcome": "accepted",
+          "reasons": [],
+          "labels_found": [
+            "Facility",
+            "Item",
+            "Order",
+            "Supplier"
+          ],
+          "relationship_types_found": [
+            "OPERATES",
+            "PRODUCES",
+            "REQUIRED_BY",
+            "USED_IN"
+          ],
+          "properties_found": [
+            "city",
+            "due_date",
+            "id",
+            "status"
+          ],
+          "max_variable_length_observed": 10,
+          "explain_query_type": "r",
+          "explain_ms": 60.654833003354724
+        },
+        "execution": {
+          "outcome": "empty",
+          "columns": [
+            "order_id",
+            "due_date",
+            "status"
+          ],
+          "rows": [],
+          "row_count": 0,
+          "truncated": false,
+          "truncation_reason": null,
+          "execution_ms": 10.167249994992744,
+          "serialized_bytes": 2,
+          "error": null,
+          "generated_limit_present": false,
+          "external_row_cap_applied": false
+        },
+        "prompt_configuration_id": "t2c-schema-v1",
+        "schema_version": "m5.2-canonical-schema-1.0.0",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+        "diagnostics": {
+          "candidate_ms": 55.565,
+          "known_entity_errors": [],
+          "validation_ms": 61.258,
+          "execution_ms": 10.199,
+          "enrichment_ms": 0.007,
+          "total_ms": 2088.796
+        }
+      }
+    },
+    "answer": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "payload": {
+        "columns": [
+          "order_id",
+          "due_date",
+          "status"
+        ],
+        "rows": [],
+        "row_count": 0,
+        "expected_result_type": "records",
+        "assumptions": [
+          "The phrase 'Austin campus of Nordic Sensors' is interpreted as a Facility operated by supplier ESUP-0002 with city = 'Austin'.",
+          "Structural exposure is modeled only through BOM reachability from items produced at that facility; no incident node is used."
+        ],
+        "selected_entity_ids": [
+          "ESUP-0002"
+        ]
+      },
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {},
+      "paths": [],
+      "evidence": {},
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 0,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "explain_query_type=r"
+      ],
+      "execution_complete": true,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_established",
+      "validation_outcome": "accepted",
+      "execution_outcome": "empty",
+      "vector_search_mode": null,
+      "semantic_relevance": "not_assessed",
+      "semantic_seed_recall": "not_applicable",
+      "structural_complete_for_selected_seeds": null,
+      "global_semantic_completeness": "not_applicable"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "text_to_cypher",
+    "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+    "computed_results": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "strategy": "text_to_cypher",
+      "payload": {
+        "columns": [
+          "order_id",
+          "due_date",
+          "status"
+        ],
+        "rows": [],
+        "row_count": 0,
+        "expected_result_type": "records",
+        "assumptions": [
+          "The phrase 'Austin campus of Nordic Sensors' is interpreted as a Facility operated by supplier ESUP-0002 with city = 'Austin'.",
+          "Structural exposure is modeled only through BOM reachability from items produced at that facility; no incident node is used."
+        ],
+        "selected_entity_ids": [
+          "ESUP-0002"
+        ]
+      },
+      "counts": {
+        "row_count": 0
+      }
+    },
+    "supporting_facts": [],
+    "supporting_paths": [],
+    "supporting_evidence": [],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Unknown attributes must not be interpreted as zero."
+    ],
+    "mandatory_qualifications": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Unknown attributes must not be interpreted as zero.",
+      "Supporting fact-level provenance for this dynamic query result is not established."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 338,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": true,
+      "execution_outcome": "empty",
+      "validation_outcome": "accepted",
+      "generation_status": "query_generated",
+      "global_semantic_completeness": "not_applicable",
+      "semantic_seed_recall": "not_applicable",
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.097,
+      "original_retrieval_result_bytes": 6729,
+      "assembled_context_bytes": 2672,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "context_size_and_truncation": {
+    "diagnostics": {
+      "assembly_ms": 0.097,
+      "original_retrieval_result_bytes": 6729,
+      "assembled_context_bytes": 2672,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    }
+  },
+  "raw_generation": {
+    "status": "empty_result",
+    "answer": "No pending orders were returned for the hypothetical BOM-reachability exposure query seeded from the Austin campus of Nordic Sensors.",
+    "references": [
+      "R1"
+    ],
+    "explanation": "The assembled context indicates an accepted, empty computed result for the dynamic query. The query used the Austin facility assumption for supplier ESUP-0002 and modeled structural exposure only through BOM reachability from items produced there, but the result set contains no rows.",
+    "explanation_references": [
+      "R1",
+      "Q1",
+      "Q2",
+      "Q4"
+    ],
+    "limitations": [
+      "This is a computational trace, not source evidence.",
+      "Semantic correctness is not assessed for the dynamically generated query.",
+      "Supporting fact-level provenance for this dynamic query result is not established.",
+      "Unknown attributes must not be interpreted as zero."
+    ],
+    "computed_field_echo": {
+      "row_count": "0"
+    },
+    "raw": {
+      "status": "empty_result",
+      "answer": "No pending orders were returned for the hypothetical BOM-reachability exposure query seeded from the Austin campus of Nordic Sensors.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "The assembled context indicates an accepted, empty computed result for the dynamic query. The query used the Austin facility assumption for supplier ESUP-0002 and modeled structural exposure only through BOM reachability from items produced there, but the result set contains no rows.",
+      "explanation_references": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q4"
+      ],
+      "limitations": [
+        "This is a computational trace, not source evidence.",
+        "Semantic correctness is not assessed for the dynamically generated query.",
+        "Supporting fact-level provenance for this dynamic query result is not established.",
+        "Unknown attributes must not be interpreted as zero."
+      ],
+      "computed_field_echo": [
+        {
+          "key": "row_count",
+          "value": "0"
+        }
+      ]
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Semantic correctness is not_assessed for dynamic",
+      "missing_mandatory_qualification_in_generation:Executed Cypher is a computational trace, not or"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.024"
+    ]
+  },
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "generated",
+    "status": "empty_result"
+  },
+  "final_answer_text": "No pending orders were returned for the hypothetical BOM-reachability exposure query seeded from the Austin campus of Nordic Sensors.\n\nThe assembled context indicates an accepted, empty computed result for the dynamic query. The query used the Austin facility assumption for supplier ESUP-0002 and modeled structural exposure only through BOM reachability from items produced there, but the result set contains no rows.\n\nReferences: R1, Q1, Q2, Q4\n\nLimitations:\n- This is a computational trace, not source evidence.\n- Semantic correctness is not assessed for the dynamically generated query.\n- Supporting fact-level provenance for this dynamic query result is not established.\n- Unknown attributes must not be interpreted as zero.\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Executed Cypher is a computational trace, not original source evidence.\n\nAuthoritative computed values: row_count=0",
+  "final_status": "empty_result",
+  "rendered": {
+    "text": "No pending orders were returned for the hypothetical BOM-reachability exposure query seeded from the Austin campus of Nordic Sensors.\n\nThe assembled context indicates an accepted, empty computed result for the dynamic query. The query used the Austin facility assumption for supplier ESUP-0002 and modeled structural exposure only through BOM reachability from items produced there, but the result set contains no rows.\n\nReferences: R1, Q1, Q2, Q4\n\nLimitations:\n- This is a computational trace, not source evidence.\n- Semantic correctness is not assessed for the dynamically generated query.\n- Supporting fact-level provenance for this dynamic query result is not established.\n- Unknown attributes must not be interpreted as zero.\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Executed Cypher is a computational trace, not original source evidence.\n\nAuthoritative computed values: row_count=0",
+    "status": "empty_result",
+    "references_cited": [
+      "R1",
+      "Q1",
+      "Q2",
+      "Q4"
+    ],
+    "mandatory_qualifications": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Unknown attributes must not be interpreted as zero.",
+      "Supporting fact-level provenance for this dynamic query result is not established."
+    ],
+    "computed_values_injected": {
+      "row_count": 0
+    },
+    "presentation": "generated"
+  },
+  "qa_result": {
+    "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+    "strategy": "text_to_cypher",
+    "retrieval_trace": {
+      "strategy": "text_to_cypher",
+      "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+      "text_to_cypher": {
+        "generation_status": "query_generated",
+        "validation_outcome": "accepted",
+        "execution_outcome": "empty"
+      }
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+        "cypher": "MATCH (s:Supplier {id: $supplier_id})-[:OPERATES]->(f:Facility)\nWHERE f.city = $city\nMATCH (f)-[:PRODUCES]->(seed:Item)\nMATCH (seed)-[:USED_IN*0..10]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN DISTINCT o.id AS order_id, o.due_date AS due_date, o.status AS status\nORDER BY order_id",
+        "parameters": {
+          "supplier_id": "ESUP-0002",
+          "city": "Austin"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [
+            {
+              "entity_id": "ESUP-0002",
+              "entity_type": "Supplier",
+              "canonical_name": "Nordic Sensors Inc.",
+              "description": null,
+              "matched_surface": "Nordic Sensors Inc.",
+              "match_method": "substring_name",
+              "match_score": 85.0
+            }
+          ],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (s:Supplier {id: $supplier_id})-[:OPERATES]->(f:Facility)\nWHERE f.city = $city\nMATCH (f)-[:PRODUCES]->(seed:Item)\nMATCH (seed)-[:USED_IN*0..10]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN DISTINCT o.id AS order_id, o.due_date AS due_date, o.status AS status\nORDER BY order_id",
+              "parameters": {
+                "supplier_id": "ESUP-0002",
+                "city": "Austin"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "ESUP-0002"
+              ],
+              "assumptions": [
+                "The phrase 'Austin campus of Nordic Sensors' is interpreted as a Facility operated by supplier ESUP-0002 with city = 'Austin'.",
+                "Structural exposure is modeled only through BOM reachability from items produced at that facility; no incident node is used."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (s:Supplier {id: $supplier_id})-[:OPERATES]->(f:Facility)\nWHERE f.city = $city\nMATCH (f)-[:PRODUCES]->(seed:Item)\nMATCH (seed)-[:USED_IN*0..10]->(ordered:Item)-[:REQUIRED_BY]->(o:Order {status: 'pending'})\nRETURN DISTINCT o.id AS order_id, o.due_date AS due_date, o.status AS status\nORDER BY order_id",
+                "parameters": [
+                  {
+                    "name": "supplier_id",
+                    "value_type": "string",
+                    "string_value": "ESUP-0002",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  },
+                  {
+                    "name": "city",
+                    "value_type": "string",
+                    "string_value": "Austin",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "ESUP-0002"
+                ],
+                "assumptions": [
+                  "The phrase 'Austin campus of Nordic Sensors' is interpreted as a Facility operated by supplier ESUP-0002 with city = 'Austin'.",
+                  "Structural exposure is modeled only through BOM reachability from items produced at that facility; no incident node is used."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Pending-order filter required.",
+                  "Using DISTINCT orders to avoid duplicate paths.",
+                  "Zero BOM hops are included because an item produced at the facility may itself be directly ordered."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Item",
+              "Order",
+              "Supplier"
+            ],
+            "relationship_types_found": [
+              "OPERATES",
+              "PRODUCES",
+              "REQUIRED_BY",
+              "USED_IN"
+            ],
+            "properties_found": [
+              "city",
+              "due_date",
+              "id",
+              "status"
+            ],
+            "max_variable_length_observed": 10,
+            "explain_query_type": "r",
+            "explain_ms": 60.654833003354724
+          },
+          "execution": {
+            "outcome": "empty",
+            "columns": [
+              "order_id",
+              "due_date",
+              "status"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 10.167249994992744,
+            "serialized_bytes": 2,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 55.565,
+            "known_entity_errors": [],
+            "validation_ms": 61.258,
+            "execution_ms": 10.199,
+            "enrichment_ms": 0.007,
+            "total_ms": 2088.796
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "order_id",
+            "due_date",
+            "status"
+          ],
+          "rows": [],
+          "row_count": 0,
+          "expected_result_type": "records",
+          "assumptions": [
+            "The phrase 'Austin campus of Nordic Sensors' is interpreted as a Facility operated by supplier ESUP-0002 with city = 'Austin'.",
+            "Structural exposure is modeled only through BOM reachability from items produced at that facility; no incident node is used."
+          ],
+          "selected_entity_ids": [
+            "ESUP-0002"
+          ]
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 0,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "empty",
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "text_to_cypher",
+      "question": "After identifying the Austin campus of Nordic Sensors, list pending orders that would be structurally exposed if that campus's productions were disrupted\u2014using only BOM reachability from its produced items as a hypothetical seed, not as an asserted incident.",
+      "computed_results": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "strategy": "text_to_cypher",
+        "payload": {
+          "columns": [
+            "order_id",
+            "due_date",
+            "status"
+          ],
+          "rows": [],
+          "row_count": 0,
+          "expected_result_type": "records",
+          "assumptions": [
+            "The phrase 'Austin campus of Nordic Sensors' is interpreted as a Facility operated by supplier ESUP-0002 with city = 'Austin'.",
+            "Structural exposure is modeled only through BOM reachability from items produced at that facility; no incident node is used."
+          ],
+          "selected_entity_ids": [
+            "ESUP-0002"
+          ]
+        },
+        "counts": {
+          "row_count": 0
+        }
+      },
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 338,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": true,
+        "execution_outcome": "empty",
+        "validation_outcome": "accepted",
+        "generation_status": "query_generated",
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.097,
+        "original_retrieval_result_bytes": 6729,
+        "assembled_context_bytes": 2672,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "text_to_cypher",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "text_to_cypher",
+            "counts": {
+              "row_count": 0
+            },
+            "found": true
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Semantic correctness is not_assessed for dynamically generated queries.",
+          "payload": {
+            "text": "Semantic correctness is not_assessed for dynamically generated queries."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Executed Cypher is a computational trace, not original source evidence.",
+          "payload": {
+            "text": "Executed Cypher is a computational trace, not original source evidence."
+          }
+        },
+        "Q3": {
+          "ref_id": "Q3",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Unknown attributes must not be interpreted as zero.",
+          "payload": {
+            "text": "Unknown attributes must not be interpreted as zero."
+          }
+        },
+        "Q4": {
+          "ref_id": "Q4",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Supporting fact-level provenance for this dynamic query result is not established.",
+          "payload": {
+            "text": "Supporting fact-level provenance for this dynamic query result is not established."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "empty_result",
+      "answer": "No pending orders were returned for the hypothetical BOM-reachability exposure query seeded from the Austin campus of Nordic Sensors.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "The assembled context indicates an accepted, empty computed result for the dynamic query. The query used the Austin facility assumption for supplier ESUP-0002 and modeled structural exposure only through BOM reachability from items produced there, but the result set contains no rows.",
+      "explanation_references": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q4"
+      ],
+      "limitations": [
+        "This is a computational trace, not source evidence.",
+        "Semantic correctness is not assessed for the dynamically generated query.",
+        "Supporting fact-level provenance for this dynamic query result is not established.",
+        "Unknown attributes must not be interpreted as zero."
+      ],
+      "computed_field_echo": {
+        "row_count": "0"
+      },
+      "raw": {
+        "status": "empty_result",
+        "answer": "No pending orders were returned for the hypothetical BOM-reachability exposure query seeded from the Austin campus of Nordic Sensors.",
+        "references": [
+          "R1"
+        ],
+        "explanation": "The assembled context indicates an accepted, empty computed result for the dynamic query. The query used the Austin facility assumption for supplier ESUP-0002 and modeled structural exposure only through BOM reachability from items produced there, but the result set contains no rows.",
+        "explanation_references": [
+          "R1",
+          "Q1",
+          "Q2",
+          "Q4"
+        ],
+        "limitations": [
+          "This is a computational trace, not source evidence.",
+          "Semantic correctness is not assessed for the dynamically generated query.",
+          "Supporting fact-level provenance for this dynamic query result is not established.",
+          "Unknown attributes must not be interpreted as zero."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "row_count",
+            "value": "0"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Semantic correctness is not_assessed for dynamic",
+        "missing_mandatory_qualification_in_generation:Executed Cypher is a computational trace, not or"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.024"
+      ]
+    },
+    "rendered": {
+      "text": "No pending orders were returned for the hypothetical BOM-reachability exposure query seeded from the Austin campus of Nordic Sensors.\n\nThe assembled context indicates an accepted, empty computed result for the dynamic query. The query used the Austin facility assumption for supplier ESUP-0002 and modeled structural exposure only through BOM reachability from items produced there, but the result set contains no rows.\n\nReferences: R1, Q1, Q2, Q4\n\nLimitations:\n- This is a computational trace, not source evidence.\n- Semantic correctness is not assessed for the dynamically generated query.\n- Supporting fact-level provenance for this dynamic query result is not established.\n- Unknown attributes must not be interpreted as zero.\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Executed Cypher is a computational trace, not original source evidence.\n\nAuthoritative computed values: row_count=0",
+      "status": "empty_result",
+      "references_cited": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q4"
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_values_injected": {
+        "row_count": 0
+      },
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.097,
+        "original_retrieval_result_bytes": 6729,
+        "assembled_context_bytes": 2672,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 1532.558,
+        "cost_usd": 0.0021014999999999996,
+        "input_tokens": 1728,
+        "output_tokens": 179,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "empty_result",
+          "answer": "No pending orders were returned for the hypothetical BOM-reachability exposure query seeded from the Austin campus of Nordic Sensors.",
+          "references": [
+            "R1"
+          ],
+          "explanation": "The assembled context indicates an accepted, empty computed result for the dynamic query. The query used the Austin facility assumption for supplier ESUP-0002 and modeled structural exposure only through BOM reachability from items produced there, but the result set contains no rows.",
+          "explanation_references": [
+            "R1",
+            "Q1",
+            "Q2",
+            "Q4"
+          ],
+          "limitations": [
+            "This is a computational trace, not source evidence.",
+            "Semantic correctness is not assessed for the dynamically generated query.",
+            "Supporting fact-level provenance for this dynamic query result is not established.",
+            "Unknown attributes must not be interpreted as zero."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "row_count",
+              "value": "0"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 5440
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": false,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [
+          "missing_mandatory_qualification_in_generation:Semantic correctness is not_assessed for dynamic",
+          "missing_mandatory_qualification_in_generation:Executed Cypher is a computational trace, not or"
+        ],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.024"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 50
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.097,
+      "original_retrieval_result_bytes": 6729,
+      "assembled_context_bytes": 2672,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 1532.558,
+      "cost_usd": 0.0021014999999999996,
+      "input_tokens": 1728,
+      "output_tokens": 179,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "empty_result",
+        "answer": "No pending orders were returned for the hypothetical BOM-reachability exposure query seeded from the Austin campus of Nordic Sensors.",
+        "references": [
+          "R1"
+        ],
+        "explanation": "The assembled context indicates an accepted, empty computed result for the dynamic query. The query used the Austin facility assumption for supplier ESUP-0002 and modeled structural exposure only through BOM reachability from items produced there, but the result set contains no rows.",
+        "explanation_references": [
+          "R1",
+          "Q1",
+          "Q2",
+          "Q4"
+        ],
+        "limitations": [
+          "This is a computational trace, not source evidence.",
+          "Semantic correctness is not assessed for the dynamically generated query.",
+          "Supporting fact-level provenance for this dynamic query result is not established.",
+          "Unknown attributes must not be interpreted as zero."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "row_count",
+            "value": "0"
+          }
+        ]
+      },
+      "estimated_prompt_chars": 5440
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Semantic correctness is not_assessed for dynamic",
+        "missing_mandatory_qualification_in_generation:Executed Cypher is a computational trace, not or"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.024"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 50
+  },
+  "latency_ms": 3635.69,
+  "ledger_spend_usd_after": 0.6161754999999999,
+  "executed_at": "2026-12-13T04:50:48.854377+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

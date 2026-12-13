@@ -1,0 +1,751 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-S02",
+  "system_id": "B",
+  "question_text": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "B:entity:Incident:EINC-002",
+        "score": 1.0,
+        "rank": 1,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "EINC-002",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "EINC-002"
+          ],
+          "lexical_matched_ids": [
+            "EINC-002"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:fact:FACT-EINC-002-EFAC-003801",
+        "score": 1.0,
+        "rank": 2,
+        "metadata": {
+          "fact_id": "FACT-EINC-002-EFAC-003801",
+          "predicate": "AFFECTS",
+          "unit_type": "fact_card",
+          "system_id": "B",
+          "source_ids": [
+            "FACT-EINC-002-EFAC-003801",
+            "EINC-002",
+            "EFAC-003801"
+          ],
+          "lexical_matched_ids": [
+            "EINC-002"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC007:A1",
+        "score": 0.5483190333489903,
+        "rank": 3,
+        "metadata": {
+          "assertion_uid": "EDOC007:A1",
+          "disposition": "rejected_or_unendorsed",
+          "epistemic_status": "non_accepted",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC007:A1",
+            "EDOC007",
+            "EFAC-003801",
+            "EITM-0062"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC018:A1",
+        "score": 0.5220623651827618,
+        "rank": 4,
+        "metadata": {
+          "assertion_uid": "EDOC018:A1",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC018:A1",
+            "EDOC018",
+            "EFAC-001001",
+            "EITM-0018"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC022:A1",
+        "score": 0.5220361875345094,
+        "rank": 5,
+        "metadata": {
+          "assertion_uid": "EDOC022:A1",
+          "disposition": "rejected_or_unendorsed",
+          "epistemic_status": "non_accepted",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC022:A1",
+            "EDOC022",
+            "DOCINC-EDOC022-EV1",
+            "EFAC-003101"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC002:A1",
+        "score": 0.5149756538485367,
+        "rank": 6,
+        "metadata": {
+          "assertion_uid": "EDOC002:A1",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC002:A1",
+            "EDOC002",
+            "DOCINC-EDOC002-EV1",
+            "EFAC-001102"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC002:A2",
+        "score": 0.5130781364031015,
+        "rank": 7,
+        "metadata": {
+          "assertion_uid": "EDOC002:A2",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC002:A2",
+            "EDOC002",
+            "DOCINC-EDOC002-EV1",
+            "EFAC-001601"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC102:A1",
+        "score": 0.5108355356295697,
+        "rank": 8,
+        "metadata": {
+          "assertion_uid": "EDOC102:A1",
+          "disposition": "negative_assertion",
+          "epistemic_status": "non_accepted",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC102:A1",
+            "EDOC102",
+            "EFAC-003802",
+            "EITM-0024"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC023:A1",
+        "score": 0.5103104067541572,
+        "rank": 9,
+        "metadata": {
+          "assertion_uid": "EDOC023:A1",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC023:A1",
+            "EDOC023",
+            "DOCINC-EDOC023-E1",
+            "EFAC-000701"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC090:A1",
+        "score": 0.5090455786077451,
+        "rank": 10,
+        "metadata": {
+          "assertion_uid": "EDOC090:A1",
+          "disposition": "eligible_relationship_corroboration",
+          "epistemic_status": "non_accepted",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC090:A1",
+            "EDOC090",
+            "EFAC-001701",
+            "EITM-0167"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC065:A1",
+        "score": 0.5076088553193048,
+        "rank": 11,
+        "metadata": {
+          "assertion_uid": "EDOC065:A1",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC065:A1",
+            "EDOC065",
+            "DOCINC-EDOC065-EV1",
+            "EFAC-002702"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC065:A2",
+        "score": 0.5068364700415231,
+        "rank": 12,
+        "metadata": {
+          "assertion_uid": "EDOC065:A2",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC065:A2",
+            "EDOC065",
+            "DOCINC-EDOC065-EV1",
+            "EFAC-003201"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [
+        "EINC-002"
+      ],
+      "n_lexical": 2,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_b",
+      "question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "B:entity:Incident:EINC-002",
+          "unit_type": "entity_card",
+          "score": 1.0,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-002\nATTRIBUTES:\n  description: \n  id: EINC-002\n  start_date: 2026-02-20\n  status: open\n  type: quality_issue\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "B:fact:FACT-EINC-002-EFAC-003801",
+          "unit_type": "fact_card",
+          "score": 1.0,
+          "text": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-002-EFAC-003801\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-002\nOBJECT Facility:EFAC-003801\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"impact\", \"record_key\": \"EINC-002:RL-552415\", \"content\": \"{\\\"incident_ref\\\": \\\"EINC-002\\\", \\\"location_id\\\": \\\"RL-552415\\\"}\", \"role\": \"supports\"}]\nDOCUMENTARY_EVIDENCE:\n(none)\nSTATUS accepted_relationship",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "B:assertion:EDOC007:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5483190333489903,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC007:A1\nDOCUMENT_ID EDOC007\nPREDICATE PRODUCES\nPOLARITY negative\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE rejected\nSUBJECT_CANONICAL_ID EFAC-003801\nOBJECT_CANONICAL_ID EITM-0062\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION rejected_or_unendorsed\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "B:assertion:EDOC018:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5220623651827618,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC018:A1\nDOCUMENT_ID EDOC018\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001001\nOBJECT_CANONICAL_ID EITM-0018\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": 31, \"lead_time_status\": \"stated\", \"lead_time_text\": \"31 days\"}\nEVIDENCE:\n- Customers can now source motor controller, stainless type from Cipher Manchester Plant, where it is produced in-house.\n- Customers can expect a lead time of 31 days.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "B:assertion:EDOC022:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5220361875345094,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC022:A1\nDOCUMENT_ID EDOC022\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY possible\nTEMPORAL_SCOPE unspecified\nSOURCE_STANCE reported\nSUBJECT_CANONICAL_ID DOCINC-EDOC022-EV1\nOBJECT_CANONICAL_ID EFAC-003101\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION rejected_or_unendorsed\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Some posts alleged flooding at Bluepeak Osaka Factory.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "B:assertion:EDOC002:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5149756538485367,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A1\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-001102\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "B:assertion:EDOC002:A2",
+          "unit_type": "assertion_card",
+          "score": 0.5130781364031015,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A2\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-001601\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "B:assertion:EDOC102:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5108355356295697,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC102:A1\nDOCUMENT_ID EDOC102\nPREDICATE PRODUCES\nPOLARITY negative\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-003802\nOBJECT_CANONICAL_ID EITM-0024\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION negative_assertion\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- Summit Turin Plant does not produce compressor unit, stainless type.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "B:assertion:EDOC023:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5103104067541572,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC023:A1\nDOCUMENT_ID EDOC023\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC023-E1\nOBJECT_CANONICAL_ID EFAC-000701\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Granite Wroclaw Works has been dealing with a quality issue.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "B:assertion:EDOC090:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5090455786077451,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC090:A1\nDOCUMENT_ID EDOC090\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001701\nOBJECT_CANONICAL_ID EITM-0167\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_relationship_corroboration\nMATERIALIZATION_STATUS corroboration_only\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- The output at Delta Osaka Plant continues to include steering rack, low-noise type (item code EITM-0167).\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "B:assertion:EDOC065:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5076088553193048,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A1\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-002702\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "B:assertion:EDOC065:A2",
+          "unit_type": "assertion_card",
+          "score": 0.5068364700415231,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A2\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-003201\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [
+        {
+          "ref_id": "R3",
+          "unit_id": "B:assertion:EDOC007:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5483190333489903,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC007:A1\nDOCUMENT_ID EDOC007\nPREDICATE PRODUCES\nPOLARITY negative\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE rejected\nSUBJECT_CANONICAL_ID EFAC-003801\nOBJECT_CANONICAL_ID EITM-0062\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION rejected_or_unendorsed\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "B:assertion:EDOC022:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5220361875345094,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC022:A1\nDOCUMENT_ID EDOC022\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY possible\nTEMPORAL_SCOPE unspecified\nSOURCE_STANCE reported\nSUBJECT_CANONICAL_ID DOCINC-EDOC022-EV1\nOBJECT_CANONICAL_ID EFAC-003101\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION rejected_or_unendorsed\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Some posts alleged flooding at Bluepeak Osaka Factory.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "B:assertion:EDOC102:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5108355356295697,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC102:A1\nDOCUMENT_ID EDOC102\nPREDICATE PRODUCES\nPOLARITY negative\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-003802\nOBJECT_CANONICAL_ID EITM-0024\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION negative_assertion\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- Summit Turin Plant does not produce compressor unit, stainless type.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "B:assertion:EDOC090:A1",
+          "unit_type": "assertion_card",
+          "score": 0.5090455786077451,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC090:A1\nDOCUMENT_ID EDOC090\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001701\nOBJECT_CANONICAL_ID EITM-0167\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_relationship_corroboration\nMATERIALIZATION_STATUS corroboration_only\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- The output at Delta Osaka Plant continues to include steering rack, low-noise type (item code EITM-0167).\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        }
+      ],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 2395,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "B",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:EINC-002",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-002\nATTRIBUTES:\n  description: \n  id: EINC-002\n  start_date: 2026-02-20\n  status: open\n  type: quality_issue\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "B:entity:Incident:EINC-002",
+            "unit_type": "entity_card",
+            "score": 1.0,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-002\nATTRIBUTES:\n  description: \n  id: EINC-002\n  start_date: 2026-02-20\n  status: open\n  type: quality_issue\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:fact:FACT-EINC-002-EFAC-003801",
+          "summary": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-002-EFAC-003801\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-002\nOBJECT Facility:EFAC-003801\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"i",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "B:fact:FACT-EINC-002-EFAC-003801",
+            "unit_type": "fact_card",
+            "score": 1.0,
+            "text": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-002-EFAC-003801\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-002\nOBJECT Facility:EFAC-003801\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"impact\", \"record_key\": \"EINC-002:RL-552415\", \"content\": \"{\\\"incident_ref\\\": \\\"EINC-002\\\", \\\"location_id\\\": \\\"RL-552415\\\"}\", \"role\": \"supports\"}]\nDOCUMENTARY_EVIDENCE:\n(none)\nSTATUS accepted_relationship",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC007:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC007:A1\nDOCUMENT_ID EDOC007\nPREDICATE PRODUCES\nPOLARITY negative\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE rejected\nSUBJECT_CANONICAL_ID EFAC-003801\nOBJECT_CANONICAL_ID E",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "B:assertion:EDOC007:A1",
+            "unit_type": "assertion_card",
+            "score": 0.5483190333489903,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC007:A1\nDOCUMENT_ID EDOC007\nPREDICATE PRODUCES\nPOLARITY negative\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE rejected\nSUBJECT_CANONICAL_ID EFAC-003801\nOBJECT_CANONICAL_ID EITM-0062\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION rejected_or_unendorsed\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "non_accepted"
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC018:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC018:A1\nDOCUMENT_ID EDOC018\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001001\nOBJECT_CANONICAL_ID E",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "B:assertion:EDOC018:A1",
+            "unit_type": "assertion_card",
+            "score": 0.5220623651827618,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC018:A1\nDOCUMENT_ID EDOC018\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001001\nOBJECT_CANONICAL_ID EITM-0018\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": 31, \"lead_time_status\": \"stated\", \"lead_time_text\": \"31 days\"}\nEVIDENCE:\n- Customers can now source motor controller, stainless type from Cipher Manchester Plant, where it is produced in-house.\n- Customers can expect a lead time of 31 days.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC022:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC022:A1\nDOCUMENT_ID EDOC022\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY possible\nTEMPORAL_SCOPE unspecified\nSOURCE_STANCE reported\nSUBJECT_CANONICAL_ID DOCINC-EDOC022-EV1\nOBJECT_CANONICAL_ID EFAC-0",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "B:assertion:EDOC022:A1",
+            "unit_type": "assertion_card",
+            "score": 0.5220361875345094,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC022:A1\nDOCUMENT_ID EDOC022\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY possible\nTEMPORAL_SCOPE unspecified\nSOURCE_STANCE reported\nSUBJECT_CANONICAL_ID DOCINC-EDOC022-EV1\nOBJECT_CANONICAL_ID EFAC-003101\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION rejected_or_unendorsed\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Some posts alleged flooding at Bluepeak Osaka Factory.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "non_accepted"
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC002:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A1\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "B:assertion:EDOC002:A1",
+            "unit_type": "assertion_card",
+            "score": 0.5149756538485367,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A1\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-001102\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC002:A2",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A2\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "B:assertion:EDOC002:A2",
+            "unit_type": "assertion_card",
+            "score": 0.5130781364031015,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A2\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-001601\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC102:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC102:A1\nDOCUMENT_ID EDOC102\nPREDICATE PRODUCES\nPOLARITY negative\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-003802\nOBJECT_CANONICAL_ID E",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "B:assertion:EDOC102:A1",
+            "unit_type": "assertion_card",
+            "score": 0.5108355356295697,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC102:A1\nDOCUMENT_ID EDOC102\nPREDICATE PRODUCES\nPOLARITY negative\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-003802\nOBJECT_CANONICAL_ID EITM-0024\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION negative_assertion\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- Summit Turin Plant does not produce compressor unit, stainless type.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "non_accepted"
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC023:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC023:A1\nDOCUMENT_ID EDOC023\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC023-E1\nOBJECT_CANONICAL_ID EFAC-000",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "B:assertion:EDOC023:A1",
+            "unit_type": "assertion_card",
+            "score": 0.5103104067541572,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC023:A1\nDOCUMENT_ID EDOC023\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC023-E1\nOBJECT_CANONICAL_ID EFAC-000701\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Granite Wroclaw Works has been dealing with a quality issue.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC090:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC090:A1\nDOCUMENT_ID EDOC090\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001701\nOBJECT_CANONICAL_ID E",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "B:assertion:EDOC090:A1",
+            "unit_type": "assertion_card",
+            "score": 0.5090455786077451,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC090:A1\nDOCUMENT_ID EDOC090\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE current_at_publication\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001701\nOBJECT_CANONICAL_ID EITM-0167\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_relationship_corroboration\nMATERIALIZATION_STATUS corroboration_only\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- The output at Delta Osaka Plant continues to include steering rack, low-noise type (item code EITM-0167).\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "non_accepted"
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC065:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A1\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "B:assertion:EDOC065:A1",
+            "unit_type": "assertion_card",
+            "score": 0.5076088553193048,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A1\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-002702\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC065:A2",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A2\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "B:assertion:EDOC065:A2",
+            "unit_type": "assertion_card",
+            "score": 0.5068364700415231,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A2\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-003201\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 2395,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "abstained_insufficient_context",
+    "answer": "The retrieved context does not identify any customers structurally exposed by incident EINC-002 at Summit Eindhoven Factory. It only establishes that EINC-002 affects Facility:EFAC-003801, and the available facility/customer-related assertions are either non-accepted or about other entities.",
+    "references": [
+      "R1",
+      "R2"
+    ],
+    "explanation": "To answer which customers are structurally exposed, the context would need accepted facts linking Summit Eindhoven Factory to specific customer-facing products/orders or customer exposure paths. The only accepted incident fact is that EINC-002 affects EFAC-003801. A relevant product-production claim for EFAC-003801 is explicitly non-accepted and should not be used as support.",
+    "explanation_references": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "limitations": [
+      "Structural exposure does not imply actual production or delivery delays.",
+      "Known alternative production does not imply available capacity.",
+      "Unknown attribute values are not zero.",
+      "Retrieved text is not an exhaustive structured computation.",
+      "Non-accepted or conflicting claims must not be treated as accepted facts."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "abstained_insufficient_context",
+      "answer": "The retrieved context does not identify any customers structurally exposed by incident EINC-002 at Summit Eindhoven Factory. It only establishes that EINC-002 affects Facility:EFAC-003801, and the available facility/customer-related assertions are either non-accepted or about other entities.",
+      "references": [
+        "R1",
+        "R2"
+      ],
+      "explanation": "To answer which customers are structurally exposed, the context would need accepted facts linking Summit Eindhoven Factory to specific customer-facing products/orders or customer exposure paths. The only accepted incident fact is that EINC-002 affects EFAC-003801. A relevant product-production claim for EFAC-003801 is explicitly non-accepted and should not be used as support.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "limitations": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "The retrieved context does not identify any customers structurally exposed by incident EINC-002 at Summit Eindhoven Factory. It only establishes that EINC-002 affects Facility:EFAC-003801, and the available facility/customer-related assertions are either non-accepted or about other entities.",
+  "final_status": "abstained_insufficient_context",
+  "references": [
+    "R1",
+    "R2"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.005383499999999999,
+  "latency_ms": 2211.545,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/B"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-S02",
+    "question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+    "system": "B"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "abstained_insufficient_context",
+      "answer": "The retrieved context does not identify any customers structurally exposed by incident EINC-002 at Summit Eindhoven Factory. It only establishes that EINC-002 affects Facility:EFAC-003801, and the available facility/customer-related assertions are either non-accepted or about other entities.",
+      "references": [
+        "R1",
+        "R2"
+      ],
+      "explanation": "To answer which customers are structurally exposed, the context would need accepted facts linking Summit Eindhoven Factory to specific customer-facing products/orders or customer exposure paths. The only accepted incident fact is that EINC-002 affects EFAC-003801. A relevant product-production claim for EFAC-003801 is explicitly non-accepted and should not be used as support.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "limitations": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "abstained_insufficient_context",
+        "answer": "The retrieved context does not identify any customers structurally exposed by incident EINC-002 at Summit Eindhoven Factory. It only establishes that EINC-002 affects Facility:EFAC-003801, and the available facility/customer-related assertions are either non-accepted or about other entities.",
+        "references": [
+          "R1",
+          "R2"
+        ],
+        "explanation": "To answer which customers are structurally exposed, the context would need accepted facts linking Summit Eindhoven Factory to specific customer-facing products/orders or customer exposure paths. The only accepted incident fact is that EINC-002 affects EFAC-003801. A relevant product-production claim for EFAC-003801 is explicitly non-accepted and should not be used as support.",
+        "explanation_references": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "limitations": [
+          "Structural exposure does not imply actual production or delivery delays.",
+          "Known alternative production does not imply available capacity.",
+          "Unknown attribute values are not zero.",
+          "Retrieved text is not an exhaustive structured computation.",
+          "Non-accepted or conflicting claims must not be treated as accepted facts."
+        ],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 2216.513
+  },
+  "executed_at": "2026-12-13T04:47:11.361067+00:00"
+}

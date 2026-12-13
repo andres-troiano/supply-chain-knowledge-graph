@@ -1,0 +1,206 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-S12",
+  "system_id": "C1",
+  "question_text": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-S12",
+    "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+    "structured_selection": {
+      "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+      "status": "unsupported_composition",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "EINC-001",
+        "EFAC-001101"
+      ],
+      "assumptions": [
+        "Helix Basel Campus maps to facility EFAC-001101.",
+        "Labor-strike incident maps to incident EINC-001."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "EINC-001",
+          "entity_type": "Incident",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "EINC-001",
+          "match_method": "exact_id",
+          "match_score": 100.0
+        },
+        {
+          "entity_id": "EFAC-001101",
+          "entity_type": "Facility",
+          "canonical_name": "Helix Basel Campus",
+          "description": null,
+          "matched_surface": "Helix Basel Campus",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_composition",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "EINC-001",
+          "EFAC-001101"
+        ],
+        "assumptions": [
+          "Helix Basel Campus maps to facility EFAC-001101.",
+          "Labor-strike incident maps to incident EINC-001."
+        ],
+        "notes": [
+          "The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.",
+          "No single allowlisted operation supports this composed traversal; abstaining as unsupported composition."
+        ]
+      },
+      "validation_errors": [
+        "The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.",
+        "No single allowlisted operation supports this composed traversal; abstaining as unsupported composition."
+      ],
+      "notes": [
+        "The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.",
+        "No single allowlisted operation supports this composed traversal; abstaining as unsupported composition."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.; No single allowlisted operation supports this composed traversal; abstaining as unsupported composition.\n\nQualifications:\n- The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.\n- No single allowlisted operation supports this composed traversal; abstaining as unsupported composition.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.; No single allowlisted operation supports this composed traversal; abstaining as unsupported composition.\n\nQualifications:\n- The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.\n- No single allowlisted operation supports this composed traversal; abstaining as unsupported composition.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.",
+      "No single allowlisted operation supports this composed traversal; abstaining as unsupported composition."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+      "structured_selection": {
+        "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+        "status": "unsupported_composition",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "EINC-001",
+          "EFAC-001101"
+        ],
+        "assumptions": [
+          "Helix Basel Campus maps to facility EFAC-001101.",
+          "Labor-strike incident maps to incident EINC-001."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "EINC-001",
+            "entity_type": "Incident",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "EINC-001",
+            "match_method": "exact_id",
+            "match_score": 100.0
+          },
+          {
+            "entity_id": "EFAC-001101",
+            "entity_type": "Facility",
+            "canonical_name": "Helix Basel Campus",
+            "description": null,
+            "matched_surface": "Helix Basel Campus",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_composition",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "EINC-001",
+            "EFAC-001101"
+          ],
+          "assumptions": [
+            "Helix Basel Campus maps to facility EFAC-001101.",
+            "Labor-strike incident maps to incident EINC-001."
+          ],
+          "notes": [
+            "The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.",
+            "No single allowlisted operation supports this composed traversal; abstaining as unsupported composition."
+          ]
+        },
+        "validation_errors": [
+          "The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.",
+          "No single allowlisted operation supports this composed traversal; abstaining as unsupported composition."
+        ],
+        "notes": [
+          "The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.",
+          "No single allowlisted operation supports this composed traversal; abstaining as unsupported composition."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.; No single allowlisted operation supports this composed traversal; abstaining as unsupported composition.\n\nQualifications:\n- The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.\n- No single allowlisted operation supports this composed traversal; abstaining as unsupported composition.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The question requires chaining multiple operations: incident -> affected productions -> BOM-reachable finished items -> pending orders.",
+        "No single allowlisted operation supports this composed traversal; abstaining as unsupported composition."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1240.454,
+  "ledger_spend_usd_after": 0.45220750000000015,
+  "executed_at": "2026-12-13T04:49:02.412673+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

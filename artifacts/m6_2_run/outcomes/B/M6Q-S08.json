@@ -1,0 +1,717 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-S08",
+  "system_id": "B",
+  "question_text": "Compare structural pending-order exposure sizes for labor-strike incident EINC-001 at Helix Basel Campus versus quality-issue incident EINC-008 at Cedar Basel Foundry.",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "B:entity:Incident:EINC-001",
+        "score": 1.0,
+        "rank": 1,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "EINC-001",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "EINC-001"
+          ],
+          "lexical_matched_ids": [
+            "EINC-001"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Incident:EINC-008",
+        "score": 1.0,
+        "rank": 2,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "EINC-008",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "EINC-008"
+          ],
+          "lexical_matched_ids": [
+            "EINC-008"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:fact:FACT-EINC-001-EFAC-001101",
+        "score": 1.0,
+        "rank": 3,
+        "metadata": {
+          "fact_id": "FACT-EINC-001-EFAC-001101",
+          "predicate": "AFFECTS",
+          "unit_type": "fact_card",
+          "system_id": "B",
+          "source_ids": [
+            "FACT-EINC-001-EFAC-001101",
+            "EINC-001",
+            "EFAC-001101"
+          ],
+          "lexical_matched_ids": [
+            "EINC-001"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:fact:FACT-EINC-008-EFAC-000501",
+        "score": 1.0,
+        "rank": 4,
+        "metadata": {
+          "fact_id": "FACT-EINC-008-EFAC-000501",
+          "predicate": "AFFECTS",
+          "unit_type": "fact_card",
+          "system_id": "B",
+          "source_ids": [
+            "FACT-EINC-008-EFAC-000501",
+            "EINC-008",
+            "EFAC-000501"
+          ],
+          "lexical_matched_ids": [
+            "EINC-008"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC068:A1",
+        "score": 0.46948265763080144,
+        "rank": 5,
+        "metadata": {
+          "assertion_uid": "EDOC068:A1",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC068:A1",
+            "EDOC068",
+            "DOCINC-EDOC068-EV1",
+            "EFAC-003301"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC065:A1",
+        "score": 0.46940261959616375,
+        "rank": 6,
+        "metadata": {
+          "assertion_uid": "EDOC065:A1",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC065:A1",
+            "EDOC065",
+            "DOCINC-EDOC065-EV1",
+            "EFAC-002702"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC065:A2",
+        "score": 0.46845835224791166,
+        "rank": 7,
+        "metadata": {
+          "assertion_uid": "EDOC065:A2",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC065:A2",
+            "EDOC065",
+            "DOCINC-EDOC065-EV1",
+            "EFAC-003201"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Incident:DOCINC-EDOC068-EV1",
+        "score": 0.46502353580491024,
+        "rank": 8,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "DOCINC-EDOC068-EV1",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "DOCINC-EDOC068-EV1"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC002:A2",
+        "score": 0.4594261700041621,
+        "rank": 9,
+        "metadata": {
+          "assertion_uid": "EDOC002:A2",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC002:A2",
+            "EDOC002",
+            "DOCINC-EDOC002-EV1",
+            "EFAC-001601"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC002:A1",
+        "score": 0.45913719046676493,
+        "rank": 10,
+        "metadata": {
+          "assertion_uid": "EDOC002:A1",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC002:A1",
+            "EDOC002",
+            "DOCINC-EDOC002-EV1",
+            "EFAC-001102"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC053:A2",
+        "score": 0.4579319195304738,
+        "rank": 11,
+        "metadata": {
+          "assertion_uid": "EDOC053:A2",
+          "disposition": "eligible_novel_fact",
+          "epistemic_status": "accepted_or_corroborating",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC053:A2",
+            "EDOC053",
+            "DOCINC-EDOC053-EV1",
+            "EFAC-003902"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Incident:DOCINC-EDOC002-EV1",
+        "score": 0.4572996213739257,
+        "rank": 12,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "DOCINC-EDOC002-EV1",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "DOCINC-EDOC002-EV1"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [
+        "EINC-001",
+        "EINC-008"
+      ],
+      "n_lexical": 4,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_b",
+      "question": "Compare structural pending-order exposure sizes for labor-strike incident EINC-001 at Helix Basel Campus versus quality-issue incident EINC-008 at Cedar Basel Foundry.",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "B:entity:Incident:EINC-001",
+          "unit_type": "entity_card",
+          "score": 1.0,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-001\nATTRIBUTES:\n  description: \n  id: EINC-001\n  start_date: 2026-02-04\n  status: open\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "B:entity:Incident:EINC-008",
+          "unit_type": "entity_card",
+          "score": 1.0,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-008\nATTRIBUTES:\n  description: \n  id: EINC-008\n  start_date: 2026-03-14\n  status: mitigated\n  type: quality_issue\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "B:fact:FACT-EINC-001-EFAC-001101",
+          "unit_type": "fact_card",
+          "score": 1.0,
+          "text": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-001-EFAC-001101\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-001\nOBJECT Facility:EFAC-001101\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"impact\", \"record_key\": \"EINC-001:RL-203577\", \"content\": \"{\\\"incident_ref\\\": \\\"EINC-001\\\", \\\"location_id\\\": \\\"RL-203577\\\"}\", \"role\": \"supports\"}]\nDOCUMENTARY_EVIDENCE:\n(none)\nSTATUS accepted_relationship",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "B:fact:FACT-EINC-008-EFAC-000501",
+          "unit_type": "fact_card",
+          "score": 1.0,
+          "text": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-008-EFAC-000501\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-008\nOBJECT Facility:EFAC-000501\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"impact\", \"record_key\": \"EINC-008:RL-823228\", \"content\": \"{\\\"incident_ref\\\": \\\"EINC-008\\\", \\\"location_id\\\": \\\"RL-823228\\\"}\", \"role\": \"supports\"}]\nDOCUMENTARY_EVIDENCE:\n(none)\nSTATUS accepted_relationship",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "B:assertion:EDOC068:A1",
+          "unit_type": "assertion_card",
+          "score": 0.46948265763080144,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC068:A1\nDOCUMENT_ID EDOC068\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC068-EV1\nOBJECT_CANONICAL_ID EFAC-003301\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A labor strike struck Orbit Malmo Campus on 16 April 2026, interrupting production.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "B:assertion:EDOC065:A1",
+          "unit_type": "assertion_card",
+          "score": 0.46940261959616375,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A1\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-002702\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "B:assertion:EDOC065:A2",
+          "unit_type": "assertion_card",
+          "score": 0.46845835224791166,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A2\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-003201\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "B:entity:Incident:DOCINC-EDOC068-EV1",
+          "unit_type": "entity_card",
+          "score": 0.46502353580491024,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC068-EV1\nATTRIBUTES:\n  description: Labor strike at Orbit Malmo Campus interrupting production\n  id: DOCINC-EDOC068-EV1\n  start_date: 2026-04-16\n  status: mitigated\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "B:assertion:EDOC002:A2",
+          "unit_type": "assertion_card",
+          "score": 0.4594261700041621,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A2\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-001601\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "B:assertion:EDOC002:A1",
+          "unit_type": "assertion_card",
+          "score": 0.45913719046676493,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A1\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-001102\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "B:assertion:EDOC053:A2",
+          "unit_type": "assertion_card",
+          "score": 0.4579319195304738,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC053:A2\nDOCUMENT_ID EDOC053\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC053-EV1\nOBJECT_CANONICAL_ID EFAC-003902\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "accepted_or_corroborating"
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "B:entity:Incident:DOCINC-EDOC002-EV1",
+          "unit_type": "entity_card",
+          "score": 0.4572996213739257,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC002-EV1\nATTRIBUTES:\n  description: Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.\n  id: DOCINC-EDOC002-EV1\n  start_date: 2026-02-05\n  status: open\n  type: \nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1978,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "B",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:EINC-001",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-001\nATTRIBUTES:\n  description: \n  id: EINC-001\n  start_date: 2026-02-04\n  status: open\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "B:entity:Incident:EINC-001",
+            "unit_type": "entity_card",
+            "score": 1.0,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-001\nATTRIBUTES:\n  description: \n  id: EINC-001\n  start_date: 2026-02-04\n  status: open\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:EINC-008",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-008\nATTRIBUTES:\n  description: \n  id: EINC-008\n  start_date: 2026-03-14\n  status: mitigated\n  type: quality_issue\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "B:entity:Incident:EINC-008",
+            "unit_type": "entity_card",
+            "score": 1.0,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-008\nATTRIBUTES:\n  description: \n  id: EINC-008\n  start_date: 2026-03-14\n  status: mitigated\n  type: quality_issue\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:fact:FACT-EINC-001-EFAC-001101",
+          "summary": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-001-EFAC-001101\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-001\nOBJECT Facility:EFAC-001101\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"i",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "B:fact:FACT-EINC-001-EFAC-001101",
+            "unit_type": "fact_card",
+            "score": 1.0,
+            "text": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-001-EFAC-001101\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-001\nOBJECT Facility:EFAC-001101\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"impact\", \"record_key\": \"EINC-001:RL-203577\", \"content\": \"{\\\"incident_ref\\\": \\\"EINC-001\\\", \\\"location_id\\\": \\\"RL-203577\\\"}\", \"role\": \"supports\"}]\nDOCUMENTARY_EVIDENCE:\n(none)\nSTATUS accepted_relationship",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:fact:FACT-EINC-008-EFAC-000501",
+          "summary": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-008-EFAC-000501\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-008\nOBJECT Facility:EFAC-000501\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"i",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "B:fact:FACT-EINC-008-EFAC-000501",
+            "unit_type": "fact_card",
+            "score": 1.0,
+            "text": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-008-EFAC-000501\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-008\nOBJECT Facility:EFAC-000501\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"impact\", \"record_key\": \"EINC-008:RL-823228\", \"content\": \"{\\\"incident_ref\\\": \\\"EINC-008\\\", \\\"location_id\\\": \\\"RL-823228\\\"}\", \"role\": \"supports\"}]\nDOCUMENTARY_EVIDENCE:\n(none)\nSTATUS accepted_relationship",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC068:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC068:A1\nDOCUMENT_ID EDOC068\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC068-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "B:assertion:EDOC068:A1",
+            "unit_type": "assertion_card",
+            "score": 0.46948265763080144,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC068:A1\nDOCUMENT_ID EDOC068\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC068-EV1\nOBJECT_CANONICAL_ID EFAC-003301\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A labor strike struck Orbit Malmo Campus on 16 April 2026, interrupting production.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC065:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A1\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "B:assertion:EDOC065:A1",
+            "unit_type": "assertion_card",
+            "score": 0.46940261959616375,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A1\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-002702\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC065:A2",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A2\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "B:assertion:EDOC065:A2",
+            "unit_type": "assertion_card",
+            "score": 0.46845835224791166,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC065:A2\nDOCUMENT_ID EDOC065\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC065-EV1\nOBJECT_CANONICAL_ID EFAC-003201\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- A walkout by production workers beginning 2026-04-15 has disrupted operations at Cobalt Gothenburg Plant and Nova Manchester Factory.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:DOCINC-EDOC068-EV1",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC068-EV1\nATTRIBUTES:\n  description: Labor strike at Orbit Malmo Campus interrupting production\n  id: DOCINC-EDOC068-EV1\n  start_date: 2026-04-16\n  status: mitigated\n  type: labor_s",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "B:entity:Incident:DOCINC-EDOC068-EV1",
+            "unit_type": "entity_card",
+            "score": 0.46502353580491024,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC068-EV1\nATTRIBUTES:\n  description: Labor strike at Orbit Malmo Campus interrupting production\n  id: DOCINC-EDOC068-EV1\n  start_date: 2026-04-16\n  status: mitigated\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC002:A2",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A2\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "B:assertion:EDOC002:A2",
+            "unit_type": "assertion_card",
+            "score": 0.4594261700041621,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A2\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-001601\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC002:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A1\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "B:assertion:EDOC002:A1",
+            "unit_type": "assertion_card",
+            "score": 0.45913719046676493,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC002:A1\nDOCUMENT_ID EDOC002\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC002-EV1\nOBJECT_CANONICAL_ID EFAC-001102\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC053:A2",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC053:A2\nDOCUMENT_ID EDOC053\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC053-EV1\nOBJECT_CANONICAL_ID EFAC-00",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "B:assertion:EDOC053:A2",
+            "unit_type": "assertion_card",
+            "score": 0.4579319195304738,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC053:A2\nDOCUMENT_ID EDOC053\nPREDICATE AFFECTS\nPOLARITY positive\nMODALITY asserted\nTEMPORAL_SCOPE historical\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID DOCINC-EDOC053-EV1\nOBJECT_CANONICAL_ID EFAC-003902\nSUBJECT_RESOLUTION new_incident\nOBJECT_RESOLUTION accepted\nDISPOSITION eligible_novel_fact\nMATERIALIZATION_STATUS accepted\nEPISTEMIC_STATUS accepted_or_corroborating\nRELATIONSHIP_ATTRIBUTES {}\nEVIDENCE:\n- On 29 March 2026, a storm hit Cedar Basel Foundry and Amber Manchester Campus, interrupting production at each site.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "accepted_or_corroborating"
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:DOCINC-EDOC002-EV1",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC002-EV1\nATTRIBUTES:\n  description: Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.\n  id: DOCINC-EDOC002-",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "B:entity:Incident:DOCINC-EDOC002-EV1",
+            "unit_type": "entity_card",
+            "score": 0.4572996213739257,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC002-EV1\nATTRIBUTES:\n  description: Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.\n  id: DOCINC-EDOC002-EV1\n  start_date: 2026-02-05\n  status: open\n  type: \nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1978,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "abstained_insufficient_context",
+    "answer": "I can confirm the incidents and that each is linked to one affected facility, but the retrieved context does not provide any structural pending-order exposure sizes for either EINC-001 or EINC-008. Therefore I cannot compare their exposure sizes from the supplied evidence.",
+    "references": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "explanation": "The context identifies EINC-001 as an open labor strike affecting Facility EFAC-001101 and EINC-008 as a mitigated quality issue affecting Facility EFAC-000501. However, no pending-order exposure metric or size is supplied for either incident, and the available text explicitly warns that structural exposure should not be inferred from operational delay or disruption status alone.",
+    "explanation_references": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "limitations": [
+      "Structural exposure does not imply actual production or delivery delays.",
+      "Unknown attribute values are not zero.",
+      "Retrieved text is not an exhaustive structured computation."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "abstained_insufficient_context",
+      "answer": "I can confirm the incidents and that each is linked to one affected facility, but the retrieved context does not provide any structural pending-order exposure sizes for either EINC-001 or EINC-008. Therefore I cannot compare their exposure sizes from the supplied evidence.",
+      "references": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "explanation": "The context identifies EINC-001 as an open labor strike affecting Facility EFAC-001101 and EINC-008 as a mitigated quality issue affecting Facility EFAC-000501. However, no pending-order exposure metric or size is supplied for either incident, and the available text explicitly warns that structural exposure should not be inferred from operational delay or disruption status alone.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "limitations": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "I can confirm the incidents and that each is linked to one affected facility, but the retrieved context does not provide any structural pending-order exposure sizes for either EINC-001 or EINC-008. Therefore I cannot compare their exposure sizes from the supplied evidence.",
+  "final_status": "abstained_insufficient_context",
+  "references": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.0043425,
+  "latency_ms": 1882.594,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/B"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-S08",
+    "question": "Compare structural pending-order exposure sizes for labor-strike incident EINC-001 at Helix Basel Campus versus quality-issue incident EINC-008 at Cedar Basel Foundry.",
+    "system": "B"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "abstained_insufficient_context",
+      "answer": "I can confirm the incidents and that each is linked to one affected facility, but the retrieved context does not provide any structural pending-order exposure sizes for either EINC-001 or EINC-008. Therefore I cannot compare their exposure sizes from the supplied evidence.",
+      "references": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "explanation": "The context identifies EINC-001 as an open labor strike affecting Facility EFAC-001101 and EINC-008 as a mitigated quality issue affecting Facility EFAC-000501. However, no pending-order exposure metric or size is supplied for either incident, and the available text explicitly warns that structural exposure should not be inferred from operational delay or disruption status alone.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "limitations": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation."
+      ],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "abstained_insufficient_context",
+        "answer": "I can confirm the incidents and that each is linked to one affected facility, but the retrieved context does not provide any structural pending-order exposure sizes for either EINC-001 or EINC-008. Therefore I cannot compare their exposure sizes from the supplied evidence.",
+        "references": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "explanation": "The context identifies EINC-001 as an open labor strike affecting Facility EFAC-001101 and EINC-008 as a mitigated quality issue affecting Facility EFAC-000501. However, no pending-order exposure metric or size is supplied for either incident, and the available text explicitly warns that structural exposure should not be inferred from operational delay or disruption status alone.",
+        "explanation_references": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "limitations": [
+          "Structural exposure does not imply actual production or delivery delays.",
+          "Unknown attribute values are not zero.",
+          "Retrieved text is not an exhaustive structured computation."
+        ],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 1887.821
+  },
+  "executed_at": "2026-12-13T04:47:23.520385+00:00"
+}

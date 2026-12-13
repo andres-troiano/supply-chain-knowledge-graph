@@ -1,0 +1,180 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-N01",
+  "system_id": "C1",
+  "question_text": "According to EDOC001, on what date did the prolonged loss of mains power strike Helix Basel Campus?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-N01",
+    "question": "According to EDOC001, on what date did the prolonged loss of mains power strike Helix Basel Campus?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "According to EDOC001, on what date did the prolonged loss of mains power strike Helix Basel Campus?",
+    "structured_selection": {
+      "question": "According to EDOC001, on what date did the prolonged loss of mains power strike Helix Basel Campus?",
+      "status": "unsupported_constraint",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "EFAC-001101"
+      ],
+      "assumptions": [
+        "EDOC001 is treated as a document/evidence reference rather than a canonical entity in the provided catalog."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "EFAC-001101",
+          "entity_type": "Facility",
+          "canonical_name": "Helix Basel Campus",
+          "description": null,
+          "matched_surface": "Helix Basel Campus",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "EFAC-001101"
+        ],
+        "assumptions": [
+          "EDOC001 is treated as a document/evidence reference rather than a canonical entity in the provided catalog."
+        ],
+        "notes": [
+          "The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.",
+          "A single-entity retrieval for Helix Basel Campus would not answer the date asked."
+        ]
+      },
+      "validation_errors": [
+        "The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.",
+        "A single-entity retrieval for Helix Basel Campus would not answer the date asked."
+      ],
+      "notes": [
+        "The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.",
+        "A single-entity retrieval for Helix Basel Campus would not answer the date asked."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.; A single-entity retrieval for Helix Basel Campus would not answer the date asked.\n\nQualifications:\n- The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.\n- A single-entity retrieval for Helix Basel Campus would not answer the date asked.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.; A single-entity retrieval for Helix Basel Campus would not answer the date asked.\n\nQualifications:\n- The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.\n- A single-entity retrieval for Helix Basel Campus would not answer the date asked.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.",
+      "A single-entity retrieval for Helix Basel Campus would not answer the date asked."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "According to EDOC001, on what date did the prolonged loss of mains power strike Helix Basel Campus?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "According to EDOC001, on what date did the prolonged loss of mains power strike Helix Basel Campus?",
+      "structured_selection": {
+        "question": "According to EDOC001, on what date did the prolonged loss of mains power strike Helix Basel Campus?",
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "EFAC-001101"
+        ],
+        "assumptions": [
+          "EDOC001 is treated as a document/evidence reference rather than a canonical entity in the provided catalog."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "EFAC-001101",
+            "entity_type": "Facility",
+            "canonical_name": "Helix Basel Campus",
+            "description": null,
+            "matched_surface": "Helix Basel Campus",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_constraint",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "EFAC-001101"
+          ],
+          "assumptions": [
+            "EDOC001 is treated as a document/evidence reference rather than a canonical entity in the provided catalog."
+          ],
+          "notes": [
+            "The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.",
+            "A single-entity retrieval for Helix Basel Campus would not answer the date asked."
+          ]
+        },
+        "validation_errors": [
+          "The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.",
+          "A single-entity retrieval for Helix Basel Campus would not answer the date asked."
+        ],
+        "notes": [
+          "The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.",
+          "A single-entity retrieval for Helix Basel Campus would not answer the date asked."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.; A single-entity retrieval for Helix Basel Campus would not answer the date asked.\n\nQualifications:\n- The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.\n- A single-entity retrieval for Helix Basel Campus would not answer the date asked.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The question asks for a specific date from an incident description, but the catalog has no document lookup or incident-by-document retrieval operation.",
+        "A single-entity retrieval for Helix Basel Campus would not answer the date asked."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1215.671,
+  "ledger_spend_usd_after": 0.4850710000000002,
+  "executed_at": "2026-12-13T04:49:21.650141+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

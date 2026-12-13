@@ -12,7 +12,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from supply_chain_kg.config import REPO_ROOT
+from supply_chain_kg.config import REPO_ROOT, portable_repo_path
 from supply_chain_kg.evaluation.document_corpus.build_helpers import dump_json
 from supply_chain_kg.evaluation.m5_world.config import M5_AS_OF_DATE, M5_PARTITION, M5_WORLD_VERSION
 from supply_chain_kg.evaluation.m5_world.extract_runner import (
@@ -454,7 +454,7 @@ Stage B pilot does not populate the full archive.
             return archive_dir
     pointer = {
         "archive_role": f"future_frozen_{spec.dataset_root_name}_l2_extraction",
-        "world_root": str(world_root),
+        "world_root": portable_repo_path(world_root),
         "ledger": spec.ledger_rel,
         "populated": False,
     }

@@ -1,0 +1,589 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M5SMOKE-03",
+  "system_id": "B",
+  "question_text": "Which city is Meridian Graz Factory located in?",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "B:entity:Facility:GFAC-000101",
+        "score": 0.4280815384521403,
+        "rank": 1,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-000101",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-000101"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-002201",
+        "score": 0.3789834807691363,
+        "rank": 2,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-002201",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-002201"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-001401",
+        "score": 0.3623124418402074,
+        "rank": 3,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-001401",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-001401"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-002101",
+        "score": 0.3571332378454481,
+        "rank": 4,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-002101",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-002101"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-003901",
+        "score": 0.3333747001547821,
+        "rank": 5,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-003901",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-003901"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-003701",
+        "score": 0.3167241429062164,
+        "rank": 6,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-003701",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-003701"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-002902",
+        "score": 0.3120326849660913,
+        "rank": 7,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-002902",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-002902"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-002802",
+        "score": 0.31111125035721066,
+        "rank": 8,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-002802",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-002802"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-000701",
+        "score": 0.3085625870920367,
+        "rank": 9,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-000701",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-000701"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-002202",
+        "score": 0.3051615346863084,
+        "rank": 10,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-002202",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-002202"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-003002",
+        "score": 0.3024365487900149,
+        "rank": 11,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-003002",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-003002"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Facility:GFAC-002901",
+        "score": 0.30226827210130636,
+        "rank": 12,
+        "metadata": {
+          "label": "Facility",
+          "canonical_id": "GFAC-002901",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "GFAC-002901"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [],
+      "n_lexical": 0,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_b",
+      "question": "Which city is Meridian Graz Factory located in?",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "B:entity:Facility:GFAC-000101",
+          "unit_type": "entity_card",
+          "score": 0.4280815384521403,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-000101\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-000101\n  name: Meridian Graz Factory\n  supplier_id: GSUP-0001\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "B:entity:Facility:GFAC-002201",
+          "unit_type": "entity_card",
+          "score": 0.3789834807691363,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002201\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-002201\n  name: Nova Graz Foundry\n  supplier_id: GSUP-0022\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "B:entity:Facility:GFAC-001401",
+          "unit_type": "entity_card",
+          "score": 0.3623124418402074,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-001401\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-001401\n  name: Cipher Graz Foundry\n  supplier_id: GSUP-0014\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "B:entity:Facility:GFAC-002101",
+          "unit_type": "entity_card",
+          "score": 0.3571332378454481,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002101\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-002101\n  name: Granite Graz Campus\n  supplier_id: GSUP-0021\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "B:entity:Facility:GFAC-003901",
+          "unit_type": "entity_card",
+          "score": 0.3333747001547821,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-003901\nATTRIBUTES:\n  city: Munich\n  country: Germany\n  id: GFAC-003901\n  name: Cascade Munich Factory\n  supplier_id: GSUP-0039\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "B:entity:Facility:GFAC-003701",
+          "unit_type": "entity_card",
+          "score": 0.3167241429062164,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-003701\nATTRIBUTES:\n  city: Manchester\n  country: United Kingdom\n  id: GFAC-003701\n  name: Helix Manchester Factory\n  supplier_id: GSUP-0037\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "B:entity:Facility:GFAC-002902",
+          "unit_type": "entity_card",
+          "score": 0.3120326849660913,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002902\nATTRIBUTES:\n  city: Basel\n  country: Switzerland\n  id: GFAC-002902\n  name: Quantum Basel Foundry\n  supplier_id: GSUP-0029\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "B:entity:Facility:GFAC-002802",
+          "unit_type": "entity_card",
+          "score": 0.31111125035721066,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002802\nATTRIBUTES:\n  city: Turin\n  country: Italy\n  id: GFAC-002802\n  name: Amber Turin Factory\n  supplier_id: GSUP-0028\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "B:entity:Facility:GFAC-000701",
+          "unit_type": "entity_card",
+          "score": 0.3085625870920367,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-000701\nATTRIBUTES:\n  city: Birmingham\n  country: United Kingdom\n  id: GFAC-000701\n  name: Cobalt Birmingham Factory\n  supplier_id: GSUP-0007\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "B:entity:Facility:GFAC-002202",
+          "unit_type": "entity_card",
+          "score": 0.3051615346863084,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002202\nATTRIBUTES:\n  city: Basel\n  country: Switzerland\n  id: GFAC-002202\n  name: Nova Basel Plant\n  supplier_id: GSUP-0022\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "B:entity:Facility:GFAC-003002",
+          "unit_type": "entity_card",
+          "score": 0.3024365487900149,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-003002\nATTRIBUTES:\n  city: Gothenburg\n  country: Sweden\n  id: GFAC-003002\n  name: Horizon Gothenburg Factory\n  supplier_id: GSUP-0030\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "B:entity:Facility:GFAC-002901",
+          "unit_type": "entity_card",
+          "score": 0.30226827210130636,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002901\nATTRIBUTES:\n  city: Osaka\n  country: Japan\n  id: GFAC-002901\n  name: Quantum Osaka Factory\n  supplier_id: GSUP-0029\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1152,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "B",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-000101",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-000101\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-000101\n  name: Meridian Graz Factory\n  supplier_id: GSUP-0001\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "B:entity:Facility:GFAC-000101",
+            "unit_type": "entity_card",
+            "score": 0.4280815384521403,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-000101\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-000101\n  name: Meridian Graz Factory\n  supplier_id: GSUP-0001\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-002201",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002201\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-002201\n  name: Nova Graz Foundry\n  supplier_id: GSUP-0022\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "B:entity:Facility:GFAC-002201",
+            "unit_type": "entity_card",
+            "score": 0.3789834807691363,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002201\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-002201\n  name: Nova Graz Foundry\n  supplier_id: GSUP-0022\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-001401",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-001401\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-001401\n  name: Cipher Graz Foundry\n  supplier_id: GSUP-0014\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "B:entity:Facility:GFAC-001401",
+            "unit_type": "entity_card",
+            "score": 0.3623124418402074,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-001401\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-001401\n  name: Cipher Graz Foundry\n  supplier_id: GSUP-0014\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-002101",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002101\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-002101\n  name: Granite Graz Campus\n  supplier_id: GSUP-0021\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "B:entity:Facility:GFAC-002101",
+            "unit_type": "entity_card",
+            "score": 0.3571332378454481,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002101\nATTRIBUTES:\n  city: Graz\n  country: Austria\n  id: GFAC-002101\n  name: Granite Graz Campus\n  supplier_id: GSUP-0021\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-003901",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-003901\nATTRIBUTES:\n  city: Munich\n  country: Germany\n  id: GFAC-003901\n  name: Cascade Munich Factory\n  supplier_id: GSUP-0039\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "B:entity:Facility:GFAC-003901",
+            "unit_type": "entity_card",
+            "score": 0.3333747001547821,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-003901\nATTRIBUTES:\n  city: Munich\n  country: Germany\n  id: GFAC-003901\n  name: Cascade Munich Factory\n  supplier_id: GSUP-0039\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-003701",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-003701\nATTRIBUTES:\n  city: Manchester\n  country: United Kingdom\n  id: GFAC-003701\n  name: Helix Manchester Factory\n  supplier_id: GSUP-0037\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "B:entity:Facility:GFAC-003701",
+            "unit_type": "entity_card",
+            "score": 0.3167241429062164,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-003701\nATTRIBUTES:\n  city: Manchester\n  country: United Kingdom\n  id: GFAC-003701\n  name: Helix Manchester Factory\n  supplier_id: GSUP-0037\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-002902",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002902\nATTRIBUTES:\n  city: Basel\n  country: Switzerland\n  id: GFAC-002902\n  name: Quantum Basel Foundry\n  supplier_id: GSUP-0029\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "B:entity:Facility:GFAC-002902",
+            "unit_type": "entity_card",
+            "score": 0.3120326849660913,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002902\nATTRIBUTES:\n  city: Basel\n  country: Switzerland\n  id: GFAC-002902\n  name: Quantum Basel Foundry\n  supplier_id: GSUP-0029\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-002802",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002802\nATTRIBUTES:\n  city: Turin\n  country: Italy\n  id: GFAC-002802\n  name: Amber Turin Factory\n  supplier_id: GSUP-0028\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "B:entity:Facility:GFAC-002802",
+            "unit_type": "entity_card",
+            "score": 0.31111125035721066,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002802\nATTRIBUTES:\n  city: Turin\n  country: Italy\n  id: GFAC-002802\n  name: Amber Turin Factory\n  supplier_id: GSUP-0028\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-000701",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-000701\nATTRIBUTES:\n  city: Birmingham\n  country: United Kingdom\n  id: GFAC-000701\n  name: Cobalt Birmingham Factory\n  supplier_id: GSUP-0007\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "B:entity:Facility:GFAC-000701",
+            "unit_type": "entity_card",
+            "score": 0.3085625870920367,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-000701\nATTRIBUTES:\n  city: Birmingham\n  country: United Kingdom\n  id: GFAC-000701\n  name: Cobalt Birmingham Factory\n  supplier_id: GSUP-0007\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-002202",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002202\nATTRIBUTES:\n  city: Basel\n  country: Switzerland\n  id: GFAC-002202\n  name: Nova Basel Plant\n  supplier_id: GSUP-0022\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "B:entity:Facility:GFAC-002202",
+            "unit_type": "entity_card",
+            "score": 0.3051615346863084,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002202\nATTRIBUTES:\n  city: Basel\n  country: Switzerland\n  id: GFAC-002202\n  name: Nova Basel Plant\n  supplier_id: GSUP-0022\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-003002",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-003002\nATTRIBUTES:\n  city: Gothenburg\n  country: Sweden\n  id: GFAC-003002\n  name: Horizon Gothenburg Factory\n  supplier_id: GSUP-0030\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "B:entity:Facility:GFAC-003002",
+            "unit_type": "entity_card",
+            "score": 0.3024365487900149,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-003002\nATTRIBUTES:\n  city: Gothenburg\n  country: Sweden\n  id: GFAC-003002\n  name: Horizon Gothenburg Factory\n  supplier_id: GSUP-0030\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Facility:GFAC-002901",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002901\nATTRIBUTES:\n  city: Osaka\n  country: Japan\n  id: GFAC-002901\n  name: Quantum Osaka Factory\n  supplier_id: GSUP-0029\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "B:entity:Facility:GFAC-002901",
+            "unit_type": "entity_card",
+            "score": 0.30226827210130636,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Facility\nCANONICAL_ID GFAC-002901\nATTRIBUTES:\n  city: Osaka\n  country: Japan\n  id: GFAC-002901\n  name: Quantum Osaka Factory\n  supplier_id: GSUP-0029\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1152,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "answered",
+    "answer": "Graz.",
+    "references": [
+      "R1"
+    ],
+    "explanation": "The accepted canonical entity for Meridian Graz Factory lists its city as Graz.",
+    "explanation_references": [
+      "R1"
+    ],
+    "limitations": [],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered",
+      "answer": "Graz.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "The accepted canonical entity for Meridian Graz Factory lists its city as Graz.",
+      "explanation_references": [
+        "R1"
+      ],
+      "limitations": [],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "Graz.",
+  "final_status": "answered",
+  "references": [
+    "R1"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.0028905000000000003,
+  "latency_ms": 1073.003,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_m5_dev/index_b"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "checks": {
+    "computed_results_empty": true,
+    "budget_ok": true,
+    "raw_generation_present": true,
+    "no_graph_fallback": true
+  }
+}

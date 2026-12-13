@@ -1,0 +1,1178 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-S05",
+  "system_id": "C1",
+  "question_text": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-S05",
+    "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+    "structured_selection": {
+      "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+      "status": "operation_selected",
+      "operation": "direct_dependencies",
+      "parameters": {
+        "item_id": "EITM-0003"
+      },
+      "selected_entity_ids": [
+        "EITM-0003"
+      ],
+      "assumptions": [],
+      "entity_candidates": [
+        {
+          "entity_id": "EITM-0003",
+          "entity_type": "Item",
+          "canonical_name": "Item-0003-component",
+          "description": null,
+          "matched_surface": "EITM-0003",
+          "match_method": "exact_id",
+          "match_score": 100.0
+        },
+        {
+          "entity_id": "GITM-0003",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "stainless ball bearing",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0045",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "ball bearing",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0087",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "ball bearing",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0129",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "ball bearing",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0171",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "ball bearing",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "operation_selected",
+        "operation": "direct_dependencies",
+        "parameters": [
+          {
+            "key": "item_id",
+            "value": "EITM-0003"
+          }
+        ],
+        "selected_entity_ids": [
+          "EITM-0003"
+        ],
+        "assumptions": [],
+        "notes": [
+          "Question asks for direct 1-hop USED_IN constituents of an Item, which maps to direct_dependencies.",
+          "Selected entity by exact-id match."
+        ]
+      },
+      "validation_errors": [],
+      "notes": [
+        "Question asks for direct 1-hop USED_IN constituents of an Item, which maps to direct_dependencies.",
+        "Selected entity by exact-id match."
+      ],
+      "source": "llm"
+    }
+  },
+  "complete_retrieval_result": {
+    "query": {
+      "operation": "direct_dependencies",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": "EITM-0003",
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": true,
+        "include_provenance": true,
+        "include_non_accepted": true,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "structured",
+      "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+      "cypher": null,
+      "parameters": null,
+      "generation_status": null,
+      "generation_trace": null
+    },
+    "answer": {
+      "operation": "direct_dependencies",
+      "found": true,
+      "payload": {
+        "item_id": "EITM-0003",
+        "parents": [
+          {
+            "item_id": "EITM-0021",
+            "item_name": "Item-0021-component",
+            "category": "component",
+            "quantity": 2.0
+          }
+        ],
+        "parent_ids": [
+          "EITM-0021"
+        ]
+      },
+      "qualifications": [
+        "USED_IN direction is component \u2192 parent assembly."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {
+        "FACT-EITM-0003-EITM-0021-USED_IN": {
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0003",
+          "object_id": "EITM-0021",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        }
+      },
+      "paths": [],
+      "evidence": {
+        "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0003:EITM-0021",
+            "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 2.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0003-EITM-0021-USED_IN-quantity-2.0",
+            "value": "2.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+                "record_key": "EITM-0003:EITM-0021",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        }
+      },
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 1,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [],
+      "execution_complete": null,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_applicable",
+      "validation_outcome": null,
+      "execution_outcome": null,
+      "vector_search_mode": null,
+      "semantic_relevance": "not_assessed",
+      "semantic_seed_recall": "not_applicable",
+      "structural_complete_for_selected_seeds": null,
+      "global_semantic_completeness": "not_applicable"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "structured",
+    "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+    "computed_results": {
+      "operation": "direct_dependencies",
+      "found": true,
+      "strategy": "structured",
+      "payload": {
+        "item_id": "EITM-0003",
+        "parents": [
+          {
+            "item_id": "EITM-0021",
+            "item_name": "Item-0021-component",
+            "category": "component",
+            "quantity": 2.0
+          }
+        ],
+        "parent_ids": [
+          "EITM-0021"
+        ]
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0003",
+        "object_id": "EITM-0021",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 2.0
+        }
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+        "kind": "structured_source",
+        "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+          "source_system": "erp",
+          "record_type": "bom",
+          "record_key": "EITM-0003:EITM-0021",
+          "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+          "mapping_canonical_id": null,
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+        "attribute_name": "quantity",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 2.0,
+          "attr_fact_id": "ATTR-fact-FACT-EITM-0003-EITM-0021-USED_IN-quantity-2.0",
+          "value": "2.0",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+              "record_key": "EITM-0003:EITM-0021",
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+              "kind": "source_record",
+              "source_system": "erp"
+            }
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "USED_IN direction is component \u2192 parent assembly."
+    ],
+    "mandatory_qualifications": [
+      "USED_IN direction is component \u2192 parent assembly."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 586,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": null,
+      "global_semantic_completeness": "not_applicable",
+      "semantic_seed_recall": "not_applicable",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.179,
+      "original_retrieval_result_bytes": 3622,
+      "assembled_context_bytes": 3317,
+      "n_facts_retained": 1,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 2,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "context_size_and_truncation": {
+    "diagnostics": {
+      "assembly_ms": 0.179,
+      "original_retrieval_result_bytes": 3622,
+      "assembled_context_bytes": 3317,
+      "n_facts_retained": 1,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 2,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The direct 1-hop USED_IN constituent of stainless ball bearing (EITM-0003) is:\n- EITM-0021 (Item-0021-component), quantity 2.0\n\nQualification: USED_IN direction is component \u2192 parent assembly.",
+    "references": [
+      "R1",
+      "F1",
+      "E1",
+      "E2",
+      "Q1"
+    ],
+    "explanation": "The assembled context\u2019s authoritative direct-dependencies result lists one parent for EITM-0003: EITM-0021 with quantity 2.0. The supporting fact and evidence confirm the USED_IN relationship and its quantity. The qualification clarifies the directionality of USED_IN.",
+    "explanation_references": [
+      "R1",
+      "F1",
+      "E1",
+      "E2",
+      "Q1"
+    ],
+    "limitations": [],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The direct 1-hop USED_IN constituent of stainless ball bearing (EITM-0003) is:\n- EITM-0021 (Item-0021-component), quantity 2.0\n\nQualification: USED_IN direction is component \u2192 parent assembly.",
+      "references": [
+        "R1",
+        "F1",
+        "E1",
+        "E2",
+        "Q1"
+      ],
+      "explanation": "The assembled context\u2019s authoritative direct-dependencies result lists one parent for EITM-0003: EITM-0021 with quantity 2.0. The supporting fact and evidence confirm the USED_IN relationship and its quantity. The qualification clarifies the directionality of USED_IN.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "E1",
+        "E2",
+        "Q1"
+      ],
+      "limitations": [],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": true,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.02"
+    ]
+  },
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "generated",
+    "status": "answered_with_qualifications"
+  },
+  "final_answer_text": "The direct 1-hop USED_IN constituent of stainless ball bearing (EITM-0003) is:\n- EITM-0021 (Item-0021-component), quantity 2.0\n\nQualification: USED_IN direction is component \u2192 parent assembly.\n\nThe assembled context\u2019s authoritative direct-dependencies result lists one parent for EITM-0003: EITM-0021 with quantity 2.0. The supporting fact and evidence confirm the USED_IN relationship and its quantity. The qualification clarifies the directionality of USED_IN.\n\nReferences: R1, F1, E1, E2, Q1",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "The direct 1-hop USED_IN constituent of stainless ball bearing (EITM-0003) is:\n- EITM-0021 (Item-0021-component), quantity 2.0\n\nQualification: USED_IN direction is component \u2192 parent assembly.\n\nThe assembled context\u2019s authoritative direct-dependencies result lists one parent for EITM-0003: EITM-0021 with quantity 2.0. The supporting fact and evidence confirm the USED_IN relationship and its quantity. The qualification clarifies the directionality of USED_IN.\n\nReferences: R1, F1, E1, E2, Q1",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "R1",
+      "F1",
+      "E1",
+      "E2",
+      "Q1"
+    ],
+    "mandatory_qualifications": [
+      "USED_IN direction is component \u2192 parent assembly."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "qa_result": {
+    "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+      "structured_selection": {
+        "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+        "status": "operation_selected",
+        "operation": "direct_dependencies",
+        "parameters": {
+          "item_id": "EITM-0003"
+        },
+        "selected_entity_ids": [
+          "EITM-0003"
+        ],
+        "assumptions": [],
+        "entity_candidates": [
+          {
+            "entity_id": "EITM-0003",
+            "entity_type": "Item",
+            "canonical_name": "Item-0003-component",
+            "description": null,
+            "matched_surface": "EITM-0003",
+            "match_method": "exact_id",
+            "match_score": 100.0
+          },
+          {
+            "entity_id": "GITM-0003",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "stainless ball bearing",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0045",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "ball bearing",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0087",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "ball bearing",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0129",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "ball bearing",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0171",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "ball bearing",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "operation_selected",
+          "operation": "direct_dependencies",
+          "parameters": [
+            {
+              "key": "item_id",
+              "value": "EITM-0003"
+            }
+          ],
+          "selected_entity_ids": [
+            "EITM-0003"
+          ],
+          "assumptions": [],
+          "notes": [
+            "Question asks for direct 1-hop USED_IN constituents of an Item, which maps to direct_dependencies.",
+            "Selected entity by exact-id match."
+          ]
+        },
+        "validation_errors": [],
+        "notes": [
+          "Question asks for direct 1-hop USED_IN constituents of an Item, which maps to direct_dependencies.",
+          "Selected entity by exact-id match."
+        ],
+        "source": "llm"
+      }
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "direct_dependencies",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": "EITM-0003",
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": true,
+          "include_provenance": true,
+          "include_non_accepted": true,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "structured",
+        "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+        "cypher": null,
+        "parameters": null,
+        "generation_status": null,
+        "generation_trace": null
+      },
+      "answer": {
+        "operation": "direct_dependencies",
+        "found": true,
+        "payload": {
+          "item_id": "EITM-0003",
+          "parents": [
+            {
+              "item_id": "EITM-0021",
+              "item_name": "Item-0021-component",
+              "category": "component",
+              "quantity": 2.0
+            }
+          ],
+          "parent_ids": [
+            "EITM-0021"
+          ]
+        },
+        "qualifications": [
+          "USED_IN direction is component \u2192 parent assembly."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {
+          "FACT-EITM-0003-EITM-0021-USED_IN": {
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0003",
+            "object_id": "EITM-0021",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "paths": [],
+        "evidence": {
+          "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0003:EITM-0021",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 2.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0003-EITM-0021-USED_IN-quantity-2.0",
+              "value": "2.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+                  "record_key": "EITM-0003:EITM-0021",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          }
+        },
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 1,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "full",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [],
+        "execution_complete": null,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": null,
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "structured",
+      "question": "Which items are direct constituents (1-hop USED_IN) of stainless ball bearing (EITM-0003)?",
+      "computed_results": {
+        "operation": "direct_dependencies",
+        "found": true,
+        "strategy": "structured",
+        "payload": {
+          "item_id": "EITM-0003",
+          "parents": [
+            {
+              "item_id": "EITM-0021",
+              "item_name": "Item-0021-component",
+              "category": "component",
+              "quantity": 2.0
+            }
+          ],
+          "parent_ids": [
+            "EITM-0021"
+          ]
+        },
+        "counts": {}
+      },
+      "supporting_facts": [
+        {
+          "ref_id": "F1",
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0003",
+          "object_id": "EITM-0021",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        }
+      ],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "E1",
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0003:EITM-0021",
+            "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        {
+          "ref_id": "E2",
+          "evidence_id": "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 2.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0003-EITM-0021-USED_IN-quantity-2.0",
+            "value": "2.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+                "record_key": "EITM-0003:EITM-0021",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "USED_IN direction is component \u2192 parent assembly."
+      ],
+      "mandatory_qualifications": [
+        "USED_IN direction is component \u2192 parent assembly."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 586,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": null,
+        "validation_outcome": null,
+        "generation_status": null,
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "full",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.179,
+        "original_retrieval_result_bytes": 3622,
+        "assembled_context_bytes": 3317,
+        "n_facts_retained": 1,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 2,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "direct_dependencies",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "direct_dependencies",
+            "counts": {},
+            "found": true
+          }
+        },
+        "F1": {
+          "ref_id": "F1",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "summary": "USED_IN EITM-0003->EITM-0021",
+          "payload": {
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0003",
+            "object_id": "EITM-0021",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "E1": {
+          "ref_id": "E1",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+          "summary": "structured_source fact=FACT-EITM-0003-EITM-0021-USED_IN",
+          "payload": {
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN"
+          }
+        },
+        "E2": {
+          "ref_id": "E2",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None",
+          "summary": "attribute_support fact=FACT-EITM-0003-EITM-0021-USED_IN",
+          "payload": {
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN"
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "USED_IN direction is component \u2192 parent assembly.",
+          "payload": {
+            "text": "USED_IN direction is component \u2192 parent assembly."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "The direct 1-hop USED_IN constituent of stainless ball bearing (EITM-0003) is:\n- EITM-0021 (Item-0021-component), quantity 2.0\n\nQualification: USED_IN direction is component \u2192 parent assembly.",
+      "references": [
+        "R1",
+        "F1",
+        "E1",
+        "E2",
+        "Q1"
+      ],
+      "explanation": "The assembled context\u2019s authoritative direct-dependencies result lists one parent for EITM-0003: EITM-0021 with quantity 2.0. The supporting fact and evidence confirm the USED_IN relationship and its quantity. The qualification clarifies the directionality of USED_IN.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "E1",
+        "E2",
+        "Q1"
+      ],
+      "limitations": [],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The direct 1-hop USED_IN constituent of stainless ball bearing (EITM-0003) is:\n- EITM-0021 (Item-0021-component), quantity 2.0\n\nQualification: USED_IN direction is component \u2192 parent assembly.",
+        "references": [
+          "R1",
+          "F1",
+          "E1",
+          "E2",
+          "Q1"
+        ],
+        "explanation": "The assembled context\u2019s authoritative direct-dependencies result lists one parent for EITM-0003: EITM-0021 with quantity 2.0. The supporting fact and evidence confirm the USED_IN relationship and its quantity. The qualification clarifies the directionality of USED_IN.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "E1",
+          "E2",
+          "Q1"
+        ],
+        "limitations": [],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": true,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.02"
+      ]
+    },
+    "rendered": {
+      "text": "The direct 1-hop USED_IN constituent of stainless ball bearing (EITM-0003) is:\n- EITM-0021 (Item-0021-component), quantity 2.0\n\nQualification: USED_IN direction is component \u2192 parent assembly.\n\nThe assembled context\u2019s authoritative direct-dependencies result lists one parent for EITM-0003: EITM-0021 with quantity 2.0. The supporting fact and evidence confirm the USED_IN relationship and its quantity. The qualification clarifies the directionality of USED_IN.\n\nReferences: R1, F1, E1, E2, Q1",
+      "status": "answered_with_qualifications",
+      "references_cited": [
+        "R1",
+        "F1",
+        "E1",
+        "E2",
+        "Q1"
+      ],
+      "mandatory_qualifications": [
+        "USED_IN direction is component \u2192 parent assembly."
+      ],
+      "computed_values_injected": {},
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.179,
+        "original_retrieval_result_bytes": 3622,
+        "assembled_context_bytes": 3317,
+        "n_facts_retained": 1,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 2,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 1304.559,
+        "cost_usd": 0.00245025,
+        "input_tokens": 2169,
+        "output_tokens": 183,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The direct 1-hop USED_IN constituent of stainless ball bearing (EITM-0003) is:\n- EITM-0021 (Item-0021-component), quantity 2.0\n\nQualification: USED_IN direction is component \u2192 parent assembly.",
+          "references": [
+            "R1",
+            "F1",
+            "E1",
+            "E2",
+            "Q1"
+          ],
+          "explanation": "The assembled context\u2019s authoritative direct-dependencies result lists one parent for EITM-0003: EITM-0021 with quantity 2.0. The supporting fact and evidence confirm the USED_IN relationship and its quantity. The qualification clarifies the directionality of USED_IN.",
+          "explanation_references": [
+            "R1",
+            "F1",
+            "E1",
+            "E2",
+            "Q1"
+          ],
+          "limitations": [],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 5951
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": true,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.02"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 50
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.179,
+      "original_retrieval_result_bytes": 3622,
+      "assembled_context_bytes": 3317,
+      "n_facts_retained": 1,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 2,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 1304.559,
+      "cost_usd": 0.00245025,
+      "input_tokens": 2169,
+      "output_tokens": 183,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The direct 1-hop USED_IN constituent of stainless ball bearing (EITM-0003) is:\n- EITM-0021 (Item-0021-component), quantity 2.0\n\nQualification: USED_IN direction is component \u2192 parent assembly.",
+        "references": [
+          "R1",
+          "F1",
+          "E1",
+          "E2",
+          "Q1"
+        ],
+        "explanation": "The assembled context\u2019s authoritative direct-dependencies result lists one parent for EITM-0003: EITM-0021 with quantity 2.0. The supporting fact and evidence confirm the USED_IN relationship and its quantity. The qualification clarifies the directionality of USED_IN.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "E1",
+          "E2",
+          "Q1"
+        ],
+        "limitations": [],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 5951
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": true,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.02"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 50
+  },
+  "latency_ms": 2564.69,
+  "ledger_spend_usd_after": 0.4225187500000001,
+  "executed_at": "2026-12-13T04:48:49.403885+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-S09",
+  "system_id": "C1",
+  "question_text": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-S09",
+    "question": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+    "structured_selection": {
+      "question": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+      "status": "unsupported_composition",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "EFAC-003201"
+      ],
+      "assumptions": [
+        "Nova Manchester Factory maps unambiguously to facility id EFAC-003201."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "EFAC-003201",
+          "entity_type": "Facility",
+          "canonical_name": "Nova Manchester Factory",
+          "description": null,
+          "matched_surface": "Nova Manchester Factory",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_composition",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "EFAC-003201"
+        ],
+        "assumptions": [
+          "Nova Manchester Factory maps unambiguously to facility id EFAC-003201."
+        ],
+        "notes": [
+          "The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog."
+        ]
+      },
+      "validation_errors": [
+        "The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog."
+      ],
+      "notes": [
+        "The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog.\n\nQualifications:\n- The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog.\n\nQualifications:\n- The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+      "structured_selection": {
+        "question": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+        "status": "unsupported_composition",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "EFAC-003201"
+        ],
+        "assumptions": [
+          "Nova Manchester Factory maps unambiguously to facility id EFAC-003201."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "EFAC-003201",
+            "entity_type": "Facility",
+            "canonical_name": "Nova Manchester Factory",
+            "description": null,
+            "matched_surface": "Nova Manchester Factory",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_composition",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "EFAC-003201"
+          ],
+          "assumptions": [
+            "Nova Manchester Factory maps unambiguously to facility id EFAC-003201."
+          ],
+          "notes": [
+            "The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog."
+          ]
+        },
+        "validation_errors": [
+          "The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog."
+        ],
+        "notes": [
+          "The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog.\n\nQualifications:\n- The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The question requires composing facility_production with a pending-order filter over the produced items, which is not supported by the single-operation catalog."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1139.044,
+  "ledger_spend_usd_after": 0.44533750000000016,
+  "executed_at": "2026-12-13T04:48:58.520651+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

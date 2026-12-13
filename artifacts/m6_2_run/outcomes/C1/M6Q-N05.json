@@ -1,0 +1,180 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-N05",
+  "system_id": "C1",
+  "question_text": "What is the actual physical warehouse GPS coordinate of Nordic Austin Campus?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-N05",
+    "question": "What is the actual physical warehouse GPS coordinate of Nordic Austin Campus?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "What is the actual physical warehouse GPS coordinate of Nordic Austin Campus?",
+    "structured_selection": {
+      "question": "What is the actual physical warehouse GPS coordinate of Nordic Austin Campus?",
+      "status": "unsupported_constraint",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "EFAC-000202"
+      ],
+      "assumptions": [
+        "'Nordic Austin Campus' unambiguously maps to facility EFAC-000202."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "EFAC-000202",
+          "entity_type": "Facility",
+          "canonical_name": "Nordic Austin Campus",
+          "description": null,
+          "matched_surface": "Nordic Austin Campus",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "EFAC-000202"
+        ],
+        "assumptions": [
+          "'Nordic Austin Campus' unambiguously maps to facility EFAC-000202."
+        ],
+        "notes": [
+          "The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.",
+          "'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation."
+        ]
+      },
+      "validation_errors": [
+        "The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.",
+        "'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation."
+      ],
+      "notes": [
+        "The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.",
+        "'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.; 'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation.\n\nQualifications:\n- The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.\n- 'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.; 'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation.\n\nQualifications:\n- The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.\n- 'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.",
+      "'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "What is the actual physical warehouse GPS coordinate of Nordic Austin Campus?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "What is the actual physical warehouse GPS coordinate of Nordic Austin Campus?",
+      "structured_selection": {
+        "question": "What is the actual physical warehouse GPS coordinate of Nordic Austin Campus?",
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "EFAC-000202"
+        ],
+        "assumptions": [
+          "'Nordic Austin Campus' unambiguously maps to facility EFAC-000202."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "EFAC-000202",
+            "entity_type": "Facility",
+            "canonical_name": "Nordic Austin Campus",
+            "description": null,
+            "matched_surface": "Nordic Austin Campus",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_constraint",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "EFAC-000202"
+          ],
+          "assumptions": [
+            "'Nordic Austin Campus' unambiguously maps to facility EFAC-000202."
+          ],
+          "notes": [
+            "The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.",
+            "'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation."
+          ]
+        },
+        "validation_errors": [
+          "The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.",
+          "'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation."
+        ],
+        "notes": [
+          "The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.",
+          "'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.; 'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation.\n\nQualifications:\n- The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.\n- 'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The catalog does not include an operation for retrieving physical GPS coordinates or warehouse location attributes for a facility.",
+        "'entity' would retrieve general entity attributes only, but the question asks for a specific coordinate value not supported by any listed operation."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1279.994,
+  "ledger_spend_usd_after": 0.49640725000000013,
+  "executed_at": "2026-12-13T04:49:28.505691+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

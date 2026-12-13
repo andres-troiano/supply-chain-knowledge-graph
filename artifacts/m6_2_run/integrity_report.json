@@ -1,0 +1,205 @@
+{
+  "built_at": "2026-12-13T04:55:26.588782+00:00",
+  "completeness": {
+    "n_outcomes": 200,
+    "expected": 200,
+    "by_system": {
+      "A": 40,
+      "B": 40,
+      "C1": 40,
+      "C2": 40,
+      "C3": 40
+    },
+    "status_counts": {
+      "A": {
+        "answered": 17,
+        "answered_with_qualifications": 14,
+        "abstained_insufficient_context": 9
+      },
+      "B": {
+        "answered_with_qualifications": 17,
+        "answered": 13,
+        "abstained_insufficient_context": 10
+      },
+      "C1": {
+        "abstained_unsupported": 28,
+        "answered_with_qualifications": 10,
+        "answered": 2
+      },
+      "C2": {
+        "abstained_insufficient_context": 21,
+        "answered_with_qualifications": 18,
+        "empty_result": 1
+      },
+      "C3": {
+        "answered_with_qualifications": 33,
+        "generation_invalid": 1,
+        "answered": 1,
+        "empty_result": 5
+      }
+    },
+    "missing": [],
+    "extra": [],
+    "assembly_mutation_flags": [],
+    "interruptions": [],
+    "latency_ms": {
+      "A": {
+        "n": 40,
+        "sum": 99996.305,
+        "mean": 2499.908,
+        "max": 3807.173
+      },
+      "B": {
+        "n": 40,
+        "sum": 79330.253,
+        "mean": 1983.256,
+        "max": 3845.733
+      },
+      "C1": {
+        "n": 40,
+        "sum": 76326.881,
+        "mean": 1908.172,
+        "max": 4495.971
+      },
+      "C2": {
+        "n": 40,
+        "sum": 131329.077,
+        "mean": 3283.227,
+        "max": 6000.841
+      },
+      "C3": {
+        "n": 40,
+        "sum": 190805.54,
+        "mean": 4770.139,
+        "max": 6904.069
+      }
+    },
+    "complete": true
+  },
+  "m6_world_integrity": {
+    "world_root": "data/m6_world",
+    "freeze_aggregate": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+    "manifest_aggregate": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+    "n_listed": 792,
+    "n_mismatches": 0,
+    "n_missing": 0,
+    "n_extra_unlisted": 61,
+    "mismatches": [],
+    "missing": [],
+    "ok": true
+  },
+  "m5_world_integrity": {
+    "world_root": "data/m5_world",
+    "freeze_aggregate": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+    "manifest_aggregate": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+    "n_listed": 777,
+    "n_mismatches": 0,
+    "n_missing": 0,
+    "n_extra_unlisted": 0,
+    "mismatches": [],
+    "missing": [],
+    "ok": true
+  },
+  "benchmark_integrity": {
+    "status": "frozen",
+    "n_questions": 40,
+    "M6_BOM_DEPTH": 10,
+    "world_freeze_aggregate_sha256": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+    "benchmark_aggregate_sha256": "ae895c445da1bcd5357b971057fd81a124ea5e6a14d31902fa7f681f6544b1fe",
+    "recomputed_files_aggregate": "ae895c445da1bcd5357b971057fd81a124ea5e6a14d31902fa7f681f6544b1fe",
+    "n_files": 60,
+    "n_mismatches": 0,
+    "n_missing": 0,
+    "mismatches": [],
+    "ok": true
+  },
+  "m6_hash_unchanged": true,
+  "m5_hash_unchanged": true,
+  "embed_spend_usd": 0.010271,
+  "embed_paid_requests": 6,
+  "embed_uncertain_events": 0,
+  "primary_spend_usd": 0.954992,
+  "primary_paid_requests": 413,
+  "primary_uncertain_events": 0,
+  "embed_within_limit": true,
+  "primary_within_limit": true,
+  "combined_new_spend_usd": 0.965263,
+  "combined_within_11": true,
+  "t2c_default_live_gate": false,
+  "t2c_gate_restored": true,
+  "neo4j": {
+    "uri": "bolt://127.0.0.1:7688",
+    "user": "neo4j",
+    "database": "neo4j",
+    "password_source": "compose_default_changeme-test-password",
+    "isolated_port": true,
+    "dev_uri_rejected": true,
+    "read_ok": true,
+    "live_nodes": 5533,
+    "live_rels": 5957,
+    "label_counts": {
+      "ProvSourceRecord": 1572,
+      "CanonicalFact": 1607,
+      "ProvDecision": 146,
+      "Supplier": 40,
+      "Facility": 60,
+      "Item": 200,
+      "Customer": 40,
+      "Order": 350,
+      "Incident": 37,
+      "ProvDocument": 103,
+      "ProvAssertion": 146,
+      "AttributeFact": 1232
+    },
+    "m6_csv_counts": {
+      "Supplier": 40,
+      "Facility": 60,
+      "Item": 200,
+      "Customer": 40,
+      "Order": 350,
+      "Incident": 37
+    },
+    "csv_vs_live": {
+      "Supplier": {
+        "csv": 40,
+        "live": 40,
+        "match": true
+      },
+      "Facility": {
+        "csv": 60,
+        "live": 60,
+        "match": true
+      },
+      "Item": {
+        "csv": 200,
+        "live": 200,
+        "match": true
+      },
+      "Customer": {
+        "csv": 40,
+        "live": 40,
+        "match": true
+      },
+      "Order": {
+        "csv": 350,
+        "live": 350,
+        "match": true
+      },
+      "Incident": {
+        "csv": 37,
+        "live": 37,
+        "match": true
+      }
+    },
+    "graph_matches_m6_csv": true,
+    "write_probe": {
+      "write_rejected": false,
+      "write_probe": "allowed_then_rolled_back",
+      "leftover_probe_nodes": 0
+    },
+    "application_read_access": true,
+    "ok": true
+  },
+  "leftover_probe_nodes": 0,
+  "ok": true
+}

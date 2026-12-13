@@ -14,7 +14,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from neo4j import GraphDatabase, READ_ACCESS
 
-from supply_chain_kg.config import REPO_ROOT
+from supply_chain_kg.config import REPO_ROOT, portable_repo_path
 from supply_chain_kg.knowledge_extraction.budget import BudgetLimits, UsageLedger
 from supply_chain_kg.knowledge_extraction.cache import ExtractionCache
 from supply_chain_kg.knowledge_extraction.extractors.llm import LLMInferenceConfig
@@ -307,7 +307,7 @@ def main() -> int:
         "paid_requests": ledger.paid_requests,
         "embedding_model": DEFAULT_EMBEDDING_MODEL,
         "llm_model": DEFAULT_MODEL_SNAPSHOT,
-        "index": str(index_dir),
+        "index": portable_repo_path(index_dir),
         "question_ids": [r["question_id"] for r in results],
     }
     (OUT / "pilot_results.json").write_text(

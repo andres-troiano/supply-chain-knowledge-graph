@@ -1,0 +1,211 @@
+{
+  "built_at": "2026-12-13T04:44:42.806878+00:00",
+  "m6_world_integrity": {
+    "world_root": "data/m6_world",
+    "freeze_aggregate": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+    "manifest_aggregate": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+    "n_listed": 792,
+    "n_mismatches": 0,
+    "n_missing": 0,
+    "n_extra_unlisted": 61,
+    "mismatches": [],
+    "missing": [],
+    "ok": true
+  },
+  "m5_world_integrity": {
+    "world_root": "data/m5_world",
+    "freeze_aggregate": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+    "manifest_aggregate": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+    "n_listed": 777,
+    "n_mismatches": 0,
+    "n_missing": 0,
+    "n_extra_unlisted": 0,
+    "mismatches": [],
+    "missing": [],
+    "ok": true
+  },
+  "benchmark_integrity": {
+    "status": "frozen",
+    "n_questions": 40,
+    "M6_BOM_DEPTH": 10,
+    "world_freeze_aggregate_sha256": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+    "benchmark_aggregate_sha256": "ae895c445da1bcd5357b971057fd81a124ea5e6a14d31902fa7f681f6544b1fe",
+    "recomputed_files_aggregate": "ae895c445da1bcd5357b971057fd81a124ea5e6a14d31902fa7f681f6544b1fe",
+    "n_files": 60,
+    "n_mismatches": 0,
+    "n_missing": 0,
+    "mismatches": [],
+    "ok": true
+  },
+  "runtime_paths": {
+    "paths": {
+      "observable_sources": {
+        "path": "data/m6_world/structured/observable_sources",
+        "exists": true,
+        "under_m6": true,
+        "under_m5": false
+      },
+      "documents": {
+        "path": "data/m6_world/development/documents",
+        "exists": true,
+        "under_m6": true,
+        "under_m5": false
+      },
+      "item_catalog": {
+        "path": "data/m6_world/development/item_catalog.json",
+        "exists": true,
+        "under_m6": true,
+        "under_m5": false
+      },
+      "combined_graph": {
+        "path": "data/m6_world/development/combined_graph",
+        "exists": true,
+        "under_m6": true,
+        "under_m5": false
+      },
+      "provenance": {
+        "path": "data/m6_world/development/provenance/combined_provenance_bundle.json",
+        "exists": true,
+        "under_m6": true,
+        "under_m5": false
+      },
+      "freeze": {
+        "path": "data/m6_world/FREEZE.json",
+        "exists": true,
+        "under_m6": true,
+        "under_m5": false
+      }
+    },
+    "all_exist": true,
+    "no_m5_defaults": true,
+    "ok": true
+  },
+  "runtime_question_isolation": {
+    "n": 40,
+    "runtime_keys": [
+      "question_id",
+      "question"
+    ],
+    "forbidden_evaluation_keys_excluded": [
+      "answer_type",
+      "answerability",
+      "family",
+      "generator_mapping",
+      "information_need",
+      "oracle",
+      "r_source",
+      "reference",
+      "scoring"
+    ],
+    "violations": [],
+    "ok": true
+  },
+  "neo4j": {
+    "uri": "bolt://127.0.0.1:7688",
+    "user": "neo4j",
+    "database": "neo4j",
+    "password_source": "compose_default_changeme-test-password",
+    "isolated_port": true,
+    "dev_uri_rejected": true,
+    "read_ok": true,
+    "live_nodes": 5533,
+    "live_rels": 5957,
+    "label_counts": {
+      "ProvSourceRecord": 1572,
+      "CanonicalFact": 1607,
+      "ProvDecision": 146,
+      "Supplier": 40,
+      "Facility": 60,
+      "Item": 200,
+      "Customer": 40,
+      "Order": 350,
+      "Incident": 37,
+      "ProvDocument": 103,
+      "ProvAssertion": 146,
+      "AttributeFact": 1232
+    },
+    "m6_csv_counts": {
+      "Supplier": 40,
+      "Facility": 60,
+      "Item": 200,
+      "Customer": 40,
+      "Order": 350,
+      "Incident": 37
+    },
+    "csv_vs_live": {
+      "Supplier": {
+        "csv": 40,
+        "live": 40,
+        "match": true
+      },
+      "Facility": {
+        "csv": 60,
+        "live": 60,
+        "match": true
+      },
+      "Item": {
+        "csv": 200,
+        "live": 200,
+        "match": true
+      },
+      "Customer": {
+        "csv": 40,
+        "live": 40,
+        "match": true
+      },
+      "Order": {
+        "csv": 350,
+        "live": 350,
+        "match": true
+      },
+      "Incident": {
+        "csv": 37,
+        "live": 37,
+        "match": true
+      }
+    },
+    "graph_matches_m6_csv": true,
+    "write_probe": {
+      "write_rejected": false,
+      "write_probe": "allowed_then_rolled_back",
+      "leftover_probe_nodes": 0
+    },
+    "application_read_access": true,
+    "ok": true
+  },
+  "pricing_and_network": {
+    "generation_model": "gpt-5.4-mini-2026-03-17",
+    "generation_pricing_version": "m3.2-pricing-gpt-5.4-mini-2026-03-17-v1",
+    "generation_input_usd_per_million": 0.75,
+    "generation_output_usd_per_million": 4.5,
+    "embedding_model": "text-embedding-3-small",
+    "embedding_pricing_version": "m5.3-pricing-text-embedding-3-small-v1",
+    "embedding_input_usd_per_million": 0.02,
+    "openai_api_key_present": true,
+    "network_ok": true,
+    "model_visible": "gpt-5.4-mini-2026-03-17",
+    "ok": true
+  },
+  "budgets": {
+    "embed_ledger": "artifacts/m6_2_run/ledgers/embed_usage.json",
+    "primary_ledger": "artifacts/m6_2_run/ledgers/primary_usage.json",
+    "embed_spend_usd": 0.0,
+    "primary_spend_usd": 0.0,
+    "embed_uncertain_events": 0,
+    "primary_uncertain_events": 0,
+    "development_ledger_not_available_credit": true,
+    "development_spend_usd": 0.059665,
+    "embed_can_afford_probe": true,
+    "embed_reason": "ok",
+    "primary_can_afford_probe": true,
+    "primary_reason": "ok",
+    "separate_hard_limits": true,
+    "ok": true
+  },
+  "m6_world_hash_ok": true,
+  "m5_world_hash_ok": true,
+  "default_t2c_live_gate": false,
+  "ab_configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "c_configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "ok": true
+}

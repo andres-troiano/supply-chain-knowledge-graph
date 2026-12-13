@@ -1,0 +1,56 @@
+{
+  "representation_version": "m5.3-embed-text-v1",
+  "index_schema_version": "m5.3-index-1.0.0",
+  "freeze": {
+    "world_version": "m6.0-world-1.0.0",
+    "aggregate_sha256": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+    "stage": "B_full"
+  },
+  "entity_counts": {
+    "Supplier": 40,
+    "Facility": 60,
+    "Item": 200,
+    "Incident": 37
+  },
+  "assertion_count": 146,
+  "total_units": 483,
+  "span_validation": {
+    "spans_offset_checked": 164,
+    "spans_offsets_match_quote": 164,
+    "spans_offset_mismatch": 0,
+    "documents_in_bundle": 103,
+    "assertions": 146
+  },
+  "runtime_paths": {
+    "observable_sources": "data/m6_world/structured/observable_sources",
+    "documents": "data/m6_world/development/documents",
+    "item_catalog": "data/m6_world/development/item_catalog.json",
+    "combined_graph": "data/m6_world/development/combined_graph",
+    "provenance": "data/m6_world/development/provenance/combined_provenance_bundle.json",
+    "freeze": "data/m6_world/FREEZE.json"
+  },
+  "entity_embed": {
+    "paid_batches": 1,
+    "cache_hits": 0,
+    "misses": 337,
+    "tokens": 11077,
+    "cost_usd": 0.00022154,
+    "batch_latencies_ms": [
+      1190.785
+    ],
+    "model": "text-embedding-3-small",
+    "dimensions": 1536
+  },
+  "assertion_embed": {
+    "paid_batches": 1,
+    "cache_hits": 0,
+    "misses": 146,
+    "tokens": 7157,
+    "cost_usd": 0.00014314,
+    "batch_latencies_ms": [
+      567.885
+    ],
+    "model": "text-embedding-3-small",
+    "dimensions": 1536
+  }
+}

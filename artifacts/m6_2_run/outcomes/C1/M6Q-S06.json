@@ -1,0 +1,5321 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-S06",
+  "system_id": "C1",
+  "question_text": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-S06",
+    "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+    "structured_selection": {
+      "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "status": "operation_selected",
+      "operation": "transitive_dependencies",
+      "parameters": {
+        "item_id": "EITM-0001",
+        "max_bom_depth": 10
+      },
+      "selected_entity_ids": [
+        "EITM-0001"
+      ],
+      "assumptions": [
+        "Treating 'full BOM depth' as the catalog default maximum depth of 10, since no explicit depth value is provided."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "EITM-0001",
+          "entity_type": "Item",
+          "canonical_name": "Item-0001-raw_material",
+          "description": null,
+          "matched_surface": "EITM-0001",
+          "match_method": "exact_id",
+          "match_score": 100.0
+        },
+        {
+          "entity_id": "GITM-0001",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "stainless aluminium billet",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0085",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "aluminium billet",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0169",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "aluminium billet",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "operation_selected",
+        "operation": "transitive_dependencies",
+        "parameters": [
+          {
+            "key": "item_id",
+            "value": "EITM-0001"
+          },
+          {
+            "key": "max_bom_depth",
+            "value": "10"
+          }
+        ],
+        "selected_entity_ids": [
+          "EITM-0001"
+        ],
+        "assumptions": [
+          "Treating 'full BOM depth' as the catalog default maximum depth of 10, since no explicit depth value is provided."
+        ],
+        "notes": [
+          "The query asks for transitive BOM parents, but the available operation returns transitive dependencies/constituents of an item, which is the closest allowlisted retrieval operation.",
+          "Entity match for EITM-0001 is exact-id on an Item."
+        ]
+      },
+      "validation_errors": [],
+      "notes": [
+        "The query asks for transitive BOM parents, but the available operation returns transitive dependencies/constituents of an item, which is the closest allowlisted retrieval operation.",
+        "Entity match for EITM-0001 is exact-id on an Item."
+      ],
+      "source": "llm"
+    }
+  },
+  "complete_retrieval_result": {
+    "query": {
+      "operation": "transitive_dependencies",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": "EITM-0001",
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": 10,
+      "attribute_name": null,
+      "context": {
+        "include_paths": true,
+        "include_provenance": true,
+        "include_non_accepted": true,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": 10,
+      "strategy": "structured",
+      "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "cypher": null,
+      "parameters": null,
+      "generation_status": null,
+      "generation_trace": null
+    },
+    "answer": {
+      "operation": "transitive_dependencies",
+      "found": true,
+      "payload": {
+        "item_id": "EITM-0001",
+        "max_bom_depth": 10,
+        "dependent_ids": [
+          "EITM-0003",
+          "EITM-0007",
+          "EITM-0010",
+          "EITM-0012",
+          "EITM-0021",
+          "EITM-0025",
+          "EITM-0028",
+          "EITM-0029",
+          "EITM-0030",
+          "EITM-0034",
+          "EITM-0035",
+          "EITM-0036",
+          "EITM-0039",
+          "EITM-0041",
+          "EITM-0078",
+          "EITM-0083",
+          "EITM-0087",
+          "EITM-0090",
+          "EITM-0098",
+          "EITM-0101",
+          "EITM-0132",
+          "EITM-0137",
+          "EITM-0143",
+          "EITM-0197",
+          "EITM-0198"
+        ],
+        "dependents": [
+          {
+            "item_id": "EITM-0003",
+            "item_name": "Item-0003-component",
+            "category": "component",
+            "min_depth": 1,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0007",
+            "item_name": "Item-0007-raw_material",
+            "category": "raw_material",
+            "min_depth": 1,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0010",
+            "item_name": "Item-0010-subassembly",
+            "category": "subassembly",
+            "min_depth": 2,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0012",
+            "item_name": "Item-0012-finished_product",
+            "category": "finished_product",
+            "min_depth": 3,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0021",
+            "item_name": "Item-0021-component",
+            "category": "component",
+            "min_depth": 2,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0025",
+            "item_name": "Item-0025-raw_material",
+            "category": "raw_material",
+            "min_depth": 3,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0028",
+            "item_name": "Item-0028-subassembly",
+            "category": "subassembly",
+            "min_depth": 3,
+            "n_paths_known_to_query": 2
+          },
+          {
+            "item_id": "EITM-0029",
+            "item_name": "Item-0029-subassembly",
+            "category": "subassembly",
+            "min_depth": 3,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0030",
+            "item_name": "Item-0030-finished_product",
+            "category": "finished_product",
+            "min_depth": 4,
+            "n_paths_known_to_query": 3
+          },
+          {
+            "item_id": "EITM-0034",
+            "item_name": "Item-0034-subassembly",
+            "category": "subassembly",
+            "min_depth": 5,
+            "n_paths_known_to_query": 3
+          },
+          {
+            "item_id": "EITM-0035",
+            "item_name": "Item-0035-subassembly",
+            "category": "subassembly",
+            "min_depth": 4,
+            "n_paths_known_to_query": 2
+          },
+          {
+            "item_id": "EITM-0036",
+            "item_name": "Item-0036-finished_product",
+            "category": "finished_product",
+            "min_depth": 6,
+            "n_paths_known_to_query": 3
+          },
+          {
+            "item_id": "EITM-0039",
+            "item_name": "Item-0039-component",
+            "category": "component",
+            "min_depth": 4,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0041",
+            "item_name": "Item-0041-subassembly",
+            "category": "subassembly",
+            "min_depth": 5,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0078",
+            "item_name": "Item-0078-finished_product",
+            "category": "finished_product",
+            "min_depth": 6,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0083",
+            "item_name": "Item-0083-subassembly",
+            "category": "subassembly",
+            "min_depth": 7,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0087",
+            "item_name": "Item-0087-component",
+            "category": "component",
+            "min_depth": 8,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0090",
+            "item_name": "Item-0090-finished_product",
+            "category": "finished_product",
+            "min_depth": 4,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0098",
+            "item_name": "Item-0098-component",
+            "category": "component",
+            "min_depth": 5,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0101",
+            "item_name": "Item-0101-subassembly",
+            "category": "subassembly",
+            "min_depth": 6,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0132",
+            "item_name": "Item-0132-finished_product",
+            "category": "finished_product",
+            "min_depth": 1,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0137",
+            "item_name": "Item-0137-subassembly",
+            "category": "subassembly",
+            "min_depth": 2,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0143",
+            "item_name": "Item-0143-subassembly",
+            "category": "subassembly",
+            "min_depth": 4,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0197",
+            "item_name": "Item-0197-subassembly",
+            "category": "subassembly",
+            "min_depth": 4,
+            "n_paths_known_to_query": 2
+          },
+          {
+            "item_id": "EITM-0198",
+            "item_name": "Item-0198-finished_product",
+            "category": "finished_product",
+            "min_depth": 5,
+            "n_paths_known_to_query": 2
+          }
+        ],
+        "distinct_dependent_count": 25,
+        "diagnostics_ms_answer": 66.024
+      },
+      "qualifications": [
+        "Results exhaustive within max_bom_depth only.",
+        "Absence beyond the bound is not proof of no deeper dependency.",
+        "Answer lists distinct dependents; path lists may be truncated in context."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {
+        "FACT-EITM-0001-EITM-0003-USED_IN": {
+          "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0001",
+          "object_id": "EITM-0003",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0001-EITM-0007-USED_IN": {
+          "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0001",
+          "object_id": "EITM-0007",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        "FACT-EITM-0007-EITM-0010-USED_IN": {
+          "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0007",
+          "object_id": "EITM-0010",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        "FACT-EITM-0010-EITM-0012-USED_IN": {
+          "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0010",
+          "object_id": "EITM-0012",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0003-EITM-0021-USED_IN": {
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0003",
+          "object_id": "EITM-0021",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        "FACT-EITM-0021-EITM-0025-USED_IN": {
+          "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0021",
+          "object_id": "EITM-0025",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        "FACT-EITM-0021-EITM-0028-USED_IN": {
+          "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0021",
+          "object_id": "EITM-0028",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0021-EITM-0029-USED_IN": {
+          "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0021",
+          "object_id": "EITM-0029",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0029-EITM-0030-USED_IN": {
+          "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0029",
+          "object_id": "EITM-0030",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0030-EITM-0034-USED_IN": {
+          "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0030",
+          "object_id": "EITM-0034",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        }
+      },
+      "paths": [
+        {
+          "path_id": "dep:EITM-0001:EITM-0003:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0003"
+          ],
+          "node_types": [
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0003",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 1,
+          "bom_hops": 1,
+          "explained_entity_id": "EITM-0003",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "path_id": "dep:EITM-0001:EITM-0007:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0007"
+          ],
+          "node_types": [
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0007",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 1,
+          "bom_hops": 1,
+          "explained_entity_id": "EITM-0007",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "path_id": "dep:EITM-0001:EITM-0010:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0007",
+            "EITM-0010"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0007",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0007",
+              "from_type": "Item",
+              "to_id": "EITM-0010",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 4.0
+              },
+              "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 2,
+          "bom_hops": 2,
+          "explained_entity_id": "EITM-0010",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "path_id": "dep:EITM-0001:EITM-0012:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0007",
+            "EITM-0010",
+            "EITM-0012"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0007",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0007",
+              "from_type": "Item",
+              "to_id": "EITM-0010",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 4.0
+              },
+              "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0010",
+              "from_type": "Item",
+              "to_id": "EITM-0012",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 3,
+          "bom_hops": 3,
+          "explained_entity_id": "EITM-0012",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "path_id": "dep:EITM-0001:EITM-0021:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0003",
+            "EITM-0021"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0003",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0003",
+              "from_type": "Item",
+              "to_id": "EITM-0021",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 2,
+          "bom_hops": 2,
+          "explained_entity_id": "EITM-0021",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "path_id": "dep:EITM-0001:EITM-0025:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0003",
+            "EITM-0021",
+            "EITM-0025"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0003",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0003",
+              "from_type": "Item",
+              "to_id": "EITM-0021",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0021",
+              "from_type": "Item",
+              "to_id": "EITM-0025",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 4.0
+              },
+              "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 3,
+          "bom_hops": 3,
+          "explained_entity_id": "EITM-0025",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "path_id": "dep:EITM-0001:EITM-0028:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0003",
+            "EITM-0021",
+            "EITM-0028"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0003",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0003",
+              "from_type": "Item",
+              "to_id": "EITM-0021",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0021",
+              "from_type": "Item",
+              "to_id": "EITM-0028",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 3,
+          "bom_hops": 3,
+          "explained_entity_id": "EITM-0028",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "path_id": "dep:EITM-0001:EITM-0029:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0003",
+            "EITM-0021",
+            "EITM-0029"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0003",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0003",
+              "from_type": "Item",
+              "to_id": "EITM-0021",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0021",
+              "from_type": "Item",
+              "to_id": "EITM-0029",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 3,
+          "bom_hops": 3,
+          "explained_entity_id": "EITM-0029",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "path_id": "dep:EITM-0001:EITM-0030:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0003",
+            "EITM-0021",
+            "EITM-0029",
+            "EITM-0030"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0003",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0003",
+              "from_type": "Item",
+              "to_id": "EITM-0021",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0021",
+              "from_type": "Item",
+              "to_id": "EITM-0029",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0029",
+              "from_type": "Item",
+              "to_id": "EITM-0030",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 4,
+          "bom_hops": 4,
+          "explained_entity_id": "EITM-0030",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "path_id": "dep:EITM-0001:EITM-0034:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0003",
+            "EITM-0021",
+            "EITM-0029",
+            "EITM-0030",
+            "EITM-0034"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item",
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0003",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0003",
+              "from_type": "Item",
+              "to_id": "EITM-0021",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0021",
+              "from_type": "Item",
+              "to_id": "EITM-0029",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0029",
+              "from_type": "Item",
+              "to_id": "EITM-0030",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0030",
+              "from_type": "Item",
+              "to_id": "EITM-0034",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 5,
+          "bom_hops": 5,
+          "explained_entity_id": "EITM-0034",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        }
+      ],
+      "evidence": {
+        "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0003": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0001:EITM-0003",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0001:EITM-0003\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0001-EITM-0003-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0001-EITM-0003-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 1.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0001-EITM-0003-USED_IN-quantity-1.0",
+            "value": "1.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0001:EITM-0003\"}",
+                "record_key": "EITM-0001:EITM-0003",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0007": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0001:EITM-0007",
+            "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0001:EITM-0007\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0001-EITM-0007-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0001-EITM-0007-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 2.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0001-EITM-0007-USED_IN-quantity-2.0",
+            "value": "2.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0001:EITM-0007\"}",
+                "record_key": "EITM-0001:EITM-0007",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0003:EITM-0021",
+            "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 2.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0003-EITM-0021-USED_IN-quantity-2.0",
+            "value": "2.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+                "record_key": "EITM-0003:EITM-0021",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0007:EITM-0010": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0007:EITM-0010",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0007:EITM-0010",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0007:EITM-0010",
+            "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EITM-0007:EITM-0010\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0007-EITM-0010-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0007-EITM-0010-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 4.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0007-EITM-0010-USED_IN-quantity-4.0",
+            "value": "4.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EITM-0007:EITM-0010\"}",
+                "record_key": "EITM-0007:EITM-0010",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0007:EITM-0010",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0010:EITM-0012": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0010:EITM-0012",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0010:EITM-0012",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0010:EITM-0012",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0010:EITM-0012\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0010-EITM-0012-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0010-EITM-0012-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 1.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0010-EITM-0012-USED_IN-quantity-1.0",
+            "value": "1.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0010:EITM-0012\"}",
+                "record_key": "EITM-0010:EITM-0012",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0010:EITM-0012",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0025": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0025",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0025",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0021:EITM-0025",
+            "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EITM-0021:EITM-0025\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0021-EITM-0025-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0021-EITM-0025-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 4.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0021-EITM-0025-USED_IN-quantity-4.0",
+            "value": "4.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EITM-0021:EITM-0025\"}",
+                "record_key": "EITM-0021:EITM-0025",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0025",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0028": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0028",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0028",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0021:EITM-0028",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0021:EITM-0028\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0021-EITM-0028-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0021-EITM-0028-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 1.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0021-EITM-0028-USED_IN-quantity-1.0",
+            "value": "1.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0021:EITM-0028\"}",
+                "record_key": "EITM-0021:EITM-0028",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0028",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0029": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0029",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0029",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0021:EITM-0029",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0021:EITM-0029\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0021-EITM-0029-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0021-EITM-0029-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 1.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0021-EITM-0029-USED_IN-quantity-1.0",
+            "value": "1.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0021:EITM-0029\"}",
+                "record_key": "EITM-0021:EITM-0029",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0029",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0029:EITM-0030": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0029:EITM-0030",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0029:EITM-0030",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0029:EITM-0030",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0029:EITM-0030\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0029-EITM-0030-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0029-EITM-0030-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 1.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0029-EITM-0030-USED_IN-quantity-1.0",
+            "value": "1.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0029:EITM-0030\"}",
+                "record_key": "EITM-0029:EITM-0030",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0029:EITM-0030",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0030:EITM-0034": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0030:EITM-0034",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0030:EITM-0034",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0030:EITM-0034",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0030:EITM-0034\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EITM-0030-EITM-0034-USED_IN:quantity:None": {
+          "evidence_id": "attr-support:FACT-EITM-0030-EITM-0034-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 1.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0030-EITM-0034-USED_IN-quantity-1.0",
+            "value": "1.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0030:EITM-0034\"}",
+                "record_key": "EITM-0030:EITM-0034",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0030:EITM-0034",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        }
+      },
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": [
+        "EITM-0003",
+        "EITM-0007",
+        "EITM-0010",
+        "EITM-0012",
+        "EITM-0021",
+        "EITM-0025",
+        "EITM-0028",
+        "EITM-0029",
+        "EITM-0030",
+        "EITM-0034"
+      ]
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 25,
+      "answer_entities_with_paths": 10,
+      "supporting_paths_returned": 10,
+      "supporting_paths_exhaustive": false,
+      "path_selection_policy": "shortest_bfs_bounded",
+      "max_bom_depth": 10,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "full",
+      "context_truncated": true,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "Historical transitive_dependencies enumerates paths in Cypher for the answer payload's min_depth; explanatory context uses bounded BFS and does not claim all alternate paths.",
+        "diagnostics_ms_paths=41.896",
+        "provenance_calls=10"
+      ],
+      "execution_complete": null,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_applicable",
+      "validation_outcome": null,
+      "execution_outcome": null,
+      "vector_search_mode": null,
+      "semantic_relevance": "not_assessed",
+      "semantic_seed_recall": "not_applicable",
+      "structural_complete_for_selected_seeds": null,
+      "global_semantic_completeness": "not_applicable"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "structured",
+    "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+    "computed_results": {
+      "operation": "transitive_dependencies",
+      "found": true,
+      "strategy": "structured",
+      "payload": {
+        "item_id": "EITM-0001",
+        "max_bom_depth": 10,
+        "dependent_ids": [
+          "EITM-0003",
+          "EITM-0007",
+          "EITM-0010",
+          "EITM-0012",
+          "EITM-0021",
+          "EITM-0025",
+          "EITM-0028",
+          "EITM-0029",
+          "EITM-0030",
+          "EITM-0034",
+          "EITM-0035",
+          "EITM-0036",
+          "EITM-0039",
+          "EITM-0041",
+          "EITM-0078",
+          "EITM-0083",
+          "EITM-0087",
+          "EITM-0090",
+          "EITM-0098",
+          "EITM-0101",
+          "EITM-0132",
+          "EITM-0137",
+          "EITM-0143",
+          "EITM-0197",
+          "EITM-0198"
+        ],
+        "dependents": [
+          {
+            "item_id": "EITM-0003",
+            "item_name": "Item-0003-component",
+            "category": "component",
+            "min_depth": 1,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0007",
+            "item_name": "Item-0007-raw_material",
+            "category": "raw_material",
+            "min_depth": 1,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0010",
+            "item_name": "Item-0010-subassembly",
+            "category": "subassembly",
+            "min_depth": 2,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0012",
+            "item_name": "Item-0012-finished_product",
+            "category": "finished_product",
+            "min_depth": 3,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0021",
+            "item_name": "Item-0021-component",
+            "category": "component",
+            "min_depth": 2,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0025",
+            "item_name": "Item-0025-raw_material",
+            "category": "raw_material",
+            "min_depth": 3,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0028",
+            "item_name": "Item-0028-subassembly",
+            "category": "subassembly",
+            "min_depth": 3,
+            "n_paths_known_to_query": 2
+          },
+          {
+            "item_id": "EITM-0029",
+            "item_name": "Item-0029-subassembly",
+            "category": "subassembly",
+            "min_depth": 3,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0030",
+            "item_name": "Item-0030-finished_product",
+            "category": "finished_product",
+            "min_depth": 4,
+            "n_paths_known_to_query": 3
+          },
+          {
+            "item_id": "EITM-0034",
+            "item_name": "Item-0034-subassembly",
+            "category": "subassembly",
+            "min_depth": 5,
+            "n_paths_known_to_query": 3
+          },
+          {
+            "item_id": "EITM-0035",
+            "item_name": "Item-0035-subassembly",
+            "category": "subassembly",
+            "min_depth": 4,
+            "n_paths_known_to_query": 2
+          },
+          {
+            "item_id": "EITM-0036",
+            "item_name": "Item-0036-finished_product",
+            "category": "finished_product",
+            "min_depth": 6,
+            "n_paths_known_to_query": 3
+          },
+          {
+            "item_id": "EITM-0039",
+            "item_name": "Item-0039-component",
+            "category": "component",
+            "min_depth": 4,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0041",
+            "item_name": "Item-0041-subassembly",
+            "category": "subassembly",
+            "min_depth": 5,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0078",
+            "item_name": "Item-0078-finished_product",
+            "category": "finished_product",
+            "min_depth": 6,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0083",
+            "item_name": "Item-0083-subassembly",
+            "category": "subassembly",
+            "min_depth": 7,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0087",
+            "item_name": "Item-0087-component",
+            "category": "component",
+            "min_depth": 8,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0090",
+            "item_name": "Item-0090-finished_product",
+            "category": "finished_product",
+            "min_depth": 4,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0098",
+            "item_name": "Item-0098-component",
+            "category": "component",
+            "min_depth": 5,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0101",
+            "item_name": "Item-0101-subassembly",
+            "category": "subassembly",
+            "min_depth": 6,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0132",
+            "item_name": "Item-0132-finished_product",
+            "category": "finished_product",
+            "min_depth": 1,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0137",
+            "item_name": "Item-0137-subassembly",
+            "category": "subassembly",
+            "min_depth": 2,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0143",
+            "item_name": "Item-0143-subassembly",
+            "category": "subassembly",
+            "min_depth": 4,
+            "n_paths_known_to_query": 1
+          },
+          {
+            "item_id": "EITM-0197",
+            "item_name": "Item-0197-subassembly",
+            "category": "subassembly",
+            "min_depth": 4,
+            "n_paths_known_to_query": 2
+          },
+          {
+            "item_id": "EITM-0198",
+            "item_name": "Item-0198-finished_product",
+            "category": "finished_product",
+            "min_depth": 5,
+            "n_paths_known_to_query": 2
+          }
+        ],
+        "distinct_dependent_count": 25,
+        "diagnostics_ms_answer": 66.024
+      },
+      "counts": {
+        "result_id_total": 25,
+        "result_id_in_context": 25,
+        "result_id_omitted": 0
+      }
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0001",
+        "object_id": "EITM-0003",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0001",
+        "object_id": "EITM-0007",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 2.0
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0007",
+        "object_id": "EITM-0010",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 4.0
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0010",
+        "object_id": "EITM-0012",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0003",
+        "object_id": "EITM-0021",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 2.0
+        }
+      },
+      {
+        "ref_id": "F6",
+        "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0021",
+        "object_id": "EITM-0025",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 4.0
+        }
+      },
+      {
+        "ref_id": "F7",
+        "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0021",
+        "object_id": "EITM-0028",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F8",
+        "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0021",
+        "object_id": "EITM-0029",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F9",
+        "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0029",
+        "object_id": "EITM-0030",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F10",
+        "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0030",
+        "object_id": "EITM-0034",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      }
+    ],
+    "supporting_paths": [
+      {
+        "ref_id": "P1",
+        "path_id": "dep:EITM-0001:EITM-0003:0",
+        "node_ids": [
+          "EITM-0001",
+          "EITM-0003"
+        ],
+        "node_types": [
+          "Item",
+          "Item"
+        ],
+        "hops": [
+          {
+            "from_id": "EITM-0001",
+            "from_type": "Item",
+            "to_id": "EITM-0003",
+            "to_type": "Item",
+            "relationship_type": "USED_IN",
+            "traversal_direction": "forward",
+            "relationship_attributes": {
+              "quantity": 1.0
+            },
+            "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+            "edge_exists": true
+          }
+        ],
+        "path_length": 1,
+        "bom_hops": 1,
+        "explained_entity_id": "EITM-0003",
+        "start_facility_id": null,
+        "start_produced_item_id": null
+      },
+      {
+        "ref_id": "P2",
+        "path_id": "dep:EITM-0001:EITM-0007:0",
+        "node_ids": [
+          "EITM-0001",
+          "EITM-0007"
+        ],
+        "node_types": [
+          "Item",
+          "Item"
+        ],
+        "hops": [
+          {
+            "from_id": "EITM-0001",
+            "from_type": "Item",
+            "to_id": "EITM-0007",
+            "to_type": "Item",
+            "relationship_type": "USED_IN",
+            "traversal_direction": "forward",
+            "relationship_attributes": {
+              "quantity": 2.0
+            },
+            "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+            "edge_exists": true
+          }
+        ],
+        "path_length": 1,
+        "bom_hops": 1,
+        "explained_entity_id": "EITM-0007",
+        "start_facility_id": null,
+        "start_produced_item_id": null
+      },
+      {
+        "ref_id": "P3",
+        "path_id": "dep:EITM-0001:EITM-0010:0",
+        "node_ids": [
+          "EITM-0001",
+          "EITM-0007",
+          "EITM-0010"
+        ],
+        "node_types": [
+          "Item",
+          "Item",
+          "Item"
+        ],
+        "hops": [
+          {
+            "from_id": "EITM-0001",
+            "from_type": "Item",
+            "to_id": "EITM-0007",
+            "to_type": "Item",
+            "relationship_type": "USED_IN",
+            "traversal_direction": "forward",
+            "relationship_attributes": {
+              "quantity": 2.0
+            },
+            "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+            "edge_exists": true
+          },
+          {
+            "from_id": "EITM-0007",
+            "from_type": "Item",
+            "to_id": "EITM-0010",
+            "to_type": "Item",
+            "relationship_type": "USED_IN",
+            "traversal_direction": "forward",
+            "relationship_attributes": {
+              "quantity": 4.0
+            },
+            "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+            "edge_exists": true
+          }
+        ],
+        "path_length": 2,
+        "bom_hops": 2,
+        "explained_entity_id": "EITM-0010",
+        "start_facility_id": null,
+        "start_produced_item_id": null
+      },
+      {
+        "ref_id": "P4",
+        "path_id": "dep:EITM-0001:EITM-0012:0",
+        "node_ids": [
+          "EITM-0001",
+          "EITM-0007",
+          "EITM-0010",
+          "EITM-0012"
+        ],
+        "node_types": [
+          "Item",
+          "Item",
+          "Item",
+          "Item"
+        ],
+        "hops": [
+          {
+            "from_id": "EITM-0001",
+            "from_type": "Item",
+            "to_id": "EITM-0007",
+            "to_type": "Item",
+            "relationship_type": "USED_IN",
+            "traversal_direction": "forward",
+            "relationship_attributes": {
+              "quantity": 2.0
+            },
+            "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+            "edge_exists": true
+          },
+          {
+            "from_id": "EITM-0007",
+            "from_type": "Item",
+            "to_id": "EITM-0010",
+            "to_type": "Item",
+            "relationship_type": "USED_IN",
+            "traversal_direction": "forward",
+            "relationship_attributes": {
+              "quantity": 4.0
+            },
+            "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+            "edge_exists": true
+          },
+          {
+            "from_id": "EITM-0010",
+            "from_type": "Item",
+            "to_id": "EITM-0012",
+            "to_type": "Item",
+            "relationship_type": "USED_IN",
+            "traversal_direction": "forward",
+            "relationship_attributes": {
+              "quantity": 1.0
+            },
+            "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+            "edge_exists": true
+          }
+        ],
+        "path_length": 3,
+        "bom_hops": 3,
+        "explained_entity_id": "EITM-0012",
+        "start_facility_id": null,
+        "start_produced_item_id": null
+      },
+      {
+        "ref_id": "P5",
+        "path_id": "dep:EITM-0001:EITM-0021:0",
+        "node_ids": [
+          "EITM-0001",
+          "EITM-0003",
+          "EITM-0021"
+        ],
+        "node_types": [
+          "Item",
+          "Item",
+          "Item"
+        ],
+        "hops": [
+          {
+            "from_id": "EITM-0001",
+            "from_type": "Item",
+            "to_id": "EITM-0003",
+            "to_type": "Item",
+            "relationship_type": "USED_IN",
+            "traversal_direction": "forward",
+            "relationship_attributes": {
+              "quantity": 1.0
+            },
+            "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+            "edge_exists": true
+          },
+          {
+            "from_id": "EITM-0003",
+            "from_type": "Item",
+            "to_id": "EITM-0021",
+            "to_type": "Item",
+            "relationship_type": "USED_IN",
+            "traversal_direction": "forward",
+            "relationship_attributes": {
+              "quantity": 2.0
+            },
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+            "edge_exists": true
+          }
+        ],
+        "path_length": 2,
+        "bom_hops": 2,
+        "explained_entity_id": "EITM-0021",
+        "start_facility_id": null,
+        "start_produced_item_id": null
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+        "kind": "structured_source",
+        "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+          "source_system": "erp",
+          "record_type": "bom",
+          "record_key": "EITM-0001:EITM-0003",
+          "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0001:EITM-0003\"}",
+          "mapping_canonical_id": null,
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "attr-support:FACT-EITM-0001-EITM-0003-USED_IN:quantity:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+        "attribute_name": "quantity",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 1.0,
+          "attr_fact_id": "ATTR-fact-FACT-EITM-0001-EITM-0003-USED_IN-quantity-1.0",
+          "value": "1.0",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0001:EITM-0003\"}",
+              "record_key": "EITM-0001:EITM-0003",
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+              "kind": "source_record",
+              "source_system": "erp"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+        "kind": "structured_source",
+        "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+          "source_system": "erp",
+          "record_type": "bom",
+          "record_key": "EITM-0001:EITM-0007",
+          "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0001:EITM-0007\"}",
+          "mapping_canonical_id": null,
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Results exhaustive within max_bom_depth only.",
+      "Absence beyond the bound is not proof of no deeper dependency.",
+      "Answer lists distinct dependents; path lists may be truncated in context."
+    ],
+    "mandatory_qualifications": [
+      "Results exhaustive within max_bom_depth only.",
+      "Absence beyond the bound is not proof of no deeper dependency.",
+      "Answer lists distinct dependents; path lists may be truncated in context.",
+      "Selected supporting paths may be representative rather than exhaustive.",
+      "Retrieval or explanatory context was truncated."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 5,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 17
+      },
+      "paths_exhaustive": false,
+      "context_truncated_flag": true,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [
+      "EITM-0003",
+      "EITM-0007",
+      "EITM-0010",
+      "EITM-0012",
+      "EITM-0021",
+      "EITM-0025",
+      "EITM-0028",
+      "EITM-0029",
+      "EITM-0030",
+      "EITM-0034",
+      "EITM-0035",
+      "EITM-0036",
+      "EITM-0039",
+      "EITM-0041",
+      "EITM-0078",
+      "EITM-0083",
+      "EITM-0087",
+      "EITM-0090",
+      "EITM-0098",
+      "EITM-0101",
+      "EITM-0132",
+      "EITM-0137",
+      "EITM-0143",
+      "EITM-0197",
+      "EITM-0198"
+    ],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 5,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0,
+      "supporting_evidence": 17
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 3311,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:supporting_evidence:removed=10",
+        "budget_trimmed:supporting_evidence:removed=5",
+        "budget_trimmed:supporting_evidence:removed=2"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": null,
+      "global_semantic_completeness": "not_applicable",
+      "semantic_seed_recall": "not_applicable",
+      "provenance_availability": "full",
+      "context_truncated": true,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 2.353,
+      "original_retrieval_result_bytes": 32476,
+      "assembled_context_bytes": 14735,
+      "n_facts_retained": 10,
+      "n_paths_retained": 5,
+      "n_evidence_retained": 3,
+      "n_references": 24,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "context_size_and_truncation": {
+    "diagnostics": {
+      "assembly_ms": 2.353,
+      "original_retrieval_result_bytes": 32476,
+      "assembled_context_bytes": 14735,
+      "n_facts_retained": 10,
+      "n_paths_retained": 5,
+      "n_evidence_retained": 3,
+      "n_references": 24,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 5,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 17
+      },
+      "paths_exhaustive": false,
+      "context_truncated_flag": true,
+      "result_truncated_flag": false
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the retrieved full BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+    "references": [
+      "R1"
+    ],
+    "explanation": "This is the authoritative distinct dependent set returned by the computed transitive_dependencies result for EITM-0001. Supporting canonical facts and paths in the assembled context confirm several of the dependency chains, but the distinct parent list itself comes from the computed result payload.",
+    "explanation_references": [
+      "R1",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "limitations": [
+      "Results are exhaustive only within the stated max_bom_depth of 10.",
+      "Absence beyond that bound is not proof of no deeper dependency.",
+      "Selected supporting paths may be representative rather than exhaustive.",
+      "Retrieval or explanatory context was truncated."
+    ],
+    "computed_field_echo": {
+      "result_id_total": "25",
+      "result_id_in_context": "25",
+      "result_id_omitted": "0"
+    },
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the retrieved full BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "This is the authoritative distinct dependent set returned by the computed transitive_dependencies result for EITM-0001. Supporting canonical facts and paths in the assembled context confirm several of the dependency chains, but the distinct parent list itself comes from the computed result payload.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "limitations": [
+        "Results are exhaustive only within the stated max_bom_depth of 10.",
+        "Absence beyond that bound is not proof of no deeper dependency.",
+        "Selected supporting paths may be representative rather than exhaustive.",
+        "Retrieval or explanatory context was truncated."
+      ],
+      "computed_field_echo": [
+        {
+          "key": "result_id_total",
+          "value": "25"
+        },
+        {
+          "key": "result_id_in_context",
+          "value": "25"
+        },
+        {
+          "key": "result_id_omitted",
+          "value": "0"
+        }
+      ]
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Results exhaustive within max_bom_depth only.",
+      "missing_mandatory_qualification_in_generation:Absence beyond the bound is not proof of no deep",
+      "missing_mandatory_qualification_in_generation:Answer lists distinct dependents; path lists may"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.028"
+    ]
+  },
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "generated",
+    "status": "answered_with_qualifications"
+  },
+  "final_answer_text": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the retrieved full BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.\n\nThis is the authoritative distinct dependent set returned by the computed transitive_dependencies result for EITM-0001. Supporting canonical facts and paths in the assembled context confirm several of the dependency chains, but the distinct parent list itself comes from the computed result payload.\n\nReferences: R1, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, P1, P2, P3, P4, P5\n\nLimitations:\n- Results are exhaustive only within the stated max_bom_depth of 10.\n- Absence beyond that bound is not proof of no deeper dependency.\n- Selected supporting paths may be representative rather than exhaustive.\n- Retrieval or explanatory context was truncated.\n- Results exhaustive within max_bom_depth only.\n- Absence beyond the bound is not proof of no deeper dependency.\n- Answer lists distinct dependents; path lists may be truncated in context.\n\nAuthoritative computed values: result_id_total=25, result_id_in_context=25, result_id_omitted=0",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the retrieved full BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.\n\nThis is the authoritative distinct dependent set returned by the computed transitive_dependencies result for EITM-0001. Supporting canonical facts and paths in the assembled context confirm several of the dependency chains, but the distinct parent list itself comes from the computed result payload.\n\nReferences: R1, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, P1, P2, P3, P4, P5\n\nLimitations:\n- Results are exhaustive only within the stated max_bom_depth of 10.\n- Absence beyond that bound is not proof of no deeper dependency.\n- Selected supporting paths may be representative rather than exhaustive.\n- Retrieval or explanatory context was truncated.\n- Results exhaustive within max_bom_depth only.\n- Absence beyond the bound is not proof of no deeper dependency.\n- Answer lists distinct dependents; path lists may be truncated in context.\n\nAuthoritative computed values: result_id_total=25, result_id_in_context=25, result_id_omitted=0",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "R1",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "mandatory_qualifications": [
+      "Results exhaustive within max_bom_depth only.",
+      "Absence beyond the bound is not proof of no deeper dependency.",
+      "Answer lists distinct dependents; path lists may be truncated in context.",
+      "Selected supporting paths may be representative rather than exhaustive.",
+      "Retrieval or explanatory context was truncated."
+    ],
+    "computed_values_injected": {
+      "result_id_total": 25,
+      "result_id_in_context": 25,
+      "result_id_omitted": 0
+    },
+    "presentation": "generated"
+  },
+  "qa_result": {
+    "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "structured_selection": {
+        "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+        "status": "operation_selected",
+        "operation": "transitive_dependencies",
+        "parameters": {
+          "item_id": "EITM-0001",
+          "max_bom_depth": 10
+        },
+        "selected_entity_ids": [
+          "EITM-0001"
+        ],
+        "assumptions": [
+          "Treating 'full BOM depth' as the catalog default maximum depth of 10, since no explicit depth value is provided."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "EITM-0001",
+            "entity_type": "Item",
+            "canonical_name": "Item-0001-raw_material",
+            "description": null,
+            "matched_surface": "EITM-0001",
+            "match_method": "exact_id",
+            "match_score": 100.0
+          },
+          {
+            "entity_id": "GITM-0001",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "stainless aluminium billet",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0085",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "aluminium billet",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0169",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "aluminium billet",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "operation_selected",
+          "operation": "transitive_dependencies",
+          "parameters": [
+            {
+              "key": "item_id",
+              "value": "EITM-0001"
+            },
+            {
+              "key": "max_bom_depth",
+              "value": "10"
+            }
+          ],
+          "selected_entity_ids": [
+            "EITM-0001"
+          ],
+          "assumptions": [
+            "Treating 'full BOM depth' as the catalog default maximum depth of 10, since no explicit depth value is provided."
+          ],
+          "notes": [
+            "The query asks for transitive BOM parents, but the available operation returns transitive dependencies/constituents of an item, which is the closest allowlisted retrieval operation.",
+            "Entity match for EITM-0001 is exact-id on an Item."
+          ]
+        },
+        "validation_errors": [],
+        "notes": [
+          "The query asks for transitive BOM parents, but the available operation returns transitive dependencies/constituents of an item, which is the closest allowlisted retrieval operation.",
+          "Entity match for EITM-0001 is exact-id on an Item."
+        ],
+        "source": "llm"
+      }
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "transitive_dependencies",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": "EITM-0001",
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": 10,
+        "attribute_name": null,
+        "context": {
+          "include_paths": true,
+          "include_provenance": true,
+          "include_non_accepted": true,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": 10,
+        "strategy": "structured",
+        "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+        "cypher": null,
+        "parameters": null,
+        "generation_status": null,
+        "generation_trace": null
+      },
+      "answer": {
+        "operation": "transitive_dependencies",
+        "found": true,
+        "payload": {
+          "item_id": "EITM-0001",
+          "max_bom_depth": 10,
+          "dependent_ids": [
+            "EITM-0003",
+            "EITM-0007",
+            "EITM-0010",
+            "EITM-0012",
+            "EITM-0021",
+            "EITM-0025",
+            "EITM-0028",
+            "EITM-0029",
+            "EITM-0030",
+            "EITM-0034",
+            "EITM-0035",
+            "EITM-0036",
+            "EITM-0039",
+            "EITM-0041",
+            "EITM-0078",
+            "EITM-0083",
+            "EITM-0087",
+            "EITM-0090",
+            "EITM-0098",
+            "EITM-0101",
+            "EITM-0132",
+            "EITM-0137",
+            "EITM-0143",
+            "EITM-0197",
+            "EITM-0198"
+          ],
+          "dependents": [
+            {
+              "item_id": "EITM-0003",
+              "item_name": "Item-0003-component",
+              "category": "component",
+              "min_depth": 1,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0007",
+              "item_name": "Item-0007-raw_material",
+              "category": "raw_material",
+              "min_depth": 1,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0010",
+              "item_name": "Item-0010-subassembly",
+              "category": "subassembly",
+              "min_depth": 2,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0012",
+              "item_name": "Item-0012-finished_product",
+              "category": "finished_product",
+              "min_depth": 3,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0021",
+              "item_name": "Item-0021-component",
+              "category": "component",
+              "min_depth": 2,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0025",
+              "item_name": "Item-0025-raw_material",
+              "category": "raw_material",
+              "min_depth": 3,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0028",
+              "item_name": "Item-0028-subassembly",
+              "category": "subassembly",
+              "min_depth": 3,
+              "n_paths_known_to_query": 2
+            },
+            {
+              "item_id": "EITM-0029",
+              "item_name": "Item-0029-subassembly",
+              "category": "subassembly",
+              "min_depth": 3,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0030",
+              "item_name": "Item-0030-finished_product",
+              "category": "finished_product",
+              "min_depth": 4,
+              "n_paths_known_to_query": 3
+            },
+            {
+              "item_id": "EITM-0034",
+              "item_name": "Item-0034-subassembly",
+              "category": "subassembly",
+              "min_depth": 5,
+              "n_paths_known_to_query": 3
+            },
+            {
+              "item_id": "EITM-0035",
+              "item_name": "Item-0035-subassembly",
+              "category": "subassembly",
+              "min_depth": 4,
+              "n_paths_known_to_query": 2
+            },
+            {
+              "item_id": "EITM-0036",
+              "item_name": "Item-0036-finished_product",
+              "category": "finished_product",
+              "min_depth": 6,
+              "n_paths_known_to_query": 3
+            },
+            {
+              "item_id": "EITM-0039",
+              "item_name": "Item-0039-component",
+              "category": "component",
+              "min_depth": 4,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0041",
+              "item_name": "Item-0041-subassembly",
+              "category": "subassembly",
+              "min_depth": 5,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0078",
+              "item_name": "Item-0078-finished_product",
+              "category": "finished_product",
+              "min_depth": 6,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly",
+              "category": "subassembly",
+              "min_depth": 7,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0087",
+              "item_name": "Item-0087-component",
+              "category": "component",
+              "min_depth": 8,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0090",
+              "item_name": "Item-0090-finished_product",
+              "category": "finished_product",
+              "min_depth": 4,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0098",
+              "item_name": "Item-0098-component",
+              "category": "component",
+              "min_depth": 5,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0101",
+              "item_name": "Item-0101-subassembly",
+              "category": "subassembly",
+              "min_depth": 6,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0132",
+              "item_name": "Item-0132-finished_product",
+              "category": "finished_product",
+              "min_depth": 1,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0137",
+              "item_name": "Item-0137-subassembly",
+              "category": "subassembly",
+              "min_depth": 2,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0143",
+              "item_name": "Item-0143-subassembly",
+              "category": "subassembly",
+              "min_depth": 4,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0197",
+              "item_name": "Item-0197-subassembly",
+              "category": "subassembly",
+              "min_depth": 4,
+              "n_paths_known_to_query": 2
+            },
+            {
+              "item_id": "EITM-0198",
+              "item_name": "Item-0198-finished_product",
+              "category": "finished_product",
+              "min_depth": 5,
+              "n_paths_known_to_query": 2
+            }
+          ],
+          "distinct_dependent_count": 25,
+          "diagnostics_ms_answer": 66.024
+        },
+        "qualifications": [
+          "Results exhaustive within max_bom_depth only.",
+          "Absence beyond the bound is not proof of no deeper dependency.",
+          "Answer lists distinct dependents; path lists may be truncated in context."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {
+          "FACT-EITM-0001-EITM-0003-USED_IN": {
+            "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0001",
+            "object_id": "EITM-0003",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-EITM-0001-EITM-0007-USED_IN": {
+            "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0001",
+            "object_id": "EITM-0007",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-EITM-0007-EITM-0010-USED_IN": {
+            "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0007",
+            "object_id": "EITM-0010",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          },
+          "FACT-EITM-0010-EITM-0012-USED_IN": {
+            "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0010",
+            "object_id": "EITM-0012",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-EITM-0003-EITM-0021-USED_IN": {
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0003",
+            "object_id": "EITM-0021",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          },
+          "FACT-EITM-0021-EITM-0025-USED_IN": {
+            "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0021",
+            "object_id": "EITM-0025",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          },
+          "FACT-EITM-0021-EITM-0028-USED_IN": {
+            "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0021",
+            "object_id": "EITM-0028",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-EITM-0021-EITM-0029-USED_IN": {
+            "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0021",
+            "object_id": "EITM-0029",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-EITM-0029-EITM-0030-USED_IN": {
+            "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0029",
+            "object_id": "EITM-0030",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          },
+          "FACT-EITM-0030-EITM-0034-USED_IN": {
+            "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0030",
+            "object_id": "EITM-0034",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "paths": [
+          {
+            "path_id": "dep:EITM-0001:EITM-0003:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0003"
+            ],
+            "node_types": [
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0003",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 1,
+            "bom_hops": 1,
+            "explained_entity_id": "EITM-0003",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          },
+          {
+            "path_id": "dep:EITM-0001:EITM-0007:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0007"
+            ],
+            "node_types": [
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0007",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 1,
+            "bom_hops": 1,
+            "explained_entity_id": "EITM-0007",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          },
+          {
+            "path_id": "dep:EITM-0001:EITM-0010:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0007",
+              "EITM-0010"
+            ],
+            "node_types": [
+              "Item",
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0007",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0007",
+                "from_type": "Item",
+                "to_id": "EITM-0010",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 4.0
+                },
+                "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 2,
+            "bom_hops": 2,
+            "explained_entity_id": "EITM-0010",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          },
+          {
+            "path_id": "dep:EITM-0001:EITM-0012:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0007",
+              "EITM-0010",
+              "EITM-0012"
+            ],
+            "node_types": [
+              "Item",
+              "Item",
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0007",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0007",
+                "from_type": "Item",
+                "to_id": "EITM-0010",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 4.0
+                },
+                "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0010",
+                "from_type": "Item",
+                "to_id": "EITM-0012",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 3,
+            "bom_hops": 3,
+            "explained_entity_id": "EITM-0012",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          },
+          {
+            "path_id": "dep:EITM-0001:EITM-0021:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0003",
+              "EITM-0021"
+            ],
+            "node_types": [
+              "Item",
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0003",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0003",
+                "from_type": "Item",
+                "to_id": "EITM-0021",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 2,
+            "bom_hops": 2,
+            "explained_entity_id": "EITM-0021",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          },
+          {
+            "path_id": "dep:EITM-0001:EITM-0025:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0003",
+              "EITM-0021",
+              "EITM-0025"
+            ],
+            "node_types": [
+              "Item",
+              "Item",
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0003",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0003",
+                "from_type": "Item",
+                "to_id": "EITM-0021",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0021",
+                "from_type": "Item",
+                "to_id": "EITM-0025",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 4.0
+                },
+                "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 3,
+            "bom_hops": 3,
+            "explained_entity_id": "EITM-0025",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          },
+          {
+            "path_id": "dep:EITM-0001:EITM-0028:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0003",
+              "EITM-0021",
+              "EITM-0028"
+            ],
+            "node_types": [
+              "Item",
+              "Item",
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0003",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0003",
+                "from_type": "Item",
+                "to_id": "EITM-0021",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0021",
+                "from_type": "Item",
+                "to_id": "EITM-0028",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 3,
+            "bom_hops": 3,
+            "explained_entity_id": "EITM-0028",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          },
+          {
+            "path_id": "dep:EITM-0001:EITM-0029:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0003",
+              "EITM-0021",
+              "EITM-0029"
+            ],
+            "node_types": [
+              "Item",
+              "Item",
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0003",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0003",
+                "from_type": "Item",
+                "to_id": "EITM-0021",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0021",
+                "from_type": "Item",
+                "to_id": "EITM-0029",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 3,
+            "bom_hops": 3,
+            "explained_entity_id": "EITM-0029",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          },
+          {
+            "path_id": "dep:EITM-0001:EITM-0030:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0003",
+              "EITM-0021",
+              "EITM-0029",
+              "EITM-0030"
+            ],
+            "node_types": [
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0003",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0003",
+                "from_type": "Item",
+                "to_id": "EITM-0021",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0021",
+                "from_type": "Item",
+                "to_id": "EITM-0029",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0029",
+                "from_type": "Item",
+                "to_id": "EITM-0030",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 4,
+            "bom_hops": 4,
+            "explained_entity_id": "EITM-0030",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          },
+          {
+            "path_id": "dep:EITM-0001:EITM-0034:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0003",
+              "EITM-0021",
+              "EITM-0029",
+              "EITM-0030",
+              "EITM-0034"
+            ],
+            "node_types": [
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item",
+              "Item"
+            ],
+            "hops": [
+              {
+                "from_id": "EITM-0001",
+                "from_type": "Item",
+                "to_id": "EITM-0003",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0003",
+                "from_type": "Item",
+                "to_id": "EITM-0021",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 2.0
+                },
+                "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0021",
+                "from_type": "Item",
+                "to_id": "EITM-0029",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0029",
+                "from_type": "Item",
+                "to_id": "EITM-0030",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+                "edge_exists": true
+              },
+              {
+                "from_id": "EITM-0030",
+                "from_type": "Item",
+                "to_id": "EITM-0034",
+                "to_type": "Item",
+                "relationship_type": "USED_IN",
+                "traversal_direction": "forward",
+                "relationship_attributes": {
+                  "quantity": 1.0
+                },
+                "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+                "edge_exists": true
+              }
+            ],
+            "path_length": 5,
+            "bom_hops": 5,
+            "explained_entity_id": "EITM-0034",
+            "start_facility_id": null,
+            "start_produced_item_id": null
+          }
+        ],
+        "evidence": {
+          "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0003": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0001:EITM-0003",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0001:EITM-0003\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0001-EITM-0003-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0001-EITM-0003-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 1.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0001-EITM-0003-USED_IN-quantity-1.0",
+              "value": "1.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0001:EITM-0003\"}",
+                  "record_key": "EITM-0001:EITM-0003",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0007": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0001:EITM-0007",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0001:EITM-0007\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0001-EITM-0007-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0001-EITM-0007-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 2.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0001-EITM-0007-USED_IN-quantity-2.0",
+              "value": "2.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0001:EITM-0007\"}",
+                  "record_key": "EITM-0001:EITM-0007",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0003:EITM-0021",
+              "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0003-EITM-0021-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 2.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0003-EITM-0021-USED_IN-quantity-2.0",
+              "value": "2.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0003:EITM-0021\"}",
+                  "record_key": "EITM-0003:EITM-0021",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0003:EITM-0021",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-erp-bom-EITM-0007:EITM-0010": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0007:EITM-0010",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0007:EITM-0010",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0007:EITM-0010",
+              "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EITM-0007:EITM-0010\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0007-EITM-0010-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0007-EITM-0010-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 4.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0007-EITM-0010-USED_IN-quantity-4.0",
+              "value": "4.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EITM-0007:EITM-0010\"}",
+                  "record_key": "EITM-0007:EITM-0010",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0007:EITM-0010",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-erp-bom-EITM-0010:EITM-0012": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0010:EITM-0012",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0010:EITM-0012",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0010:EITM-0012",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0010:EITM-0012\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0010-EITM-0012-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0010-EITM-0012-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 1.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0010-EITM-0012-USED_IN-quantity-1.0",
+              "value": "1.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0010:EITM-0012\"}",
+                  "record_key": "EITM-0010:EITM-0012",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0010:EITM-0012",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0025": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0025",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0025",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0021:EITM-0025",
+              "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EITM-0021:EITM-0025\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0021-EITM-0025-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0021-EITM-0025-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 4.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0021-EITM-0025-USED_IN-quantity-4.0",
+              "value": "4.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EITM-0021:EITM-0025\"}",
+                  "record_key": "EITM-0021:EITM-0025",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0025",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0028": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0028",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0028",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0021:EITM-0028",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0021:EITM-0028\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0021-EITM-0028-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0021-EITM-0028-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 1.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0021-EITM-0028-USED_IN-quantity-1.0",
+              "value": "1.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0021:EITM-0028\"}",
+                  "record_key": "EITM-0021:EITM-0028",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0028",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0029": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0021:EITM-0029",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0029",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0021:EITM-0029",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0021:EITM-0029\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0021-EITM-0029-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0021-EITM-0029-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 1.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0021-EITM-0029-USED_IN-quantity-1.0",
+              "value": "1.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0021:EITM-0029\"}",
+                  "record_key": "EITM-0021:EITM-0029",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0021:EITM-0029",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-erp-bom-EITM-0029:EITM-0030": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0029:EITM-0030",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0029:EITM-0030",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0029:EITM-0030",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0029:EITM-0030\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0029-EITM-0030-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0029-EITM-0030-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 1.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0029-EITM-0030-USED_IN-quantity-1.0",
+              "value": "1.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0029:EITM-0030\"}",
+                  "record_key": "EITM-0029:EITM-0030",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0029:EITM-0030",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-erp-bom-EITM-0030:EITM-0034": {
+            "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0030:EITM-0034",
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-erp-bom-EITM-0030:EITM-0034",
+              "source_system": "erp",
+              "record_type": "bom",
+              "record_key": "EITM-0030:EITM-0034",
+              "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0030:EITM-0034\"}",
+              "mapping_canonical_id": null,
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EITM-0030-EITM-0034-USED_IN:quantity:None": {
+            "evidence_id": "attr-support:FACT-EITM-0030-EITM-0034-USED_IN:quantity:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+            "attribute_name": "quantity",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 1.0,
+              "attr_fact_id": "ATTR-fact-FACT-EITM-0030-EITM-0034-USED_IN-quantity-1.0",
+              "value": "1.0",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0030:EITM-0034\"}",
+                  "record_key": "EITM-0030:EITM-0034",
+                  "record_uid": "SRC-m6_development-erp-bom-EITM-0030:EITM-0034",
+                  "kind": "source_record",
+                  "source_system": "erp"
+                }
+              ]
+            }
+          }
+        },
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": [
+          "EITM-0003",
+          "EITM-0007",
+          "EITM-0010",
+          "EITM-0012",
+          "EITM-0021",
+          "EITM-0025",
+          "EITM-0028",
+          "EITM-0029",
+          "EITM-0030",
+          "EITM-0034"
+        ]
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 25,
+        "answer_entities_with_paths": 10,
+        "supporting_paths_returned": 10,
+        "supporting_paths_exhaustive": false,
+        "path_selection_policy": "shortest_bfs_bounded",
+        "max_bom_depth": 10,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "full",
+        "context_truncated": true,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "Historical transitive_dependencies enumerates paths in Cypher for the answer payload's min_depth; explanatory context uses bounded BFS and does not claim all alternate paths.",
+          "diagnostics_ms_paths=41.896",
+          "provenance_calls=10"
+        ],
+        "execution_complete": null,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": null,
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "structured",
+      "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "computed_results": {
+        "operation": "transitive_dependencies",
+        "found": true,
+        "strategy": "structured",
+        "payload": {
+          "item_id": "EITM-0001",
+          "max_bom_depth": 10,
+          "dependent_ids": [
+            "EITM-0003",
+            "EITM-0007",
+            "EITM-0010",
+            "EITM-0012",
+            "EITM-0021",
+            "EITM-0025",
+            "EITM-0028",
+            "EITM-0029",
+            "EITM-0030",
+            "EITM-0034",
+            "EITM-0035",
+            "EITM-0036",
+            "EITM-0039",
+            "EITM-0041",
+            "EITM-0078",
+            "EITM-0083",
+            "EITM-0087",
+            "EITM-0090",
+            "EITM-0098",
+            "EITM-0101",
+            "EITM-0132",
+            "EITM-0137",
+            "EITM-0143",
+            "EITM-0197",
+            "EITM-0198"
+          ],
+          "dependents": [
+            {
+              "item_id": "EITM-0003",
+              "item_name": "Item-0003-component",
+              "category": "component",
+              "min_depth": 1,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0007",
+              "item_name": "Item-0007-raw_material",
+              "category": "raw_material",
+              "min_depth": 1,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0010",
+              "item_name": "Item-0010-subassembly",
+              "category": "subassembly",
+              "min_depth": 2,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0012",
+              "item_name": "Item-0012-finished_product",
+              "category": "finished_product",
+              "min_depth": 3,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0021",
+              "item_name": "Item-0021-component",
+              "category": "component",
+              "min_depth": 2,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0025",
+              "item_name": "Item-0025-raw_material",
+              "category": "raw_material",
+              "min_depth": 3,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0028",
+              "item_name": "Item-0028-subassembly",
+              "category": "subassembly",
+              "min_depth": 3,
+              "n_paths_known_to_query": 2
+            },
+            {
+              "item_id": "EITM-0029",
+              "item_name": "Item-0029-subassembly",
+              "category": "subassembly",
+              "min_depth": 3,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0030",
+              "item_name": "Item-0030-finished_product",
+              "category": "finished_product",
+              "min_depth": 4,
+              "n_paths_known_to_query": 3
+            },
+            {
+              "item_id": "EITM-0034",
+              "item_name": "Item-0034-subassembly",
+              "category": "subassembly",
+              "min_depth": 5,
+              "n_paths_known_to_query": 3
+            },
+            {
+              "item_id": "EITM-0035",
+              "item_name": "Item-0035-subassembly",
+              "category": "subassembly",
+              "min_depth": 4,
+              "n_paths_known_to_query": 2
+            },
+            {
+              "item_id": "EITM-0036",
+              "item_name": "Item-0036-finished_product",
+              "category": "finished_product",
+              "min_depth": 6,
+              "n_paths_known_to_query": 3
+            },
+            {
+              "item_id": "EITM-0039",
+              "item_name": "Item-0039-component",
+              "category": "component",
+              "min_depth": 4,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0041",
+              "item_name": "Item-0041-subassembly",
+              "category": "subassembly",
+              "min_depth": 5,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0078",
+              "item_name": "Item-0078-finished_product",
+              "category": "finished_product",
+              "min_depth": 6,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly",
+              "category": "subassembly",
+              "min_depth": 7,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0087",
+              "item_name": "Item-0087-component",
+              "category": "component",
+              "min_depth": 8,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0090",
+              "item_name": "Item-0090-finished_product",
+              "category": "finished_product",
+              "min_depth": 4,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0098",
+              "item_name": "Item-0098-component",
+              "category": "component",
+              "min_depth": 5,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0101",
+              "item_name": "Item-0101-subassembly",
+              "category": "subassembly",
+              "min_depth": 6,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0132",
+              "item_name": "Item-0132-finished_product",
+              "category": "finished_product",
+              "min_depth": 1,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0137",
+              "item_name": "Item-0137-subassembly",
+              "category": "subassembly",
+              "min_depth": 2,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0143",
+              "item_name": "Item-0143-subassembly",
+              "category": "subassembly",
+              "min_depth": 4,
+              "n_paths_known_to_query": 1
+            },
+            {
+              "item_id": "EITM-0197",
+              "item_name": "Item-0197-subassembly",
+              "category": "subassembly",
+              "min_depth": 4,
+              "n_paths_known_to_query": 2
+            },
+            {
+              "item_id": "EITM-0198",
+              "item_name": "Item-0198-finished_product",
+              "category": "finished_product",
+              "min_depth": 5,
+              "n_paths_known_to_query": 2
+            }
+          ],
+          "distinct_dependent_count": 25,
+          "diagnostics_ms_answer": 66.024
+        },
+        "counts": {
+          "result_id_total": 25,
+          "result_id_in_context": 25,
+          "result_id_omitted": 0
+        }
+      },
+      "supporting_facts": [
+        {
+          "ref_id": "F1",
+          "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0001",
+          "object_id": "EITM-0003",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F2",
+          "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0001",
+          "object_id": "EITM-0007",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        {
+          "ref_id": "F3",
+          "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0007",
+          "object_id": "EITM-0010",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        {
+          "ref_id": "F4",
+          "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0010",
+          "object_id": "EITM-0012",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F5",
+          "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0003",
+          "object_id": "EITM-0021",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        {
+          "ref_id": "F6",
+          "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0021",
+          "object_id": "EITM-0025",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        {
+          "ref_id": "F7",
+          "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0021",
+          "object_id": "EITM-0028",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F8",
+          "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0021",
+          "object_id": "EITM-0029",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F9",
+          "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0029",
+          "object_id": "EITM-0030",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        {
+          "ref_id": "F10",
+          "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0030",
+          "object_id": "EITM-0034",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        }
+      ],
+      "supporting_paths": [
+        {
+          "ref_id": "P1",
+          "path_id": "dep:EITM-0001:EITM-0003:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0003"
+          ],
+          "node_types": [
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0003",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 1,
+          "bom_hops": 1,
+          "explained_entity_id": "EITM-0003",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "ref_id": "P2",
+          "path_id": "dep:EITM-0001:EITM-0007:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0007"
+          ],
+          "node_types": [
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0007",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 1,
+          "bom_hops": 1,
+          "explained_entity_id": "EITM-0007",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "ref_id": "P3",
+          "path_id": "dep:EITM-0001:EITM-0010:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0007",
+            "EITM-0010"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0007",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0007",
+              "from_type": "Item",
+              "to_id": "EITM-0010",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 4.0
+              },
+              "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 2,
+          "bom_hops": 2,
+          "explained_entity_id": "EITM-0010",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "ref_id": "P4",
+          "path_id": "dep:EITM-0001:EITM-0012:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0007",
+            "EITM-0010",
+            "EITM-0012"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0007",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0007",
+              "from_type": "Item",
+              "to_id": "EITM-0010",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 4.0
+              },
+              "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0010",
+              "from_type": "Item",
+              "to_id": "EITM-0012",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 3,
+          "bom_hops": 3,
+          "explained_entity_id": "EITM-0012",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        },
+        {
+          "ref_id": "P5",
+          "path_id": "dep:EITM-0001:EITM-0021:0",
+          "node_ids": [
+            "EITM-0001",
+            "EITM-0003",
+            "EITM-0021"
+          ],
+          "node_types": [
+            "Item",
+            "Item",
+            "Item"
+          ],
+          "hops": [
+            {
+              "from_id": "EITM-0001",
+              "from_type": "Item",
+              "to_id": "EITM-0003",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 1.0
+              },
+              "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+              "edge_exists": true
+            },
+            {
+              "from_id": "EITM-0003",
+              "from_type": "Item",
+              "to_id": "EITM-0021",
+              "to_type": "Item",
+              "relationship_type": "USED_IN",
+              "traversal_direction": "forward",
+              "relationship_attributes": {
+                "quantity": 2.0
+              },
+              "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+              "edge_exists": true
+            }
+          ],
+          "path_length": 2,
+          "bom_hops": 2,
+          "explained_entity_id": "EITM-0021",
+          "start_facility_id": null,
+          "start_produced_item_id": null
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "ref_id": "E1",
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0001:EITM-0003",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0001:EITM-0003\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        {
+          "ref_id": "E2",
+          "evidence_id": "attr-support:FACT-EITM-0001-EITM-0003-USED_IN:quantity:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+          "attribute_name": "quantity",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 1.0,
+            "attr_fact_id": "ATTR-fact-FACT-EITM-0001-EITM-0003-USED_IN-quantity-1.0",
+            "value": "1.0",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0001:EITM-0003\"}",
+                "record_key": "EITM-0001:EITM-0003",
+                "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+                "kind": "source_record",
+                "source_system": "erp"
+              }
+            ]
+          }
+        },
+        {
+          "ref_id": "E3",
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0001:EITM-0007",
+            "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0001:EITM-0007\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Results exhaustive within max_bom_depth only.",
+        "Absence beyond the bound is not proof of no deeper dependency.",
+        "Answer lists distinct dependents; path lists may be truncated in context."
+      ],
+      "mandatory_qualifications": [
+        "Results exhaustive within max_bom_depth only.",
+        "Absence beyond the bound is not proof of no deeper dependency.",
+        "Answer lists distinct dependents; path lists may be truncated in context.",
+        "Selected supporting paths may be representative rather than exhaustive.",
+        "Retrieval or explanatory context was truncated."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 5,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0,
+          "supporting_evidence": 17
+        },
+        "paths_exhaustive": false,
+        "context_truncated_flag": true,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [
+        "EITM-0003",
+        "EITM-0007",
+        "EITM-0010",
+        "EITM-0012",
+        "EITM-0021",
+        "EITM-0025",
+        "EITM-0028",
+        "EITM-0029",
+        "EITM-0030",
+        "EITM-0034",
+        "EITM-0035",
+        "EITM-0036",
+        "EITM-0039",
+        "EITM-0041",
+        "EITM-0078",
+        "EITM-0083",
+        "EITM-0087",
+        "EITM-0090",
+        "EITM-0098",
+        "EITM-0101",
+        "EITM-0132",
+        "EITM-0137",
+        "EITM-0143",
+        "EITM-0197",
+        "EITM-0198"
+      ],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 5,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 17
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 3311,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": [
+          "budget_trimmed:supporting_evidence:removed=10",
+          "budget_trimmed:supporting_evidence:removed=5",
+          "budget_trimmed:supporting_evidence:removed=2"
+        ]
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": null,
+        "validation_outcome": null,
+        "generation_status": null,
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "full",
+        "context_truncated": true,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 2.353,
+        "original_retrieval_result_bytes": 32476,
+        "assembled_context_bytes": 14735,
+        "n_facts_retained": 10,
+        "n_paths_retained": 5,
+        "n_evidence_retained": 3,
+        "n_references": 24,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "transitive_dependencies",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "transitive_dependencies",
+            "counts": {
+              "result_id_total": 25,
+              "result_id_in_context": 25,
+              "result_id_omitted": 0
+            },
+            "found": true
+          }
+        },
+        "F1": {
+          "ref_id": "F1",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0001-EITM-0003-USED_IN",
+          "summary": "USED_IN EITM-0001->EITM-0003",
+          "payload": {
+            "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0001",
+            "object_id": "EITM-0003",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F2": {
+          "ref_id": "F2",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0001-EITM-0007-USED_IN",
+          "summary": "USED_IN EITM-0001->EITM-0007",
+          "payload": {
+            "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0001",
+            "object_id": "EITM-0007",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "F3": {
+          "ref_id": "F3",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0007-EITM-0010-USED_IN",
+          "summary": "USED_IN EITM-0007->EITM-0010",
+          "payload": {
+            "fact_id": "FACT-EITM-0007-EITM-0010-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0007",
+            "object_id": "EITM-0010",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          }
+        },
+        "F4": {
+          "ref_id": "F4",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0010-EITM-0012-USED_IN",
+          "summary": "USED_IN EITM-0010->EITM-0012",
+          "payload": {
+            "fact_id": "FACT-EITM-0010-EITM-0012-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0010",
+            "object_id": "EITM-0012",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F5": {
+          "ref_id": "F5",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0003-EITM-0021-USED_IN",
+          "summary": "USED_IN EITM-0003->EITM-0021",
+          "payload": {
+            "fact_id": "FACT-EITM-0003-EITM-0021-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0003",
+            "object_id": "EITM-0021",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 2.0
+            }
+          }
+        },
+        "F6": {
+          "ref_id": "F6",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0021-EITM-0025-USED_IN",
+          "summary": "USED_IN EITM-0021->EITM-0025",
+          "payload": {
+            "fact_id": "FACT-EITM-0021-EITM-0025-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0021",
+            "object_id": "EITM-0025",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 4.0
+            }
+          }
+        },
+        "F7": {
+          "ref_id": "F7",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0021-EITM-0028-USED_IN",
+          "summary": "USED_IN EITM-0021->EITM-0028",
+          "payload": {
+            "fact_id": "FACT-EITM-0021-EITM-0028-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0021",
+            "object_id": "EITM-0028",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F8": {
+          "ref_id": "F8",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0021-EITM-0029-USED_IN",
+          "summary": "USED_IN EITM-0021->EITM-0029",
+          "payload": {
+            "fact_id": "FACT-EITM-0021-EITM-0029-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0021",
+            "object_id": "EITM-0029",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F9": {
+          "ref_id": "F9",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0029-EITM-0030-USED_IN",
+          "summary": "USED_IN EITM-0029->EITM-0030",
+          "payload": {
+            "fact_id": "FACT-EITM-0029-EITM-0030-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0029",
+            "object_id": "EITM-0030",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "F10": {
+          "ref_id": "F10",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EITM-0030-EITM-0034-USED_IN",
+          "summary": "USED_IN EITM-0030->EITM-0034",
+          "payload": {
+            "fact_id": "FACT-EITM-0030-EITM-0034-USED_IN",
+            "predicate": "USED_IN",
+            "subject_id": "EITM-0030",
+            "object_id": "EITM-0034",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "quantity": 1.0
+            }
+          }
+        },
+        "P1": {
+          "ref_id": "P1",
+          "kind": "path",
+          "role": "related_context",
+          "original_identity": "dep:EITM-0001:EITM-0003:0",
+          "summary": "path len=1 explained=EITM-0003",
+          "payload": {
+            "path_id": "dep:EITM-0001:EITM-0003:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0003"
+            ],
+            "hop_fact_ids": [
+              "FACT-EITM-0001-EITM-0003-USED_IN"
+            ]
+          }
+        },
+        "P2": {
+          "ref_id": "P2",
+          "kind": "path",
+          "role": "related_context",
+          "original_identity": "dep:EITM-0001:EITM-0007:0",
+          "summary": "path len=1 explained=EITM-0007",
+          "payload": {
+            "path_id": "dep:EITM-0001:EITM-0007:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0007"
+            ],
+            "hop_fact_ids": [
+              "FACT-EITM-0001-EITM-0007-USED_IN"
+            ]
+          }
+        },
+        "P3": {
+          "ref_id": "P3",
+          "kind": "path",
+          "role": "related_context",
+          "original_identity": "dep:EITM-0001:EITM-0010:0",
+          "summary": "path len=2 explained=EITM-0010",
+          "payload": {
+            "path_id": "dep:EITM-0001:EITM-0010:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0007",
+              "EITM-0010"
+            ],
+            "hop_fact_ids": [
+              "FACT-EITM-0001-EITM-0007-USED_IN",
+              "FACT-EITM-0007-EITM-0010-USED_IN"
+            ]
+          }
+        },
+        "P4": {
+          "ref_id": "P4",
+          "kind": "path",
+          "role": "related_context",
+          "original_identity": "dep:EITM-0001:EITM-0012:0",
+          "summary": "path len=3 explained=EITM-0012",
+          "payload": {
+            "path_id": "dep:EITM-0001:EITM-0012:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0007",
+              "EITM-0010",
+              "EITM-0012"
+            ],
+            "hop_fact_ids": [
+              "FACT-EITM-0001-EITM-0007-USED_IN",
+              "FACT-EITM-0007-EITM-0010-USED_IN",
+              "FACT-EITM-0010-EITM-0012-USED_IN"
+            ]
+          }
+        },
+        "P5": {
+          "ref_id": "P5",
+          "kind": "path",
+          "role": "related_context",
+          "original_identity": "dep:EITM-0001:EITM-0021:0",
+          "summary": "path len=2 explained=EITM-0021",
+          "payload": {
+            "path_id": "dep:EITM-0001:EITM-0021:0",
+            "node_ids": [
+              "EITM-0001",
+              "EITM-0003",
+              "EITM-0021"
+            ],
+            "hop_fact_ids": [
+              "FACT-EITM-0001-EITM-0003-USED_IN",
+              "FACT-EITM-0003-EITM-0021-USED_IN"
+            ]
+          }
+        },
+        "E1": {
+          "ref_id": "E1",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+          "summary": "structured_source fact=FACT-EITM-0001-EITM-0003-USED_IN",
+          "payload": {
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN"
+          }
+        },
+        "E2": {
+          "ref_id": "E2",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "attr-support:FACT-EITM-0001-EITM-0003-USED_IN:quantity:None",
+          "summary": "attribute_support fact=FACT-EITM-0001-EITM-0003-USED_IN",
+          "payload": {
+            "kind": "attribute_support",
+            "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN"
+          }
+        },
+        "E3": {
+          "ref_id": "E3",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+          "summary": "structured_source fact=FACT-EITM-0001-EITM-0007-USED_IN",
+          "payload": {
+            "kind": "structured_source",
+            "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN"
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Results exhaustive within max_bom_depth only.",
+          "payload": {
+            "text": "Results exhaustive within max_bom_depth only."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Absence beyond the bound is not proof of no deeper dependency.",
+          "payload": {
+            "text": "Absence beyond the bound is not proof of no deeper dependency."
+          }
+        },
+        "Q3": {
+          "ref_id": "Q3",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Answer lists distinct dependents; path lists may be truncated in context.",
+          "payload": {
+            "text": "Answer lists distinct dependents; path lists may be truncated in context."
+          }
+        },
+        "Q4": {
+          "ref_id": "Q4",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Selected supporting paths may be representative rather than exhaustive.",
+          "payload": {
+            "text": "Selected supporting paths may be representative rather than exhaustive."
+          }
+        },
+        "Q5": {
+          "ref_id": "Q5",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Retrieval or explanatory context was truncated.",
+          "payload": {
+            "text": "Retrieval or explanatory context was truncated."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the retrieved full BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "This is the authoritative distinct dependent set returned by the computed transitive_dependencies result for EITM-0001. Supporting canonical facts and paths in the assembled context confirm several of the dependency chains, but the distinct parent list itself comes from the computed result payload.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "limitations": [
+        "Results are exhaustive only within the stated max_bom_depth of 10.",
+        "Absence beyond that bound is not proof of no deeper dependency.",
+        "Selected supporting paths may be representative rather than exhaustive.",
+        "Retrieval or explanatory context was truncated."
+      ],
+      "computed_field_echo": {
+        "result_id_total": "25",
+        "result_id_in_context": "25",
+        "result_id_omitted": "0"
+      },
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the retrieved full BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+        "references": [
+          "R1"
+        ],
+        "explanation": "This is the authoritative distinct dependent set returned by the computed transitive_dependencies result for EITM-0001. Supporting canonical facts and paths in the assembled context confirm several of the dependency chains, but the distinct parent list itself comes from the computed result payload.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "limitations": [
+          "Results are exhaustive only within the stated max_bom_depth of 10.",
+          "Absence beyond that bound is not proof of no deeper dependency.",
+          "Selected supporting paths may be representative rather than exhaustive.",
+          "Retrieval or explanatory context was truncated."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "result_id_total",
+            "value": "25"
+          },
+          {
+            "key": "result_id_in_context",
+            "value": "25"
+          },
+          {
+            "key": "result_id_omitted",
+            "value": "0"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Results exhaustive within max_bom_depth only.",
+        "missing_mandatory_qualification_in_generation:Absence beyond the bound is not proof of no deep",
+        "missing_mandatory_qualification_in_generation:Answer lists distinct dependents; path lists may"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.028"
+      ]
+    },
+    "rendered": {
+      "text": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the retrieved full BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.\n\nThis is the authoritative distinct dependent set returned by the computed transitive_dependencies result for EITM-0001. Supporting canonical facts and paths in the assembled context confirm several of the dependency chains, but the distinct parent list itself comes from the computed result payload.\n\nReferences: R1, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, P1, P2, P3, P4, P5\n\nLimitations:\n- Results are exhaustive only within the stated max_bom_depth of 10.\n- Absence beyond that bound is not proof of no deeper dependency.\n- Selected supporting paths may be representative rather than exhaustive.\n- Retrieval or explanatory context was truncated.\n- Results exhaustive within max_bom_depth only.\n- Absence beyond the bound is not proof of no deeper dependency.\n- Answer lists distinct dependents; path lists may be truncated in context.\n\nAuthoritative computed values: result_id_total=25, result_id_in_context=25, result_id_omitted=0",
+      "status": "answered_with_qualifications",
+      "references_cited": [
+        "R1",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "mandatory_qualifications": [
+        "Results exhaustive within max_bom_depth only.",
+        "Absence beyond the bound is not proof of no deeper dependency.",
+        "Answer lists distinct dependents; path lists may be truncated in context.",
+        "Selected supporting paths may be representative rather than exhaustive.",
+        "Retrieval or explanatory context was truncated."
+      ],
+      "computed_values_injected": {
+        "result_id_total": 25,
+        "result_id_in_context": 25,
+        "result_id_omitted": 0
+      },
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 2.353,
+        "original_retrieval_result_bytes": 32476,
+        "assembled_context_bytes": 14735,
+        "n_facts_retained": 10,
+        "n_paths_retained": 5,
+        "n_evidence_retained": 3,
+        "n_references": 24,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2100.715,
+        "cost_usd": 0.00743775,
+        "input_tokens": 7373,
+        "output_tokens": 424,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the retrieved full BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+          "references": [
+            "R1"
+          ],
+          "explanation": "This is the authoritative distinct dependent set returned by the computed transitive_dependencies result for EITM-0001. Supporting canonical facts and paths in the assembled context confirm several of the dependency chains, but the distinct parent list itself comes from the computed result payload.",
+          "explanation_references": [
+            "R1",
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7",
+            "F8",
+            "F9",
+            "F10",
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ],
+          "limitations": [
+            "Results are exhaustive only within the stated max_bom_depth of 10.",
+            "Absence beyond that bound is not proof of no deeper dependency.",
+            "Selected supporting paths may be representative rather than exhaustive.",
+            "Retrieval or explanatory context was truncated."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "result_id_total",
+              "value": "25"
+            },
+            {
+              "key": "result_id_in_context",
+              "value": "25"
+            },
+            {
+              "key": "result_id_omitted",
+              "value": "0"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 20368
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": false,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [
+          "missing_mandatory_qualification_in_generation:Results exhaustive within max_bom_depth only.",
+          "missing_mandatory_qualification_in_generation:Absence beyond the bound is not proof of no deep",
+          "missing_mandatory_qualification_in_generation:Answer lists distinct dependents; path lists may"
+        ],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.028"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 52
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 2.353,
+      "original_retrieval_result_bytes": 32476,
+      "assembled_context_bytes": 14735,
+      "n_facts_retained": 10,
+      "n_paths_retained": 5,
+      "n_evidence_retained": 3,
+      "n_references": 24,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2100.715,
+      "cost_usd": 0.00743775,
+      "input_tokens": 7373,
+      "output_tokens": 424,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the retrieved full BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+        "references": [
+          "R1"
+        ],
+        "explanation": "This is the authoritative distinct dependent set returned by the computed transitive_dependencies result for EITM-0001. Supporting canonical facts and paths in the assembled context confirm several of the dependency chains, but the distinct parent list itself comes from the computed result payload.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "limitations": [
+          "Results are exhaustive only within the stated max_bom_depth of 10.",
+          "Absence beyond that bound is not proof of no deeper dependency.",
+          "Selected supporting paths may be representative rather than exhaustive.",
+          "Retrieval or explanatory context was truncated."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "result_id_total",
+            "value": "25"
+          },
+          {
+            "key": "result_id_in_context",
+            "value": "25"
+          },
+          {
+            "key": "result_id_omitted",
+            "value": "0"
+          }
+        ]
+      },
+      "estimated_prompt_chars": 20368
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Results exhaustive within max_bom_depth only.",
+        "missing_mandatory_qualification_in_generation:Absence beyond the bound is not proof of no deep",
+        "missing_mandatory_qualification_in_generation:Answer lists distinct dependents; path lists may"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.028"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 52
+  },
+  "latency_ms": 3697.981,
+  "ledger_spend_usd_after": 0.43237150000000013,
+  "executed_at": "2026-12-13T04:48:53.105918+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

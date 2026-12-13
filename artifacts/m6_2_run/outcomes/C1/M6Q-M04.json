@@ -1,0 +1,236 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-M04",
+  "system_id": "C1",
+  "question_text": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-M04",
+    "question": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+    "structured_selection": {
+      "question": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+      "status": "unsupported_constraint",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [],
+      "assumptions": [],
+      "entity_candidates": [
+        {
+          "entity_id": "GITM-0020",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0062",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0104",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0146",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0188",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [],
+        "assumptions": [],
+        "notes": [
+          "The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.",
+          "Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates."
+        ]
+      },
+      "validation_errors": [
+        "The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.",
+        "Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates."
+      ],
+      "notes": [
+        "The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.",
+        "Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.; Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates.\n\nQualifications:\n- The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.\n- Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.; Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates.\n\nQualifications:\n- The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.\n- Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.",
+      "Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+      "structured_selection": {
+        "question": "For each documentary mention whose surface form includes the head noun 'cooling fan', identify the mentioned product and state whether that mention is uniquely resolvable.",
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [],
+        "assumptions": [],
+        "entity_candidates": [
+          {
+            "entity_id": "GITM-0020",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0062",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0104",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0146",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0188",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_constraint",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [],
+          "assumptions": [],
+          "notes": [
+            "The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.",
+            "Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates."
+          ]
+        },
+        "validation_errors": [
+          "The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.",
+          "Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates."
+        ],
+        "notes": [
+          "The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.",
+          "Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.; Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates.\n\nQualifications:\n- The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.\n- Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The request asks to identify documentary mentions and determine whether each mention is uniquely resolvable, but the catalog has no operation for mention-level extraction or ambiguity assessment across multiple candidate entities.",
+        "Available operations can retrieve a single entity or perform graph queries, but cannot enumerate documentary mentions or resolve each mention to a unique product from the provided candidates."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1347.259,
+  "ledger_spend_usd_after": 0.46078675000000013,
+  "executed_at": "2026-12-13T04:49:07.638012+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

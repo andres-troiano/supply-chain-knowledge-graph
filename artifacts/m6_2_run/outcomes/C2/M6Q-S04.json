@@ -1,0 +1,2346 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-S04",
+  "system_id": "C2",
+  "question_text": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-S04",
+    "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+    "strategy": "text_to_cypher"
+  },
+  "interpretation_and_selection": {
+    "strategy": "text_to_cypher",
+    "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+    "text_to_cypher": {
+      "generation_status": "query_generated",
+      "validation_outcome": "accepted",
+      "execution_outcome": "success"
+    }
+  },
+  "complete_retrieval_result": {
+    "query": {
+      "operation": "text_to_cypher",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": false,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "text_to_cypher",
+      "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+      "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item) WITH i, count(DISTINCT f.id) AS producer_count WHERE producer_count = 1 RETURN i.id AS item_id, i.name AS item_name ORDER BY item_id",
+      "parameters": {},
+      "generation_status": "query_generated",
+      "generation_trace": {
+        "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+        "mode": "natural_language",
+        "known_entities": [],
+        "candidates": [],
+        "generation_attempts": [
+          {
+            "attempt_index": 0,
+            "status": "query_generated",
+            "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item) WITH i, count(DISTINCT f.id) AS producer_count WHERE producer_count = 1 RETURN i.id AS item_id, i.name AS item_name ORDER BY item_id",
+            "parameters": {},
+            "expected_result_type": "records",
+            "selected_entity_ids": [],
+            "assumptions": [
+              "'Known producing facility' is interpreted as the number of distinct facilities connected to an item via PRODUCES in the observable graph."
+            ],
+            "abstention_reason": null,
+            "unresolved_mentions": [],
+            "raw": {
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item) WITH i, count(DISTINCT f.id) AS producer_count WHERE producer_count = 1 RETURN i.id AS item_id, i.name AS item_name ORDER BY item_id",
+              "parameters": [],
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "'Known producing facility' is interpreted as the number of distinct facilities connected to an item via PRODUCES in the observable graph."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "notes": [
+                "Counts distinct facilities only; ignores missing/unobserved production relationships."
+              ]
+            },
+            "cache_status": "miss_paid",
+            "repair_of_attempt": null,
+            "error": null
+          }
+        ],
+        "validation": {
+          "outcome": "accepted",
+          "reasons": [],
+          "labels_found": [
+            "Facility",
+            "Item"
+          ],
+          "relationship_types_found": [
+            "PRODUCES"
+          ],
+          "properties_found": [
+            "id",
+            "name"
+          ],
+          "max_variable_length_observed": null,
+          "explain_query_type": "r",
+          "explain_ms": 41.733458994713146
+        },
+        "execution": {
+          "outcome": "success",
+          "columns": [
+            "item_id",
+            "item_name"
+          ],
+          "rows": [
+            {
+              "item_id": "EITM-0004",
+              "item_name": "Item-0004-subassembly"
+            },
+            {
+              "item_id": "EITM-0008",
+              "item_name": "Item-0008-component"
+            },
+            {
+              "item_id": "EITM-0009",
+              "item_name": "Item-0009-component"
+            },
+            {
+              "item_id": "EITM-0011",
+              "item_name": "Item-0011-subassembly"
+            },
+            {
+              "item_id": "EITM-0012",
+              "item_name": "Item-0012-finished_product"
+            },
+            {
+              "item_id": "EITM-0017",
+              "item_name": "Item-0017-subassembly"
+            },
+            {
+              "item_id": "EITM-0028",
+              "item_name": "Item-0028-subassembly"
+            },
+            {
+              "item_id": "EITM-0031",
+              "item_name": "Item-0031-raw_material"
+            },
+            {
+              "item_id": "EITM-0034",
+              "item_name": "Item-0034-subassembly"
+            },
+            {
+              "item_id": "EITM-0037",
+              "item_name": "Item-0037-raw_material"
+            },
+            {
+              "item_id": "EITM-0040",
+              "item_name": "Item-0040-subassembly"
+            },
+            {
+              "item_id": "EITM-0046",
+              "item_name": "Item-0046-subassembly"
+            },
+            {
+              "item_id": "EITM-0047",
+              "item_name": "Item-0047-subassembly"
+            },
+            {
+              "item_id": "EITM-0049",
+              "item_name": "Item-0049-raw_material"
+            },
+            {
+              "item_id": "EITM-0050",
+              "item_name": "Item-0050-component"
+            },
+            {
+              "item_id": "EITM-0052",
+              "item_name": "Item-0052-subassembly"
+            },
+            {
+              "item_id": "EITM-0056",
+              "item_name": "Item-0056-component"
+            },
+            {
+              "item_id": "EITM-0060",
+              "item_name": "Item-0060-finished_product"
+            },
+            {
+              "item_id": "EITM-0062",
+              "item_name": "Item-0062-component"
+            },
+            {
+              "item_id": "EITM-0066",
+              "item_name": "Item-0066-finished_product"
+            },
+            {
+              "item_id": "EITM-0070",
+              "item_name": "Item-0070-subassembly"
+            },
+            {
+              "item_id": "EITM-0072",
+              "item_name": "Item-0072-finished_product"
+            },
+            {
+              "item_id": "EITM-0077",
+              "item_name": "Item-0077-subassembly"
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly"
+            },
+            {
+              "item_id": "EITM-0089",
+              "item_name": "Item-0089-subassembly"
+            },
+            {
+              "item_id": "EITM-0090",
+              "item_name": "Item-0090-finished_product"
+            },
+            {
+              "item_id": "EITM-0092",
+              "item_name": "Item-0092-component"
+            },
+            {
+              "item_id": "EITM-0093",
+              "item_name": "Item-0093-component"
+            },
+            {
+              "item_id": "EITM-0099",
+              "item_name": "Item-0099-component"
+            },
+            {
+              "item_id": "EITM-0108",
+              "item_name": "Item-0108-finished_product"
+            },
+            {
+              "item_id": "EITM-0110",
+              "item_name": "Item-0110-component"
+            },
+            {
+              "item_id": "EITM-0118",
+              "item_name": "Item-0118-subassembly"
+            },
+            {
+              "item_id": "EITM-0119",
+              "item_name": "Item-0119-subassembly"
+            },
+            {
+              "item_id": "EITM-0122",
+              "item_name": "Item-0122-component"
+            },
+            {
+              "item_id": "EITM-0126",
+              "item_name": "Item-0126-finished_product"
+            },
+            {
+              "item_id": "EITM-0129",
+              "item_name": "Item-0129-component"
+            },
+            {
+              "item_id": "EITM-0130",
+              "item_name": "Item-0130-subassembly"
+            },
+            {
+              "item_id": "EITM-0131",
+              "item_name": "Item-0131-subassembly"
+            },
+            {
+              "item_id": "EITM-0132",
+              "item_name": "Item-0132-finished_product"
+            },
+            {
+              "item_id": "EITM-0134",
+              "item_name": "Item-0134-component"
+            },
+            {
+              "item_id": "EITM-0135",
+              "item_name": "Item-0135-component"
+            },
+            {
+              "item_id": "EITM-0137",
+              "item_name": "Item-0137-subassembly"
+            },
+            {
+              "item_id": "EITM-0139",
+              "item_name": "Item-0139-raw_material"
+            },
+            {
+              "item_id": "EITM-0146",
+              "item_name": "Item-0146-component"
+            },
+            {
+              "item_id": "EITM-0149",
+              "item_name": "Item-0149-subassembly"
+            },
+            {
+              "item_id": "EITM-0150",
+              "item_name": "Item-0150-finished_product"
+            },
+            {
+              "item_id": "EITM-0152",
+              "item_name": "Item-0152-component"
+            },
+            {
+              "item_id": "EITM-0154",
+              "item_name": "Item-0154-subassembly"
+            },
+            {
+              "item_id": "EITM-0165",
+              "item_name": "Item-0165-component"
+            },
+            {
+              "item_id": "EITM-0166",
+              "item_name": "Item-0166-subassembly"
+            },
+            {
+              "item_id": "EITM-0168",
+              "item_name": "Item-0168-finished_product"
+            },
+            {
+              "item_id": "EITM-0172",
+              "item_name": "Item-0172-subassembly"
+            },
+            {
+              "item_id": "EITM-0174",
+              "item_name": "Item-0174-finished_product"
+            },
+            {
+              "item_id": "EITM-0176",
+              "item_name": "Item-0176-component"
+            },
+            {
+              "item_id": "EITM-0178",
+              "item_name": "Item-0178-subassembly"
+            },
+            {
+              "item_id": "EITM-0179",
+              "item_name": "Item-0179-subassembly"
+            },
+            {
+              "item_id": "EITM-0180",
+              "item_name": "Item-0180-finished_product"
+            },
+            {
+              "item_id": "EITM-0187",
+              "item_name": "Item-0187-raw_material"
+            },
+            {
+              "item_id": "EITM-0189",
+              "item_name": "Item-0189-component"
+            },
+            {
+              "item_id": "EITM-0190",
+              "item_name": "Item-0190-subassembly"
+            },
+            {
+              "item_id": "EITM-0193",
+              "item_name": "Item-0193-raw_material"
+            },
+            {
+              "item_id": "EITM-0197",
+              "item_name": "Item-0197-subassembly"
+            }
+          ],
+          "row_count": 62,
+          "truncated": false,
+          "truncation_reason": null,
+          "execution_ms": 16.136958001879975,
+          "serialized_bytes": 3998,
+          "error": null,
+          "generated_limit_present": false,
+          "external_row_cap_applied": false
+        },
+        "prompt_configuration_id": "t2c-schema-v1",
+        "schema_version": "m5.2-canonical-schema-1.0.0",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+        "diagnostics": {
+          "candidate_ms": 49.549,
+          "known_entity_errors": [],
+          "validation_ms": 42.077,
+          "execution_ms": 16.207,
+          "enrichment_ms": 0.105,
+          "total_ms": 1411.208
+        }
+      }
+    },
+    "answer": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "payload": {
+        "columns": [
+          "item_id",
+          "item_name"
+        ],
+        "rows": [
+          {
+            "item_id": "EITM-0004",
+            "item_name": "Item-0004-subassembly"
+          },
+          {
+            "item_id": "EITM-0008",
+            "item_name": "Item-0008-component"
+          },
+          {
+            "item_id": "EITM-0009",
+            "item_name": "Item-0009-component"
+          },
+          {
+            "item_id": "EITM-0011",
+            "item_name": "Item-0011-subassembly"
+          },
+          {
+            "item_id": "EITM-0012",
+            "item_name": "Item-0012-finished_product"
+          },
+          {
+            "item_id": "EITM-0017",
+            "item_name": "Item-0017-subassembly"
+          },
+          {
+            "item_id": "EITM-0028",
+            "item_name": "Item-0028-subassembly"
+          },
+          {
+            "item_id": "EITM-0031",
+            "item_name": "Item-0031-raw_material"
+          },
+          {
+            "item_id": "EITM-0034",
+            "item_name": "Item-0034-subassembly"
+          },
+          {
+            "item_id": "EITM-0037",
+            "item_name": "Item-0037-raw_material"
+          },
+          {
+            "item_id": "EITM-0040",
+            "item_name": "Item-0040-subassembly"
+          },
+          {
+            "item_id": "EITM-0046",
+            "item_name": "Item-0046-subassembly"
+          },
+          {
+            "item_id": "EITM-0047",
+            "item_name": "Item-0047-subassembly"
+          },
+          {
+            "item_id": "EITM-0049",
+            "item_name": "Item-0049-raw_material"
+          },
+          {
+            "item_id": "EITM-0050",
+            "item_name": "Item-0050-component"
+          },
+          {
+            "item_id": "EITM-0052",
+            "item_name": "Item-0052-subassembly"
+          },
+          {
+            "item_id": "EITM-0056",
+            "item_name": "Item-0056-component"
+          },
+          {
+            "item_id": "EITM-0060",
+            "item_name": "Item-0060-finished_product"
+          },
+          {
+            "item_id": "EITM-0062",
+            "item_name": "Item-0062-component"
+          },
+          {
+            "item_id": "EITM-0066",
+            "item_name": "Item-0066-finished_product"
+          },
+          {
+            "item_id": "EITM-0070",
+            "item_name": "Item-0070-subassembly"
+          },
+          {
+            "item_id": "EITM-0072",
+            "item_name": "Item-0072-finished_product"
+          },
+          {
+            "item_id": "EITM-0077",
+            "item_name": "Item-0077-subassembly"
+          },
+          {
+            "item_id": "EITM-0083",
+            "item_name": "Item-0083-subassembly"
+          },
+          {
+            "item_id": "EITM-0089",
+            "item_name": "Item-0089-subassembly"
+          },
+          {
+            "item_id": "EITM-0090",
+            "item_name": "Item-0090-finished_product"
+          },
+          {
+            "item_id": "EITM-0092",
+            "item_name": "Item-0092-component"
+          },
+          {
+            "item_id": "EITM-0093",
+            "item_name": "Item-0093-component"
+          },
+          {
+            "item_id": "EITM-0099",
+            "item_name": "Item-0099-component"
+          },
+          {
+            "item_id": "EITM-0108",
+            "item_name": "Item-0108-finished_product"
+          },
+          {
+            "item_id": "EITM-0110",
+            "item_name": "Item-0110-component"
+          },
+          {
+            "item_id": "EITM-0118",
+            "item_name": "Item-0118-subassembly"
+          },
+          {
+            "item_id": "EITM-0119",
+            "item_name": "Item-0119-subassembly"
+          },
+          {
+            "item_id": "EITM-0122",
+            "item_name": "Item-0122-component"
+          },
+          {
+            "item_id": "EITM-0126",
+            "item_name": "Item-0126-finished_product"
+          },
+          {
+            "item_id": "EITM-0129",
+            "item_name": "Item-0129-component"
+          },
+          {
+            "item_id": "EITM-0130",
+            "item_name": "Item-0130-subassembly"
+          },
+          {
+            "item_id": "EITM-0131",
+            "item_name": "Item-0131-subassembly"
+          },
+          {
+            "item_id": "EITM-0132",
+            "item_name": "Item-0132-finished_product"
+          },
+          {
+            "item_id": "EITM-0134",
+            "item_name": "Item-0134-component"
+          },
+          {
+            "item_id": "EITM-0135",
+            "item_name": "Item-0135-component"
+          },
+          {
+            "item_id": "EITM-0137",
+            "item_name": "Item-0137-subassembly"
+          },
+          {
+            "item_id": "EITM-0139",
+            "item_name": "Item-0139-raw_material"
+          },
+          {
+            "item_id": "EITM-0146",
+            "item_name": "Item-0146-component"
+          },
+          {
+            "item_id": "EITM-0149",
+            "item_name": "Item-0149-subassembly"
+          },
+          {
+            "item_id": "EITM-0150",
+            "item_name": "Item-0150-finished_product"
+          },
+          {
+            "item_id": "EITM-0152",
+            "item_name": "Item-0152-component"
+          },
+          {
+            "item_id": "EITM-0154",
+            "item_name": "Item-0154-subassembly"
+          },
+          {
+            "item_id": "EITM-0165",
+            "item_name": "Item-0165-component"
+          },
+          {
+            "item_id": "EITM-0166",
+            "item_name": "Item-0166-subassembly"
+          },
+          {
+            "item_id": "EITM-0168",
+            "item_name": "Item-0168-finished_product"
+          },
+          {
+            "item_id": "EITM-0172",
+            "item_name": "Item-0172-subassembly"
+          },
+          {
+            "item_id": "EITM-0174",
+            "item_name": "Item-0174-finished_product"
+          },
+          {
+            "item_id": "EITM-0176",
+            "item_name": "Item-0176-component"
+          },
+          {
+            "item_id": "EITM-0178",
+            "item_name": "Item-0178-subassembly"
+          },
+          {
+            "item_id": "EITM-0179",
+            "item_name": "Item-0179-subassembly"
+          },
+          {
+            "item_id": "EITM-0180",
+            "item_name": "Item-0180-finished_product"
+          },
+          {
+            "item_id": "EITM-0187",
+            "item_name": "Item-0187-raw_material"
+          },
+          {
+            "item_id": "EITM-0189",
+            "item_name": "Item-0189-component"
+          },
+          {
+            "item_id": "EITM-0190",
+            "item_name": "Item-0190-subassembly"
+          },
+          {
+            "item_id": "EITM-0193",
+            "item_name": "Item-0193-raw_material"
+          },
+          {
+            "item_id": "EITM-0197",
+            "item_name": "Item-0197-subassembly"
+          }
+        ],
+        "row_count": 62,
+        "expected_result_type": "records",
+        "assumptions": [
+          "'Known producing facility' is interpreted as the number of distinct facilities connected to an item via PRODUCES in the observable graph."
+        ],
+        "selected_entity_ids": []
+      },
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {},
+      "paths": [],
+      "evidence": {},
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 62,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "explain_query_type=r"
+      ],
+      "execution_complete": true,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_established",
+      "validation_outcome": "accepted",
+      "execution_outcome": "success",
+      "vector_search_mode": null,
+      "semantic_relevance": "not_assessed",
+      "semantic_seed_recall": "not_applicable",
+      "structural_complete_for_selected_seeds": null,
+      "global_semantic_completeness": "not_applicable"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "text_to_cypher",
+    "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+    "computed_results": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "strategy": "text_to_cypher",
+      "payload": {
+        "columns": [
+          "item_id",
+          "item_name"
+        ],
+        "rows": [
+          {
+            "item_id": "EITM-0004",
+            "item_name": "Item-0004-subassembly"
+          },
+          {
+            "item_id": "EITM-0008",
+            "item_name": "Item-0008-component"
+          },
+          {
+            "item_id": "EITM-0009",
+            "item_name": "Item-0009-component"
+          },
+          {
+            "item_id": "EITM-0011",
+            "item_name": "Item-0011-subassembly"
+          },
+          {
+            "item_id": "EITM-0012",
+            "item_name": "Item-0012-finished_product"
+          },
+          {
+            "item_id": "EITM-0017",
+            "item_name": "Item-0017-subassembly"
+          },
+          {
+            "item_id": "EITM-0028",
+            "item_name": "Item-0028-subassembly"
+          },
+          {
+            "item_id": "EITM-0031",
+            "item_name": "Item-0031-raw_material"
+          },
+          {
+            "item_id": "EITM-0034",
+            "item_name": "Item-0034-subassembly"
+          },
+          {
+            "item_id": "EITM-0037",
+            "item_name": "Item-0037-raw_material"
+          },
+          {
+            "item_id": "EITM-0040",
+            "item_name": "Item-0040-subassembly"
+          },
+          {
+            "item_id": "EITM-0046",
+            "item_name": "Item-0046-subassembly"
+          },
+          {
+            "item_id": "EITM-0047",
+            "item_name": "Item-0047-subassembly"
+          },
+          {
+            "item_id": "EITM-0049",
+            "item_name": "Item-0049-raw_material"
+          },
+          {
+            "item_id": "EITM-0050",
+            "item_name": "Item-0050-component"
+          },
+          {
+            "item_id": "EITM-0052",
+            "item_name": "Item-0052-subassembly"
+          },
+          {
+            "item_id": "EITM-0056",
+            "item_name": "Item-0056-component"
+          },
+          {
+            "item_id": "EITM-0060",
+            "item_name": "Item-0060-finished_product"
+          },
+          {
+            "item_id": "EITM-0062",
+            "item_name": "Item-0062-component"
+          },
+          {
+            "item_id": "EITM-0066",
+            "item_name": "Item-0066-finished_product"
+          },
+          {
+            "item_id": "EITM-0070",
+            "item_name": "Item-0070-subassembly"
+          },
+          {
+            "item_id": "EITM-0072",
+            "item_name": "Item-0072-finished_product"
+          },
+          {
+            "item_id": "EITM-0077",
+            "item_name": "Item-0077-subassembly"
+          },
+          {
+            "item_id": "EITM-0083",
+            "item_name": "Item-0083-subassembly"
+          },
+          {
+            "item_id": "EITM-0089",
+            "item_name": "Item-0089-subassembly"
+          },
+          {
+            "item_id": "EITM-0090",
+            "item_name": "Item-0090-finished_product"
+          },
+          {
+            "item_id": "EITM-0092",
+            "item_name": "Item-0092-component"
+          },
+          {
+            "item_id": "EITM-0093",
+            "item_name": "Item-0093-component"
+          },
+          {
+            "item_id": "EITM-0099",
+            "item_name": "Item-0099-component"
+          },
+          {
+            "item_id": "EITM-0108",
+            "item_name": "Item-0108-finished_product"
+          },
+          {
+            "item_id": "EITM-0110",
+            "item_name": "Item-0110-component"
+          },
+          {
+            "item_id": "EITM-0118",
+            "item_name": "Item-0118-subassembly"
+          },
+          {
+            "item_id": "EITM-0119",
+            "item_name": "Item-0119-subassembly"
+          },
+          {
+            "item_id": "EITM-0122",
+            "item_name": "Item-0122-component"
+          },
+          {
+            "item_id": "EITM-0126",
+            "item_name": "Item-0126-finished_product"
+          },
+          {
+            "item_id": "EITM-0129",
+            "item_name": "Item-0129-component"
+          },
+          {
+            "item_id": "EITM-0130",
+            "item_name": "Item-0130-subassembly"
+          },
+          {
+            "item_id": "EITM-0131",
+            "item_name": "Item-0131-subassembly"
+          },
+          {
+            "item_id": "EITM-0132",
+            "item_name": "Item-0132-finished_product"
+          },
+          {
+            "item_id": "EITM-0134",
+            "item_name": "Item-0134-component"
+          }
+        ],
+        "row_count": 62,
+        "expected_result_type": "records",
+        "assumptions": [
+          "'Known producing facility' is interpreted as the number of distinct facilities connected to an item via PRODUCES in the observable graph."
+        ],
+        "selected_entity_ids": [],
+        "rows_truncated": true,
+        "rows_total": 62,
+        "rows_omitted_count": 22
+      },
+      "counts": {
+        "row_count": 62
+      }
+    },
+    "supporting_facts": [],
+    "supporting_paths": [],
+    "supporting_evidence": [],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Unknown attributes must not be interpreted as zero."
+    ],
+    "mandatory_qualifications": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Unknown attributes must not be interpreted as zero.",
+      "Supporting fact-level provenance for this dynamic query result is not established."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 965,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": "success",
+      "validation_outcome": "accepted",
+      "generation_status": "query_generated",
+      "global_semantic_completeness": "not_applicable",
+      "semantic_seed_recall": "not_applicable",
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.394,
+      "original_retrieval_result_bytes": 12907,
+      "assembled_context_bytes": 5052,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "context_size_and_truncation": {
+    "diagnostics": {
+      "assembly_ms": 0.394,
+      "original_retrieval_result_bytes": 12907,
+      "assembled_context_bytes": 5052,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The items are: Item-0004-subassembly, Item-0008-component, Item-0009-component, Item-0011-subassembly, Item-0012-finished_product, Item-0017-subassembly, Item-0028-subassembly, Item-0031-raw_material, Item-0034-subassembly, Item-0037-raw_material, Item-0040-subassembly, Item-0046-subassembly, Item-0047-subassembly, Item-0049-raw_material, Item-0050-component, Item-0052-subassembly, Item-0056-component, Item-0060-finished_product, Item-0062-component, Item-0066-finished_product, Item-0070-subassembly, Item-0072-finished_product, Item-0077-subassembly, Item-0083-subassembly, Item-0089-subassembly, Item-0090-finished_product, Item-0092-component, Item-0093-component, Item-0099-component, Item-0108-finished_product, Item-0110-component, Item-0118-subassembly, Item-0119-subassembly, Item-0122-component, Item-0126-finished_product, Item-0129-component, Item-0130-subassembly, Item-0131-subassembly, Item-0132-finished_product, Item-0134-component.",
+    "references": [
+      "R1",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "explanation": "This is the authoritative computed result for the query. The result set contains 40 items, based on the executed text-to-cypher retrieval over known PRODUCES relationships in the observable graph. Because this is a dynamic query trace, semantic correctness and fact-level provenance are not independently established here.",
+    "explanation_references": [
+      "R1",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "limitations": [
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Unknown attributes must not be interpreted as zero.",
+      "Supporting fact-level provenance for this dynamic query result is not established."
+    ],
+    "computed_field_echo": {
+      "row_count": "62"
+    },
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The items are: Item-0004-subassembly, Item-0008-component, Item-0009-component, Item-0011-subassembly, Item-0012-finished_product, Item-0017-subassembly, Item-0028-subassembly, Item-0031-raw_material, Item-0034-subassembly, Item-0037-raw_material, Item-0040-subassembly, Item-0046-subassembly, Item-0047-subassembly, Item-0049-raw_material, Item-0050-component, Item-0052-subassembly, Item-0056-component, Item-0060-finished_product, Item-0062-component, Item-0066-finished_product, Item-0070-subassembly, Item-0072-finished_product, Item-0077-subassembly, Item-0083-subassembly, Item-0089-subassembly, Item-0090-finished_product, Item-0092-component, Item-0093-component, Item-0099-component, Item-0108-finished_product, Item-0110-component, Item-0118-subassembly, Item-0119-subassembly, Item-0122-component, Item-0126-finished_product, Item-0129-component, Item-0130-subassembly, Item-0131-subassembly, Item-0132-finished_product, Item-0134-component.",
+      "references": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "explanation": "This is the authoritative computed result for the query. The result set contains 40 items, based on the executed text-to-cypher retrieval over known PRODUCES relationships in the observable graph. Because this is a dynamic query trace, semantic correctness and fact-level provenance are not independently established here.",
+      "explanation_references": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "limitations": [
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_field_echo": [
+        {
+          "key": "row_count",
+          "value": "62"
+        }
+      ]
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": true,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.028"
+    ]
+  },
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "generated",
+    "status": "answered_with_qualifications"
+  },
+  "final_answer_text": "The items are: Item-0004-subassembly, Item-0008-component, Item-0009-component, Item-0011-subassembly, Item-0012-finished_product, Item-0017-subassembly, Item-0028-subassembly, Item-0031-raw_material, Item-0034-subassembly, Item-0037-raw_material, Item-0040-subassembly, Item-0046-subassembly, Item-0047-subassembly, Item-0049-raw_material, Item-0050-component, Item-0052-subassembly, Item-0056-component, Item-0060-finished_product, Item-0062-component, Item-0066-finished_product, Item-0070-subassembly, Item-0072-finished_product, Item-0077-subassembly, Item-0083-subassembly, Item-0089-subassembly, Item-0090-finished_product, Item-0092-component, Item-0093-component, Item-0099-component, Item-0108-finished_product, Item-0110-component, Item-0118-subassembly, Item-0119-subassembly, Item-0122-component, Item-0126-finished_product, Item-0129-component, Item-0130-subassembly, Item-0131-subassembly, Item-0132-finished_product, Item-0134-component.\n\nThis is the authoritative computed result for the query. The result set contains 40 items, based on the executed text-to-cypher retrieval over known PRODUCES relationships in the observable graph. Because this is a dynamic query trace, semantic correctness and fact-level provenance are not independently established here.\n\nReferences: R1, Q1, Q2, Q3, Q4\n\nLimitations:\n- Executed Cypher is a computational trace, not original source evidence.\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Unknown attributes must not be interpreted as zero.\n- Supporting fact-level provenance for this dynamic query result is not established.\n\nAuthoritative computed values: row_count=62",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "The items are: Item-0004-subassembly, Item-0008-component, Item-0009-component, Item-0011-subassembly, Item-0012-finished_product, Item-0017-subassembly, Item-0028-subassembly, Item-0031-raw_material, Item-0034-subassembly, Item-0037-raw_material, Item-0040-subassembly, Item-0046-subassembly, Item-0047-subassembly, Item-0049-raw_material, Item-0050-component, Item-0052-subassembly, Item-0056-component, Item-0060-finished_product, Item-0062-component, Item-0066-finished_product, Item-0070-subassembly, Item-0072-finished_product, Item-0077-subassembly, Item-0083-subassembly, Item-0089-subassembly, Item-0090-finished_product, Item-0092-component, Item-0093-component, Item-0099-component, Item-0108-finished_product, Item-0110-component, Item-0118-subassembly, Item-0119-subassembly, Item-0122-component, Item-0126-finished_product, Item-0129-component, Item-0130-subassembly, Item-0131-subassembly, Item-0132-finished_product, Item-0134-component.\n\nThis is the authoritative computed result for the query. The result set contains 40 items, based on the executed text-to-cypher retrieval over known PRODUCES relationships in the observable graph. Because this is a dynamic query trace, semantic correctness and fact-level provenance are not independently established here.\n\nReferences: R1, Q1, Q2, Q3, Q4\n\nLimitations:\n- Executed Cypher is a computational trace, not original source evidence.\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Unknown attributes must not be interpreted as zero.\n- Supporting fact-level provenance for this dynamic query result is not established.\n\nAuthoritative computed values: row_count=62",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "R1",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "mandatory_qualifications": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Unknown attributes must not be interpreted as zero.",
+      "Supporting fact-level provenance for this dynamic query result is not established."
+    ],
+    "computed_values_injected": {
+      "row_count": 62
+    },
+    "presentation": "generated"
+  },
+  "qa_result": {
+    "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+    "strategy": "text_to_cypher",
+    "retrieval_trace": {
+      "strategy": "text_to_cypher",
+      "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+      "text_to_cypher": {
+        "generation_status": "query_generated",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+        "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item) WITH i, count(DISTINCT f.id) AS producer_count WHERE producer_count = 1 RETURN i.id AS item_id, i.name AS item_name ORDER BY item_id",
+        "parameters": {},
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item) WITH i, count(DISTINCT f.id) AS producer_count WHERE producer_count = 1 RETURN i.id AS item_id, i.name AS item_name ORDER BY item_id",
+              "parameters": {},
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [
+                "'Known producing facility' is interpreted as the number of distinct facilities connected to an item via PRODUCES in the observable graph."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (f:Facility)-[:PRODUCES]->(i:Item) WITH i, count(DISTINCT f.id) AS producer_count WHERE producer_count = 1 RETURN i.id AS item_id, i.name AS item_name ORDER BY item_id",
+                "parameters": [],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [
+                  "'Known producing facility' is interpreted as the number of distinct facilities connected to an item via PRODUCES in the observable graph."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "Counts distinct facilities only; ignores missing/unobserved production relationships."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Facility",
+              "Item"
+            ],
+            "relationship_types_found": [
+              "PRODUCES"
+            ],
+            "properties_found": [
+              "id",
+              "name"
+            ],
+            "max_variable_length_observed": null,
+            "explain_query_type": "r",
+            "explain_ms": 41.733458994713146
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "item_id",
+              "item_name"
+            ],
+            "rows": [
+              {
+                "item_id": "EITM-0004",
+                "item_name": "Item-0004-subassembly"
+              },
+              {
+                "item_id": "EITM-0008",
+                "item_name": "Item-0008-component"
+              },
+              {
+                "item_id": "EITM-0009",
+                "item_name": "Item-0009-component"
+              },
+              {
+                "item_id": "EITM-0011",
+                "item_name": "Item-0011-subassembly"
+              },
+              {
+                "item_id": "EITM-0012",
+                "item_name": "Item-0012-finished_product"
+              },
+              {
+                "item_id": "EITM-0017",
+                "item_name": "Item-0017-subassembly"
+              },
+              {
+                "item_id": "EITM-0028",
+                "item_name": "Item-0028-subassembly"
+              },
+              {
+                "item_id": "EITM-0031",
+                "item_name": "Item-0031-raw_material"
+              },
+              {
+                "item_id": "EITM-0034",
+                "item_name": "Item-0034-subassembly"
+              },
+              {
+                "item_id": "EITM-0037",
+                "item_name": "Item-0037-raw_material"
+              },
+              {
+                "item_id": "EITM-0040",
+                "item_name": "Item-0040-subassembly"
+              },
+              {
+                "item_id": "EITM-0046",
+                "item_name": "Item-0046-subassembly"
+              },
+              {
+                "item_id": "EITM-0047",
+                "item_name": "Item-0047-subassembly"
+              },
+              {
+                "item_id": "EITM-0049",
+                "item_name": "Item-0049-raw_material"
+              },
+              {
+                "item_id": "EITM-0050",
+                "item_name": "Item-0050-component"
+              },
+              {
+                "item_id": "EITM-0052",
+                "item_name": "Item-0052-subassembly"
+              },
+              {
+                "item_id": "EITM-0056",
+                "item_name": "Item-0056-component"
+              },
+              {
+                "item_id": "EITM-0060",
+                "item_name": "Item-0060-finished_product"
+              },
+              {
+                "item_id": "EITM-0062",
+                "item_name": "Item-0062-component"
+              },
+              {
+                "item_id": "EITM-0066",
+                "item_name": "Item-0066-finished_product"
+              },
+              {
+                "item_id": "EITM-0070",
+                "item_name": "Item-0070-subassembly"
+              },
+              {
+                "item_id": "EITM-0072",
+                "item_name": "Item-0072-finished_product"
+              },
+              {
+                "item_id": "EITM-0077",
+                "item_name": "Item-0077-subassembly"
+              },
+              {
+                "item_id": "EITM-0083",
+                "item_name": "Item-0083-subassembly"
+              },
+              {
+                "item_id": "EITM-0089",
+                "item_name": "Item-0089-subassembly"
+              },
+              {
+                "item_id": "EITM-0090",
+                "item_name": "Item-0090-finished_product"
+              },
+              {
+                "item_id": "EITM-0092",
+                "item_name": "Item-0092-component"
+              },
+              {
+                "item_id": "EITM-0093",
+                "item_name": "Item-0093-component"
+              },
+              {
+                "item_id": "EITM-0099",
+                "item_name": "Item-0099-component"
+              },
+              {
+                "item_id": "EITM-0108",
+                "item_name": "Item-0108-finished_product"
+              },
+              {
+                "item_id": "EITM-0110",
+                "item_name": "Item-0110-component"
+              },
+              {
+                "item_id": "EITM-0118",
+                "item_name": "Item-0118-subassembly"
+              },
+              {
+                "item_id": "EITM-0119",
+                "item_name": "Item-0119-subassembly"
+              },
+              {
+                "item_id": "EITM-0122",
+                "item_name": "Item-0122-component"
+              },
+              {
+                "item_id": "EITM-0126",
+                "item_name": "Item-0126-finished_product"
+              },
+              {
+                "item_id": "EITM-0129",
+                "item_name": "Item-0129-component"
+              },
+              {
+                "item_id": "EITM-0130",
+                "item_name": "Item-0130-subassembly"
+              },
+              {
+                "item_id": "EITM-0131",
+                "item_name": "Item-0131-subassembly"
+              },
+              {
+                "item_id": "EITM-0132",
+                "item_name": "Item-0132-finished_product"
+              },
+              {
+                "item_id": "EITM-0134",
+                "item_name": "Item-0134-component"
+              },
+              {
+                "item_id": "EITM-0135",
+                "item_name": "Item-0135-component"
+              },
+              {
+                "item_id": "EITM-0137",
+                "item_name": "Item-0137-subassembly"
+              },
+              {
+                "item_id": "EITM-0139",
+                "item_name": "Item-0139-raw_material"
+              },
+              {
+                "item_id": "EITM-0146",
+                "item_name": "Item-0146-component"
+              },
+              {
+                "item_id": "EITM-0149",
+                "item_name": "Item-0149-subassembly"
+              },
+              {
+                "item_id": "EITM-0150",
+                "item_name": "Item-0150-finished_product"
+              },
+              {
+                "item_id": "EITM-0152",
+                "item_name": "Item-0152-component"
+              },
+              {
+                "item_id": "EITM-0154",
+                "item_name": "Item-0154-subassembly"
+              },
+              {
+                "item_id": "EITM-0165",
+                "item_name": "Item-0165-component"
+              },
+              {
+                "item_id": "EITM-0166",
+                "item_name": "Item-0166-subassembly"
+              },
+              {
+                "item_id": "EITM-0168",
+                "item_name": "Item-0168-finished_product"
+              },
+              {
+                "item_id": "EITM-0172",
+                "item_name": "Item-0172-subassembly"
+              },
+              {
+                "item_id": "EITM-0174",
+                "item_name": "Item-0174-finished_product"
+              },
+              {
+                "item_id": "EITM-0176",
+                "item_name": "Item-0176-component"
+              },
+              {
+                "item_id": "EITM-0178",
+                "item_name": "Item-0178-subassembly"
+              },
+              {
+                "item_id": "EITM-0179",
+                "item_name": "Item-0179-subassembly"
+              },
+              {
+                "item_id": "EITM-0180",
+                "item_name": "Item-0180-finished_product"
+              },
+              {
+                "item_id": "EITM-0187",
+                "item_name": "Item-0187-raw_material"
+              },
+              {
+                "item_id": "EITM-0189",
+                "item_name": "Item-0189-component"
+              },
+              {
+                "item_id": "EITM-0190",
+                "item_name": "Item-0190-subassembly"
+              },
+              {
+                "item_id": "EITM-0193",
+                "item_name": "Item-0193-raw_material"
+              },
+              {
+                "item_id": "EITM-0197",
+                "item_name": "Item-0197-subassembly"
+              }
+            ],
+            "row_count": 62,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 16.136958001879975,
+            "serialized_bytes": 3998,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 49.549,
+            "known_entity_errors": [],
+            "validation_ms": 42.077,
+            "execution_ms": 16.207,
+            "enrichment_ms": 0.105,
+            "total_ms": 1411.208
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name"
+          ],
+          "rows": [
+            {
+              "item_id": "EITM-0004",
+              "item_name": "Item-0004-subassembly"
+            },
+            {
+              "item_id": "EITM-0008",
+              "item_name": "Item-0008-component"
+            },
+            {
+              "item_id": "EITM-0009",
+              "item_name": "Item-0009-component"
+            },
+            {
+              "item_id": "EITM-0011",
+              "item_name": "Item-0011-subassembly"
+            },
+            {
+              "item_id": "EITM-0012",
+              "item_name": "Item-0012-finished_product"
+            },
+            {
+              "item_id": "EITM-0017",
+              "item_name": "Item-0017-subassembly"
+            },
+            {
+              "item_id": "EITM-0028",
+              "item_name": "Item-0028-subassembly"
+            },
+            {
+              "item_id": "EITM-0031",
+              "item_name": "Item-0031-raw_material"
+            },
+            {
+              "item_id": "EITM-0034",
+              "item_name": "Item-0034-subassembly"
+            },
+            {
+              "item_id": "EITM-0037",
+              "item_name": "Item-0037-raw_material"
+            },
+            {
+              "item_id": "EITM-0040",
+              "item_name": "Item-0040-subassembly"
+            },
+            {
+              "item_id": "EITM-0046",
+              "item_name": "Item-0046-subassembly"
+            },
+            {
+              "item_id": "EITM-0047",
+              "item_name": "Item-0047-subassembly"
+            },
+            {
+              "item_id": "EITM-0049",
+              "item_name": "Item-0049-raw_material"
+            },
+            {
+              "item_id": "EITM-0050",
+              "item_name": "Item-0050-component"
+            },
+            {
+              "item_id": "EITM-0052",
+              "item_name": "Item-0052-subassembly"
+            },
+            {
+              "item_id": "EITM-0056",
+              "item_name": "Item-0056-component"
+            },
+            {
+              "item_id": "EITM-0060",
+              "item_name": "Item-0060-finished_product"
+            },
+            {
+              "item_id": "EITM-0062",
+              "item_name": "Item-0062-component"
+            },
+            {
+              "item_id": "EITM-0066",
+              "item_name": "Item-0066-finished_product"
+            },
+            {
+              "item_id": "EITM-0070",
+              "item_name": "Item-0070-subassembly"
+            },
+            {
+              "item_id": "EITM-0072",
+              "item_name": "Item-0072-finished_product"
+            },
+            {
+              "item_id": "EITM-0077",
+              "item_name": "Item-0077-subassembly"
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly"
+            },
+            {
+              "item_id": "EITM-0089",
+              "item_name": "Item-0089-subassembly"
+            },
+            {
+              "item_id": "EITM-0090",
+              "item_name": "Item-0090-finished_product"
+            },
+            {
+              "item_id": "EITM-0092",
+              "item_name": "Item-0092-component"
+            },
+            {
+              "item_id": "EITM-0093",
+              "item_name": "Item-0093-component"
+            },
+            {
+              "item_id": "EITM-0099",
+              "item_name": "Item-0099-component"
+            },
+            {
+              "item_id": "EITM-0108",
+              "item_name": "Item-0108-finished_product"
+            },
+            {
+              "item_id": "EITM-0110",
+              "item_name": "Item-0110-component"
+            },
+            {
+              "item_id": "EITM-0118",
+              "item_name": "Item-0118-subassembly"
+            },
+            {
+              "item_id": "EITM-0119",
+              "item_name": "Item-0119-subassembly"
+            },
+            {
+              "item_id": "EITM-0122",
+              "item_name": "Item-0122-component"
+            },
+            {
+              "item_id": "EITM-0126",
+              "item_name": "Item-0126-finished_product"
+            },
+            {
+              "item_id": "EITM-0129",
+              "item_name": "Item-0129-component"
+            },
+            {
+              "item_id": "EITM-0130",
+              "item_name": "Item-0130-subassembly"
+            },
+            {
+              "item_id": "EITM-0131",
+              "item_name": "Item-0131-subassembly"
+            },
+            {
+              "item_id": "EITM-0132",
+              "item_name": "Item-0132-finished_product"
+            },
+            {
+              "item_id": "EITM-0134",
+              "item_name": "Item-0134-component"
+            },
+            {
+              "item_id": "EITM-0135",
+              "item_name": "Item-0135-component"
+            },
+            {
+              "item_id": "EITM-0137",
+              "item_name": "Item-0137-subassembly"
+            },
+            {
+              "item_id": "EITM-0139",
+              "item_name": "Item-0139-raw_material"
+            },
+            {
+              "item_id": "EITM-0146",
+              "item_name": "Item-0146-component"
+            },
+            {
+              "item_id": "EITM-0149",
+              "item_name": "Item-0149-subassembly"
+            },
+            {
+              "item_id": "EITM-0150",
+              "item_name": "Item-0150-finished_product"
+            },
+            {
+              "item_id": "EITM-0152",
+              "item_name": "Item-0152-component"
+            },
+            {
+              "item_id": "EITM-0154",
+              "item_name": "Item-0154-subassembly"
+            },
+            {
+              "item_id": "EITM-0165",
+              "item_name": "Item-0165-component"
+            },
+            {
+              "item_id": "EITM-0166",
+              "item_name": "Item-0166-subassembly"
+            },
+            {
+              "item_id": "EITM-0168",
+              "item_name": "Item-0168-finished_product"
+            },
+            {
+              "item_id": "EITM-0172",
+              "item_name": "Item-0172-subassembly"
+            },
+            {
+              "item_id": "EITM-0174",
+              "item_name": "Item-0174-finished_product"
+            },
+            {
+              "item_id": "EITM-0176",
+              "item_name": "Item-0176-component"
+            },
+            {
+              "item_id": "EITM-0178",
+              "item_name": "Item-0178-subassembly"
+            },
+            {
+              "item_id": "EITM-0179",
+              "item_name": "Item-0179-subassembly"
+            },
+            {
+              "item_id": "EITM-0180",
+              "item_name": "Item-0180-finished_product"
+            },
+            {
+              "item_id": "EITM-0187",
+              "item_name": "Item-0187-raw_material"
+            },
+            {
+              "item_id": "EITM-0189",
+              "item_name": "Item-0189-component"
+            },
+            {
+              "item_id": "EITM-0190",
+              "item_name": "Item-0190-subassembly"
+            },
+            {
+              "item_id": "EITM-0193",
+              "item_name": "Item-0193-raw_material"
+            },
+            {
+              "item_id": "EITM-0197",
+              "item_name": "Item-0197-subassembly"
+            }
+          ],
+          "row_count": 62,
+          "expected_result_type": "records",
+          "assumptions": [
+            "'Known producing facility' is interpreted as the number of distinct facilities connected to an item via PRODUCES in the observable graph."
+          ],
+          "selected_entity_ids": []
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 62,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success",
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "text_to_cypher",
+      "question": "List all items that have exactly one known producing facility in the observable supply network (known PRODUCES relationships only).",
+      "computed_results": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "strategy": "text_to_cypher",
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name"
+          ],
+          "rows": [
+            {
+              "item_id": "EITM-0004",
+              "item_name": "Item-0004-subassembly"
+            },
+            {
+              "item_id": "EITM-0008",
+              "item_name": "Item-0008-component"
+            },
+            {
+              "item_id": "EITM-0009",
+              "item_name": "Item-0009-component"
+            },
+            {
+              "item_id": "EITM-0011",
+              "item_name": "Item-0011-subassembly"
+            },
+            {
+              "item_id": "EITM-0012",
+              "item_name": "Item-0012-finished_product"
+            },
+            {
+              "item_id": "EITM-0017",
+              "item_name": "Item-0017-subassembly"
+            },
+            {
+              "item_id": "EITM-0028",
+              "item_name": "Item-0028-subassembly"
+            },
+            {
+              "item_id": "EITM-0031",
+              "item_name": "Item-0031-raw_material"
+            },
+            {
+              "item_id": "EITM-0034",
+              "item_name": "Item-0034-subassembly"
+            },
+            {
+              "item_id": "EITM-0037",
+              "item_name": "Item-0037-raw_material"
+            },
+            {
+              "item_id": "EITM-0040",
+              "item_name": "Item-0040-subassembly"
+            },
+            {
+              "item_id": "EITM-0046",
+              "item_name": "Item-0046-subassembly"
+            },
+            {
+              "item_id": "EITM-0047",
+              "item_name": "Item-0047-subassembly"
+            },
+            {
+              "item_id": "EITM-0049",
+              "item_name": "Item-0049-raw_material"
+            },
+            {
+              "item_id": "EITM-0050",
+              "item_name": "Item-0050-component"
+            },
+            {
+              "item_id": "EITM-0052",
+              "item_name": "Item-0052-subassembly"
+            },
+            {
+              "item_id": "EITM-0056",
+              "item_name": "Item-0056-component"
+            },
+            {
+              "item_id": "EITM-0060",
+              "item_name": "Item-0060-finished_product"
+            },
+            {
+              "item_id": "EITM-0062",
+              "item_name": "Item-0062-component"
+            },
+            {
+              "item_id": "EITM-0066",
+              "item_name": "Item-0066-finished_product"
+            },
+            {
+              "item_id": "EITM-0070",
+              "item_name": "Item-0070-subassembly"
+            },
+            {
+              "item_id": "EITM-0072",
+              "item_name": "Item-0072-finished_product"
+            },
+            {
+              "item_id": "EITM-0077",
+              "item_name": "Item-0077-subassembly"
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly"
+            },
+            {
+              "item_id": "EITM-0089",
+              "item_name": "Item-0089-subassembly"
+            },
+            {
+              "item_id": "EITM-0090",
+              "item_name": "Item-0090-finished_product"
+            },
+            {
+              "item_id": "EITM-0092",
+              "item_name": "Item-0092-component"
+            },
+            {
+              "item_id": "EITM-0093",
+              "item_name": "Item-0093-component"
+            },
+            {
+              "item_id": "EITM-0099",
+              "item_name": "Item-0099-component"
+            },
+            {
+              "item_id": "EITM-0108",
+              "item_name": "Item-0108-finished_product"
+            },
+            {
+              "item_id": "EITM-0110",
+              "item_name": "Item-0110-component"
+            },
+            {
+              "item_id": "EITM-0118",
+              "item_name": "Item-0118-subassembly"
+            },
+            {
+              "item_id": "EITM-0119",
+              "item_name": "Item-0119-subassembly"
+            },
+            {
+              "item_id": "EITM-0122",
+              "item_name": "Item-0122-component"
+            },
+            {
+              "item_id": "EITM-0126",
+              "item_name": "Item-0126-finished_product"
+            },
+            {
+              "item_id": "EITM-0129",
+              "item_name": "Item-0129-component"
+            },
+            {
+              "item_id": "EITM-0130",
+              "item_name": "Item-0130-subassembly"
+            },
+            {
+              "item_id": "EITM-0131",
+              "item_name": "Item-0131-subassembly"
+            },
+            {
+              "item_id": "EITM-0132",
+              "item_name": "Item-0132-finished_product"
+            },
+            {
+              "item_id": "EITM-0134",
+              "item_name": "Item-0134-component"
+            }
+          ],
+          "row_count": 62,
+          "expected_result_type": "records",
+          "assumptions": [
+            "'Known producing facility' is interpreted as the number of distinct facilities connected to an item via PRODUCES in the observable graph."
+          ],
+          "selected_entity_ids": [],
+          "rows_truncated": true,
+          "rows_total": 62,
+          "rows_omitted_count": 22
+        },
+        "counts": {
+          "row_count": 62
+        }
+      },
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 965,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": "success",
+        "validation_outcome": "accepted",
+        "generation_status": "query_generated",
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.394,
+        "original_retrieval_result_bytes": 12907,
+        "assembled_context_bytes": 5052,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "text_to_cypher",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "text_to_cypher",
+            "counts": {
+              "row_count": 62
+            },
+            "found": true
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Semantic correctness is not_assessed for dynamically generated queries.",
+          "payload": {
+            "text": "Semantic correctness is not_assessed for dynamically generated queries."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Executed Cypher is a computational trace, not original source evidence.",
+          "payload": {
+            "text": "Executed Cypher is a computational trace, not original source evidence."
+          }
+        },
+        "Q3": {
+          "ref_id": "Q3",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Unknown attributes must not be interpreted as zero.",
+          "payload": {
+            "text": "Unknown attributes must not be interpreted as zero."
+          }
+        },
+        "Q4": {
+          "ref_id": "Q4",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Supporting fact-level provenance for this dynamic query result is not established.",
+          "payload": {
+            "text": "Supporting fact-level provenance for this dynamic query result is not established."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "The items are: Item-0004-subassembly, Item-0008-component, Item-0009-component, Item-0011-subassembly, Item-0012-finished_product, Item-0017-subassembly, Item-0028-subassembly, Item-0031-raw_material, Item-0034-subassembly, Item-0037-raw_material, Item-0040-subassembly, Item-0046-subassembly, Item-0047-subassembly, Item-0049-raw_material, Item-0050-component, Item-0052-subassembly, Item-0056-component, Item-0060-finished_product, Item-0062-component, Item-0066-finished_product, Item-0070-subassembly, Item-0072-finished_product, Item-0077-subassembly, Item-0083-subassembly, Item-0089-subassembly, Item-0090-finished_product, Item-0092-component, Item-0093-component, Item-0099-component, Item-0108-finished_product, Item-0110-component, Item-0118-subassembly, Item-0119-subassembly, Item-0122-component, Item-0126-finished_product, Item-0129-component, Item-0130-subassembly, Item-0131-subassembly, Item-0132-finished_product, Item-0134-component.",
+      "references": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "explanation": "This is the authoritative computed result for the query. The result set contains 40 items, based on the executed text-to-cypher retrieval over known PRODUCES relationships in the observable graph. Because this is a dynamic query trace, semantic correctness and fact-level provenance are not independently established here.",
+      "explanation_references": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "limitations": [
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_field_echo": {
+        "row_count": "62"
+      },
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The items are: Item-0004-subassembly, Item-0008-component, Item-0009-component, Item-0011-subassembly, Item-0012-finished_product, Item-0017-subassembly, Item-0028-subassembly, Item-0031-raw_material, Item-0034-subassembly, Item-0037-raw_material, Item-0040-subassembly, Item-0046-subassembly, Item-0047-subassembly, Item-0049-raw_material, Item-0050-component, Item-0052-subassembly, Item-0056-component, Item-0060-finished_product, Item-0062-component, Item-0066-finished_product, Item-0070-subassembly, Item-0072-finished_product, Item-0077-subassembly, Item-0083-subassembly, Item-0089-subassembly, Item-0090-finished_product, Item-0092-component, Item-0093-component, Item-0099-component, Item-0108-finished_product, Item-0110-component, Item-0118-subassembly, Item-0119-subassembly, Item-0122-component, Item-0126-finished_product, Item-0129-component, Item-0130-subassembly, Item-0131-subassembly, Item-0132-finished_product, Item-0134-component.",
+        "references": [
+          "R1",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ],
+        "explanation": "This is the authoritative computed result for the query. The result set contains 40 items, based on the executed text-to-cypher retrieval over known PRODUCES relationships in the observable graph. Because this is a dynamic query trace, semantic correctness and fact-level provenance are not independently established here.",
+        "explanation_references": [
+          "R1",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ],
+        "limitations": [
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Unknown attributes must not be interpreted as zero.",
+          "Supporting fact-level provenance for this dynamic query result is not established."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "row_count",
+            "value": "62"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": true,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.028"
+      ]
+    },
+    "rendered": {
+      "text": "The items are: Item-0004-subassembly, Item-0008-component, Item-0009-component, Item-0011-subassembly, Item-0012-finished_product, Item-0017-subassembly, Item-0028-subassembly, Item-0031-raw_material, Item-0034-subassembly, Item-0037-raw_material, Item-0040-subassembly, Item-0046-subassembly, Item-0047-subassembly, Item-0049-raw_material, Item-0050-component, Item-0052-subassembly, Item-0056-component, Item-0060-finished_product, Item-0062-component, Item-0066-finished_product, Item-0070-subassembly, Item-0072-finished_product, Item-0077-subassembly, Item-0083-subassembly, Item-0089-subassembly, Item-0090-finished_product, Item-0092-component, Item-0093-component, Item-0099-component, Item-0108-finished_product, Item-0110-component, Item-0118-subassembly, Item-0119-subassembly, Item-0122-component, Item-0126-finished_product, Item-0129-component, Item-0130-subassembly, Item-0131-subassembly, Item-0132-finished_product, Item-0134-component.\n\nThis is the authoritative computed result for the query. The result set contains 40 items, based on the executed text-to-cypher retrieval over known PRODUCES relationships in the observable graph. Because this is a dynamic query trace, semantic correctness and fact-level provenance are not independently established here.\n\nReferences: R1, Q1, Q2, Q3, Q4\n\nLimitations:\n- Executed Cypher is a computational trace, not original source evidence.\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Unknown attributes must not be interpreted as zero.\n- Supporting fact-level provenance for this dynamic query result is not established.\n\nAuthoritative computed values: row_count=62",
+      "status": "answered_with_qualifications",
+      "references_cited": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_values_injected": {
+        "row_count": 62
+      },
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.394,
+        "original_retrieval_result_bytes": 12907,
+        "assembled_context_bytes": 5052,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2252.174,
+        "cost_usd": 0.0040725,
+        "input_tokens": 2628,
+        "output_tokens": 467,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The items are: Item-0004-subassembly, Item-0008-component, Item-0009-component, Item-0011-subassembly, Item-0012-finished_product, Item-0017-subassembly, Item-0028-subassembly, Item-0031-raw_material, Item-0034-subassembly, Item-0037-raw_material, Item-0040-subassembly, Item-0046-subassembly, Item-0047-subassembly, Item-0049-raw_material, Item-0050-component, Item-0052-subassembly, Item-0056-component, Item-0060-finished_product, Item-0062-component, Item-0066-finished_product, Item-0070-subassembly, Item-0072-finished_product, Item-0077-subassembly, Item-0083-subassembly, Item-0089-subassembly, Item-0090-finished_product, Item-0092-component, Item-0093-component, Item-0099-component, Item-0108-finished_product, Item-0110-component, Item-0118-subassembly, Item-0119-subassembly, Item-0122-component, Item-0126-finished_product, Item-0129-component, Item-0130-subassembly, Item-0131-subassembly, Item-0132-finished_product, Item-0134-component.",
+          "references": [
+            "R1",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "explanation": "This is the authoritative computed result for the query. The result set contains 40 items, based on the executed text-to-cypher retrieval over known PRODUCES relationships in the observable graph. Because this is a dynamic query trace, semantic correctness and fact-level provenance are not independently established here.",
+          "explanation_references": [
+            "R1",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "limitations": [
+            "Executed Cypher is a computational trace, not original source evidence.",
+            "Semantic correctness is not_assessed for dynamically generated queries.",
+            "Unknown attributes must not be interpreted as zero.",
+            "Supporting fact-level provenance for this dynamic query result is not established."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "row_count",
+              "value": "62"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 7699
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": true,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.028"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 51
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.394,
+      "original_retrieval_result_bytes": 12907,
+      "assembled_context_bytes": 5052,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2252.174,
+      "cost_usd": 0.0040725,
+      "input_tokens": 2628,
+      "output_tokens": 467,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The items are: Item-0004-subassembly, Item-0008-component, Item-0009-component, Item-0011-subassembly, Item-0012-finished_product, Item-0017-subassembly, Item-0028-subassembly, Item-0031-raw_material, Item-0034-subassembly, Item-0037-raw_material, Item-0040-subassembly, Item-0046-subassembly, Item-0047-subassembly, Item-0049-raw_material, Item-0050-component, Item-0052-subassembly, Item-0056-component, Item-0060-finished_product, Item-0062-component, Item-0066-finished_product, Item-0070-subassembly, Item-0072-finished_product, Item-0077-subassembly, Item-0083-subassembly, Item-0089-subassembly, Item-0090-finished_product, Item-0092-component, Item-0093-component, Item-0099-component, Item-0108-finished_product, Item-0110-component, Item-0118-subassembly, Item-0119-subassembly, Item-0122-component, Item-0126-finished_product, Item-0129-component, Item-0130-subassembly, Item-0131-subassembly, Item-0132-finished_product, Item-0134-component.",
+        "references": [
+          "R1",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ],
+        "explanation": "This is the authoritative computed result for the query. The result set contains 40 items, based on the executed text-to-cypher retrieval over known PRODUCES relationships in the observable graph. Because this is a dynamic query trace, semantic correctness and fact-level provenance are not independently established here.",
+        "explanation_references": [
+          "R1",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ],
+        "limitations": [
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Unknown attributes must not be interpreted as zero.",
+          "Supporting fact-level provenance for this dynamic query result is not established."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "row_count",
+            "value": "62"
+          }
+        ]
+      },
+      "estimated_prompt_chars": 7699
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": true,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.028"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 51
+  },
+  "latency_ms": 3678.589,
+  "ledger_spend_usd_after": 0.5608787500000001,
+  "executed_at": "2026-12-13T04:50:10.364167+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

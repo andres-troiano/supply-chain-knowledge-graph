@@ -1,0 +1,260 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-L07",
+  "system_id": "C1",
+  "question_text": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-L07",
+    "question": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+    "structured_selection": {
+      "question": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+      "status": "unsupported",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "GITM-0020"
+      ],
+      "assumptions": [
+        "The alias match 'stainless cooling fan' most likely refers to item GITM-0020."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "GITM-0020",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "stainless cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0062",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0104",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0146",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0188",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "cooling fan",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "GITM-0020"
+        ],
+        "assumptions": [
+          "The alias match 'stainless cooling fan' most likely refers to item GITM-0020."
+        ],
+        "notes": [
+          "The available catalog does not include an operation for retrieving a product code by item name or alias.",
+          "`entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.",
+          "If forced to select the best-matching entity, GITM-0020 is the most specific alias match."
+        ]
+      },
+      "validation_errors": [
+        "The available catalog does not include an operation for retrieving a product code by item name or alias.",
+        "`entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.",
+        "If forced to select the best-matching entity, GITM-0020 is the most specific alias match."
+      ],
+      "notes": [
+        "The available catalog does not include an operation for retrieving a product code by item name or alias.",
+        "`entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.",
+        "If forced to select the best-matching entity, GITM-0020 is the most specific alias match."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported). No answer was generated from another strategy. Validation: The available catalog does not include an operation for retrieving a product code by item name or alias.; `entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.; If forced to select the best-matching entity, GITM-0020 is the most specific alias match.\n\nQualifications:\n- The available catalog does not include an operation for retrieving a product code by item name or alias.\n- `entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.\n- If forced to select the best-matching entity, GITM-0020 is the most specific alias match.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported). No answer was generated from another strategy. Validation: The available catalog does not include an operation for retrieving a product code by item name or alias.; `entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.; If forced to select the best-matching entity, GITM-0020 is the most specific alias match.\n\nQualifications:\n- The available catalog does not include an operation for retrieving a product code by item name or alias.\n- `entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.\n- If forced to select the best-matching entity, GITM-0020 is the most specific alias match.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The available catalog does not include an operation for retrieving a product code by item name or alias.",
+      "`entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.",
+      "If forced to select the best-matching entity, GITM-0020 is the most specific alias match."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+      "structured_selection": {
+        "question": "What is the canonical product code for the catalog item named 'stainless cooling fan'?",
+        "status": "unsupported",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "GITM-0020"
+        ],
+        "assumptions": [
+          "The alias match 'stainless cooling fan' most likely refers to item GITM-0020."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "GITM-0020",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "stainless cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0062",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0104",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0146",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0188",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "cooling fan",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "GITM-0020"
+          ],
+          "assumptions": [
+            "The alias match 'stainless cooling fan' most likely refers to item GITM-0020."
+          ],
+          "notes": [
+            "The available catalog does not include an operation for retrieving a product code by item name or alias.",
+            "`entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.",
+            "If forced to select the best-matching entity, GITM-0020 is the most specific alias match."
+          ]
+        },
+        "validation_errors": [
+          "The available catalog does not include an operation for retrieving a product code by item name or alias.",
+          "`entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.",
+          "If forced to select the best-matching entity, GITM-0020 is the most specific alias match."
+        ],
+        "notes": [
+          "The available catalog does not include an operation for retrieving a product code by item name or alias.",
+          "`entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.",
+          "If forced to select the best-matching entity, GITM-0020 is the most specific alias match."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported). No answer was generated from another strategy. Validation: The available catalog does not include an operation for retrieving a product code by item name or alias.; `entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.; If forced to select the best-matching entity, GITM-0020 is the most specific alias match.\n\nQualifications:\n- The available catalog does not include an operation for retrieving a product code by item name or alias.\n- `entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.\n- If forced to select the best-matching entity, GITM-0020 is the most specific alias match.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The available catalog does not include an operation for retrieving a product code by item name or alias.",
+        "`entity` can retrieve item attributes only when the canonical entity id is already the target, but the question asks specifically for the product code and does not provide a canonical id as the requested output.",
+        "If forced to select the best-matching entity, GITM-0020 is the most specific alias match."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1533.417,
+  "ledger_spend_usd_after": 0.37732525000000006,
+  "executed_at": "2026-12-13T04:48:29.221137+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

@@ -238,8 +238,9 @@ def build_index_collections(
     graph_dir: Path | None = None,
     catalog_path: Path | None = None,
     bundle_path: Path | None = None,
+    freeze_path: Path | None = None,
 ) -> tuple[list[IndexUnit], list[IndexUnit], IndexBuildReport]:
-    freeze = load_freeze_identity()
+    freeze = load_freeze_identity(freeze_path)
     entities = build_entity_units(graph_dir=graph_dir, catalog_path=catalog_path)
     assertions, span_stats = build_assertion_units(bundle_path=bundle_path)
 

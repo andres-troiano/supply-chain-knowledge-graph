@@ -1,0 +1,910 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-M06",
+  "system_id": "C2",
+  "question_text": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-M06",
+    "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+    "strategy": "text_to_cypher"
+  },
+  "interpretation_and_selection": {
+    "strategy": "text_to_cypher",
+    "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+    "text_to_cypher": {
+      "generation_status": "unsupported",
+      "validation_outcome": null,
+      "execution_outcome": "not_executed"
+    }
+  },
+  "complete_retrieval_result": {
+    "query": {
+      "operation": "text_to_cypher",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": false,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "text_to_cypher",
+      "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+      "cypher": null,
+      "parameters": null,
+      "generation_status": "unsupported",
+      "generation_trace": {
+        "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+        "mode": "natural_language",
+        "known_entities": [],
+        "candidates": [
+          {
+            "entity_id": "GITM-0007",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "copper rod",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0091",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "copper rod",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0175",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "copper rod",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "generation_attempts": [
+          {
+            "attempt_index": 0,
+            "status": "unsupported",
+            "cypher": null,
+            "parameters": {},
+            "expected_result_type": "records",
+            "selected_entity_ids": [],
+            "assumptions": [],
+            "abstention_reason": "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure.",
+            "unresolved_mentions": [
+              "supplier announcement",
+              "permit",
+              "claim modality"
+            ],
+            "raw": {
+              "status": "unsupported",
+              "cypher": null,
+              "parameters": [],
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [],
+              "abstention_reason": "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure.",
+              "unresolved_mentions": [
+                "supplier announcement",
+                "permit",
+                "claim modality"
+              ],
+              "notes": [
+                "The provided entity candidates resolve 'copper rod' to multiple possible Item entities, but the requested announcement data is not represented in the schema."
+              ]
+            },
+            "cache_status": "miss_paid",
+            "repair_of_attempt": null,
+            "error": null
+          }
+        ],
+        "validation": null,
+        "execution": null,
+        "prompt_configuration_id": "t2c-schema-v1",
+        "schema_version": "m5.2-canonical-schema-1.0.0",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+        "diagnostics": {
+          "candidate_ms": 47.954,
+          "known_entity_errors": []
+        }
+      }
+    },
+    "answer": {
+      "operation": "text_to_cypher",
+      "found": false,
+      "payload": {
+        "status": "unsupported",
+        "reason": "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure."
+      },
+      "qualifications": [
+        "No Cypher was executed for this abstention/unsupported outcome."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {},
+      "paths": [],
+      "evidence": {},
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": null,
+      "answer_entities_total": null,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": false,
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure."
+      ],
+      "execution_complete": false,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_applicable",
+      "validation_outcome": null,
+      "execution_outcome": "not_executed",
+      "vector_search_mode": null,
+      "semantic_relevance": "not_assessed",
+      "semantic_seed_recall": "not_applicable",
+      "structural_complete_for_selected_seeds": null,
+      "global_semantic_completeness": "not_applicable"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "text_to_cypher",
+    "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+    "computed_results": {
+      "operation": "text_to_cypher",
+      "found": false,
+      "strategy": "text_to_cypher",
+      "payload": {
+        "status": "unsupported",
+        "reason": "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure."
+      },
+      "counts": {}
+    },
+    "supporting_facts": [],
+    "supporting_paths": [],
+    "supporting_evidence": [],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "No Cypher was executed for this abstention/unsupported outcome."
+    ],
+    "mandatory_qualifications": [
+      "No Cypher was executed for this abstention/unsupported outcome.",
+      "Query execution did not complete successfully."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 233,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": false,
+      "empty_result_set": true,
+      "execution_outcome": "not_executed",
+      "validation_outcome": null,
+      "generation_status": "unsupported",
+      "global_semantic_completeness": "not_applicable",
+      "semantic_seed_recall": "not_applicable",
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.12,
+      "original_retrieval_result_bytes": 4478,
+      "assembled_context_bytes": 2003,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 3,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "context_size_and_truncation": {
+    "diagnostics": {
+      "assembly_ms": 0.12,
+      "original_retrieval_result_bytes": 4478,
+      "assembled_context_bytes": 2003,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 3,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    }
+  },
+  "raw_generation": {
+    "status": "abstained_insufficient_context",
+    "answer": "Insufficient context to identify the supplier announcement, facility, or modality of the claim. The available computed result says the query is unsupported and that no Cypher was executed.",
+    "references": [
+      "R1",
+      "Q1",
+      "Q2"
+    ],
+    "explanation": "The assembled context explicitly states that the graph schema does not include supplier announcements, permits, or claim modality fields, so the question cannot be answered from the available graph structure. It also indicates that no Cypher was executed and the query did not complete successfully.",
+    "explanation_references": [
+      "R1",
+      "Q1",
+      "Q2"
+    ],
+    "limitations": [
+      "No source facts or paths were provided for the announcement.",
+      "The context does not contain a facility or modality field for this claim.",
+      "No Cypher was executed, so there is no retrievable graph result to cite."
+    ],
+    "computed_field_echo": {
+      "found": "false"
+    },
+    "raw": {
+      "status": "abstained_insufficient_context",
+      "answer": "Insufficient context to identify the supplier announcement, facility, or modality of the claim. The available computed result says the query is unsupported and that no Cypher was executed.",
+      "references": [
+        "R1",
+        "Q1",
+        "Q2"
+      ],
+      "explanation": "The assembled context explicitly states that the graph schema does not include supplier announcements, permits, or claim modality fields, so the question cannot be answered from the available graph structure. It also indicates that no Cypher was executed and the query did not complete successfully.",
+      "explanation_references": [
+        "R1",
+        "Q1",
+        "Q2"
+      ],
+      "limitations": [
+        "No source facts or paths were provided for the announcement.",
+        "The context does not contain a facility or modality field for this claim.",
+        "No Cypher was executed, so there is no retrievable graph result to cite."
+      ],
+      "computed_field_echo": [
+        {
+          "key": "found",
+          "value": "false"
+        }
+      ]
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:No Cypher was executed for this abstention/unsup",
+      "missing_mandatory_qualification_in_generation:Query execution did not complete successfully."
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.022"
+    ]
+  },
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "generated",
+    "status": "abstained_insufficient_context"
+  },
+  "final_answer_text": "Insufficient context to identify the supplier announcement, facility, or modality of the claim. The available computed result says the query is unsupported and that no Cypher was executed.\n\nThe assembled context explicitly states that the graph schema does not include supplier announcements, permits, or claim modality fields, so the question cannot be answered from the available graph structure. It also indicates that no Cypher was executed and the query did not complete successfully.\n\nReferences: R1, Q1, Q2\n\nLimitations:\n- No source facts or paths were provided for the announcement.\n- The context does not contain a facility or modality field for this claim.\n- No Cypher was executed, so there is no retrievable graph result to cite.\n- No Cypher was executed for this abstention/unsupported outcome.\n- Query execution did not complete successfully.",
+  "final_status": "abstained_insufficient_context",
+  "rendered": {
+    "text": "Insufficient context to identify the supplier announcement, facility, or modality of the claim. The available computed result says the query is unsupported and that no Cypher was executed.\n\nThe assembled context explicitly states that the graph schema does not include supplier announcements, permits, or claim modality fields, so the question cannot be answered from the available graph structure. It also indicates that no Cypher was executed and the query did not complete successfully.\n\nReferences: R1, Q1, Q2\n\nLimitations:\n- No source facts or paths were provided for the announcement.\n- The context does not contain a facility or modality field for this claim.\n- No Cypher was executed, so there is no retrievable graph result to cite.\n- No Cypher was executed for this abstention/unsupported outcome.\n- Query execution did not complete successfully.",
+    "status": "abstained_insufficient_context",
+    "references_cited": [
+      "R1",
+      "Q1",
+      "Q2"
+    ],
+    "mandatory_qualifications": [
+      "No Cypher was executed for this abstention/unsupported outcome.",
+      "Query execution did not complete successfully."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "qa_result": {
+    "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+    "strategy": "text_to_cypher",
+    "retrieval_trace": {
+      "strategy": "text_to_cypher",
+      "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+      "text_to_cypher": {
+        "generation_status": "unsupported",
+        "validation_outcome": null,
+        "execution_outcome": "not_executed"
+      }
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+        "cypher": null,
+        "parameters": null,
+        "generation_status": "unsupported",
+        "generation_trace": {
+          "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [
+            {
+              "entity_id": "GITM-0007",
+              "entity_type": "Item",
+              "canonical_name": null,
+              "description": null,
+              "matched_surface": "copper rod",
+              "match_method": "exact_alias",
+              "match_score": 95.0
+            },
+            {
+              "entity_id": "GITM-0091",
+              "entity_type": "Item",
+              "canonical_name": null,
+              "description": null,
+              "matched_surface": "copper rod",
+              "match_method": "exact_alias",
+              "match_score": 95.0
+            },
+            {
+              "entity_id": "GITM-0175",
+              "entity_type": "Item",
+              "canonical_name": null,
+              "description": null,
+              "matched_surface": "copper rod",
+              "match_method": "exact_alias",
+              "match_score": 95.0
+            }
+          ],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "unsupported",
+              "cypher": null,
+              "parameters": {},
+              "expected_result_type": "records",
+              "selected_entity_ids": [],
+              "assumptions": [],
+              "abstention_reason": "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure.",
+              "unresolved_mentions": [
+                "supplier announcement",
+                "permit",
+                "claim modality"
+              ],
+              "raw": {
+                "status": "unsupported",
+                "cypher": null,
+                "parameters": [],
+                "expected_result_type": "records",
+                "selected_entity_ids": [],
+                "assumptions": [],
+                "abstention_reason": "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure.",
+                "unresolved_mentions": [
+                  "supplier announcement",
+                  "permit",
+                  "claim modality"
+                ],
+                "notes": [
+                  "The provided entity candidates resolve 'copper rod' to multiple possible Item entities, but the requested announcement data is not represented in the schema."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": null,
+          "execution": null,
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 47.954,
+            "known_entity_errors": []
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "payload": {
+          "status": "unsupported",
+          "reason": "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure."
+        },
+        "qualifications": [
+          "No Cypher was executed for this abstention/unsupported outcome."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": null,
+        "answer_entities_total": null,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": false,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure."
+        ],
+        "execution_complete": false,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": "not_executed",
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "text_to_cypher",
+      "question": "Locate the supplier announcement about adding copper rod production if a permit is granted, and state the facility and modality of the claim.",
+      "computed_results": {
+        "operation": "text_to_cypher",
+        "found": false,
+        "strategy": "text_to_cypher",
+        "payload": {
+          "status": "unsupported",
+          "reason": "The graph schema does not include supplier announcements, permits, or claim modality fields, so this question cannot be answered from the available graph structure."
+        },
+        "counts": {}
+      },
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "No Cypher was executed for this abstention/unsupported outcome."
+      ],
+      "mandatory_qualifications": [
+        "No Cypher was executed for this abstention/unsupported outcome.",
+        "Query execution did not complete successfully."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 233,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": false,
+        "empty_result_set": true,
+        "execution_outcome": "not_executed",
+        "validation_outcome": null,
+        "generation_status": "unsupported",
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.12,
+        "original_retrieval_result_bytes": 4478,
+        "assembled_context_bytes": 2003,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 3,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "text_to_cypher",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "text_to_cypher",
+            "counts": {},
+            "found": false
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "No Cypher was executed for this abstention/unsupported outcome.",
+          "payload": {
+            "text": "No Cypher was executed for this abstention/unsupported outcome."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Query execution did not complete successfully.",
+          "payload": {
+            "text": "Query execution did not complete successfully."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "abstained_insufficient_context",
+      "answer": "Insufficient context to identify the supplier announcement, facility, or modality of the claim. The available computed result says the query is unsupported and that no Cypher was executed.",
+      "references": [
+        "R1",
+        "Q1",
+        "Q2"
+      ],
+      "explanation": "The assembled context explicitly states that the graph schema does not include supplier announcements, permits, or claim modality fields, so the question cannot be answered from the available graph structure. It also indicates that no Cypher was executed and the query did not complete successfully.",
+      "explanation_references": [
+        "R1",
+        "Q1",
+        "Q2"
+      ],
+      "limitations": [
+        "No source facts or paths were provided for the announcement.",
+        "The context does not contain a facility or modality field for this claim.",
+        "No Cypher was executed, so there is no retrievable graph result to cite."
+      ],
+      "computed_field_echo": {
+        "found": "false"
+      },
+      "raw": {
+        "status": "abstained_insufficient_context",
+        "answer": "Insufficient context to identify the supplier announcement, facility, or modality of the claim. The available computed result says the query is unsupported and that no Cypher was executed.",
+        "references": [
+          "R1",
+          "Q1",
+          "Q2"
+        ],
+        "explanation": "The assembled context explicitly states that the graph schema does not include supplier announcements, permits, or claim modality fields, so the question cannot be answered from the available graph structure. It also indicates that no Cypher was executed and the query did not complete successfully.",
+        "explanation_references": [
+          "R1",
+          "Q1",
+          "Q2"
+        ],
+        "limitations": [
+          "No source facts or paths were provided for the announcement.",
+          "The context does not contain a facility or modality field for this claim.",
+          "No Cypher was executed, so there is no retrievable graph result to cite."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "found",
+            "value": "false"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:No Cypher was executed for this abstention/unsup",
+        "missing_mandatory_qualification_in_generation:Query execution did not complete successfully."
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.022"
+      ]
+    },
+    "rendered": {
+      "text": "Insufficient context to identify the supplier announcement, facility, or modality of the claim. The available computed result says the query is unsupported and that no Cypher was executed.\n\nThe assembled context explicitly states that the graph schema does not include supplier announcements, permits, or claim modality fields, so the question cannot be answered from the available graph structure. It also indicates that no Cypher was executed and the query did not complete successfully.\n\nReferences: R1, Q1, Q2\n\nLimitations:\n- No source facts or paths were provided for the announcement.\n- The context does not contain a facility or modality field for this claim.\n- No Cypher was executed, so there is no retrievable graph result to cite.\n- No Cypher was executed for this abstention/unsupported outcome.\n- Query execution did not complete successfully.",
+      "status": "abstained_insufficient_context",
+      "references_cited": [
+        "R1",
+        "Q1",
+        "Q2"
+      ],
+      "mandatory_qualifications": [
+        "No Cypher was executed for this abstention/unsupported outcome.",
+        "Query execution did not complete successfully."
+      ],
+      "computed_values_injected": {},
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.12,
+        "original_retrieval_result_bytes": 4478,
+        "assembled_context_bytes": 2003,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 3,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 1520.641,
+        "cost_usd": 0.0019905,
+        "input_tokens": 1484,
+        "output_tokens": 195,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "abstained_insufficient_context",
+          "answer": "Insufficient context to identify the supplier announcement, facility, or modality of the claim. The available computed result says the query is unsupported and that no Cypher was executed.",
+          "references": [
+            "R1",
+            "Q1",
+            "Q2"
+          ],
+          "explanation": "The assembled context explicitly states that the graph schema does not include supplier announcements, permits, or claim modality fields, so the question cannot be answered from the available graph structure. It also indicates that no Cypher was executed and the query did not complete successfully.",
+          "explanation_references": [
+            "R1",
+            "Q1",
+            "Q2"
+          ],
+          "limitations": [
+            "No source facts or paths were provided for the announcement.",
+            "The context does not contain a facility or modality field for this claim.",
+            "No Cypher was executed, so there is no retrievable graph result to cite."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "found",
+              "value": "false"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 4288
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": false,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [
+          "missing_mandatory_qualification_in_generation:No Cypher was executed for this abstention/unsup",
+          "missing_mandatory_qualification_in_generation:Query execution did not complete successfully."
+        ],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.022"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 50
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.12,
+      "original_retrieval_result_bytes": 4478,
+      "assembled_context_bytes": 2003,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 3,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 1520.641,
+      "cost_usd": 0.0019905,
+      "input_tokens": 1484,
+      "output_tokens": 195,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "abstained_insufficient_context",
+        "answer": "Insufficient context to identify the supplier announcement, facility, or modality of the claim. The available computed result says the query is unsupported and that no Cypher was executed.",
+        "references": [
+          "R1",
+          "Q1",
+          "Q2"
+        ],
+        "explanation": "The assembled context explicitly states that the graph schema does not include supplier announcements, permits, or claim modality fields, so the question cannot be answered from the available graph structure. It also indicates that no Cypher was executed and the query did not complete successfully.",
+        "explanation_references": [
+          "R1",
+          "Q1",
+          "Q2"
+        ],
+        "limitations": [
+          "No source facts or paths were provided for the announcement.",
+          "The context does not contain a facility or modality field for this claim.",
+          "No Cypher was executed, so there is no retrievable graph result to cite."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "found",
+            "value": "false"
+          }
+        ]
+      },
+      "estimated_prompt_chars": 4288
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:No Cypher was executed for this abstention/unsup",
+        "missing_mandatory_qualification_in_generation:Query execution did not complete successfully."
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.022"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 50
+  },
+  "latency_ms": 2869.647,
+  "ledger_spend_usd_after": 0.6286299999999999,
+  "executed_at": "2026-12-13T04:50:57.770322+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

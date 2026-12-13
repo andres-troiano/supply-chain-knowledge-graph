@@ -24,7 +24,7 @@ load_dotenv()
 
 from neo4j import GraphDatabase, READ_ACCESS
 
-from supply_chain_kg.config import REPO_ROOT
+from supply_chain_kg.config import REPO_ROOT, portable_repo_path
 from supply_chain_kg.knowledge_extraction.budget import BudgetLimits
 from supply_chain_kg.knowledge_extraction.cache import ExtractionCache
 from supply_chain_kg.knowledge_extraction.extractors.llm import LLMInferenceConfig
@@ -380,7 +380,7 @@ def main() -> int:
         "primary_paid_requests_counted": primary_paid,
         "repair_paid_requests_counted": repair_paid,
         "ledger": {
-            "path": str(DEFAULT_T2C_LEDGER),
+            "path": portable_repo_path(DEFAULT_T2C_LEDGER),
             "estimated_spend_usd": ensure_t2c_ledger(DEFAULT_T2C_LEDGER).estimated_spend_usd,
             "paid_requests": ensure_t2c_ledger(DEFAULT_T2C_LEDGER).paid_requests,
         },

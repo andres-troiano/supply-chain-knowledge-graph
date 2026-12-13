@@ -1,0 +1,260 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-S10",
+  "system_id": "C1",
+  "question_text": "If the documentary claim that Nova Manchester Factory produces compact pump impeller is admitted, which pending orders become newly structurally exposable under a hypothetical disruption of that factory's productions, beyond structured-only knowledge?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-S10",
+    "question": "If the documentary claim that Nova Manchester Factory produces compact pump impeller is admitted, which pending orders become newly structurally exposable under a hypothetical disruption of that factory's productions, beyond structured-only knowledge?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "If the documentary claim that Nova Manchester Factory produces compact pump impeller is admitted, which pending orders become newly structurally exposable under a hypothetical disruption of that factory's productions, beyond structured-only knowledge?",
+    "structured_selection": {
+      "question": "If the documentary claim that Nova Manchester Factory produces compact pump impeller is admitted, which pending orders become newly structurally exposable under a hypothetical disruption of that factory's productions, beyond structured-only knowledge?",
+      "status": "unsupported_constraint",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "EFAC-003201"
+      ],
+      "assumptions": [
+        "The facility mention unambiguously maps to EFAC-003201 (Nova Manchester Factory)."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "EFAC-003201",
+          "entity_type": "Facility",
+          "canonical_name": "Nova Manchester Factory",
+          "description": null,
+          "matched_surface": "Nova Manchester Factory",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        },
+        {
+          "entity_id": "GITM-0038",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "pump impeller",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0080",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "pump impeller",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0122",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "pump impeller",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0164",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "pump impeller",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "EFAC-003201"
+        ],
+        "assumptions": [
+          "The facility mention unambiguously maps to EFAC-003201 (Nova Manchester Factory)."
+        ],
+        "notes": [
+          "The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.",
+          "The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.",
+          "The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts."
+        ]
+      },
+      "validation_errors": [
+        "The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.",
+        "The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.",
+        "The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts."
+      ],
+      "notes": [
+        "The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.",
+        "The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.",
+        "The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.; The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.; The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts.\n\nQualifications:\n- The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.\n- The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.\n- The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.; The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.; The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts.\n\nQualifications:\n- The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.\n- The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.\n- The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.",
+      "The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.",
+      "The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "If the documentary claim that Nova Manchester Factory produces compact pump impeller is admitted, which pending orders become newly structurally exposable under a hypothetical disruption of that factory's productions, beyond structured-only knowledge?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "If the documentary claim that Nova Manchester Factory produces compact pump impeller is admitted, which pending orders become newly structurally exposable under a hypothetical disruption of that factory's productions, beyond structured-only knowledge?",
+      "structured_selection": {
+        "question": "If the documentary claim that Nova Manchester Factory produces compact pump impeller is admitted, which pending orders become newly structurally exposable under a hypothetical disruption of that factory's productions, beyond structured-only knowledge?",
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "EFAC-003201"
+        ],
+        "assumptions": [
+          "The facility mention unambiguously maps to EFAC-003201 (Nova Manchester Factory)."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "EFAC-003201",
+            "entity_type": "Facility",
+            "canonical_name": "Nova Manchester Factory",
+            "description": null,
+            "matched_surface": "Nova Manchester Factory",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          },
+          {
+            "entity_id": "GITM-0038",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "pump impeller",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0080",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "pump impeller",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0122",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "pump impeller",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0164",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "pump impeller",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_constraint",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "EFAC-003201"
+          ],
+          "assumptions": [
+            "The facility mention unambiguously maps to EFAC-003201 (Nova Manchester Factory)."
+          ],
+          "notes": [
+            "The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.",
+            "The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.",
+            "The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts."
+          ]
+        },
+        "validation_errors": [
+          "The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.",
+          "The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.",
+          "The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts."
+        ],
+        "notes": [
+          "The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.",
+          "The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.",
+          "The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.; The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.; The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts.\n\nQualifications:\n- The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.\n- The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.\n- The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The query asks for a hypothetical disruption and asks what becomes newly structurally exposable beyond structured-only knowledge.",
+        "The catalog has no operation that composes admitted documentary evidence with a counterfactual disruption scenario to derive new exposed orders.",
+        "The exposed_pending_orders operation only supports actual incident-based structural exposure, not hypothetical disruptions or evidence-admitted facts."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1388.698,
+  "ledger_spend_usd_after": 0.44771800000000017,
+  "executed_at": "2026-12-13T04:48:59.913005+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

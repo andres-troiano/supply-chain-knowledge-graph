@@ -1,0 +1,659 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-M07",
+  "system_id": "A",
+  "question_text": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "A:catalog:EITM-0080",
+        "score": 0.5914953424931261,
+        "rank": 1,
+        "metadata": {
+          "item_id": "EITM-0080",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0080"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC012",
+        "score": 0.5459434188890763,
+        "rank": 2,
+        "metadata": {
+          "document_id": "EDOC012",
+          "content_hash": "da75ee41d141debd4d67fe0168ae18c8b836818e9a047e3a25975dc821236b9d",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC012"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0122",
+        "score": 0.5348961317625828,
+        "rank": 3,
+        "metadata": {
+          "item_id": "EITM-0122",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0122"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0164",
+        "score": 0.5217380308100795,
+        "rank": 4,
+        "metadata": {
+          "item_id": "EITM-0164",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0164"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0038",
+        "score": 0.5177586538490667,
+        "rank": 5,
+        "metadata": {
+          "item_id": "EITM-0038",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0038"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0090",
+        "score": 0.4875714261529566,
+        "rank": 6,
+        "metadata": {
+          "item_id": "EITM-0090",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0090"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0052",
+        "score": 0.47691878101212304,
+        "rank": 7,
+        "metadata": {
+          "item_id": "EITM-0052",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0052"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0178",
+        "score": 0.45274803156035387,
+        "rank": 8,
+        "metadata": {
+          "item_id": "EITM-0178",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0178"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC056",
+        "score": 0.44883955427488564,
+        "rank": 9,
+        "metadata": {
+          "document_id": "EDOC056",
+          "content_hash": "bee23eb1ddef637dacc1cb77c070786a5f0302192bc48d5e071036f923f153ba",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC056"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0174",
+        "score": 0.4331248712496248,
+        "rank": 10,
+        "metadata": {
+          "item_id": "EITM-0174",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0174"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0150",
+        "score": 0.43180140449027316,
+        "rank": 11,
+        "metadata": {
+          "item_id": "EITM-0150",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0150"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0068",
+        "score": 0.4313189224483192,
+        "rank": 12,
+        "metadata": {
+          "item_id": "EITM-0068",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0068"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [],
+      "n_lexical": 0,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 19,
+      "cost_usd": 3.8e-07,
+      "batch_latencies_ms": [
+        411.21
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_a",
+      "question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "A:catalog:EITM-0080",
+          "unit_type": "catalog_entry",
+          "score": 0.5914953424931261,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0080\nCANONICAL_NAME compact pump impeller\nALIASES ['pump impeller, compact type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0080",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "A:document:EDOC012",
+          "unit_type": "document",
+          "score": 0.5459434188890763,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC012\nTITLE Supply update: pump impeller, compact type from Nova Manchester Factory\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-01\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nThis notice informs customers of recent developments in our operations.\n\nNova Manchester Factory has confirmed that it produces pump impeller, compact type. Lead time for this item: 23 days.\n\nStandard commercial terms apply and no change to existing contracts is intended. Technical data sheets can be requested through the usual channels.\n\nQuestions can be directed to the customer service team.\nATTRIBUTION original narrative document EDOC012",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "A:catalog:EITM-0122",
+          "unit_type": "catalog_entry",
+          "score": 0.5348961317625828,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0122\nCANONICAL_NAME heavy-duty pump impeller\nALIASES ['pump impeller, heavy-duty type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0122",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "A:catalog:EITM-0164",
+          "unit_type": "catalog_entry",
+          "score": 0.5217380308100795,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0164\nCANONICAL_NAME low-noise pump impeller\nALIASES ['pump impeller, low-noise type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0164",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "A:catalog:EITM-0038",
+          "unit_type": "catalog_entry",
+          "score": 0.5177586538490667,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0038\nCANONICAL_NAME stainless pump impeller\nALIASES ['pump impeller, stainless type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0038",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "A:catalog:EITM-0090",
+          "unit_type": "catalog_entry",
+          "score": 0.4875714261529566,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0090\nCANONICAL_NAME compact centrifugal pump\nALIASES ['centrifugal pump']\nATTRIBUTION runtime-visible product catalog entry EITM-0090",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "A:catalog:EITM-0052",
+          "unit_type": "catalog_entry",
+          "score": 0.47691878101212304,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0052\nCANONICAL_NAME compact pump cartridge\nALIASES ['pump cartridge, compact type', 'pump cartridge']\nATTRIBUTION runtime-visible product catalog entry EITM-0052",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "A:catalog:EITM-0178",
+          "unit_type": "catalog_entry",
+          "score": 0.45274803156035387,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0178\nCANONICAL_NAME precision pump cartridge\nALIASES ['pump cartridge, precision type', 'pump cartridge']\nATTRIBUTION runtime-visible product catalog entry EITM-0178",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "A:document:EDOC056",
+          "unit_type": "document",
+          "score": 0.44883955427488564,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC056\nTITLE Capacity decision pending at Helix Basel Campus\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-04-08\nSOURCE_NAME Regional Disruption Watch\nTEXT:\nSupply risk note, April 8, 2026. Should the validation trials succeed, Helix Basel Campus will start manufacturing pump impeller, compact type. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.\nATTRIBUTION original narrative document EDOC056",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "A:catalog:EITM-0174",
+          "unit_type": "catalog_entry",
+          "score": 0.4331248712496248,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0174\nCANONICAL_NAME heavy-duty centrifugal pump\nALIASES ['centrifugal pump, heavy-duty type', 'centrifugal pump']\nATTRIBUTION runtime-visible product catalog entry EITM-0174",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "A:catalog:EITM-0150",
+          "unit_type": "catalog_entry",
+          "score": 0.43180140449027316,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0150\nCANONICAL_NAME compact turbine blade set\nALIASES ['turbine blade set, compact type', 'turbine blade set']\nATTRIBUTION runtime-visible product catalog entry EITM-0150",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "A:catalog:EITM-0068",
+          "unit_type": "catalog_entry",
+          "score": 0.4313189224483192,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0068\nCANONICAL_NAME compact fuel injector\nALIASES ['fuel injector, compact type', 'fuel injector']\nATTRIBUTION runtime-visible product catalog entry EITM-0068",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1293,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "A",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0080",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0080\nCANONICAL_NAME compact pump impeller\nALIASES ['pump impeller, compact type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0080",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "A:catalog:EITM-0080",
+            "unit_type": "catalog_entry",
+            "score": 0.5914953424931261,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0080\nCANONICAL_NAME compact pump impeller\nALIASES ['pump impeller, compact type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0080",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC012",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC012\nTITLE Supply update: pump impeller, compact type from Nova Manchester Factory\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-01\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nThis",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "A:document:EDOC012",
+            "unit_type": "document",
+            "score": 0.5459434188890763,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC012\nTITLE Supply update: pump impeller, compact type from Nova Manchester Factory\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-01\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nThis notice informs customers of recent developments in our operations.\n\nNova Manchester Factory has confirmed that it produces pump impeller, compact type. Lead time for this item: 23 days.\n\nStandard commercial terms apply and no change to existing contracts is intended. Technical data sheets can be requested through the usual channels.\n\nQuestions can be directed to the customer service team.\nATTRIBUTION original narrative document EDOC012",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0122",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0122\nCANONICAL_NAME heavy-duty pump impeller\nALIASES ['pump impeller, heavy-duty type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0122",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "A:catalog:EITM-0122",
+            "unit_type": "catalog_entry",
+            "score": 0.5348961317625828,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0122\nCANONICAL_NAME heavy-duty pump impeller\nALIASES ['pump impeller, heavy-duty type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0122",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0164",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0164\nCANONICAL_NAME low-noise pump impeller\nALIASES ['pump impeller, low-noise type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0164",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "A:catalog:EITM-0164",
+            "unit_type": "catalog_entry",
+            "score": 0.5217380308100795,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0164\nCANONICAL_NAME low-noise pump impeller\nALIASES ['pump impeller, low-noise type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0164",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0038",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0038\nCANONICAL_NAME stainless pump impeller\nALIASES ['pump impeller, stainless type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0038",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "A:catalog:EITM-0038",
+            "unit_type": "catalog_entry",
+            "score": 0.5177586538490667,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0038\nCANONICAL_NAME stainless pump impeller\nALIASES ['pump impeller, stainless type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0038",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0090",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0090\nCANONICAL_NAME compact centrifugal pump\nALIASES ['centrifugal pump']\nATTRIBUTION runtime-visible product catalog entry EITM-0090",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "A:catalog:EITM-0090",
+            "unit_type": "catalog_entry",
+            "score": 0.4875714261529566,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0090\nCANONICAL_NAME compact centrifugal pump\nALIASES ['centrifugal pump']\nATTRIBUTION runtime-visible product catalog entry EITM-0090",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0052",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0052\nCANONICAL_NAME compact pump cartridge\nALIASES ['pump cartridge, compact type', 'pump cartridge']\nATTRIBUTION runtime-visible product catalog entry EITM-0052",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "A:catalog:EITM-0052",
+            "unit_type": "catalog_entry",
+            "score": 0.47691878101212304,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0052\nCANONICAL_NAME compact pump cartridge\nALIASES ['pump cartridge, compact type', 'pump cartridge']\nATTRIBUTION runtime-visible product catalog entry EITM-0052",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0178",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0178\nCANONICAL_NAME precision pump cartridge\nALIASES ['pump cartridge, precision type', 'pump cartridge']\nATTRIBUTION runtime-visible product catalog entry EITM-0178",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "A:catalog:EITM-0178",
+            "unit_type": "catalog_entry",
+            "score": 0.45274803156035387,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0178\nCANONICAL_NAME precision pump cartridge\nALIASES ['pump cartridge, precision type', 'pump cartridge']\nATTRIBUTION runtime-visible product catalog entry EITM-0178",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC056",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC056\nTITLE Capacity decision pending at Helix Basel Campus\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-04-08\nSOURCE_NAME Regional Disruption Watch\nTEXT:\nSupply risk note, April 8, 2026. Should ",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "A:document:EDOC056",
+            "unit_type": "document",
+            "score": 0.44883955427488564,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC056\nTITLE Capacity decision pending at Helix Basel Campus\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-04-08\nSOURCE_NAME Regional Disruption Watch\nTEXT:\nSupply risk note, April 8, 2026. Should the validation trials succeed, Helix Basel Campus will start manufacturing pump impeller, compact type. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.\nATTRIBUTION original narrative document EDOC056",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0174",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0174\nCANONICAL_NAME heavy-duty centrifugal pump\nALIASES ['centrifugal pump, heavy-duty type', 'centrifugal pump']\nATTRIBUTION runtime-visible product catalog entry EITM-0174",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "A:catalog:EITM-0174",
+            "unit_type": "catalog_entry",
+            "score": 0.4331248712496248,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0174\nCANONICAL_NAME heavy-duty centrifugal pump\nALIASES ['centrifugal pump, heavy-duty type', 'centrifugal pump']\nATTRIBUTION runtime-visible product catalog entry EITM-0174",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0150",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0150\nCANONICAL_NAME compact turbine blade set\nALIASES ['turbine blade set, compact type', 'turbine blade set']\nATTRIBUTION runtime-visible product catalog entry EITM-0150",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "A:catalog:EITM-0150",
+            "unit_type": "catalog_entry",
+            "score": 0.43180140449027316,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0150\nCANONICAL_NAME compact turbine blade set\nALIASES ['turbine blade set, compact type', 'turbine blade set']\nATTRIBUTION runtime-visible product catalog entry EITM-0150",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0068",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0068\nCANONICAL_NAME compact fuel injector\nALIASES ['fuel injector, compact type', 'fuel injector']\nATTRIBUTION runtime-visible product catalog entry EITM-0068",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "A:catalog:EITM-0068",
+            "unit_type": "catalog_entry",
+            "score": 0.4313189224483192,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0068\nCANONICAL_NAME compact fuel injector\nALIASES ['fuel injector, compact type', 'fuel injector']\nATTRIBUTION runtime-visible product catalog entry EITM-0068",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1293,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "abstained_insufficient_context",
+    "answer": "I can identify the item as the compact pump impeller (catalog item EITM-0080 / alias \u201cpump impeller, compact type\u201d), but the retrieved context does not include any pending orders or dependency graph needed to determine which pending orders depend on it transitively.",
+    "references": [
+      "R1",
+      "R2",
+      "R9"
+    ],
+    "explanation": "R1 gives the canonical product identification. R2 and R9 mention the same item in supplier/operational narrative context, but neither provides any order records, pending order IDs, or transitive dependency links. Therefore the requested downstream set cannot be determined from the supplied context.",
+    "explanation_references": [
+      "R1",
+      "R2",
+      "R9"
+    ],
+    "limitations": [
+      "No pending order data was supplied.",
+      "No dependency relationships were supplied.",
+      "Structural exposure or supplier announcements do not confirm actual orders or delays."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "abstained_insufficient_context",
+      "answer": "I can identify the item as the compact pump impeller (catalog item EITM-0080 / alias \u201cpump impeller, compact type\u201d), but the retrieved context does not include any pending orders or dependency graph needed to determine which pending orders depend on it transitively.",
+      "references": [
+        "R1",
+        "R2",
+        "R9"
+      ],
+      "explanation": "R1 gives the canonical product identification. R2 and R9 mention the same item in supplier/operational narrative context, but neither provides any order records, pending order IDs, or transitive dependency links. Therefore the requested downstream set cannot be determined from the supplied context.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R9"
+      ],
+      "limitations": [
+        "No pending order data was supplied.",
+        "No dependency relationships were supplied.",
+        "Structural exposure or supplier announcements do not confirm actual orders or delays."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "I can identify the item as the compact pump impeller (catalog item EITM-0080 / alias \u201cpump impeller, compact type\u201d), but the retrieved context does not include any pending orders or dependency graph needed to determine which pending orders depend on it transitively.",
+  "final_status": "abstained_insufficient_context",
+  "references": [
+    "R1",
+    "R2",
+    "R9"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.00335513,
+  "latency_ms": 2388.636,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/A"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-M07",
+    "question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+    "system": "A"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 19,
+      "cost_usd": 3.8e-07,
+      "batch_latencies_ms": [
+        411.21
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "abstained_insufficient_context",
+      "answer": "I can identify the item as the compact pump impeller (catalog item EITM-0080 / alias \u201cpump impeller, compact type\u201d), but the retrieved context does not include any pending orders or dependency graph needed to determine which pending orders depend on it transitively.",
+      "references": [
+        "R1",
+        "R2",
+        "R9"
+      ],
+      "explanation": "R1 gives the canonical product identification. R2 and R9 mention the same item in supplier/operational narrative context, but neither provides any order records, pending order IDs, or transitive dependency links. Therefore the requested downstream set cannot be determined from the supplied context.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R9"
+      ],
+      "limitations": [
+        "No pending order data was supplied.",
+        "No dependency relationships were supplied.",
+        "Structural exposure or supplier announcements do not confirm actual orders or delays."
+      ],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "abstained_insufficient_context",
+        "answer": "I can identify the item as the compact pump impeller (catalog item EITM-0080 / alias \u201cpump impeller, compact type\u201d), but the retrieved context does not include any pending orders or dependency graph needed to determine which pending orders depend on it transitively.",
+        "references": [
+          "R1",
+          "R2",
+          "R9"
+        ],
+        "explanation": "R1 gives the canonical product identification. R2 and R9 mention the same item in supplier/operational narrative context, but neither provides any order records, pending order IDs, or transitive dependency links. Therefore the requested downstream set cannot be determined from the supplied context.",
+        "explanation_references": [
+          "R1",
+          "R2",
+          "R9"
+        ],
+        "limitations": [
+          "No pending order data was supplied.",
+          "No dependency relationships were supplied.",
+          "Structural exposure or supplier announcements do not confirm actual orders or delays."
+        ],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 2392.701
+  },
+  "executed_at": "2026-12-13T04:46:22.592312+00:00"
+}

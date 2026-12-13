@@ -18,7 +18,7 @@ from pathlib import Path
 from random import Random
 from typing import Any
 
-from supply_chain_kg.config import REPO_ROOT
+from supply_chain_kg.config import REPO_ROOT, portable_repo_path
 from supply_chain_kg.evaluation.document_corpus.annotations import (
     ItemAliasCatalog,
     ItemAliasEntry,
@@ -566,7 +566,7 @@ def build_m5_world(
 
     summary = {
         "ok": True,
-        "root": str(root),
+        "root": portable_repo_path(root),
         "world_version": spec.world_version,
         "aggregate_sha256": aggregate,
         "n_documents": len(corpus.documents),
@@ -714,7 +714,7 @@ def main(argv: list[str] | None = None) -> int:
     if freeze_path.exists() and not args.force:
         summary = {
             "ok": True,
-            "root": str(root),
+            "root": portable_repo_path(root),
             "skipped_rebuild": True,
             "reason": "already_frozen_use_force_to_rebuild",
             "aggregate_sha256": json.loads(freeze_path.read_text(encoding="utf-8")).get(

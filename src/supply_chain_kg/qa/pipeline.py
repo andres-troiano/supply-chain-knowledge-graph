@@ -38,10 +38,11 @@ from supply_chain_kg.qa.structured import (
 )
 from supply_chain_kg.qa.validate import validate_generated_answer
 from supply_chain_kg.retrieval.models import RetrievalResult
+from supply_chain_kg.semantic.config import SemanticConfig
 from supply_chain_kg.semantic.models import SemanticRetrievalRequest
 from supply_chain_kg.semantic.pipeline import retrieve_semantic
 from supply_chain_kg.semantic.vectors import VectorStore
-from supply_chain_kg.text_to_cypher.models import KnownEntity
+from supply_chain_kg.text_to_cypher.models import ExecutionLimits, KnownEntity
 from supply_chain_kg.text_to_cypher.pipeline import retrieve_text_to_cypher
 
 
@@ -59,8 +60,12 @@ def retrieve_knowledge(
     fixed_generation: dict[str, Any] | None = None,
     t2c_generator: Any | None = None,
     source_is_model_generated: bool | None = None,
+    execution_limits: ExecutionLimits | None = None,
+    generator_max_variable_length_depth: int | None = None,
+    structured_source: str = "simulated",
     # Semantic
     semantic_request: SemanticRetrievalRequest | None = None,
+    semantic_config: SemanticConfig | None = None,
     vector_store: VectorStore | None = None,
     saved_query_vector: list[float] | None = None,
     embedding_client: Any | None = None,
@@ -81,6 +86,7 @@ def retrieve_knowledge(
             simulated_selection=simulated_selection,
             simulated_selector=simulated_selector,
             retrieval_config=cfg,
+            source=structured_source,  # type: ignore[arg-type]
         )
         trace["structured_selection"] = sel_trace.to_dict()
         if raw is None:
@@ -105,6 +111,8 @@ def retrieve_knowledge(
             generator=t2c_generator,
             fixed_generation=fixed_generation,
             source_is_model_generated=src_flag,
+            execution_limits=execution_limits,
+            generator_max_variable_length_depth=generator_max_variable_length_depth,
         )
         trace["text_to_cypher"] = {
             "generation_status": result.query.generation_status,
@@ -122,6 +130,7 @@ def retrieve_knowledge(
             session,
             semantic_request,
             store=vector_store,
+            config=semantic_config,
             embedding_client=embedding_client,
             llm_ops=llm_ops,
             saved_query_vector=saved_query_vector,
@@ -196,7 +205,11 @@ def answer_question(
     fixed_generation: dict[str, Any] | None = None,
     t2c_generator: Any | None = None,
     source_is_model_generated: bool | None = None,
+    execution_limits: ExecutionLimits | None = None,
+    generator_max_variable_length_depth: int | None = None,
+    structured_source: str = "simulated",
     semantic_request: SemanticRetrievalRequest | None = None,
+    semantic_config: SemanticConfig | None = None,
     vector_store: VectorStore | None = None,
     saved_query_vector: list[float] | None = None,
     embedding_client: Any | None = None,
@@ -232,7 +245,11 @@ def answer_question(
             fixed_generation=fixed_generation,
             t2c_generator=t2c_generator,
             source_is_model_generated=source_is_model_generated,
+            execution_limits=execution_limits,
+            generator_max_variable_length_depth=generator_max_variable_length_depth,
+            structured_source=structured_source,
             semantic_request=semantic_request,
+            semantic_config=semantic_config,
             vector_store=vector_store,
             saved_query_vector=saved_query_vector,
             embedding_client=embedding_client,

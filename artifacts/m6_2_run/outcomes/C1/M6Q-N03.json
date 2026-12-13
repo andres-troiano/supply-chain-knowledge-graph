@@ -1,0 +1,216 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-N03",
+  "system_id": "C1",
+  "question_text": "EDOC085 states that Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. What can be established from the sources about that facility and claim?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-N03",
+    "question": "EDOC085 states that Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. What can be established from the sources about that facility and claim?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "EDOC085 states that Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. What can be established from the sources about that facility and claim?",
+    "structured_selection": {
+      "question": "EDOC085 states that Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. What can be established from the sources about that facility and claim?",
+      "status": "unsupported_constraint",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "GITM-0012"
+      ],
+      "assumptions": [
+        "'gate valve, stainless type' unambiguously maps to item GITM-0012."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "GITM-0012",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "gate valve, stainless type",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0096",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "gate valve",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0180",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "gate valve",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "GITM-0012"
+        ],
+        "assumptions": [
+          "'gate valve, stainless type' unambiguously maps to item GITM-0012."
+        ],
+        "notes": [
+          "The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.",
+          "No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates."
+        ]
+      },
+      "validation_errors": [
+        "The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.",
+        "No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates."
+      ],
+      "notes": [
+        "The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.",
+        "No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.; No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates.\n\nQualifications:\n- The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.\n- No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.; No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates.\n\nQualifications:\n- The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.\n- No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.",
+      "No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "EDOC085 states that Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. What can be established from the sources about that facility and claim?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "EDOC085 states that Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. What can be established from the sources about that facility and claim?",
+      "structured_selection": {
+        "question": "EDOC085 states that Marlowe Harrowgate Plant supplies gate valve, stainless type from its own production lines. What can be established from the sources about that facility and claim?",
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "GITM-0012"
+        ],
+        "assumptions": [
+          "'gate valve, stainless type' unambiguously maps to item GITM-0012."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "GITM-0012",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "gate valve, stainless type",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0096",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "gate valve",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0180",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "gate valve",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_constraint",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "GITM-0012"
+          ],
+          "assumptions": [
+            "'gate valve, stainless type' unambiguously maps to item GITM-0012."
+          ],
+          "notes": [
+            "The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.",
+            "No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates."
+          ]
+        },
+        "validation_errors": [
+          "The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.",
+          "No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates."
+        ],
+        "notes": [
+          "The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.",
+          "No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.; No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates.\n\nQualifications:\n- The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.\n- No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The question asks what can be established from the sources about a specific claim involving a facility and provenance/production assertion, which would require evidence retrieval plus entity/facility lookup or relation validation. No single allowlisted operation supports this combined verification.",
+        "No facility entity candidate is provided for 'Marlowe Harrowgate Plant', so the facility cannot be resolved to a canonical id from the supplied candidates."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1426.665,
+  "ledger_spend_usd_after": 0.4899295000000002,
+  "executed_at": "2026-12-13T04:49:24.198512+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

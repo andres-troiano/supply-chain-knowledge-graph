@@ -1,0 +1,724 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-S12",
+  "system_id": "B",
+  "question_text": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "B:entity:Incident:EINC-001",
+        "score": 1.0,
+        "rank": 1,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "EINC-001",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "EINC-001"
+          ],
+          "lexical_matched_ids": [
+            "EINC-001"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:fact:FACT-EINC-001-EFAC-001101",
+        "score": 1.0,
+        "rank": 2,
+        "metadata": {
+          "fact_id": "FACT-EINC-001-EFAC-001101",
+          "predicate": "AFFECTS",
+          "unit_type": "fact_card",
+          "system_id": "B",
+          "source_ids": [
+            "FACT-EINC-001-EFAC-001101",
+            "EINC-001",
+            "EFAC-001101"
+          ],
+          "lexical_matched_ids": [
+            "EINC-001"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Incident:DOCINC-EDOC002-EV1",
+        "score": 0.4527065758354462,
+        "rank": 3,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "DOCINC-EDOC002-EV1",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "DOCINC-EDOC002-EV1"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0162",
+        "score": 0.4359553416582523,
+        "rank": 4,
+        "metadata": {
+          "item_id": "EITM-0162",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0162"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0078",
+        "score": 0.42631943170587644,
+        "rank": 5,
+        "metadata": {
+          "item_id": "EITM-0078",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0078"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0089",
+        "score": 0.4260833142819337,
+        "rank": 6,
+        "metadata": {
+          "item_id": "EITM-0089",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0089"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:entity:Incident:DOCINC-EDOC068-EV1",
+        "score": 0.4251825020865033,
+        "rank": 7,
+        "metadata": {
+          "label": "Incident",
+          "canonical_id": "DOCINC-EDOC068-EV1",
+          "unit_type": "entity_card",
+          "system_id": "B",
+          "source_ids": [
+            "DOCINC-EDOC068-EV1"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:assertion:EDOC056:A1",
+        "score": 0.4250657635212281,
+        "rank": 8,
+        "metadata": {
+          "assertion_uid": "EDOC056:A1",
+          "disposition": "planned_or_conditional",
+          "epistemic_status": "non_accepted",
+          "unit_type": "assertion_card",
+          "system_id": "B",
+          "source_ids": [
+            "EDOC056:A1",
+            "EDOC056",
+            "EFAC-001101",
+            "EITM-0080"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0095",
+        "score": 0.4214948965191292,
+        "rank": 9,
+        "metadata": {
+          "item_id": "EITM-0095",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0095"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0173",
+        "score": 0.41681258156830964,
+        "rank": 10,
+        "metadata": {
+          "item_id": "EITM-0173",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0173"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0198",
+        "score": 0.4148937346333887,
+        "rank": 11,
+        "metadata": {
+          "item_id": "EITM-0198",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0198"
+          ]
+        }
+      },
+      {
+        "unit_id": "B:catalog:EITM-0107",
+        "score": 0.41247195858021846,
+        "rank": 12,
+        "metadata": {
+          "item_id": "EITM-0107",
+          "unit_type": "catalog_entry",
+          "system_id": "B",
+          "source_ids": [
+            "EITM-0107"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [
+        "EINC-001"
+      ],
+      "n_lexical": 2,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_b",
+      "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "B:entity:Incident:EINC-001",
+          "unit_type": "entity_card",
+          "score": 1.0,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-001\nATTRIBUTES:\n  description: \n  id: EINC-001\n  start_date: 2026-02-04\n  status: open\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "B:fact:FACT-EINC-001-EFAC-001101",
+          "unit_type": "fact_card",
+          "score": 1.0,
+          "text": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-001-EFAC-001101\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-001\nOBJECT Facility:EFAC-001101\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"impact\", \"record_key\": \"EINC-001:RL-203577\", \"content\": \"{\\\"incident_ref\\\": \\\"EINC-001\\\", \\\"location_id\\\": \\\"RL-203577\\\"}\", \"role\": \"supports\"}]\nDOCUMENTARY_EVIDENCE:\n(none)\nSTATUS accepted_relationship",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "B:entity:Incident:DOCINC-EDOC002-EV1",
+          "unit_type": "entity_card",
+          "score": 0.4527065758354462,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC002-EV1\nATTRIBUTES:\n  description: Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.\n  id: DOCINC-EDOC002-EV1\n  start_date: 2026-02-05\n  status: open\n  type: \nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "B:catalog:EITM-0162",
+          "unit_type": "catalog_entry",
+          "score": 0.4359553416582523,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0162\nCANONICAL_NAME compact hoist assembly\nALIASES ['hoist assembly, compact type', 'hoist assembly']\nATTRIBUTION runtime-visible product catalog entry EITM-0162",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "B:catalog:EITM-0078",
+          "unit_type": "catalog_entry",
+          "score": 0.42631943170587644,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0078\nCANONICAL_NAME stainless hoist assembly\nALIASES ['hoist assembly, stainless type', 'hoist assembly']\nATTRIBUTION runtime-visible product catalog entry EITM-0078",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "B:catalog:EITM-0089",
+          "unit_type": "catalog_entry",
+          "score": 0.4260833142819337,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0089\nCANONICAL_NAME heavy-duty control board\nALIASES ['control board, heavy-duty type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0089",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "B:entity:Incident:DOCINC-EDOC068-EV1",
+          "unit_type": "entity_card",
+          "score": 0.4251825020865033,
+          "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC068-EV1\nATTRIBUTES:\n  description: Labor strike at Orbit Malmo Campus interrupting production\n  id: DOCINC-EDOC068-EV1\n  start_date: 2026-04-16\n  status: mitigated\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "B:assertion:EDOC056:A1",
+          "unit_type": "assertion_card",
+          "score": 0.4250657635212281,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC056:A1\nDOCUMENT_ID EDOC056\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY conditional\nTEMPORAL_SCOPE future\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001101\nOBJECT_CANONICAL_ID EITM-0080\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION planned_or_conditional\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- Should the validation trials succeed, Helix Basel Campus will start manufacturing pump impeller, compact type.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "B:catalog:EITM-0095",
+          "unit_type": "catalog_entry",
+          "score": 0.4214948965191292,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0095\nCANONICAL_NAME heavy-duty actuator module\nALIASES ['actuator module, heavy-duty type', 'actuator module']\nATTRIBUTION runtime-visible product catalog entry EITM-0095",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "B:catalog:EITM-0173",
+          "unit_type": "catalog_entry",
+          "score": 0.41681258156830964,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0173\nCANONICAL_NAME precision control board\nALIASES ['control board, precision type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0173",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "B:catalog:EITM-0198",
+          "unit_type": "catalog_entry",
+          "score": 0.4148937346333887,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0198\nCANONICAL_NAME heavy-duty hydraulic press\nALIASES ['hydraulic press, heavy-duty type', 'hydraulic press']\nATTRIBUTION runtime-visible product catalog entry EITM-0198",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "B:catalog:EITM-0107",
+          "unit_type": "catalog_entry",
+          "score": 0.41247195858021846,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0107\nCANONICAL_NAME heavy-duty valve manifold\nALIASES ['valve manifold']\nATTRIBUTION runtime-visible product catalog entry EITM-0107",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [
+        {
+          "ref_id": "R8",
+          "unit_id": "B:assertion:EDOC056:A1",
+          "unit_type": "assertion_card",
+          "score": 0.4250657635212281,
+          "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC056:A1\nDOCUMENT_ID EDOC056\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY conditional\nTEMPORAL_SCOPE future\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001101\nOBJECT_CANONICAL_ID EITM-0080\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION planned_or_conditional\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- Should the validation trials succeed, Helix Basel Campus will start manufacturing pump impeller, compact type.\nSTATUS constructed_assertion_not_independent_gold",
+          "epistemic_status": "non_accepted"
+        }
+      ],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1372,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "B",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:EINC-001",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-001\nATTRIBUTES:\n  description: \n  id: EINC-001\n  start_date: 2026-02-04\n  status: open\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "B:entity:Incident:EINC-001",
+            "unit_type": "entity_card",
+            "score": 1.0,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID EINC-001\nATTRIBUTES:\n  description: \n  id: EINC-001\n  start_date: 2026-02-04\n  status: open\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:fact:FACT-EINC-001-EFAC-001101",
+          "summary": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-001-EFAC-001101\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-001\nOBJECT Facility:EFAC-001101\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"i",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "B:fact:FACT-EINC-001-EFAC-001101",
+            "unit_type": "fact_card",
+            "score": 1.0,
+            "text": "KNOWLEDGE_CARD accepted_fact\nFACT_ID FACT-EINC-001-EFAC-001101\nPREDICATE AFFECTS\nSUBJECT Incident:EINC-001\nOBJECT Facility:EFAC-001101\nRELATIONSHIP_ATTRIBUTES:\n  (none)\nSUPPORTING_SOURCE_RECORDS:\n[{\"source_system\": \"risk\", \"record_type\": \"impact\", \"record_key\": \"EINC-001:RL-203577\", \"content\": \"{\\\"incident_ref\\\": \\\"EINC-001\\\", \\\"location_id\\\": \\\"RL-203577\\\"}\", \"role\": \"supports\"}]\nDOCUMENTARY_EVIDENCE:\n(none)\nSTATUS accepted_relationship",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:DOCINC-EDOC002-EV1",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC002-EV1\nATTRIBUTES:\n  description: Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.\n  id: DOCINC-EDOC002-",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "B:entity:Incident:DOCINC-EDOC002-EV1",
+            "unit_type": "entity_card",
+            "score": 0.4527065758354462,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC002-EV1\nATTRIBUTES:\n  description: Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production.\n  id: DOCINC-EDOC002-EV1\n  start_date: 2026-02-05\n  status: open\n  type: \nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0162",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0162\nCANONICAL_NAME compact hoist assembly\nALIASES ['hoist assembly, compact type', 'hoist assembly']\nATTRIBUTION runtime-visible product catalog entry EITM-0162",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "B:catalog:EITM-0162",
+            "unit_type": "catalog_entry",
+            "score": 0.4359553416582523,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0162\nCANONICAL_NAME compact hoist assembly\nALIASES ['hoist assembly, compact type', 'hoist assembly']\nATTRIBUTION runtime-visible product catalog entry EITM-0162",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0078",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0078\nCANONICAL_NAME stainless hoist assembly\nALIASES ['hoist assembly, stainless type', 'hoist assembly']\nATTRIBUTION runtime-visible product catalog entry EITM-0078",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "B:catalog:EITM-0078",
+            "unit_type": "catalog_entry",
+            "score": 0.42631943170587644,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0078\nCANONICAL_NAME stainless hoist assembly\nALIASES ['hoist assembly, stainless type', 'hoist assembly']\nATTRIBUTION runtime-visible product catalog entry EITM-0078",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0089",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0089\nCANONICAL_NAME heavy-duty control board\nALIASES ['control board, heavy-duty type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0089",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "B:catalog:EITM-0089",
+            "unit_type": "catalog_entry",
+            "score": 0.4260833142819337,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0089\nCANONICAL_NAME heavy-duty control board\nALIASES ['control board, heavy-duty type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0089",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:entity:Incident:DOCINC-EDOC068-EV1",
+          "summary": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC068-EV1\nATTRIBUTES:\n  description: Labor strike at Orbit Malmo Campus interrupting production\n  id: DOCINC-EDOC068-EV1\n  start_date: 2026-04-16\n  status: mitigated\n  type: labor_s",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "B:entity:Incident:DOCINC-EDOC068-EV1",
+            "unit_type": "entity_card",
+            "score": 0.4251825020865033,
+            "text": "KNOWLEDGE_CARD entity\nLABEL Incident\nCANONICAL_ID DOCINC-EDOC068-EV1\nATTRIBUTES:\n  description: Labor strike at Orbit Malmo Campus interrupting production\n  id: DOCINC-EDOC068-EV1\n  start_date: 2026-04-16\n  status: mitigated\n  type: labor_strike\nSTATUS accepted_canonical_entity",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:assertion:EDOC056:A1",
+          "summary": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC056:A1\nDOCUMENT_ID EDOC056\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY conditional\nTEMPORAL_SCOPE future\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001101\nOBJECT_CANONICAL_ID EITM-0080\nSUBJ",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "B:assertion:EDOC056:A1",
+            "unit_type": "assertion_card",
+            "score": 0.4250657635212281,
+            "text": "KNOWLEDGE_CARD assertion\nASSERTION_UID EDOC056:A1\nDOCUMENT_ID EDOC056\nPREDICATE PRODUCES\nPOLARITY positive\nMODALITY conditional\nTEMPORAL_SCOPE future\nSOURCE_STANCE endorsed\nSUBJECT_CANONICAL_ID EFAC-001101\nOBJECT_CANONICAL_ID EITM-0080\nSUBJECT_RESOLUTION accepted\nOBJECT_RESOLUTION accepted\nDISPOSITION planned_or_conditional\nMATERIALIZATION_STATUS withheld\nEPISTEMIC_STATUS non_accepted\nRELATIONSHIP_ATTRIBUTES {\"ceased_as_of\": null, \"ceased_as_of_precision\": null, \"lead_time_days\": null, \"lead_time_status\": \"missing\", \"lead_time_text\": null}\nEVIDENCE:\n- Should the validation trials succeed, Helix Basel Campus will start manufacturing pump impeller, compact type.\nSTATUS constructed_assertion_not_independent_gold",
+            "epistemic_status": "non_accepted"
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0095",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0095\nCANONICAL_NAME heavy-duty actuator module\nALIASES ['actuator module, heavy-duty type', 'actuator module']\nATTRIBUTION runtime-visible product catalog entry EITM-0095",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "B:catalog:EITM-0095",
+            "unit_type": "catalog_entry",
+            "score": 0.4214948965191292,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0095\nCANONICAL_NAME heavy-duty actuator module\nALIASES ['actuator module, heavy-duty type', 'actuator module']\nATTRIBUTION runtime-visible product catalog entry EITM-0095",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0173",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0173\nCANONICAL_NAME precision control board\nALIASES ['control board, precision type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0173",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "B:catalog:EITM-0173",
+            "unit_type": "catalog_entry",
+            "score": 0.41681258156830964,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0173\nCANONICAL_NAME precision control board\nALIASES ['control board, precision type', 'control board']\nATTRIBUTION runtime-visible product catalog entry EITM-0173",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0198",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0198\nCANONICAL_NAME heavy-duty hydraulic press\nALIASES ['hydraulic press, heavy-duty type', 'hydraulic press']\nATTRIBUTION runtime-visible product catalog entry EITM-0198",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "B:catalog:EITM-0198",
+            "unit_type": "catalog_entry",
+            "score": 0.4148937346333887,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0198\nCANONICAL_NAME heavy-duty hydraulic press\nALIASES ['hydraulic press, heavy-duty type', 'hydraulic press']\nATTRIBUTION runtime-visible product catalog entry EITM-0198",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "B:catalog:EITM-0107",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0107\nCANONICAL_NAME heavy-duty valve manifold\nALIASES ['valve manifold']\nATTRIBUTION runtime-visible product catalog entry EITM-0107",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "B:catalog:EITM-0107",
+            "unit_type": "catalog_entry",
+            "score": 0.41247195858021846,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0107\nCANONICAL_NAME heavy-duty valve manifold\nALIASES ['valve manifold']\nATTRIBUTION runtime-visible product catalog entry EITM-0107",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1372,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "abstained_insufficient_context",
+    "answer": "I can\u2019t identify any BOM-reachable finished items on pending orders from the supplied context alone. The context confirms the labor-strike incident EINC-001 affects facility EFAC-001101, and it includes several product catalog entries plus one non-accepted conditional production assertion, but it does not provide the BOM graph, order status data, or any accepted linkage from Helix Basel Campus productions to specific finished items on pending orders.",
+    "references": [
+      "R1",
+      "R2",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "explanation": "The question requires complete-depth structural reachability from productions affected by EINC-001 to finished items that appear on pending orders. The supplied evidence only establishes the incident and its impact on EFAC-001101. It also shows a non-accepted conditional assertion about one possible product, but that cannot be treated as accepted fact. No accepted BOM relationships or pending-order records are present, so the requested item list cannot be derived.",
+    "explanation_references": [
+      "R1",
+      "R2",
+      "R8"
+    ],
+    "limitations": [
+      "Structural exposure does not imply actual production or delivery delays.",
+      "Known alternative production does not imply available capacity.",
+      "Unknown attribute values are not zero.",
+      "Retrieved text is not an exhaustive structured computation.",
+      "Non-accepted or conflicting claims must not be treated as accepted facts."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "abstained_insufficient_context",
+      "answer": "I can\u2019t identify any BOM-reachable finished items on pending orders from the supplied context alone. The context confirms the labor-strike incident EINC-001 affects facility EFAC-001101, and it includes several product catalog entries plus one non-accepted conditional production assertion, but it does not provide the BOM graph, order status data, or any accepted linkage from Helix Basel Campus productions to specific finished items on pending orders.",
+      "references": [
+        "R1",
+        "R2",
+        "R4",
+        "R5",
+        "R6",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "explanation": "The question requires complete-depth structural reachability from productions affected by EINC-001 to finished items that appear on pending orders. The supplied evidence only establishes the incident and its impact on EFAC-001101. It also shows a non-accepted conditional assertion about one possible product, but that cannot be treated as accepted fact. No accepted BOM relationships or pending-order records are present, so the requested item list cannot be derived.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R8"
+      ],
+      "limitations": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "I can\u2019t identify any BOM-reachable finished items on pending orders from the supplied context alone. The context confirms the labor-strike incident EINC-001 affects facility EFAC-001101, and it includes several product catalog entries plus one non-accepted conditional production assertion, but it does not provide the BOM graph, order status data, or any accepted linkage from Helix Basel Campus productions to specific finished items on pending orders.",
+  "final_status": "abstained_insufficient_context",
+  "references": [
+    "R1",
+    "R2",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.0042622499999999995,
+  "latency_ms": 2292.904,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/B"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-S12",
+    "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+    "system": "B"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 0,
+      "cache_hits": 1,
+      "misses": 0,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "batch_latencies_ms": [],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "abstained_insufficient_context",
+      "answer": "I can\u2019t identify any BOM-reachable finished items on pending orders from the supplied context alone. The context confirms the labor-strike incident EINC-001 affects facility EFAC-001101, and it includes several product catalog entries plus one non-accepted conditional production assertion, but it does not provide the BOM graph, order status data, or any accepted linkage from Helix Basel Campus productions to specific finished items on pending orders.",
+      "references": [
+        "R1",
+        "R2",
+        "R4",
+        "R5",
+        "R6",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "explanation": "The question requires complete-depth structural reachability from productions affected by EINC-001 to finished items that appear on pending orders. The supplied evidence only establishes the incident and its impact on EFAC-001101. It also shows a non-accepted conditional assertion about one possible product, but that cannot be treated as accepted fact. No accepted BOM relationships or pending-order records are present, so the requested item list cannot be derived.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R8"
+      ],
+      "limitations": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "abstained_insufficient_context",
+        "answer": "I can\u2019t identify any BOM-reachable finished items on pending orders from the supplied context alone. The context confirms the labor-strike incident EINC-001 affects facility EFAC-001101, and it includes several product catalog entries plus one non-accepted conditional production assertion, but it does not provide the BOM graph, order status data, or any accepted linkage from Helix Basel Campus productions to specific finished items on pending orders.",
+        "references": [
+          "R1",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R8",
+          "R9",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        "explanation": "The question requires complete-depth structural reachability from productions affected by EINC-001 to finished items that appear on pending orders. The supplied evidence only establishes the incident and its impact on EFAC-001101. It also shows a non-accepted conditional assertion about one possible product, but that cannot be treated as accepted fact. No accepted BOM relationships or pending-order records are present, so the requested item list cannot be derived.",
+        "explanation_references": [
+          "R1",
+          "R2",
+          "R8"
+        ],
+        "limitations": [
+          "Structural exposure does not imply actual production or delivery delays.",
+          "Known alternative production does not imply available capacity.",
+          "Unknown attribute values are not zero.",
+          "Retrieved text is not an exhaustive structured computation.",
+          "Non-accepted or conflicting claims must not be treated as accepted facts."
+        ],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 2297.86
+  },
+  "executed_at": "2026-12-13T04:47:31.660703+00:00"
+}

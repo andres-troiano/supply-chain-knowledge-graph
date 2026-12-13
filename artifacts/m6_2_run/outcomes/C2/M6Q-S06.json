@@ -1,0 +1,1714 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-S06",
+  "system_id": "C2",
+  "question_text": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-S06",
+    "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+    "strategy": "text_to_cypher"
+  },
+  "interpretation_and_selection": {
+    "strategy": "text_to_cypher",
+    "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+    "text_to_cypher": {
+      "generation_status": "query_generated",
+      "validation_outcome": "accepted",
+      "execution_outcome": "success"
+    }
+  },
+  "complete_retrieval_result": {
+    "query": {
+      "operation": "text_to_cypher",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": false,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "text_to_cypher",
+      "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN*1..10]->(p:Item) RETURN DISTINCT p.id AS item_id, p.name AS item_name ORDER BY item_id",
+      "parameters": {
+        "item_id": "EITM-0001"
+      },
+      "generation_status": "query_generated",
+      "generation_trace": {
+        "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+        "mode": "natural_language",
+        "known_entities": [],
+        "candidates": [
+          {
+            "entity_id": "EITM-0001",
+            "entity_type": "Item",
+            "canonical_name": "Item-0001-raw_material",
+            "description": null,
+            "matched_surface": "EITM-0001",
+            "match_method": "exact_id",
+            "match_score": 100.0
+          },
+          {
+            "entity_id": "GITM-0001",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "stainless aluminium billet",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0085",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "aluminium billet",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0169",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "aluminium billet",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "generation_attempts": [
+          {
+            "attempt_index": 0,
+            "status": "query_generated",
+            "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN*1..10]->(p:Item) RETURN DISTINCT p.id AS item_id, p.name AS item_name ORDER BY item_id",
+            "parameters": {
+              "item_id": "EITM-0001"
+            },
+            "expected_result_type": "records",
+            "selected_entity_ids": [
+              "EITM-0001"
+            ],
+            "assumptions": [
+              "Using the maximum permitted BOM depth bound of 10 to approximate 'full BOM depth'."
+            ],
+            "abstention_reason": null,
+            "unresolved_mentions": [],
+            "raw": {
+              "status": "query_generated",
+              "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN*1..10]->(p:Item) RETURN DISTINCT p.id AS item_id, p.name AS item_name ORDER BY item_id",
+              "parameters": [
+                {
+                  "name": "item_id",
+                  "value_type": "string",
+                  "string_value": "EITM-0001",
+                  "int_value": null,
+                  "float_value": null,
+                  "bool_value": null
+                }
+              ],
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "EITM-0001"
+              ],
+              "assumptions": [
+                "Using the maximum permitted BOM depth bound of 10 to approximate 'full BOM depth'."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "notes": [
+                "USED_IN direction is constituent/component to downstream parent.",
+                "DISTINCT is used to avoid duplicate parents reached by multiple paths."
+              ]
+            },
+            "cache_status": "miss_paid",
+            "repair_of_attempt": null,
+            "error": null
+          }
+        ],
+        "validation": {
+          "outcome": "accepted",
+          "reasons": [],
+          "labels_found": [
+            "Item"
+          ],
+          "relationship_types_found": [
+            "USED_IN"
+          ],
+          "properties_found": [
+            "id",
+            "name"
+          ],
+          "max_variable_length_observed": 10,
+          "explain_query_type": "r",
+          "explain_ms": 40.7357919975766
+        },
+        "execution": {
+          "outcome": "success",
+          "columns": [
+            "item_id",
+            "item_name"
+          ],
+          "rows": [
+            {
+              "item_id": "EITM-0003",
+              "item_name": "Item-0003-component"
+            },
+            {
+              "item_id": "EITM-0007",
+              "item_name": "Item-0007-raw_material"
+            },
+            {
+              "item_id": "EITM-0010",
+              "item_name": "Item-0010-subassembly"
+            },
+            {
+              "item_id": "EITM-0012",
+              "item_name": "Item-0012-finished_product"
+            },
+            {
+              "item_id": "EITM-0021",
+              "item_name": "Item-0021-component"
+            },
+            {
+              "item_id": "EITM-0025",
+              "item_name": "Item-0025-raw_material"
+            },
+            {
+              "item_id": "EITM-0028",
+              "item_name": "Item-0028-subassembly"
+            },
+            {
+              "item_id": "EITM-0029",
+              "item_name": "Item-0029-subassembly"
+            },
+            {
+              "item_id": "EITM-0030",
+              "item_name": "Item-0030-finished_product"
+            },
+            {
+              "item_id": "EITM-0034",
+              "item_name": "Item-0034-subassembly"
+            },
+            {
+              "item_id": "EITM-0035",
+              "item_name": "Item-0035-subassembly"
+            },
+            {
+              "item_id": "EITM-0036",
+              "item_name": "Item-0036-finished_product"
+            },
+            {
+              "item_id": "EITM-0039",
+              "item_name": "Item-0039-component"
+            },
+            {
+              "item_id": "EITM-0041",
+              "item_name": "Item-0041-subassembly"
+            },
+            {
+              "item_id": "EITM-0078",
+              "item_name": "Item-0078-finished_product"
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly"
+            },
+            {
+              "item_id": "EITM-0087",
+              "item_name": "Item-0087-component"
+            },
+            {
+              "item_id": "EITM-0090",
+              "item_name": "Item-0090-finished_product"
+            },
+            {
+              "item_id": "EITM-0098",
+              "item_name": "Item-0098-component"
+            },
+            {
+              "item_id": "EITM-0101",
+              "item_name": "Item-0101-subassembly"
+            },
+            {
+              "item_id": "EITM-0132",
+              "item_name": "Item-0132-finished_product"
+            },
+            {
+              "item_id": "EITM-0137",
+              "item_name": "Item-0137-subassembly"
+            },
+            {
+              "item_id": "EITM-0143",
+              "item_name": "Item-0143-subassembly"
+            },
+            {
+              "item_id": "EITM-0197",
+              "item_name": "Item-0197-subassembly"
+            },
+            {
+              "item_id": "EITM-0198",
+              "item_name": "Item-0198-finished_product"
+            }
+          ],
+          "row_count": 25,
+          "truncated": false,
+          "truncation_reason": null,
+          "execution_ms": 8.866624993970618,
+          "serialized_bytes": 1627,
+          "error": null,
+          "generated_limit_present": false,
+          "external_row_cap_applied": false
+        },
+        "prompt_configuration_id": "t2c-schema-v1",
+        "schema_version": "m5.2-canonical-schema-1.0.0",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+        "diagnostics": {
+          "candidate_ms": 31.274,
+          "known_entity_errors": [],
+          "validation_ms": 41.023,
+          "execution_ms": 8.905,
+          "enrichment_ms": 0.041,
+          "total_ms": 1740.325
+        }
+      }
+    },
+    "answer": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "payload": {
+        "columns": [
+          "item_id",
+          "item_name"
+        ],
+        "rows": [
+          {
+            "item_id": "EITM-0003",
+            "item_name": "Item-0003-component"
+          },
+          {
+            "item_id": "EITM-0007",
+            "item_name": "Item-0007-raw_material"
+          },
+          {
+            "item_id": "EITM-0010",
+            "item_name": "Item-0010-subassembly"
+          },
+          {
+            "item_id": "EITM-0012",
+            "item_name": "Item-0012-finished_product"
+          },
+          {
+            "item_id": "EITM-0021",
+            "item_name": "Item-0021-component"
+          },
+          {
+            "item_id": "EITM-0025",
+            "item_name": "Item-0025-raw_material"
+          },
+          {
+            "item_id": "EITM-0028",
+            "item_name": "Item-0028-subassembly"
+          },
+          {
+            "item_id": "EITM-0029",
+            "item_name": "Item-0029-subassembly"
+          },
+          {
+            "item_id": "EITM-0030",
+            "item_name": "Item-0030-finished_product"
+          },
+          {
+            "item_id": "EITM-0034",
+            "item_name": "Item-0034-subassembly"
+          },
+          {
+            "item_id": "EITM-0035",
+            "item_name": "Item-0035-subassembly"
+          },
+          {
+            "item_id": "EITM-0036",
+            "item_name": "Item-0036-finished_product"
+          },
+          {
+            "item_id": "EITM-0039",
+            "item_name": "Item-0039-component"
+          },
+          {
+            "item_id": "EITM-0041",
+            "item_name": "Item-0041-subassembly"
+          },
+          {
+            "item_id": "EITM-0078",
+            "item_name": "Item-0078-finished_product"
+          },
+          {
+            "item_id": "EITM-0083",
+            "item_name": "Item-0083-subassembly"
+          },
+          {
+            "item_id": "EITM-0087",
+            "item_name": "Item-0087-component"
+          },
+          {
+            "item_id": "EITM-0090",
+            "item_name": "Item-0090-finished_product"
+          },
+          {
+            "item_id": "EITM-0098",
+            "item_name": "Item-0098-component"
+          },
+          {
+            "item_id": "EITM-0101",
+            "item_name": "Item-0101-subassembly"
+          },
+          {
+            "item_id": "EITM-0132",
+            "item_name": "Item-0132-finished_product"
+          },
+          {
+            "item_id": "EITM-0137",
+            "item_name": "Item-0137-subassembly"
+          },
+          {
+            "item_id": "EITM-0143",
+            "item_name": "Item-0143-subassembly"
+          },
+          {
+            "item_id": "EITM-0197",
+            "item_name": "Item-0197-subassembly"
+          },
+          {
+            "item_id": "EITM-0198",
+            "item_name": "Item-0198-finished_product"
+          }
+        ],
+        "row_count": 25,
+        "expected_result_type": "records",
+        "assumptions": [
+          "Using the maximum permitted BOM depth bound of 10 to approximate 'full BOM depth'."
+        ],
+        "selected_entity_ids": [
+          "EITM-0001"
+        ]
+      },
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {},
+      "paths": [],
+      "evidence": {},
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 25,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "explain_query_type=r"
+      ],
+      "execution_complete": true,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_established",
+      "validation_outcome": "accepted",
+      "execution_outcome": "success",
+      "vector_search_mode": null,
+      "semantic_relevance": "not_assessed",
+      "semantic_seed_recall": "not_applicable",
+      "structural_complete_for_selected_seeds": null,
+      "global_semantic_completeness": "not_applicable"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "text_to_cypher",
+    "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+    "computed_results": {
+      "operation": "text_to_cypher",
+      "found": true,
+      "strategy": "text_to_cypher",
+      "payload": {
+        "columns": [
+          "item_id",
+          "item_name"
+        ],
+        "rows": [
+          {
+            "item_id": "EITM-0003",
+            "item_name": "Item-0003-component"
+          },
+          {
+            "item_id": "EITM-0007",
+            "item_name": "Item-0007-raw_material"
+          },
+          {
+            "item_id": "EITM-0010",
+            "item_name": "Item-0010-subassembly"
+          },
+          {
+            "item_id": "EITM-0012",
+            "item_name": "Item-0012-finished_product"
+          },
+          {
+            "item_id": "EITM-0021",
+            "item_name": "Item-0021-component"
+          },
+          {
+            "item_id": "EITM-0025",
+            "item_name": "Item-0025-raw_material"
+          },
+          {
+            "item_id": "EITM-0028",
+            "item_name": "Item-0028-subassembly"
+          },
+          {
+            "item_id": "EITM-0029",
+            "item_name": "Item-0029-subassembly"
+          },
+          {
+            "item_id": "EITM-0030",
+            "item_name": "Item-0030-finished_product"
+          },
+          {
+            "item_id": "EITM-0034",
+            "item_name": "Item-0034-subassembly"
+          },
+          {
+            "item_id": "EITM-0035",
+            "item_name": "Item-0035-subassembly"
+          },
+          {
+            "item_id": "EITM-0036",
+            "item_name": "Item-0036-finished_product"
+          },
+          {
+            "item_id": "EITM-0039",
+            "item_name": "Item-0039-component"
+          },
+          {
+            "item_id": "EITM-0041",
+            "item_name": "Item-0041-subassembly"
+          },
+          {
+            "item_id": "EITM-0078",
+            "item_name": "Item-0078-finished_product"
+          },
+          {
+            "item_id": "EITM-0083",
+            "item_name": "Item-0083-subassembly"
+          },
+          {
+            "item_id": "EITM-0087",
+            "item_name": "Item-0087-component"
+          },
+          {
+            "item_id": "EITM-0090",
+            "item_name": "Item-0090-finished_product"
+          },
+          {
+            "item_id": "EITM-0098",
+            "item_name": "Item-0098-component"
+          },
+          {
+            "item_id": "EITM-0101",
+            "item_name": "Item-0101-subassembly"
+          },
+          {
+            "item_id": "EITM-0132",
+            "item_name": "Item-0132-finished_product"
+          },
+          {
+            "item_id": "EITM-0137",
+            "item_name": "Item-0137-subassembly"
+          },
+          {
+            "item_id": "EITM-0143",
+            "item_name": "Item-0143-subassembly"
+          },
+          {
+            "item_id": "EITM-0197",
+            "item_name": "Item-0197-subassembly"
+          },
+          {
+            "item_id": "EITM-0198",
+            "item_name": "Item-0198-finished_product"
+          }
+        ],
+        "row_count": 25,
+        "expected_result_type": "records",
+        "assumptions": [
+          "Using the maximum permitted BOM depth bound of 10 to approximate 'full BOM depth'."
+        ],
+        "selected_entity_ids": [
+          "EITM-0001"
+        ]
+      },
+      "counts": {
+        "row_count": 25
+      }
+    },
+    "supporting_facts": [],
+    "supporting_paths": [],
+    "supporting_evidence": [],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Unknown attributes must not be interpreted as zero."
+    ],
+    "mandatory_qualifications": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Unknown attributes must not be interpreted as zero.",
+      "Supporting fact-level provenance for this dynamic query result is not established."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 699,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": "success",
+      "validation_outcome": "accepted",
+      "generation_status": "query_generated",
+      "global_semantic_completeness": "not_applicable",
+      "semantic_seed_recall": "not_applicable",
+      "provenance_availability": "not_requested",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.436,
+      "original_retrieval_result_bytes": 8815,
+      "assembled_context_bytes": 3961,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "context_size_and_truncation": {
+    "diagnostics": {
+      "assembly_ms": 0.436,
+      "original_retrieval_result_bytes": 8815,
+      "assembled_context_bytes": 3961,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the queried BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+    "references": [
+      "R1"
+    ],
+    "explanation": "This answer reflects the authoritative computed retrieval result for the selected entity EITM-0001. The query execution was accepted, but the result is a computational trace rather than source evidence, and semantic correctness/provenance are not fully established in the assembled context.",
+    "explanation_references": [
+      "R1",
+      "Q1",
+      "Q2",
+      "Q4"
+    ],
+    "limitations": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Supporting fact-level provenance for this dynamic query result is not established."
+    ],
+    "computed_field_echo": {
+      "row_count": "25"
+    },
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the queried BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "This answer reflects the authoritative computed retrieval result for the selected entity EITM-0001. The query execution was accepted, but the result is a computational trace rather than source evidence, and semantic correctness/provenance are not fully established in the assembled context.",
+      "explanation_references": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q4"
+      ],
+      "limitations": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_field_echo": [
+        {
+          "key": "row_count",
+          "value": "25"
+        }
+      ]
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.03"
+    ]
+  },
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "generated",
+    "status": "answered_with_qualifications"
+  },
+  "final_answer_text": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the queried BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.\n\nThis answer reflects the authoritative computed retrieval result for the selected entity EITM-0001. The query execution was accepted, but the result is a computational trace rather than source evidence, and semantic correctness/provenance are not fully established in the assembled context.\n\nReferences: R1, Q1, Q2, Q4\n\nLimitations:\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Executed Cypher is a computational trace, not original source evidence.\n- Supporting fact-level provenance for this dynamic query result is not established.\n- Unknown attributes must not be interpreted as zero.\n\nAuthoritative computed values: row_count=25",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the queried BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.\n\nThis answer reflects the authoritative computed retrieval result for the selected entity EITM-0001. The query execution was accepted, but the result is a computational trace rather than source evidence, and semantic correctness/provenance are not fully established in the assembled context.\n\nReferences: R1, Q1, Q2, Q4\n\nLimitations:\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Executed Cypher is a computational trace, not original source evidence.\n- Supporting fact-level provenance for this dynamic query result is not established.\n- Unknown attributes must not be interpreted as zero.\n\nAuthoritative computed values: row_count=25",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "R1",
+      "Q1",
+      "Q2",
+      "Q4"
+    ],
+    "mandatory_qualifications": [
+      "Semantic correctness is not_assessed for dynamically generated queries.",
+      "Executed Cypher is a computational trace, not original source evidence.",
+      "Unknown attributes must not be interpreted as zero.",
+      "Supporting fact-level provenance for this dynamic query result is not established."
+    ],
+    "computed_values_injected": {
+      "row_count": 25
+    },
+    "presentation": "generated"
+  },
+  "qa_result": {
+    "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+    "strategy": "text_to_cypher",
+    "retrieval_trace": {
+      "strategy": "text_to_cypher",
+      "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "text_to_cypher": {
+        "generation_status": "query_generated",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success"
+      }
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "text_to_cypher",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": null,
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": false,
+          "include_provenance": true,
+          "include_non_accepted": false,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "text_to_cypher",
+        "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+        "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN*1..10]->(p:Item) RETURN DISTINCT p.id AS item_id, p.name AS item_name ORDER BY item_id",
+        "parameters": {
+          "item_id": "EITM-0001"
+        },
+        "generation_status": "query_generated",
+        "generation_trace": {
+          "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+          "mode": "natural_language",
+          "known_entities": [],
+          "candidates": [
+            {
+              "entity_id": "EITM-0001",
+              "entity_type": "Item",
+              "canonical_name": "Item-0001-raw_material",
+              "description": null,
+              "matched_surface": "EITM-0001",
+              "match_method": "exact_id",
+              "match_score": 100.0
+            },
+            {
+              "entity_id": "GITM-0001",
+              "entity_type": "Item",
+              "canonical_name": null,
+              "description": null,
+              "matched_surface": "stainless aluminium billet",
+              "match_method": "exact_alias",
+              "match_score": 95.0
+            },
+            {
+              "entity_id": "GITM-0085",
+              "entity_type": "Item",
+              "canonical_name": null,
+              "description": null,
+              "matched_surface": "aluminium billet",
+              "match_method": "exact_alias",
+              "match_score": 95.0
+            },
+            {
+              "entity_id": "GITM-0169",
+              "entity_type": "Item",
+              "canonical_name": null,
+              "description": null,
+              "matched_surface": "aluminium billet",
+              "match_method": "exact_alias",
+              "match_score": 95.0
+            }
+          ],
+          "generation_attempts": [
+            {
+              "attempt_index": 0,
+              "status": "query_generated",
+              "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN*1..10]->(p:Item) RETURN DISTINCT p.id AS item_id, p.name AS item_name ORDER BY item_id",
+              "parameters": {
+                "item_id": "EITM-0001"
+              },
+              "expected_result_type": "records",
+              "selected_entity_ids": [
+                "EITM-0001"
+              ],
+              "assumptions": [
+                "Using the maximum permitted BOM depth bound of 10 to approximate 'full BOM depth'."
+              ],
+              "abstention_reason": null,
+              "unresolved_mentions": [],
+              "raw": {
+                "status": "query_generated",
+                "cypher": "MATCH (c:Item {id: $item_id})-[:USED_IN*1..10]->(p:Item) RETURN DISTINCT p.id AS item_id, p.name AS item_name ORDER BY item_id",
+                "parameters": [
+                  {
+                    "name": "item_id",
+                    "value_type": "string",
+                    "string_value": "EITM-0001",
+                    "int_value": null,
+                    "float_value": null,
+                    "bool_value": null
+                  }
+                ],
+                "expected_result_type": "records",
+                "selected_entity_ids": [
+                  "EITM-0001"
+                ],
+                "assumptions": [
+                  "Using the maximum permitted BOM depth bound of 10 to approximate 'full BOM depth'."
+                ],
+                "abstention_reason": null,
+                "unresolved_mentions": [],
+                "notes": [
+                  "USED_IN direction is constituent/component to downstream parent.",
+                  "DISTINCT is used to avoid duplicate parents reached by multiple paths."
+                ]
+              },
+              "cache_status": "miss_paid",
+              "repair_of_attempt": null,
+              "error": null
+            }
+          ],
+          "validation": {
+            "outcome": "accepted",
+            "reasons": [],
+            "labels_found": [
+              "Item"
+            ],
+            "relationship_types_found": [
+              "USED_IN"
+            ],
+            "properties_found": [
+              "id",
+              "name"
+            ],
+            "max_variable_length_observed": 10,
+            "explain_query_type": "r",
+            "explain_ms": 40.7357919975766
+          },
+          "execution": {
+            "outcome": "success",
+            "columns": [
+              "item_id",
+              "item_name"
+            ],
+            "rows": [
+              {
+                "item_id": "EITM-0003",
+                "item_name": "Item-0003-component"
+              },
+              {
+                "item_id": "EITM-0007",
+                "item_name": "Item-0007-raw_material"
+              },
+              {
+                "item_id": "EITM-0010",
+                "item_name": "Item-0010-subassembly"
+              },
+              {
+                "item_id": "EITM-0012",
+                "item_name": "Item-0012-finished_product"
+              },
+              {
+                "item_id": "EITM-0021",
+                "item_name": "Item-0021-component"
+              },
+              {
+                "item_id": "EITM-0025",
+                "item_name": "Item-0025-raw_material"
+              },
+              {
+                "item_id": "EITM-0028",
+                "item_name": "Item-0028-subassembly"
+              },
+              {
+                "item_id": "EITM-0029",
+                "item_name": "Item-0029-subassembly"
+              },
+              {
+                "item_id": "EITM-0030",
+                "item_name": "Item-0030-finished_product"
+              },
+              {
+                "item_id": "EITM-0034",
+                "item_name": "Item-0034-subassembly"
+              },
+              {
+                "item_id": "EITM-0035",
+                "item_name": "Item-0035-subassembly"
+              },
+              {
+                "item_id": "EITM-0036",
+                "item_name": "Item-0036-finished_product"
+              },
+              {
+                "item_id": "EITM-0039",
+                "item_name": "Item-0039-component"
+              },
+              {
+                "item_id": "EITM-0041",
+                "item_name": "Item-0041-subassembly"
+              },
+              {
+                "item_id": "EITM-0078",
+                "item_name": "Item-0078-finished_product"
+              },
+              {
+                "item_id": "EITM-0083",
+                "item_name": "Item-0083-subassembly"
+              },
+              {
+                "item_id": "EITM-0087",
+                "item_name": "Item-0087-component"
+              },
+              {
+                "item_id": "EITM-0090",
+                "item_name": "Item-0090-finished_product"
+              },
+              {
+                "item_id": "EITM-0098",
+                "item_name": "Item-0098-component"
+              },
+              {
+                "item_id": "EITM-0101",
+                "item_name": "Item-0101-subassembly"
+              },
+              {
+                "item_id": "EITM-0132",
+                "item_name": "Item-0132-finished_product"
+              },
+              {
+                "item_id": "EITM-0137",
+                "item_name": "Item-0137-subassembly"
+              },
+              {
+                "item_id": "EITM-0143",
+                "item_name": "Item-0143-subassembly"
+              },
+              {
+                "item_id": "EITM-0197",
+                "item_name": "Item-0197-subassembly"
+              },
+              {
+                "item_id": "EITM-0198",
+                "item_name": "Item-0198-finished_product"
+              }
+            ],
+            "row_count": 25,
+            "truncated": false,
+            "truncation_reason": null,
+            "execution_ms": 8.866624993970618,
+            "serialized_bytes": 1627,
+            "error": null,
+            "generated_limit_present": false,
+            "external_row_cap_applied": false
+          },
+          "prompt_configuration_id": "t2c-schema-v1",
+          "schema_version": "m5.2-canonical-schema-1.0.0",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "configuration_id": "T2C1:t2c-schema-v1:gpt-5.4-mini-2026-03-17",
+          "diagnostics": {
+            "candidate_ms": 31.274,
+            "known_entity_errors": [],
+            "validation_ms": 41.023,
+            "execution_ms": 8.905,
+            "enrichment_ms": 0.041,
+            "total_ms": 1740.325
+          }
+        }
+      },
+      "answer": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name"
+          ],
+          "rows": [
+            {
+              "item_id": "EITM-0003",
+              "item_name": "Item-0003-component"
+            },
+            {
+              "item_id": "EITM-0007",
+              "item_name": "Item-0007-raw_material"
+            },
+            {
+              "item_id": "EITM-0010",
+              "item_name": "Item-0010-subassembly"
+            },
+            {
+              "item_id": "EITM-0012",
+              "item_name": "Item-0012-finished_product"
+            },
+            {
+              "item_id": "EITM-0021",
+              "item_name": "Item-0021-component"
+            },
+            {
+              "item_id": "EITM-0025",
+              "item_name": "Item-0025-raw_material"
+            },
+            {
+              "item_id": "EITM-0028",
+              "item_name": "Item-0028-subassembly"
+            },
+            {
+              "item_id": "EITM-0029",
+              "item_name": "Item-0029-subassembly"
+            },
+            {
+              "item_id": "EITM-0030",
+              "item_name": "Item-0030-finished_product"
+            },
+            {
+              "item_id": "EITM-0034",
+              "item_name": "Item-0034-subassembly"
+            },
+            {
+              "item_id": "EITM-0035",
+              "item_name": "Item-0035-subassembly"
+            },
+            {
+              "item_id": "EITM-0036",
+              "item_name": "Item-0036-finished_product"
+            },
+            {
+              "item_id": "EITM-0039",
+              "item_name": "Item-0039-component"
+            },
+            {
+              "item_id": "EITM-0041",
+              "item_name": "Item-0041-subassembly"
+            },
+            {
+              "item_id": "EITM-0078",
+              "item_name": "Item-0078-finished_product"
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly"
+            },
+            {
+              "item_id": "EITM-0087",
+              "item_name": "Item-0087-component"
+            },
+            {
+              "item_id": "EITM-0090",
+              "item_name": "Item-0090-finished_product"
+            },
+            {
+              "item_id": "EITM-0098",
+              "item_name": "Item-0098-component"
+            },
+            {
+              "item_id": "EITM-0101",
+              "item_name": "Item-0101-subassembly"
+            },
+            {
+              "item_id": "EITM-0132",
+              "item_name": "Item-0132-finished_product"
+            },
+            {
+              "item_id": "EITM-0137",
+              "item_name": "Item-0137-subassembly"
+            },
+            {
+              "item_id": "EITM-0143",
+              "item_name": "Item-0143-subassembly"
+            },
+            {
+              "item_id": "EITM-0197",
+              "item_name": "Item-0197-subassembly"
+            },
+            {
+              "item_id": "EITM-0198",
+              "item_name": "Item-0198-finished_product"
+            }
+          ],
+          "row_count": 25,
+          "expected_result_type": "records",
+          "assumptions": [
+            "Using the maximum permitted BOM depth bound of 10 to approximate 'full BOM depth'."
+          ],
+          "selected_entity_ids": [
+            "EITM-0001"
+          ]
+        },
+        "qualifications": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Unknown attributes must not be interpreted as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {},
+        "paths": [],
+        "evidence": {},
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 25,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": null,
+        "notes": [
+          "explain_query_type=r"
+        ],
+        "execution_complete": true,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_established",
+        "validation_outcome": "accepted",
+        "execution_outcome": "success",
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "text_to_cypher",
+      "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "computed_results": {
+        "operation": "text_to_cypher",
+        "found": true,
+        "strategy": "text_to_cypher",
+        "payload": {
+          "columns": [
+            "item_id",
+            "item_name"
+          ],
+          "rows": [
+            {
+              "item_id": "EITM-0003",
+              "item_name": "Item-0003-component"
+            },
+            {
+              "item_id": "EITM-0007",
+              "item_name": "Item-0007-raw_material"
+            },
+            {
+              "item_id": "EITM-0010",
+              "item_name": "Item-0010-subassembly"
+            },
+            {
+              "item_id": "EITM-0012",
+              "item_name": "Item-0012-finished_product"
+            },
+            {
+              "item_id": "EITM-0021",
+              "item_name": "Item-0021-component"
+            },
+            {
+              "item_id": "EITM-0025",
+              "item_name": "Item-0025-raw_material"
+            },
+            {
+              "item_id": "EITM-0028",
+              "item_name": "Item-0028-subassembly"
+            },
+            {
+              "item_id": "EITM-0029",
+              "item_name": "Item-0029-subassembly"
+            },
+            {
+              "item_id": "EITM-0030",
+              "item_name": "Item-0030-finished_product"
+            },
+            {
+              "item_id": "EITM-0034",
+              "item_name": "Item-0034-subassembly"
+            },
+            {
+              "item_id": "EITM-0035",
+              "item_name": "Item-0035-subassembly"
+            },
+            {
+              "item_id": "EITM-0036",
+              "item_name": "Item-0036-finished_product"
+            },
+            {
+              "item_id": "EITM-0039",
+              "item_name": "Item-0039-component"
+            },
+            {
+              "item_id": "EITM-0041",
+              "item_name": "Item-0041-subassembly"
+            },
+            {
+              "item_id": "EITM-0078",
+              "item_name": "Item-0078-finished_product"
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly"
+            },
+            {
+              "item_id": "EITM-0087",
+              "item_name": "Item-0087-component"
+            },
+            {
+              "item_id": "EITM-0090",
+              "item_name": "Item-0090-finished_product"
+            },
+            {
+              "item_id": "EITM-0098",
+              "item_name": "Item-0098-component"
+            },
+            {
+              "item_id": "EITM-0101",
+              "item_name": "Item-0101-subassembly"
+            },
+            {
+              "item_id": "EITM-0132",
+              "item_name": "Item-0132-finished_product"
+            },
+            {
+              "item_id": "EITM-0137",
+              "item_name": "Item-0137-subassembly"
+            },
+            {
+              "item_id": "EITM-0143",
+              "item_name": "Item-0143-subassembly"
+            },
+            {
+              "item_id": "EITM-0197",
+              "item_name": "Item-0197-subassembly"
+            },
+            {
+              "item_id": "EITM-0198",
+              "item_name": "Item-0198-finished_product"
+            }
+          ],
+          "row_count": 25,
+          "expected_result_type": "records",
+          "assumptions": [
+            "Using the maximum permitted BOM depth bound of 10 to approximate 'full BOM depth'."
+          ],
+          "selected_entity_ids": [
+            "EITM-0001"
+          ]
+        },
+        "counts": {
+          "row_count": 25
+        }
+      },
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero."
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 699,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": []
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": "success",
+        "validation_outcome": "accepted",
+        "generation_status": "query_generated",
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "not_requested",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 0.436,
+        "original_retrieval_result_bytes": 8815,
+        "assembled_context_bytes": 3961,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "text_to_cypher",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "text_to_cypher",
+            "counts": {
+              "row_count": 25
+            },
+            "found": true
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Semantic correctness is not_assessed for dynamically generated queries.",
+          "payload": {
+            "text": "Semantic correctness is not_assessed for dynamically generated queries."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Executed Cypher is a computational trace, not original source evidence.",
+          "payload": {
+            "text": "Executed Cypher is a computational trace, not original source evidence."
+          }
+        },
+        "Q3": {
+          "ref_id": "Q3",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Unknown attributes must not be interpreted as zero.",
+          "payload": {
+            "text": "Unknown attributes must not be interpreted as zero."
+          }
+        },
+        "Q4": {
+          "ref_id": "Q4",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Supporting fact-level provenance for this dynamic query result is not established.",
+          "payload": {
+            "text": "Supporting fact-level provenance for this dynamic query result is not established."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the queried BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+      "references": [
+        "R1"
+      ],
+      "explanation": "This answer reflects the authoritative computed retrieval result for the selected entity EITM-0001. The query execution was accepted, but the result is a computational trace rather than source evidence, and semantic correctness/provenance are not fully established in the assembled context.",
+      "explanation_references": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q4"
+      ],
+      "limitations": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_field_echo": {
+        "row_count": "25"
+      },
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the queried BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+        "references": [
+          "R1"
+        ],
+        "explanation": "This answer reflects the authoritative computed retrieval result for the selected entity EITM-0001. The query execution was accepted, but the result is a computational trace rather than source evidence, and semantic correctness/provenance are not fully established in the assembled context.",
+        "explanation_references": [
+          "R1",
+          "Q1",
+          "Q2",
+          "Q4"
+        ],
+        "limitations": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Supporting fact-level provenance for this dynamic query result is not established."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "row_count",
+            "value": "25"
+          }
+        ]
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.03"
+      ]
+    },
+    "rendered": {
+      "text": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the queried BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.\n\nThis answer reflects the authoritative computed retrieval result for the selected entity EITM-0001. The query execution was accepted, but the result is a computational trace rather than source evidence, and semantic correctness/provenance are not fully established in the assembled context.\n\nReferences: R1, Q1, Q2, Q4\n\nLimitations:\n- Semantic correctness is not_assessed for dynamically generated queries.\n- Executed Cypher is a computational trace, not original source evidence.\n- Supporting fact-level provenance for this dynamic query result is not established.\n- Unknown attributes must not be interpreted as zero.\n\nAuthoritative computed values: row_count=25",
+      "status": "answered_with_qualifications",
+      "references_cited": [
+        "R1",
+        "Q1",
+        "Q2",
+        "Q4"
+      ],
+      "mandatory_qualifications": [
+        "Semantic correctness is not_assessed for dynamically generated queries.",
+        "Executed Cypher is a computational trace, not original source evidence.",
+        "Unknown attributes must not be interpreted as zero.",
+        "Supporting fact-level provenance for this dynamic query result is not established."
+      ],
+      "computed_values_injected": {
+        "row_count": 25
+      },
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 0.436,
+        "original_retrieval_result_bytes": 8815,
+        "assembled_context_bytes": 3961,
+        "n_facts_retained": 0,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 0,
+        "n_references": 5,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 1974.412,
+        "cost_usd": 0.0032835,
+        "input_tokens": 2254,
+        "output_tokens": 354,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the queried BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+          "references": [
+            "R1"
+          ],
+          "explanation": "This answer reflects the authoritative computed retrieval result for the selected entity EITM-0001. The query execution was accepted, but the result is a computational trace rather than source evidence, and semantic correctness/provenance are not fully established in the assembled context.",
+          "explanation_references": [
+            "R1",
+            "Q1",
+            "Q2",
+            "Q4"
+          ],
+          "limitations": [
+            "Semantic correctness is not_assessed for dynamically generated queries.",
+            "Executed Cypher is a computational trace, not original source evidence.",
+            "Supporting fact-level provenance for this dynamic query result is not established."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "row_count",
+              "value": "25"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 6580
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": false,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [
+          "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+        ],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.03"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 50
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.436,
+      "original_retrieval_result_bytes": 8815,
+      "assembled_context_bytes": 3961,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 5,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 1974.412,
+      "cost_usd": 0.0032835,
+      "input_tokens": 2254,
+      "output_tokens": 354,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The transitive BOM parents of stainless aluminium billet (EITM-0001) within the queried BOM depth are: EITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, and EITM-0198.",
+        "references": [
+          "R1"
+        ],
+        "explanation": "This answer reflects the authoritative computed retrieval result for the selected entity EITM-0001. The query execution was accepted, but the result is a computational trace rather than source evidence, and semantic correctness/provenance are not fully established in the assembled context.",
+        "explanation_references": [
+          "R1",
+          "Q1",
+          "Q2",
+          "Q4"
+        ],
+        "limitations": [
+          "Semantic correctness is not_assessed for dynamically generated queries.",
+          "Executed Cypher is a computational trace, not original source evidence.",
+          "Supporting fact-level provenance for this dynamic query result is not established."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "row_count",
+            "value": "25"
+          }
+        ]
+      },
+      "estimated_prompt_chars": 6580
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Unknown attributes must not be interpreted as ze"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.03"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 50
+  },
+  "latency_ms": 3730.73,
+  "ledger_spend_usd_after": 0.5716187500000001,
+  "executed_at": "2026-12-13T04:50:17.260653+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

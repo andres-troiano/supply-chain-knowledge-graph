@@ -1,0 +1,661 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-L03",
+  "system_id": "A",
+  "question_text": "Which city is Helix Basel Campus located in?",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "A:procurement:site:PS-109219",
+        "score": 0.5519354512930273,
+        "rank": 1,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "site",
+          "record_id": "PS-109219",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-109219"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:risk:facility:RL-203577",
+        "score": 0.5384265663981498,
+        "rank": 2,
+        "metadata": {
+          "source": "risk",
+          "record_type": "facility",
+          "record_id": "RL-203577",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "RL-203577"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC032",
+        "score": 0.526703652156177,
+        "rank": 3,
+        "metadata": {
+          "document_id": "EDOC032",
+          "content_hash": "a539e4a52c2b3531fcccad51f4ba8e675159fbe29688df20317ce27959e5da4b",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC032"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC056",
+        "score": 0.5113609863024794,
+        "rank": 4,
+        "metadata": {
+          "document_id": "EDOC056",
+          "content_hash": "bee23eb1ddef637dacc1cb77c070786a5f0302192bc48d5e071036f923f153ba",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC056"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC001",
+        "score": 0.47210283793121505,
+        "rank": 5,
+        "metadata": {
+          "document_id": "EDOC001",
+          "content_hash": "97bdf3c4f73c674ba5c10102ce7332e2c2c188ae53112c4aca94689d91843d55",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC001"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:facility:EFAC-001101",
+        "score": 0.4324207710694257,
+        "rank": 6,
+        "metadata": {
+          "source": "erp",
+          "record_type": "facility",
+          "record_id": "EFAC-001101",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "EFAC-001101"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:risk:facility:RL-280488",
+        "score": 0.42979468894298967,
+        "rank": 7,
+        "metadata": {
+          "source": "risk",
+          "record_type": "facility",
+          "record_id": "RL-280488",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "RL-280488"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:risk:facility:RL-900125",
+        "score": 0.42714364322546416,
+        "rank": 8,
+        "metadata": {
+          "source": "risk",
+          "record_type": "facility",
+          "record_id": "RL-900125",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "RL-900125"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC105",
+        "score": 0.4186060789640036,
+        "rank": 9,
+        "metadata": {
+          "document_id": "EDOC105",
+          "content_hash": "f8523c27c944e99124e640bbb63a85967b27e48ea6408cf506180dc3346b91b1",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC105"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:risk:facility:RL-823228",
+        "score": 0.39150117819731256,
+        "rank": 10,
+        "metadata": {
+          "source": "risk",
+          "record_type": "facility",
+          "record_id": "RL-823228",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "RL-823228"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:risk:facility:RL-552415",
+        "score": 0.39035273758137706,
+        "rank": 11,
+        "metadata": {
+          "source": "risk",
+          "record_type": "facility",
+          "record_id": "RL-552415",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "RL-552415"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:risk:facility:RL-191116",
+        "score": 0.38613827033342074,
+        "rank": 12,
+        "metadata": {
+          "source": "risk",
+          "record_type": "facility",
+          "record_id": "RL-191116",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "RL-191116"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [],
+      "n_lexical": 0,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 10,
+      "cost_usd": 2e-07,
+      "batch_latencies_ms": [
+        390.685
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_a",
+      "question": "Which city is Helix Basel Campus located in?",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "A:procurement:site:PS-109219",
+          "unit_type": "structured_record",
+          "score": 0.5519354512930273,
+          "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-109219\nFIELDS:\n  address: Rheinstrasse 62\n  city: Basel\n  country: Switzerland\n  postal_code: 40514\n  site_id: PS-109219\n  site_name: Helix Basel Campus\n  vendor_id: PV-978579\nATTRIBUTION original procurement record PS-109219",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "A:risk:facility:RL-203577",
+          "unit_type": "structured_record",
+          "score": 0.5384265663981498,
+          "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-203577\nFIELDS:\n  address: Rheinstrasse 62\n  city: Basel\n  country: Switzerland\n  location_id: RL-203577\n  location_name: Helix Basel Campus\n  org_id: RO-253484\n  postal_code: 40514\nATTRIBUTION original risk record RL-203577",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "A:document:EDOC032",
+          "unit_type": "document",
+          "score": 0.526703652156177,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC032\nTITLE Operations disrupted at Helix Basel Campus\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-12\nSOURCE_NAME Supplier Notice Board\nTEXT:\nWe would like to share an update on our manufacturing network.\n\nAn incident at Helix Basel Campus on March 11, 2026 has affected output.\n\nProcurement contacts will be informed directly if delivery schedules need to be adjusted. Technical data sheets can be requested through the usual channels. Standard commercial terms apply and no change to existing contracts is intended.\n\nIndustry demand for precision components remains steady, according to trade association figures.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document EDOC032",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "A:document:EDOC056",
+          "unit_type": "document",
+          "score": 0.5113609863024794,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC056\nTITLE Capacity decision pending at Helix Basel Campus\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-04-08\nSOURCE_NAME Regional Disruption Watch\nTEXT:\nSupply risk note, April 8, 2026. Should the validation trials succeed, Helix Basel Campus will start manufacturing pump impeller, compact type. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.\nATTRIBUTION original narrative document EDOC056",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "A:document:EDOC001",
+          "unit_type": "document",
+          "score": 0.47210283793121505,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC001\nTITLE Helix Basel Campus: electrical outage\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-02-07\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nPlease find below the latest changes to our supply footprint.\n\nA prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.\n\nWe continue to work with customers to keep schedules stable through the coming quarter. Customers are encouraged to share updated demand forecasts so that planning stays aligned. Quality documentation and certificates for all affected product families remain available on request.\n\nTrade groups warn that wage negotiations across the sector may become more difficult next year.\n\nQuestions can be directed to the customer service team.\nATTRIBUTION original narrative document EDOC001",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "A:erp:facility:EFAC-001101",
+          "unit_type": "structured_record",
+          "score": 0.4324207710694257,
+          "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID EFAC-001101\nFIELDS:\n  address_line: Rheinstrasse 62\n  city: Basel\n  country: Switzerland\n  operator_supplier_code: ESUP-0011\n  plant_code: EFAC-001101\n  plant_name: Helix Basel Campus\n  postal_code: 40514\nATTRIBUTION original erp record EFAC-001101",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "A:risk:facility:RL-280488",
+          "unit_type": "structured_record",
+          "score": 0.42979468894298967,
+          "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-280488\nFIELDS:\n  address: Rheinstrasse 76\n  city: Basel\n  country: Switzerland\n  location_id: RL-280488\n  location_name: Cedar Basel Works\n  org_id: RO-691708\n  postal_code: 40544\nATTRIBUTION original risk record RL-280488",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "A:risk:facility:RL-900125",
+          "unit_type": "structured_record",
+          "score": 0.42714364322546416,
+          "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-900125\nFIELDS:\n  address: Rheinstrasse 68\n  city: Basel\n  country: Switzerland\n  location_id: RL-900125\n  location_name: Willow Basel Plant LLC\n  org_id: RO-155535\n  postal_code: 40533\nATTRIBUTION original risk record RL-900125",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "A:document:EDOC105",
+          "unit_type": "document",
+          "score": 0.4186060789640036,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC105\nTITLE Network update\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-05-26\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nPlease find below the latest changes to our supply footprint.\n\nHelix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days.\n\nSupply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days.\n\nOur commercial teams continue to review capacity allocation across the wider network. Procurement contacts will be informed directly if delivery schedules need to be adjusted. The planning team is coordinating closely with logistics partners on delivery windows.\nATTRIBUTION original narrative document EDOC105",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "A:risk:facility:RL-823228",
+          "unit_type": "structured_record",
+          "score": 0.39150117819731256,
+          "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-823228\nFIELDS:\n  address: Rheinstrasse 117\n  city: unknown\n  country: Switzerland\n  location_id: RL-823228\n  location_name: Cedar Basel Foundry AB\n  org_id: RO-305276\n  postal_code: 40569\nATTRIBUTION original risk record RL-823228",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "A:risk:facility:RL-552415",
+          "unit_type": "structured_record",
+          "score": 0.39035273758137706,
+          "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-552415\nFIELDS:\n  address: High Tech Campus 19\n  city: Eindhoven\n  country: Netherlands\n  location_id: RL-552415\n  location_name: Summit Eindhoven Factory GmbH\n  org_id: RO-578472\n  postal_code: 56527\nATTRIBUTION original risk record RL-552415",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "A:risk:facility:RL-191116",
+          "unit_type": "structured_record",
+          "score": 0.38613827033342074,
+          "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-191116\nFIELDS:\n  address: Werksweg 25\n  city: Graz\n  country: Austria\n  location_id: RL-191116\n  location_name: Delta Graz Campus\n  org_id: RO-426621\n  postal_code: unknown\nATTRIBUTION original risk record RL-191116",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1807,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "A",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:site:PS-109219",
+          "summary": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-109219\nFIELDS:\n  address: Rheinstrasse 62\n  city: Basel\n  country: Switzerland\n  postal_code: 40514\n  site_id: PS-109219\n  site_name: Helix Basel Campus\n  vendor_id: PV-978579\nATTRIBUTION ori",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "A:procurement:site:PS-109219",
+            "unit_type": "structured_record",
+            "score": 0.5519354512930273,
+            "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-109219\nFIELDS:\n  address: Rheinstrasse 62\n  city: Basel\n  country: Switzerland\n  postal_code: 40514\n  site_id: PS-109219\n  site_name: Helix Basel Campus\n  vendor_id: PV-978579\nATTRIBUTION original procurement record PS-109219",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:risk:facility:RL-203577",
+          "summary": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-203577\nFIELDS:\n  address: Rheinstrasse 62\n  city: Basel\n  country: Switzerland\n  location_id: RL-203577\n  location_name: Helix Basel Campus\n  org_id: RO-253484\n  postal_code: 40514\nATTRIBUTION o",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "A:risk:facility:RL-203577",
+            "unit_type": "structured_record",
+            "score": 0.5384265663981498,
+            "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-203577\nFIELDS:\n  address: Rheinstrasse 62\n  city: Basel\n  country: Switzerland\n  location_id: RL-203577\n  location_name: Helix Basel Campus\n  org_id: RO-253484\n  postal_code: 40514\nATTRIBUTION original risk record RL-203577",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC032",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC032\nTITLE Operations disrupted at Helix Basel Campus\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-12\nSOURCE_NAME Supplier Notice Board\nTEXT:\nWe would like to share an update on our m",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "A:document:EDOC032",
+            "unit_type": "document",
+            "score": 0.526703652156177,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC032\nTITLE Operations disrupted at Helix Basel Campus\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-12\nSOURCE_NAME Supplier Notice Board\nTEXT:\nWe would like to share an update on our manufacturing network.\n\nAn incident at Helix Basel Campus on March 11, 2026 has affected output.\n\nProcurement contacts will be informed directly if delivery schedules need to be adjusted. Technical data sheets can be requested through the usual channels. Standard commercial terms apply and no change to existing contracts is intended.\n\nIndustry demand for precision components remains steady, according to trade association figures.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document EDOC032",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC056",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC056\nTITLE Capacity decision pending at Helix Basel Campus\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-04-08\nSOURCE_NAME Regional Disruption Watch\nTEXT:\nSupply risk note, April 8, 2026. Should ",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "A:document:EDOC056",
+            "unit_type": "document",
+            "score": 0.5113609863024794,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC056\nTITLE Capacity decision pending at Helix Basel Campus\nDOCUMENT_TYPE risk_bulletin\nPUBLICATION_DATE 2026-04-08\nSOURCE_NAME Regional Disruption Watch\nTEXT:\nSupply risk note, April 8, 2026. Should the validation trials succeed, Helix Basel Campus will start manufacturing pump impeller, compact type. Regional planners continue to monitor lead-time and allocation updates across the network. This note is circulated for operational awareness and does not replace contractual notices.\nATTRIBUTION original narrative document EDOC056",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC001",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC001\nTITLE Helix Basel Campus: electrical outage\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-02-07\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nPlease find below the latest changes to",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "A:document:EDOC001",
+            "unit_type": "document",
+            "score": 0.47210283793121505,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC001\nTITLE Helix Basel Campus: electrical outage\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-02-07\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nPlease find below the latest changes to our supply footprint.\n\nA prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.\n\nWe continue to work with customers to keep schedules stable through the coming quarter. Customers are encouraged to share updated demand forecasts so that planning stays aligned. Quality documentation and certificates for all affected product families remain available on request.\n\nTrade groups warn that wage negotiations across the sector may become more difficult next year.\n\nQuestions can be directed to the customer service team.\nATTRIBUTION original narrative document EDOC001",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:facility:EFAC-001101",
+          "summary": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID EFAC-001101\nFIELDS:\n  address_line: Rheinstrasse 62\n  city: Basel\n  country: Switzerland\n  operator_supplier_code: ESUP-0011\n  plant_code: EFAC-001101\n  plant_name: Helix Basel Campus\n  postal_code:",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "A:erp:facility:EFAC-001101",
+            "unit_type": "structured_record",
+            "score": 0.4324207710694257,
+            "text": "SOURCE erp\nRECORD_TYPE facility\nSOURCE_ID EFAC-001101\nFIELDS:\n  address_line: Rheinstrasse 62\n  city: Basel\n  country: Switzerland\n  operator_supplier_code: ESUP-0011\n  plant_code: EFAC-001101\n  plant_name: Helix Basel Campus\n  postal_code: 40514\nATTRIBUTION original erp record EFAC-001101",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:risk:facility:RL-280488",
+          "summary": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-280488\nFIELDS:\n  address: Rheinstrasse 76\n  city: Basel\n  country: Switzerland\n  location_id: RL-280488\n  location_name: Cedar Basel Works\n  org_id: RO-691708\n  postal_code: 40544\nATTRIBUTION or",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "A:risk:facility:RL-280488",
+            "unit_type": "structured_record",
+            "score": 0.42979468894298967,
+            "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-280488\nFIELDS:\n  address: Rheinstrasse 76\n  city: Basel\n  country: Switzerland\n  location_id: RL-280488\n  location_name: Cedar Basel Works\n  org_id: RO-691708\n  postal_code: 40544\nATTRIBUTION original risk record RL-280488",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:risk:facility:RL-900125",
+          "summary": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-900125\nFIELDS:\n  address: Rheinstrasse 68\n  city: Basel\n  country: Switzerland\n  location_id: RL-900125\n  location_name: Willow Basel Plant LLC\n  org_id: RO-155535\n  postal_code: 40533\nATTRIBUTI",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "A:risk:facility:RL-900125",
+            "unit_type": "structured_record",
+            "score": 0.42714364322546416,
+            "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-900125\nFIELDS:\n  address: Rheinstrasse 68\n  city: Basel\n  country: Switzerland\n  location_id: RL-900125\n  location_name: Willow Basel Plant LLC\n  org_id: RO-155535\n  postal_code: 40533\nATTRIBUTION original risk record RL-900125",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC105",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC105\nTITLE Network update\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-05-26\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nPlease find below the latest changes to our supply footprint.\n",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "A:document:EDOC105",
+            "unit_type": "document",
+            "score": 0.4186060789640036,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC105\nTITLE Network update\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-05-26\nSOURCE_NAME Supplier Communications Desk\nTEXT:\nPlease find below the latest changes to our supply footprint.\n\nHelix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days.\n\nSupply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days.\n\nOur commercial teams continue to review capacity allocation across the wider network. Procurement contacts will be informed directly if delivery schedules need to be adjusted. The planning team is coordinating closely with logistics partners on delivery windows.\nATTRIBUTION original narrative document EDOC105",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:risk:facility:RL-823228",
+          "summary": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-823228\nFIELDS:\n  address: Rheinstrasse 117\n  city: unknown\n  country: Switzerland\n  location_id: RL-823228\n  location_name: Cedar Basel Foundry AB\n  org_id: RO-305276\n  postal_code: 40569\nATTRIB",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "A:risk:facility:RL-823228",
+            "unit_type": "structured_record",
+            "score": 0.39150117819731256,
+            "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-823228\nFIELDS:\n  address: Rheinstrasse 117\n  city: unknown\n  country: Switzerland\n  location_id: RL-823228\n  location_name: Cedar Basel Foundry AB\n  org_id: RO-305276\n  postal_code: 40569\nATTRIBUTION original risk record RL-823228",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:risk:facility:RL-552415",
+          "summary": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-552415\nFIELDS:\n  address: High Tech Campus 19\n  city: Eindhoven\n  country: Netherlands\n  location_id: RL-552415\n  location_name: Summit Eindhoven Factory GmbH\n  org_id: RO-578472\n  postal_code: ",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "A:risk:facility:RL-552415",
+            "unit_type": "structured_record",
+            "score": 0.39035273758137706,
+            "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-552415\nFIELDS:\n  address: High Tech Campus 19\n  city: Eindhoven\n  country: Netherlands\n  location_id: RL-552415\n  location_name: Summit Eindhoven Factory GmbH\n  org_id: RO-578472\n  postal_code: 56527\nATTRIBUTION original risk record RL-552415",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:risk:facility:RL-191116",
+          "summary": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-191116\nFIELDS:\n  address: Werksweg 25\n  city: Graz\n  country: Austria\n  location_id: RL-191116\n  location_name: Delta Graz Campus\n  org_id: RO-426621\n  postal_code: unknown\nATTRIBUTION original ",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "A:risk:facility:RL-191116",
+            "unit_type": "structured_record",
+            "score": 0.38613827033342074,
+            "text": "SOURCE risk\nRECORD_TYPE facility\nSOURCE_ID RL-191116\nFIELDS:\n  address: Werksweg 25\n  city: Graz\n  country: Austria\n  location_id: RL-191116\n  location_name: Delta Graz Campus\n  org_id: RO-426621\n  postal_code: unknown\nATTRIBUTION original risk record RL-191116",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1807,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "answered",
+    "answer": "Basel.",
+    "references": [
+      "R1",
+      "R2",
+      "R6"
+    ],
+    "explanation": "The retrieved structured records for Helix Basel Campus list the city as Basel.",
+    "explanation_references": [
+      "R1",
+      "R2",
+      "R6"
+    ],
+    "limitations": [],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered",
+      "answer": "Basel.",
+      "references": [
+        "R1",
+        "R2",
+        "R6"
+      ],
+      "explanation": "The retrieved structured records for Helix Basel Campus list the city as Basel.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R6"
+      ],
+      "limitations": [],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "Basel.",
+  "final_status": "answered",
+  "references": [
+    "R1",
+    "R2",
+    "R6"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.0032844500000000004,
+  "latency_ms": 1566.208,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/A"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-L03",
+    "question": "Which city is Helix Basel Campus located in?",
+    "system": "A"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 10,
+      "cost_usd": 2e-07,
+      "batch_latencies_ms": [
+        390.685
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "answered",
+      "answer": "Basel.",
+      "references": [
+        "R1",
+        "R2",
+        "R6"
+      ],
+      "explanation": "The retrieved structured records for Helix Basel Campus list the city as Basel.",
+      "explanation_references": [
+        "R1",
+        "R2",
+        "R6"
+      ],
+      "limitations": [],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "answered",
+        "answer": "Basel.",
+        "references": [
+          "R1",
+          "R2",
+          "R6"
+        ],
+        "explanation": "The retrieved structured records for Helix Basel Campus list the city as Basel.",
+        "explanation_references": [
+          "R1",
+          "R2",
+          "R6"
+        ],
+        "limitations": [],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 1568.674
+  },
+  "executed_at": "2026-12-13T04:45:19.439093+00:00"
+}

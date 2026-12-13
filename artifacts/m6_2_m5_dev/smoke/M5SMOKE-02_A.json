@@ -1,0 +1,650 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M5SMOKE-02",
+  "system_id": "A",
+  "question_text": "According to procurement sourcing, what production lead time in days is recorded for site PS-156569 producing item GITM-0007?",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "A:catalog:GITM-0007",
+        "score": 1.0,
+        "rank": 1,
+        "metadata": {
+          "item_id": "GITM-0007",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "GITM-0007"
+          ],
+          "lexical_matched_ids": [
+            "GITM-0007"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:bom_line:GITM-0007:GITM-0013:2",
+        "score": 1.0,
+        "rank": 2,
+        "metadata": {
+          "source": "erp",
+          "record_type": "bom_line",
+          "record_id": "GITM-0007:GITM-0013:2",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "GITM-0007:GITM-0013:2"
+          ],
+          "lexical_matched_ids": [
+            "GITM-0007"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:bom_line:GITM-0007:GITM-0026:193",
+        "score": 1.0,
+        "rank": 3,
+        "metadata": {
+          "source": "erp",
+          "record_type": "bom_line",
+          "record_id": "GITM-0007:GITM-0026:193",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "GITM-0007:GITM-0026:193"
+          ],
+          "lexical_matched_ids": [
+            "GITM-0007"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:bom_line:GITM-0007:GITM-0139:117",
+        "score": 1.0,
+        "rank": 4,
+        "metadata": {
+          "source": "erp",
+          "record_type": "bom_line",
+          "record_id": "GITM-0007:GITM-0139:117",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "GITM-0007:GITM-0139:117"
+          ],
+          "lexical_matched_ids": [
+            "GITM-0007"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:erp:item:GITM-0007",
+        "score": 1.0,
+        "rank": 5,
+        "metadata": {
+          "source": "erp",
+          "record_type": "item",
+          "record_id": "GITM-0007",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "GITM-0007"
+          ],
+          "lexical_matched_ids": [
+            "GITM-0007"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:site:PS-156569",
+        "score": 1.0,
+        "rank": 6,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "site",
+          "record_id": "PS-156569",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-156569"
+          ],
+          "lexical_matched_ids": [
+            "PS-156569"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:sourcing:PS-156569:GITM-0007",
+        "score": 1.0,
+        "rank": 7,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "sourcing",
+          "record_id": "PS-156569:GITM-0007",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-156569:GITM-0007"
+          ],
+          "lexical_matched_ids": [
+            "PS-156569",
+            "GITM-0007"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:sourcing:PS-156569:GITM-0014",
+        "score": 1.0,
+        "rank": 8,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "sourcing",
+          "record_id": "PS-156569:GITM-0014",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-156569:GITM-0014"
+          ],
+          "lexical_matched_ids": [
+            "PS-156569"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:sourcing:PS-156569:GITM-0031",
+        "score": 1.0,
+        "rank": 9,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "sourcing",
+          "record_id": "PS-156569:GITM-0031",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-156569:GITM-0031"
+          ],
+          "lexical_matched_ids": [
+            "PS-156569"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:sourcing:PS-156569:GITM-0183",
+        "score": 1.0,
+        "rank": 10,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "sourcing",
+          "record_id": "PS-156569:GITM-0183",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-156569:GITM-0183"
+          ],
+          "lexical_matched_ids": [
+            "PS-156569"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:vendor_site:PV-407473:PS-156569",
+        "score": 1.0,
+        "rank": 11,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "vendor_site",
+          "record_id": "PV-407473:PS-156569",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PV-407473:PS-156569"
+          ],
+          "lexical_matched_ids": [
+            "PS-156569"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:procurement:sourcing:PS-381232:GITM-0166",
+        "score": 0.7264896493012859,
+        "rank": 12,
+        "metadata": {
+          "source": "procurement",
+          "record_type": "sourcing",
+          "record_id": "PS-381232:GITM-0166",
+          "unit_type": "structured_record",
+          "system_id": "A",
+          "source_ids": [
+            "PS-381232:GITM-0166"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [
+        "PS-156569",
+        "GITM-0007"
+      ],
+      "n_lexical": 11,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 27,
+      "cost_usd": 5.4e-07,
+      "batch_latencies_ms": [
+        429.887
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_a",
+      "question": "According to procurement sourcing, what production lead time in days is recorded for site PS-156569 producing item GITM-0007?",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "A:catalog:GITM-0007",
+          "unit_type": "catalog_entry",
+          "score": 1.0,
+          "text": "SOURCE product_catalog\nITEM_ID GITM-0007\nCANONICAL_NAME stainless copper rod\nALIASES ['copper rod, stainless type', 'copper rod']\nATTRIBUTION runtime-visible product catalog entry GITM-0007",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "A:erp:bom_line:GITM-0007:GITM-0013:2",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE erp\nRECORD_TYPE bom_line\nSOURCE_ID GITM-0007:GITM-0013:2\nFIELDS:\n  constituent_item_code: GITM-0007\n  parent_item_code: GITM-0013\n  quantity: 2.0\n  quantity_unit: count\nATTRIBUTION original erp record GITM-0007:GITM-0013:2",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "A:erp:bom_line:GITM-0007:GITM-0026:193",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE erp\nRECORD_TYPE bom_line\nSOURCE_ID GITM-0007:GITM-0026:193\nFIELDS:\n  constituent_item_code: GITM-0007\n  parent_item_code: GITM-0026\n  quantity: 2.0\n  quantity_unit: count\nATTRIBUTION original erp record GITM-0007:GITM-0026:193",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "A:erp:bom_line:GITM-0007:GITM-0139:117",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE erp\nRECORD_TYPE bom_line\nSOURCE_ID GITM-0007:GITM-0139:117\nFIELDS:\n  constituent_item_code: GITM-0007\n  parent_item_code: GITM-0139\n  quantity: 2.0\n  quantity_unit: count\nATTRIBUTION original erp record GITM-0007:GITM-0139:117",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "A:erp:item:GITM-0007",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE erp\nRECORD_TYPE item\nSOURCE_ID GITM-0007\nFIELDS:\n  category: raw_material\n  description: Item-0007-raw_material\n  item_code: GITM-0007\nATTRIBUTION original erp record GITM-0007",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "A:procurement:site:PS-156569",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-156569\nFIELDS:\n  address: Werksweg 24\n  city: Graz\n  country: Austria\n  postal_code: 80295\n  site_id: PS-156569\n  site_name: Meridian Factory Gvaz Co\n  vendor_id: PV-407473\nATTRIBUTION original procurement record PS-156569",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "A:procurement:sourcing:PS-156569:GITM-0007",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0007\nFIELDS:\n  item_code: GITM-0007\n  production_lead_time_days: 39\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GITM-0007",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "A:procurement:sourcing:PS-156569:GITM-0014",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0014\nFIELDS:\n  item_code: GITM-0014\n  production_lead_time_days: 17\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GITM-0014",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "A:procurement:sourcing:PS-156569:GITM-0031",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0031\nFIELDS:\n  item_code: GITM-0031\n  production_lead_time_days: 30\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GITM-0031",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "A:procurement:sourcing:PS-156569:GITM-0183",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0183\nFIELDS:\n  item_code: GITM-0183\n  production_lead_time_days: 26\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GITM-0183",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "A:procurement:vendor_site:PV-407473:PS-156569",
+          "unit_type": "structured_record",
+          "score": 1.0,
+          "text": "SOURCE procurement\nRECORD_TYPE vendor_site\nSOURCE_ID PV-407473:PS-156569\nFIELDS:\n  site_id: PS-156569\n  vendor_id: PV-407473\nATTRIBUTION original procurement record PV-407473:PS-156569",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "A:procurement:sourcing:PS-381232:GITM-0166",
+          "unit_type": "structured_record",
+          "score": 0.7264896493012859,
+          "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-381232:GITM-0166\nFIELDS:\n  item_code: GITM-0166\n  production_lead_time_days: 26\n  production_lead_time_unit: days\n  site_id: PS-381232\nATTRIBUTION original procurement record PS-381232:GITM-0166",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1212,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "A",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:GITM-0007",
+          "summary": "SOURCE product_catalog\nITEM_ID GITM-0007\nCANONICAL_NAME stainless copper rod\nALIASES ['copper rod, stainless type', 'copper rod']\nATTRIBUTION runtime-visible product catalog entry GITM-0007",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "A:catalog:GITM-0007",
+            "unit_type": "catalog_entry",
+            "score": 1.0,
+            "text": "SOURCE product_catalog\nITEM_ID GITM-0007\nCANONICAL_NAME stainless copper rod\nALIASES ['copper rod, stainless type', 'copper rod']\nATTRIBUTION runtime-visible product catalog entry GITM-0007",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:bom_line:GITM-0007:GITM-0013:2",
+          "summary": "SOURCE erp\nRECORD_TYPE bom_line\nSOURCE_ID GITM-0007:GITM-0013:2\nFIELDS:\n  constituent_item_code: GITM-0007\n  parent_item_code: GITM-0013\n  quantity: 2.0\n  quantity_unit: count\nATTRIBUTION original erp record GITM-0007:GITM-0013:2",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "A:erp:bom_line:GITM-0007:GITM-0013:2",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE erp\nRECORD_TYPE bom_line\nSOURCE_ID GITM-0007:GITM-0013:2\nFIELDS:\n  constituent_item_code: GITM-0007\n  parent_item_code: GITM-0013\n  quantity: 2.0\n  quantity_unit: count\nATTRIBUTION original erp record GITM-0007:GITM-0013:2",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:bom_line:GITM-0007:GITM-0026:193",
+          "summary": "SOURCE erp\nRECORD_TYPE bom_line\nSOURCE_ID GITM-0007:GITM-0026:193\nFIELDS:\n  constituent_item_code: GITM-0007\n  parent_item_code: GITM-0026\n  quantity: 2.0\n  quantity_unit: count\nATTRIBUTION original erp record GITM-0007:GITM-0026:193",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "A:erp:bom_line:GITM-0007:GITM-0026:193",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE erp\nRECORD_TYPE bom_line\nSOURCE_ID GITM-0007:GITM-0026:193\nFIELDS:\n  constituent_item_code: GITM-0007\n  parent_item_code: GITM-0026\n  quantity: 2.0\n  quantity_unit: count\nATTRIBUTION original erp record GITM-0007:GITM-0026:193",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:bom_line:GITM-0007:GITM-0139:117",
+          "summary": "SOURCE erp\nRECORD_TYPE bom_line\nSOURCE_ID GITM-0007:GITM-0139:117\nFIELDS:\n  constituent_item_code: GITM-0007\n  parent_item_code: GITM-0139\n  quantity: 2.0\n  quantity_unit: count\nATTRIBUTION original erp record GITM-0007:GITM-0139:117",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "A:erp:bom_line:GITM-0007:GITM-0139:117",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE erp\nRECORD_TYPE bom_line\nSOURCE_ID GITM-0007:GITM-0139:117\nFIELDS:\n  constituent_item_code: GITM-0007\n  parent_item_code: GITM-0139\n  quantity: 2.0\n  quantity_unit: count\nATTRIBUTION original erp record GITM-0007:GITM-0139:117",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:erp:item:GITM-0007",
+          "summary": "SOURCE erp\nRECORD_TYPE item\nSOURCE_ID GITM-0007\nFIELDS:\n  category: raw_material\n  description: Item-0007-raw_material\n  item_code: GITM-0007\nATTRIBUTION original erp record GITM-0007",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "A:erp:item:GITM-0007",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE erp\nRECORD_TYPE item\nSOURCE_ID GITM-0007\nFIELDS:\n  category: raw_material\n  description: Item-0007-raw_material\n  item_code: GITM-0007\nATTRIBUTION original erp record GITM-0007",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:site:PS-156569",
+          "summary": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-156569\nFIELDS:\n  address: Werksweg 24\n  city: Graz\n  country: Austria\n  postal_code: 80295\n  site_id: PS-156569\n  site_name: Meridian Factory Gvaz Co\n  vendor_id: PV-407473\nATTRIBUTION origin",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "A:procurement:site:PS-156569",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE procurement\nRECORD_TYPE site\nSOURCE_ID PS-156569\nFIELDS:\n  address: Werksweg 24\n  city: Graz\n  country: Austria\n  postal_code: 80295\n  site_id: PS-156569\n  site_name: Meridian Factory Gvaz Co\n  vendor_id: PV-407473\nATTRIBUTION original procurement record PS-156569",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:sourcing:PS-156569:GITM-0007",
+          "summary": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0007\nFIELDS:\n  item_code: GITM-0007\n  production_lead_time_days: 39\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GI",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "A:procurement:sourcing:PS-156569:GITM-0007",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0007\nFIELDS:\n  item_code: GITM-0007\n  production_lead_time_days: 39\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GITM-0007",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:sourcing:PS-156569:GITM-0014",
+          "summary": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0014\nFIELDS:\n  item_code: GITM-0014\n  production_lead_time_days: 17\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GI",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "A:procurement:sourcing:PS-156569:GITM-0014",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0014\nFIELDS:\n  item_code: GITM-0014\n  production_lead_time_days: 17\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GITM-0014",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:sourcing:PS-156569:GITM-0031",
+          "summary": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0031\nFIELDS:\n  item_code: GITM-0031\n  production_lead_time_days: 30\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GI",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "A:procurement:sourcing:PS-156569:GITM-0031",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0031\nFIELDS:\n  item_code: GITM-0031\n  production_lead_time_days: 30\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GITM-0031",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:sourcing:PS-156569:GITM-0183",
+          "summary": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0183\nFIELDS:\n  item_code: GITM-0183\n  production_lead_time_days: 26\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GI",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "A:procurement:sourcing:PS-156569:GITM-0183",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-156569:GITM-0183\nFIELDS:\n  item_code: GITM-0183\n  production_lead_time_days: 26\n  production_lead_time_unit: days\n  site_id: PS-156569\nATTRIBUTION original procurement record PS-156569:GITM-0183",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:vendor_site:PV-407473:PS-156569",
+          "summary": "SOURCE procurement\nRECORD_TYPE vendor_site\nSOURCE_ID PV-407473:PS-156569\nFIELDS:\n  site_id: PS-156569\n  vendor_id: PV-407473\nATTRIBUTION original procurement record PV-407473:PS-156569",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "A:procurement:vendor_site:PV-407473:PS-156569",
+            "unit_type": "structured_record",
+            "score": 1.0,
+            "text": "SOURCE procurement\nRECORD_TYPE vendor_site\nSOURCE_ID PV-407473:PS-156569\nFIELDS:\n  site_id: PS-156569\n  vendor_id: PV-407473\nATTRIBUTION original procurement record PV-407473:PS-156569",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:procurement:sourcing:PS-381232:GITM-0166",
+          "summary": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-381232:GITM-0166\nFIELDS:\n  item_code: GITM-0166\n  production_lead_time_days: 26\n  production_lead_time_unit: days\n  site_id: PS-381232\nATTRIBUTION original procurement record PS-381232:GI",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "A:procurement:sourcing:PS-381232:GITM-0166",
+            "unit_type": "structured_record",
+            "score": 0.7264896493012859,
+            "text": "SOURCE procurement\nRECORD_TYPE sourcing\nSOURCE_ID PS-381232:GITM-0166\nFIELDS:\n  item_code: GITM-0166\n  production_lead_time_days: 26\n  production_lead_time_unit: days\n  site_id: PS-381232\nATTRIBUTION original procurement record PS-381232:GITM-0166",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1212,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "answered",
+    "answer": "39 days",
+    "references": [
+      "R7"
+    ],
+    "explanation": "The procurement sourcing record for site PS-156569 and item GITM-0007 records production_lead_time_days as 39.",
+    "explanation_references": [
+      "R7"
+    ],
+    "limitations": [
+      "Structural exposure does not imply actual production or delivery delays.",
+      "Known alternative production does not imply available capacity.",
+      "Unknown attribute values are not zero.",
+      "Retrieved text is not an exhaustive structured computation.",
+      "Non-accepted or conflicting claims must not be treated as accepted facts."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered",
+      "answer": "39 days",
+      "references": [
+        "R7"
+      ],
+      "explanation": "The procurement sourcing record for site PS-156569 and item GITM-0007 records production_lead_time_days as 39.",
+      "explanation_references": [
+        "R7"
+      ],
+      "limitations": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "39 days",
+  "final_status": "answered",
+  "references": [
+    "R7"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.00342879,
+  "latency_ms": 1958.833,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_m5_dev/index_a"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "checks": {
+    "computed_results_empty": true,
+    "budget_ok": true,
+    "raw_generation_present": true,
+    "no_graph_fallback": true
+  }
+}

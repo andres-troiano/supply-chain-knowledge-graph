@@ -1,0 +1,52 @@
+{
+  "schema": "m6.2-c-systems-config-1.0.0",
+  "preserved_from": "M5.4 / M5.3 / M5.2 existing configurations",
+  "M6_BOM_DEPTH": 10,
+  "C1": {
+    "strategy": "structured",
+    "operation_selection": "paid_llm_allowlisted",
+    "max_bom_depth": 10,
+    "generation_prompt": "m5.4-answer-gen-v1",
+    "context_assembly_policy": "m5.4-context-assemble-v1",
+    "context_budget_tokens": 3500,
+    "token_estimator": "chars_div_4",
+    "generation_model": "gpt-5.4-mini-2026-03-17",
+    "generation_max_output_tokens": 2048,
+    "cross_strategy_fallback": false
+  },
+  "C2": {
+    "strategy": "text_to_cypher",
+    "generator_max_variable_length_depth": 10,
+    "validator_max_variable_length_depth": 17,
+    "allow_live_generated_execution_during_benchmark_only": true,
+    "default_live_gate_after_run": false,
+    "bounded_repair": true,
+    "generation_prompt": "m5.4-answer-gen-v1",
+    "context_budget_tokens": 3500,
+    "generation_max_output_tokens": 2048,
+    "cross_strategy_fallback": false
+  },
+  "C3": {
+    "strategy": "semantic_graphrag",
+    "representation_version": "m5.3-embed-text-v1",
+    "index_schema_version": "m5.3-index-1.0.0",
+    "interpretation_mode": "llm",
+    "selection_mode": "llm_relevance",
+    "top_k_entities": 8,
+    "top_k_assertions": 8,
+    "max_bom_depth_default_when_unspecified": 10,
+    "generation_prompt": "m5.4-answer-gen-v1",
+    "context_budget_tokens": 3500,
+    "generation_max_output_tokens": 2048,
+    "cross_strategy_fallback": false,
+    "runtime_paths": {
+      "observable_sources": "/Users/andrestroiano/code/personal/supply-chain-knowledge-graph/data/m6_world/structured/observable_sources",
+      "documents": "/Users/andrestroiano/code/personal/supply-chain-knowledge-graph/data/m6_world/development/documents",
+      "item_catalog": "/Users/andrestroiano/code/personal/supply-chain-knowledge-graph/data/m6_world/development/item_catalog.json",
+      "combined_graph": "/Users/andrestroiano/code/personal/supply-chain-knowledge-graph/data/m6_world/development/combined_graph",
+      "provenance": "/Users/andrestroiano/code/personal/supply-chain-knowledge-graph/data/m6_world/development/provenance/combined_provenance_bundle.json",
+      "freeze": "/Users/andrestroiano/code/personal/supply-chain-knowledge-graph/data/m6_world/FREEZE.json"
+    }
+  },
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0"
+}

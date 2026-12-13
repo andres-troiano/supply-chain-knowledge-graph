@@ -1,0 +1,32 @@
+{
+  "schema": "m6.2-ab-frozen-config-1.0.0",
+  "owner_approved_from": "docs/m6_2_baseline_readiness_report.md",
+  "embedding_model": "text-embedding-3-small",
+  "embedding_dimensions": 1536,
+  "similarity": "exact_cosine",
+  "top_k": 12,
+  "lexical_exact_id_boost": true,
+  "lexical_boost_policy": {
+    "enabled": true,
+    "applies_to": [
+      "A",
+      "B"
+    ],
+    "extractor_regex": "\\b(?:[A-Z]{1,6}-[A-Z0-9]+|[A-Z]{3,5}\\d{3}|[A-Z]{1,4}\\d{2,}[A-Z0-9\\-:]*)\\b",
+    "match": "A query ID matches a unit when it is a substring of unit_id, embedding_text, or metadata source_ids.",
+    "merge": "Lexical hits are ranked first with score 1.0, then exact-cosine vector hits, deduplicated, capped at top_k.",
+    "lexical_score": 1.0
+  },
+  "retrieval_unit": "one_record_card_document_or_catalog_entry",
+  "document_units": "whole_document",
+  "context_budget_tokens": 3500,
+  "token_estimator": "chars_div_4",
+  "generation_model": "gpt-5.4-mini-2026-03-17",
+  "prompt_version": "m6.2-rag-answer-v1",
+  "representation_version": "m6.2-rag-unit-text-v1",
+  "graph_fallback": false,
+  "generation_max_output_tokens": 2048,
+  "generation_max_output_reason": "Raised from the development default of 1200 to 2048 so complete set-valued answers can be communicated. Retrieval parameters unchanged.",
+  "no_further_parameter_search": true,
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f"
+}

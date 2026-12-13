@@ -1,0 +1,103 @@
+{
+  "built_at": "2026-12-13T04:45:03.918955+00:00",
+  "A": {
+    "corpus": {
+      "n_units": 2507,
+      "unit_types": {
+        "catalog_entry": 200,
+        "document": 110,
+        "structured_record": 2197
+      },
+      "units_sha256": "6151caaf584c6e21dc2b76853257a963c30f156389159a12a6ee0fe19863b883",
+      "built_at": "2026-12-13T04:44:46.340470+00:00"
+    },
+    "index": {
+      "planned": {
+        "n_units": 2507,
+        "batch_size": 2048,
+        "planned_primary_batches": 2,
+        "max_batches_including_retries": 5,
+        "openai_max_inputs_per_request": 2048,
+        "note": "Prefer a single embeddings.create call for the 480-unit M5.0 corpus. Ceiling 5 batches including bounded retries."
+      },
+      "diagnostics": {
+        "paid_batches": 2,
+        "cache_hits": 0,
+        "misses": 2507,
+        "tokens": 188141,
+        "cost_usd": 0.00376282,
+        "batch_latencies_ms": [
+          4832.633,
+          1214.587
+        ],
+        "model": "text-embedding-3-small",
+        "dimensions": 1536
+      },
+      "n_units": 2507
+    },
+    "index_dir": "artifacts/m6_2_run/indexes/A"
+  },
+  "B": {
+    "corpus": {
+      "n_units": 2680,
+      "unit_types": {
+        "assertion_card": 146,
+        "catalog_entry": 200,
+        "entity_card": 727,
+        "fact_card": 1607
+      },
+      "units_sha256": "d791737a34063279ee8bbd66efaf0344a26f84f08cc55cda54cbf0b4b4eca22c",
+      "built_at": "2026-12-13T04:44:46.360157+00:00"
+    },
+    "index": {
+      "planned": {
+        "n_units": 2680,
+        "batch_size": 2048,
+        "planned_primary_batches": 2,
+        "max_batches_including_retries": 5,
+        "openai_max_inputs_per_request": 2048,
+        "note": "Prefer a single embeddings.create call for the 480-unit M5.0 corpus. Ceiling 5 batches including bounded retries."
+      },
+      "diagnostics": {
+        "paid_batches": 2,
+        "cache_hits": 200,
+        "misses": 2480,
+        "tokens": 307174,
+        "cost_usd": 0.00614348,
+        "batch_latencies_ms": [
+          4572.648,
+          1141.487
+        ],
+        "model": "text-embedding-3-small",
+        "dimensions": 1536
+      },
+      "n_units": 2680
+    },
+    "index_dir": "artifacts/m6_2_run/indexes/B"
+  },
+  "C3": {
+    "entity_units": 337,
+    "assertion_units": 146,
+    "total_units": 483,
+    "index_dir": "artifacts/m6_2_run/indexes/C3",
+    "freeze": {
+      "world_version": "m6.0-world-1.0.0",
+      "aggregate_sha256": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+      "stage": "B_full"
+    },
+    "representation_version": "m5.3-embed-text-v1"
+  },
+  "embedding_spend_usd_before": 0.0,
+  "embedding_spend_usd_after": 0.010270979999999999,
+  "embedding_paid_requests": 6,
+  "embedding_uncertain_events": 0,
+  "ab_configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_paths": {
+    "observable_sources": "data/m6_world/structured/observable_sources",
+    "documents": "data/m6_world/development/documents",
+    "item_catalog": "data/m6_world/development/item_catalog.json",
+    "combined_graph": "data/m6_world/development/combined_graph",
+    "provenance": "data/m6_world/development/provenance/combined_provenance_bundle.json",
+    "freeze": "data/m6_world/FREEZE.json"
+  }
+}

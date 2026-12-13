@@ -1,0 +1,284 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-L02",
+  "system_id": "C1",
+  "question_text": "According to procurement sourcing, what production lead time (days) is recorded for Nordic Austin Campus producing low-noise motor stator (EITM-0148)?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-L02",
+    "question": "According to procurement sourcing, what production lead time (days) is recorded for Nordic Austin Campus producing low-noise motor stator (EITM-0148)?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "According to procurement sourcing, what production lead time (days) is recorded for Nordic Austin Campus producing low-noise motor stator (EITM-0148)?",
+    "structured_selection": {
+      "question": "According to procurement sourcing, what production lead time (days) is recorded for Nordic Austin Campus producing low-noise motor stator (EITM-0148)?",
+      "status": "unsupported_constraint",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "EFAC-000202",
+        "EITM-0148"
+      ],
+      "assumptions": [],
+      "entity_candidates": [
+        {
+          "entity_id": "EITM-0148",
+          "entity_type": "Item",
+          "canonical_name": "Item-0148-subassembly",
+          "description": null,
+          "matched_surface": "EITM-0148",
+          "match_method": "exact_id",
+          "match_score": 100.0
+        },
+        {
+          "entity_id": "EFAC-000202",
+          "entity_type": "Facility",
+          "canonical_name": "Nordic Austin Campus",
+          "description": null,
+          "matched_surface": "Nordic Austin Campus",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        },
+        {
+          "entity_id": "GITM-0022",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0064",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0106",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0148",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0190",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "motor stator",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "EFAC-000202",
+          "EITM-0148"
+        ],
+        "assumptions": [],
+        "notes": [
+          "The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.",
+          "Entity mapping is unambiguous for the facility and item mentions."
+        ]
+      },
+      "validation_errors": [
+        "The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.",
+        "Entity mapping is unambiguous for the facility and item mentions."
+      ],
+      "notes": [
+        "The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.",
+        "Entity mapping is unambiguous for the facility and item mentions."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.; Entity mapping is unambiguous for the facility and item mentions.\n\nQualifications:\n- The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.\n- Entity mapping is unambiguous for the facility and item mentions.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.; Entity mapping is unambiguous for the facility and item mentions.\n\nQualifications:\n- The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.\n- Entity mapping is unambiguous for the facility and item mentions.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.",
+      "Entity mapping is unambiguous for the facility and item mentions."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "According to procurement sourcing, what production lead time (days) is recorded for Nordic Austin Campus producing low-noise motor stator (EITM-0148)?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "According to procurement sourcing, what production lead time (days) is recorded for Nordic Austin Campus producing low-noise motor stator (EITM-0148)?",
+      "structured_selection": {
+        "question": "According to procurement sourcing, what production lead time (days) is recorded for Nordic Austin Campus producing low-noise motor stator (EITM-0148)?",
+        "status": "unsupported_constraint",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "EFAC-000202",
+          "EITM-0148"
+        ],
+        "assumptions": [],
+        "entity_candidates": [
+          {
+            "entity_id": "EITM-0148",
+            "entity_type": "Item",
+            "canonical_name": "Item-0148-subassembly",
+            "description": null,
+            "matched_surface": "EITM-0148",
+            "match_method": "exact_id",
+            "match_score": 100.0
+          },
+          {
+            "entity_id": "EFAC-000202",
+            "entity_type": "Facility",
+            "canonical_name": "Nordic Austin Campus",
+            "description": null,
+            "matched_surface": "Nordic Austin Campus",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          },
+          {
+            "entity_id": "GITM-0022",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0064",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0106",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0148",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0190",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "motor stator",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_constraint",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "EFAC-000202",
+            "EITM-0148"
+          ],
+          "assumptions": [],
+          "notes": [
+            "The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.",
+            "Entity mapping is unambiguous for the facility and item mentions."
+          ]
+        },
+        "validation_errors": [
+          "The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.",
+          "Entity mapping is unambiguous for the facility and item mentions."
+        ],
+        "notes": [
+          "The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.",
+          "Entity mapping is unambiguous for the facility and item mentions."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.; Entity mapping is unambiguous for the facility and item mentions.\n\nQualifications:\n- The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.\n- Entity mapping is unambiguous for the facility and item mentions.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The question asks for a recorded production lead time attribute, but the catalog has no operation for retrieving facility-item sourcing attributes or lead time values.",
+        "Entity mapping is unambiguous for the facility and item mentions."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1267.119,
+  "ledger_spend_usd_after": 0.35744125,
+  "executed_at": "2026-12-13T04:48:17.255083+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

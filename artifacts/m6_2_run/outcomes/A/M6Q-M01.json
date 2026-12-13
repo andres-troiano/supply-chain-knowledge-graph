@@ -1,0 +1,661 @@
+{
+  "schema_version": "m6.2-outcome-1.0.0",
+  "question_id": "M6Q-M01",
+  "system_id": "A",
+  "question_text": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+  "retrieval": {
+    "hits": [
+      {
+        "unit_id": "A:catalog:EITM-0148",
+        "score": 0.7717452254701344,
+        "rank": 1,
+        "metadata": {
+          "item_id": "EITM-0148",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0148"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0190",
+        "score": 0.6897956503227829,
+        "rank": 2,
+        "metadata": {
+          "item_id": "EITM-0190",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0190"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0022",
+        "score": 0.6719050556263294,
+        "rank": 3,
+        "metadata": {
+          "item_id": "EITM-0022",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0022"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0106",
+        "score": 0.6692399625715627,
+        "rank": 4,
+        "metadata": {
+          "item_id": "EITM-0106",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0106"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0064",
+        "score": 0.6575240452740521,
+        "rank": 5,
+        "metadata": {
+          "item_id": "EITM-0064",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0064"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:document:EDOC036",
+        "score": 0.6418940514674798,
+        "rank": 6,
+        "metadata": {
+          "document_id": "EDOC036",
+          "content_hash": "6bdc39f39ed353c20fe1b5f19648e241ad0c50b757f2ca47f57b35b5b2f7318a",
+          "unit_type": "document",
+          "system_id": "A",
+          "source_ids": [
+            "EDOC036"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0165",
+        "score": 0.5981988171142871,
+        "rank": 7,
+        "metadata": {
+          "item_id": "EITM-0165",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0165"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0167",
+        "score": 0.596560509087434,
+        "rank": 8,
+        "metadata": {
+          "item_id": "EITM-0167",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0167"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0141",
+        "score": 0.5962889340648877,
+        "rank": 9,
+        "metadata": {
+          "item_id": "EITM-0141",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0141"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0130",
+        "score": 0.5894905275821909,
+        "rank": 10,
+        "metadata": {
+          "item_id": "EITM-0130",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0130"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0164",
+        "score": 0.5893252189331821,
+        "rank": 11,
+        "metadata": {
+          "item_id": "EITM-0164",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0164"
+          ]
+        }
+      },
+      {
+        "unit_id": "A:catalog:EITM-0018",
+        "score": 0.586957697303127,
+        "rank": 12,
+        "metadata": {
+          "item_id": "EITM-0018",
+          "unit_type": "catalog_entry",
+          "system_id": "A",
+          "source_ids": [
+            "EITM-0018"
+          ]
+        }
+      }
+    ],
+    "diagnostics": {
+      "query_ids": [],
+      "n_lexical": 0,
+      "n_vector": 12,
+      "n_merged": 12,
+      "lexical_exact_id_boost": true,
+      "top_k": 12
+    },
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 25,
+      "cost_usd": 5e-07,
+      "batch_latencies_ms": [
+        365.554
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    }
+  },
+  "context": {
+    "assembled": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "rag_a",
+      "question": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+      "computed_results": {},
+      "supporting_facts": [],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "R1",
+          "unit_id": "A:catalog:EITM-0148",
+          "unit_type": "catalog_entry",
+          "score": 0.7717452254701344,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0148\nCANONICAL_NAME low-noise motor stator\nALIASES ['motor stator, low-noise type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0148",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R2",
+          "unit_id": "A:catalog:EITM-0190",
+          "unit_type": "catalog_entry",
+          "score": 0.6897956503227829,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0190\nCANONICAL_NAME precision motor stator\nALIASES ['motor stator, precision type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0190",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R3",
+          "unit_id": "A:catalog:EITM-0022",
+          "unit_type": "catalog_entry",
+          "score": 0.6719050556263294,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0022\nCANONICAL_NAME stainless motor stator\nALIASES ['motor stator, stainless type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0022",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R4",
+          "unit_id": "A:catalog:EITM-0106",
+          "unit_type": "catalog_entry",
+          "score": 0.6692399625715627,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0106\nCANONICAL_NAME heavy-duty motor stator\nALIASES ['motor stator, heavy-duty type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0106",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R5",
+          "unit_id": "A:catalog:EITM-0064",
+          "unit_type": "catalog_entry",
+          "score": 0.6575240452740521,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0064\nCANONICAL_NAME compact motor stator\nALIASES ['motor stator, compact type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0064",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R6",
+          "unit_id": "A:document:EDOC036",
+          "unit_type": "document",
+          "score": 0.6418940514674798,
+          "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC036\nTITLE Supply continuity: low-noise motor stator\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-17\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nNordic Graz Campus remains an established producer of low-noise motor stator. Lead time for this item: 16 days.\n\nStandard commercial terms apply and no change to existing contracts is intended. Procurement contacts will be informed directly if delivery schedules need to be adjusted. Our commercial teams continue to review capacity allocation across the wider network.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document EDOC036",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R7",
+          "unit_id": "A:catalog:EITM-0165",
+          "unit_type": "catalog_entry",
+          "score": 0.5981988171142871,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0165\nCANONICAL_NAME low-noise gear wheel\nALIASES ['gear wheel, low-noise type', 'gear wheel']\nATTRIBUTION runtime-visible product catalog entry EITM-0165",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R8",
+          "unit_id": "A:catalog:EITM-0167",
+          "unit_type": "catalog_entry",
+          "score": 0.596560509087434,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0167\nCANONICAL_NAME low-noise steering rack\nALIASES ['steering rack, low-noise type', 'steering rack']\nATTRIBUTION runtime-visible product catalog entry EITM-0167",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R9",
+          "unit_id": "A:catalog:EITM-0141",
+          "unit_type": "catalog_entry",
+          "score": 0.5962889340648877,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0141\nCANONICAL_NAME low-noise drive shaft\nALIASES ['drive shaft']\nATTRIBUTION runtime-visible product catalog entry EITM-0141",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R10",
+          "unit_id": "A:catalog:EITM-0130",
+          "unit_type": "catalog_entry",
+          "score": 0.5894905275821909,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0130\nCANONICAL_NAME low-noise gearbox unit\nALIASES ['gearbox unit, low-noise type', 'gearbox unit']\nATTRIBUTION runtime-visible product catalog entry EITM-0130",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R11",
+          "unit_id": "A:catalog:EITM-0164",
+          "unit_type": "catalog_entry",
+          "score": 0.5893252189331821,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0164\nCANONICAL_NAME low-noise pump impeller\nALIASES ['pump impeller, low-noise type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0164",
+          "epistemic_status": null
+        },
+        {
+          "ref_id": "R12",
+          "unit_id": "A:catalog:EITM-0018",
+          "unit_type": "catalog_entry",
+          "score": 0.586957697303127,
+          "text": "SOURCE product_catalog\nITEM_ID EITM-0018\nCANONICAL_NAME stainless motor controller\nALIASES ['motor controller, stainless type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0018",
+          "epistemic_status": null
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "mandatory_qualifications": [
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "truncation": {
+        "omitted_hits": 0,
+        "max_context_tokens": 3500
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "hits": 0
+      },
+      "budget": {
+        "estimator": "chars_div_4",
+        "used_tokens": 1193,
+        "max_context_tokens": 3500
+      },
+      "answerability": {
+        "computed_results_present": false
+      },
+      "diagnostics": {
+        "system_id": "A",
+        "n_hits_included": 12
+      }
+    },
+    "registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0148",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0148\nCANONICAL_NAME low-noise motor stator\nALIASES ['motor stator, low-noise type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0148",
+          "payload": {
+            "ref_id": "R1",
+            "unit_id": "A:catalog:EITM-0148",
+            "unit_type": "catalog_entry",
+            "score": 0.7717452254701344,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0148\nCANONICAL_NAME low-noise motor stator\nALIASES ['motor stator, low-noise type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0148",
+            "epistemic_status": null
+          }
+        },
+        "R2": {
+          "ref_id": "R2",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0190",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0190\nCANONICAL_NAME precision motor stator\nALIASES ['motor stator, precision type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0190",
+          "payload": {
+            "ref_id": "R2",
+            "unit_id": "A:catalog:EITM-0190",
+            "unit_type": "catalog_entry",
+            "score": 0.6897956503227829,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0190\nCANONICAL_NAME precision motor stator\nALIASES ['motor stator, precision type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0190",
+            "epistemic_status": null
+          }
+        },
+        "R3": {
+          "ref_id": "R3",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0022",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0022\nCANONICAL_NAME stainless motor stator\nALIASES ['motor stator, stainless type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0022",
+          "payload": {
+            "ref_id": "R3",
+            "unit_id": "A:catalog:EITM-0022",
+            "unit_type": "catalog_entry",
+            "score": 0.6719050556263294,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0022\nCANONICAL_NAME stainless motor stator\nALIASES ['motor stator, stainless type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0022",
+            "epistemic_status": null
+          }
+        },
+        "R4": {
+          "ref_id": "R4",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0106",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0106\nCANONICAL_NAME heavy-duty motor stator\nALIASES ['motor stator, heavy-duty type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0106",
+          "payload": {
+            "ref_id": "R4",
+            "unit_id": "A:catalog:EITM-0106",
+            "unit_type": "catalog_entry",
+            "score": 0.6692399625715627,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0106\nCANONICAL_NAME heavy-duty motor stator\nALIASES ['motor stator, heavy-duty type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0106",
+            "epistemic_status": null
+          }
+        },
+        "R5": {
+          "ref_id": "R5",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0064",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0064\nCANONICAL_NAME compact motor stator\nALIASES ['motor stator, compact type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0064",
+          "payload": {
+            "ref_id": "R5",
+            "unit_id": "A:catalog:EITM-0064",
+            "unit_type": "catalog_entry",
+            "score": 0.6575240452740521,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0064\nCANONICAL_NAME compact motor stator\nALIASES ['motor stator, compact type', 'motor stator']\nATTRIBUTION runtime-visible product catalog entry EITM-0064",
+            "epistemic_status": null
+          }
+        },
+        "R6": {
+          "ref_id": "R6",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:document:EDOC036",
+          "summary": "SOURCE narrative_document\nDOCUMENT_ID EDOC036\nTITLE Supply continuity: low-noise motor stator\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-17\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nNordic Graz Campus remains an esta",
+          "payload": {
+            "ref_id": "R6",
+            "unit_id": "A:document:EDOC036",
+            "unit_type": "document",
+            "score": 0.6418940514674798,
+            "text": "SOURCE narrative_document\nDOCUMENT_ID EDOC036\nTITLE Supply continuity: low-noise motor stator\nDOCUMENT_TYPE supplier_announcement\nPUBLICATION_DATE 2026-03-17\nSOURCE_NAME Manufacturing Partner Updates\nTEXT:\nNordic Graz Campus remains an established producer of low-noise motor stator. Lead time for this item: 16 days.\n\nStandard commercial terms apply and no change to existing contracts is intended. Procurement contacts will be informed directly if delivery schedules need to be adjusted. Our commercial teams continue to review capacity allocation across the wider network.\n\nPlease contact your account manager for further details.\nATTRIBUTION original narrative document EDOC036",
+            "epistemic_status": null
+          }
+        },
+        "R7": {
+          "ref_id": "R7",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0165",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0165\nCANONICAL_NAME low-noise gear wheel\nALIASES ['gear wheel, low-noise type', 'gear wheel']\nATTRIBUTION runtime-visible product catalog entry EITM-0165",
+          "payload": {
+            "ref_id": "R7",
+            "unit_id": "A:catalog:EITM-0165",
+            "unit_type": "catalog_entry",
+            "score": 0.5981988171142871,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0165\nCANONICAL_NAME low-noise gear wheel\nALIASES ['gear wheel, low-noise type', 'gear wheel']\nATTRIBUTION runtime-visible product catalog entry EITM-0165",
+            "epistemic_status": null
+          }
+        },
+        "R8": {
+          "ref_id": "R8",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0167",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0167\nCANONICAL_NAME low-noise steering rack\nALIASES ['steering rack, low-noise type', 'steering rack']\nATTRIBUTION runtime-visible product catalog entry EITM-0167",
+          "payload": {
+            "ref_id": "R8",
+            "unit_id": "A:catalog:EITM-0167",
+            "unit_type": "catalog_entry",
+            "score": 0.596560509087434,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0167\nCANONICAL_NAME low-noise steering rack\nALIASES ['steering rack, low-noise type', 'steering rack']\nATTRIBUTION runtime-visible product catalog entry EITM-0167",
+            "epistemic_status": null
+          }
+        },
+        "R9": {
+          "ref_id": "R9",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0141",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0141\nCANONICAL_NAME low-noise drive shaft\nALIASES ['drive shaft']\nATTRIBUTION runtime-visible product catalog entry EITM-0141",
+          "payload": {
+            "ref_id": "R9",
+            "unit_id": "A:catalog:EITM-0141",
+            "unit_type": "catalog_entry",
+            "score": 0.5962889340648877,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0141\nCANONICAL_NAME low-noise drive shaft\nALIASES ['drive shaft']\nATTRIBUTION runtime-visible product catalog entry EITM-0141",
+            "epistemic_status": null
+          }
+        },
+        "R10": {
+          "ref_id": "R10",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0130",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0130\nCANONICAL_NAME low-noise gearbox unit\nALIASES ['gearbox unit, low-noise type', 'gearbox unit']\nATTRIBUTION runtime-visible product catalog entry EITM-0130",
+          "payload": {
+            "ref_id": "R10",
+            "unit_id": "A:catalog:EITM-0130",
+            "unit_type": "catalog_entry",
+            "score": 0.5894905275821909,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0130\nCANONICAL_NAME low-noise gearbox unit\nALIASES ['gearbox unit, low-noise type', 'gearbox unit']\nATTRIBUTION runtime-visible product catalog entry EITM-0130",
+            "epistemic_status": null
+          }
+        },
+        "R11": {
+          "ref_id": "R11",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0164",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0164\nCANONICAL_NAME low-noise pump impeller\nALIASES ['pump impeller, low-noise type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0164",
+          "payload": {
+            "ref_id": "R11",
+            "unit_id": "A:catalog:EITM-0164",
+            "unit_type": "catalog_entry",
+            "score": 0.5893252189331821,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0164\nCANONICAL_NAME low-noise pump impeller\nALIASES ['pump impeller, low-noise type', 'pump impeller']\nATTRIBUTION runtime-visible product catalog entry EITM-0164",
+            "epistemic_status": null
+          }
+        },
+        "R12": {
+          "ref_id": "R12",
+          "kind": "evidence",
+          "role": "related_context",
+          "original_identity": "A:catalog:EITM-0018",
+          "summary": "SOURCE product_catalog\nITEM_ID EITM-0018\nCANONICAL_NAME stainless motor controller\nALIASES ['motor controller, stainless type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0018",
+          "payload": {
+            "ref_id": "R12",
+            "unit_id": "A:catalog:EITM-0018",
+            "unit_type": "catalog_entry",
+            "score": 0.586957697303127,
+            "text": "SOURCE product_catalog\nITEM_ID EITM-0018\nCANONICAL_NAME stainless motor controller\nALIASES ['motor controller, stainless type', 'motor controller']\nATTRIBUTION runtime-visible product catalog entry EITM-0018",
+            "epistemic_status": null
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "used_tokens": 1193,
+      "omitted_hits": 0,
+      "n_included": 12,
+      "computed_results_empty": true,
+      "max_context_tokens": 3500
+    }
+  },
+  "raw_generation": {
+    "status": "answered",
+    "answer": "The matching catalog product is EITM-0148, low-noise motor stator. One facility that produces it according to the structured sources is Nordic Graz Campus.",
+    "references": [
+      "R1",
+      "R6"
+    ],
+    "explanation": "R1 identifies the catalog product with canonical name 'low-noise motor stator'. R6 states that Nordic Graz Campus remains an established producer of that item.",
+    "explanation_references": [
+      "R1",
+      "R6"
+    ],
+    "limitations": [
+      "The retrieved context provides one facility in a narrative document; it does not establish an exhaustive list of producers.",
+      "Structural exposure does not imply actual production or delivery delays.",
+      "Known alternative production does not imply available capacity.",
+      "Unknown attribute values are not zero.",
+      "Retrieved text is not an exhaustive structured computation.",
+      "Non-accepted or conflicting claims must not be treated as accepted facts."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered",
+      "answer": "The matching catalog product is EITM-0148, low-noise motor stator. One facility that produces it according to the structured sources is Nordic Graz Campus.",
+      "references": [
+        "R1",
+        "R6"
+      ],
+      "explanation": "R1 identifies the catalog product with canonical name 'low-noise motor stator'. R6 states that Nordic Graz Campus remains an established producer of that item.",
+      "explanation_references": [
+        "R1",
+        "R6"
+      ],
+      "limitations": [
+        "The retrieved context provides one facility in a narrative document; it does not establish an exhaustive list of producers.",
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m6.2-rag-answer-v1"
+  },
+  "final_answer_text": "The matching catalog product is EITM-0148, low-noise motor stator. One facility that produces it according to the structured sources is Nordic Graz Campus.",
+  "final_status": "answered",
+  "references": [
+    "R1",
+    "R6"
+  ],
+  "qualifications": [
+    "Structural exposure does not imply actual production or delivery delays.",
+    "Known alternative production does not imply available capacity.",
+    "Unknown attribute values are not zero.",
+    "Retrieved text is not an exhaustive structured computation.",
+    "Non-accepted or conflicting claims must not be treated as accepted facts."
+  ],
+  "cost_usd": 0.00328325,
+  "latency_ms": 2094.315,
+  "artifacts": {
+    "index_dir": "artifacts/m6_2_run/indexes/A"
+  },
+  "notes": [
+    "No graph retrieval fallback.",
+    "No authoritative computed-result injection.",
+    "Raw generation preserved separately from final_answer_text."
+  ],
+  "configuration_sha256": "16d55516fca0d203b1fcd561f63ec089c54ee15285f11c930d485c0c3038884f",
+  "runtime_input": {
+    "question_id": "M6Q-M01",
+    "question": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+    "system": "A"
+  },
+  "cache_and_latency": {
+    "embed": {
+      "paid_batches": 1,
+      "cache_hits": 0,
+      "misses": 1,
+      "tokens": 25,
+      "cost_usd": 5e-07,
+      "batch_latencies_ms": [
+        365.554
+      ],
+      "model": "text-embedding-3-small",
+      "dimensions": 1536
+    },
+    "generation": {
+      "status": "answered",
+      "answer": "The matching catalog product is EITM-0148, low-noise motor stator. One facility that produces it according to the structured sources is Nordic Graz Campus.",
+      "references": [
+        "R1",
+        "R6"
+      ],
+      "explanation": "R1 identifies the catalog product with canonical name 'low-noise motor stator'. R6 states that Nordic Graz Campus remains an established producer of that item.",
+      "explanation_references": [
+        "R1",
+        "R6"
+      ],
+      "limitations": [
+        "The retrieved context provides one facility in a narrative document; it does not establish an exhaustive list of producers.",
+        "Structural exposure does not imply actual production or delivery delays.",
+        "Known alternative production does not imply available capacity.",
+        "Unknown attribute values are not zero.",
+        "Retrieved text is not an exhaustive structured computation.",
+        "Non-accepted or conflicting claims must not be treated as accepted facts."
+      ],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "answered",
+        "answer": "The matching catalog product is EITM-0148, low-noise motor stator. One facility that produces it according to the structured sources is Nordic Graz Campus.",
+        "references": [
+          "R1",
+          "R6"
+        ],
+        "explanation": "R1 identifies the catalog product with canonical name 'low-noise motor stator'. R6 states that Nordic Graz Campus remains an established producer of that item.",
+        "explanation_references": [
+          "R1",
+          "R6"
+        ],
+        "limitations": [
+          "The retrieved context provides one facility in a narrative document; it does not establish an exhaustive list of producers.",
+          "Structural exposure does not imply actual production or delivery delays.",
+          "Known alternative production does not imply available capacity.",
+          "Unknown attribute values are not zero.",
+          "Retrieved text is not an exhaustive structured computation.",
+          "Non-accepted or conflicting claims must not be treated as accepted facts."
+        ],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m6.2-rag-answer-v1"
+    },
+    "end_to_end_ms": 2098.901
+  },
+  "executed_at": "2026-12-13T04:46:07.553574+00:00"
+}

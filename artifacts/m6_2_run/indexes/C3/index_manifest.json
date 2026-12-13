@@ -1,0 +1,28 @@
+{
+  "index_schema_version": "m5.3-index-1.0.0",
+  "representation_version": "m5.3-embed-text-v1",
+  "embedding_model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "freeze": {
+    "world_version": "m6.0-world-1.0.0",
+    "aggregate_sha256": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+    "stage": "B_full"
+  },
+  "entity_count": 337,
+  "assertion_count": 146,
+  "notes": [
+    "Item embedding text uses item_catalog.json canonical names and aliases.",
+    "Structured incidents without descriptions use categorical attributes only.",
+    "Promotion/disposition metadata is stored separately from embedding text.",
+    "Customer and Order entities are excluded from the entity embedding collection.",
+    "Documents without persisted assertions are not represented in the assertion collection.",
+    "Information omitted by knowledge extraction is not recoverable from assertion quotes alone.",
+    "Full original documents are not indexed in M5.3a.",
+    "CanonicalFact records are not indexed as semantic text units.",
+    "Exact cosine similarity only; scores are not calibrated probabilities.",
+    "Do not merge raw scores across heterogeneous collections as if calibrated.",
+    "Offline replay of saved query vectors \u2260 embedding previously unseen questions."
+  ],
+  "default_embedding_model_target": "text-embedding-3-small",
+  "default_dimensions_target": 1536
+}

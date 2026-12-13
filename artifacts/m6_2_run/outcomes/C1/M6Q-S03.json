@@ -1,0 +1,2794 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-S03",
+  "system_id": "C1",
+  "question_text": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-S03",
+    "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+    "structured_selection": {
+      "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+      "status": "operation_selected",
+      "operation": "alternative_sources",
+      "parameters": {
+        "incident_id": "EINC-004"
+      },
+      "selected_entity_ids": [
+        "EINC-004"
+      ],
+      "assumptions": [
+        "EINC-004 is the intended natural-disaster incident seed.",
+        "Cobalt Malmo Campus is the facility context referenced by the question, but the selected operation is incident-seeded."
+      ],
+      "entity_candidates": [
+        {
+          "entity_id": "EINC-004",
+          "entity_type": "Incident",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "EINC-004",
+          "match_method": "exact_id",
+          "match_score": 100.0
+        },
+        {
+          "entity_id": "EFAC-002901",
+          "entity_type": "Facility",
+          "canonical_name": "Cobalt Malmo Campus",
+          "description": null,
+          "matched_surface": "Cobalt Malmo Campus",
+          "match_method": "exact_name",
+          "match_score": 98.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "operation_selected",
+        "operation": "alternative_sources",
+        "parameters": [
+          {
+            "key": "incident_id",
+            "value": "EINC-004"
+          }
+        ],
+        "selected_entity_ids": [
+          "EINC-004"
+        ],
+        "assumptions": [
+          "EINC-004 is the intended natural-disaster incident seed.",
+          "Cobalt Malmo Campus is the facility context referenced by the question, but the selected operation is incident-seeded."
+        ],
+        "notes": [
+          "The question asks for known alternative producing facilities for items produced at facilities affected by the incident; this matches Q6.",
+          "Capacity is explicitly not guaranteed, which aligns with the operation qualifications."
+        ]
+      },
+      "validation_errors": [],
+      "notes": [
+        "The question asks for known alternative producing facilities for items produced at facilities affected by the incident; this matches Q6.",
+        "Capacity is explicitly not guaranteed, which aligns with the operation qualifications."
+      ],
+      "source": "llm"
+    }
+  },
+  "complete_retrieval_result": {
+    "query": {
+      "operation": "alternative_sources",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": "EINC-004",
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": true,
+        "include_provenance": true,
+        "include_non_accepted": true,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "structured",
+      "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+      "cypher": null,
+      "parameters": null,
+      "generation_status": null,
+      "generation_trace": null
+    },
+    "answer": {
+      "operation": "alternative_sources",
+      "found": true,
+      "payload": {
+        "incident_id": "EINC-004",
+        "items": [
+          {
+            "item_id": "EITM-0032",
+            "item_name": "Item-0032-component",
+            "category": "component",
+            "alternatives": [
+              {
+                "lead_time_days": 9,
+                "supplier_id": "ESUP-0039",
+                "facility_name": "Amber Manchester Campus",
+                "supplier_name": "Amber Sensors Ltd.",
+                "facility_id": "EFAC-003902",
+                "country": "United Kingdom",
+                "city": "Manchester"
+              },
+              {
+                "lead_time_days": 22,
+                "supplier_id": "ESUP-0007",
+                "facility_name": "Granite Wroclaw Works",
+                "supplier_name": "Granite Systems Ltd.",
+                "facility_id": "EFAC-000701",
+                "country": "Poland",
+                "city": "Wroclaw"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          },
+          {
+            "item_id": "EITM-0073",
+            "item_name": "Item-0073-raw_material",
+            "category": "raw_material",
+            "alternatives": [
+              {
+                "lead_time_days": 9,
+                "supplier_id": "ESUP-0018",
+                "facility_name": "Delta Graz Campus",
+                "supplier_name": "Delta Systems S.A.",
+                "facility_id": "EFAC-001801",
+                "country": "Austria",
+                "city": "Graz"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          },
+          {
+            "item_id": "EITM-0083",
+            "item_name": "Item-0083-subassembly",
+            "category": "subassembly",
+            "alternatives": [],
+            "no_known_unaffected_alternative": true
+          },
+          {
+            "item_id": "EITM-0101",
+            "item_name": "Item-0101-subassembly",
+            "category": "subassembly",
+            "alternatives": [
+              {
+                "lead_time_days": 42,
+                "supplier_id": "ESUP-0028",
+                "facility_name": "Nova Wroclaw Campus",
+                "supplier_name": "Nova Systems LLC",
+                "facility_id": "EFAC-002801",
+                "country": "Poland",
+                "city": "Wroclaw"
+              },
+              {
+                "lead_time_days": 6,
+                "supplier_id": "ESUP-0011",
+                "facility_name": "Helix Bilbao Works",
+                "supplier_name": "Helix Metals S.A.",
+                "facility_id": "EFAC-001102",
+                "country": "Spain",
+                "city": "Bilbao"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          },
+          {
+            "item_id": "EITM-0111",
+            "item_name": "Item-0111-component",
+            "category": "component",
+            "alternatives": [
+              {
+                "lead_time_days": 33,
+                "supplier_id": "ESUP-0001",
+                "facility_name": "Nimbus Munich Works",
+                "supplier_name": "Nimbus Electronics Inc.",
+                "facility_id": "EFAC-000101",
+                "country": "Germany",
+                "city": "Munich"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          },
+          {
+            "item_id": "EITM-0169",
+            "item_name": "Item-0169-raw_material",
+            "category": "raw_material",
+            "alternatives": [
+              {
+                "lead_time_days": 5,
+                "supplier_id": "ESUP-0036",
+                "facility_name": "Cedar Stuttgart Factory",
+                "supplier_name": "Cedar Electronics Inc.",
+                "facility_id": "EFAC-003601",
+                "country": "Germany",
+                "city": "Stuttgart"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          }
+        ]
+      },
+      "qualifications": [
+        "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+        "Does not establish available production capacity.",
+        "Unknown lead times are not ranked as zero."
+      ]
+    },
+    "context": {
+      "entities": {},
+      "facts": {
+        "FACT-EFAC-003902-EITM-0032-PRODUCES": {
+          "fact_id": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-003902",
+          "object_id": "EITM-0032",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 9
+          }
+        },
+        "FACT-EFAC-000701-EITM-0032-PRODUCES": {
+          "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-000701",
+          "object_id": "EITM-0032",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 22
+          }
+        },
+        "FACT-EFAC-001801-EITM-0073-PRODUCES": {
+          "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001801",
+          "object_id": "EITM-0073",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 9
+          }
+        },
+        "FACT-EFAC-002801-EITM-0101-PRODUCES": {
+          "fact_id": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-002801",
+          "object_id": "EITM-0101",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 42
+          }
+        },
+        "FACT-EFAC-001102-EITM-0101-PRODUCES": {
+          "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001102",
+          "object_id": "EITM-0101",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 6
+          }
+        },
+        "FACT-EFAC-000101-EITM-0111-PRODUCES": {
+          "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-000101",
+          "object_id": "EITM-0111",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 33
+          }
+        },
+        "FACT-EFAC-003601-EITM-0169-PRODUCES": {
+          "fact_id": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-003601",
+          "object_id": "EITM-0169",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 5
+          }
+        }
+      },
+      "paths": [],
+      "evidence": {
+        "src:SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-628256:EITM-0111",
+            "content_json": "{\"item_code\": \"EITM-0111\", \"production_lead_time_days\": 33, \"site_id\": \"PS-628256\"}",
+            "mapping_canonical_id": "EITM-0111",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-000101-EITM-0111-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-000101-EITM-0111-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 33,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-000101-EITM-0111-PRODUCES-lead_time_days-33",
+            "value": "33",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0111\", \"production_lead_time_days\": 33, \"site_id\": \"PS-628256\"}",
+                "record_key": "PS-628256:EITM-0111",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-962012:EITM-0032",
+            "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 22, \"site_id\": \"PS-962012\"}",
+            "mapping_canonical_id": "EITM-0032",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-000701-EITM-0032-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-000701-EITM-0032-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 22,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-000701-EITM-0032-PRODUCES-lead_time_days-22",
+            "value": "22",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 22, \"site_id\": \"PS-962012\"}",
+                "record_key": "PS-962012:EITM-0032",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-395523:EITM-0101",
+            "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 6, \"site_id\": \"PS-395523\"}",
+            "mapping_canonical_id": "EITM-0101",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-001102-EITM-0101-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-001102-EITM-0101-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 6,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-001102-EITM-0101-PRODUCES-lead_time_days-6",
+            "value": "6",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 6, \"site_id\": \"PS-395523\"}",
+                "record_key": "PS-395523:EITM-0101",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-729851:EITM-0073",
+            "content_json": "{\"item_code\": \"EITM-0073\", \"production_lead_time_days\": 9, \"site_id\": \"PS-729851\"}",
+            "mapping_canonical_id": "EITM-0073",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-001801-EITM-0073-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-001801-EITM-0073-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 9,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-001801-EITM-0073-PRODUCES-lead_time_days-9",
+            "value": "9",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0073\", \"production_lead_time_days\": 9, \"site_id\": \"PS-729851\"}",
+                "record_key": "PS-729851:EITM-0073",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-655341:EITM-0101": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-655341:EITM-0101",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-655341:EITM-0101",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-655341:EITM-0101",
+            "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 42, \"site_id\": \"PS-655341\"}",
+            "mapping_canonical_id": "EITM-0101",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-002801-EITM-0101-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-002801-EITM-0101-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 42,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-002801-EITM-0101-PRODUCES-lead_time_days-42",
+            "value": "42",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 42, \"site_id\": \"PS-655341\"}",
+                "record_key": "PS-655341:EITM-0101",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-655341:EITM-0101",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-900383:EITM-0169": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-900383:EITM-0169",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-900383:EITM-0169",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-900383:EITM-0169",
+            "content_json": "{\"item_code\": \"EITM-0169\", \"production_lead_time_days\": 5, \"site_id\": \"PS-900383\"}",
+            "mapping_canonical_id": "EITM-0169",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-003601-EITM-0169-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-003601-EITM-0169-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 5,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-003601-EITM-0169-PRODUCES-lead_time_days-5",
+            "value": "5",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0169\", \"production_lead_time_days\": 5, \"site_id\": \"PS-900383\"}",
+                "record_key": "PS-900383:EITM-0169",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-900383:EITM-0169",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-887775:EITM-0032": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-887775:EITM-0032",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-887775:EITM-0032",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-887775:EITM-0032",
+            "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 9, \"site_id\": \"PS-887775\"}",
+            "mapping_canonical_id": "EITM-0032",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-003902-EITM-0032-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-003902-EITM-0032-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 9,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-003902-EITM-0032-PRODUCES-lead_time_days-9",
+            "value": "9",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 9, \"site_id\": \"PS-887775\"}",
+                "record_key": "PS-887775:EITM-0032",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-887775:EITM-0032",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        }
+      },
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": 6,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": "Alternatives within the represented graph only.",
+      "notes": [],
+      "execution_complete": null,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_applicable",
+      "validation_outcome": null,
+      "execution_outcome": null,
+      "vector_search_mode": null,
+      "semantic_relevance": "not_assessed",
+      "semantic_seed_recall": "not_applicable",
+      "structural_complete_for_selected_seeds": null,
+      "global_semantic_completeness": "not_applicable"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "structured",
+    "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+    "computed_results": {
+      "operation": "alternative_sources",
+      "found": true,
+      "strategy": "structured",
+      "payload": {
+        "incident_id": "EINC-004",
+        "items": [
+          {
+            "item_id": "EITM-0032",
+            "item_name": "Item-0032-component",
+            "category": "component",
+            "alternatives": [
+              {
+                "lead_time_days": 9,
+                "supplier_id": "ESUP-0039",
+                "facility_name": "Amber Manchester Campus",
+                "supplier_name": "Amber Sensors Ltd.",
+                "facility_id": "EFAC-003902",
+                "country": "United Kingdom",
+                "city": "Manchester"
+              },
+              {
+                "lead_time_days": 22,
+                "supplier_id": "ESUP-0007",
+                "facility_name": "Granite Wroclaw Works",
+                "supplier_name": "Granite Systems Ltd.",
+                "facility_id": "EFAC-000701",
+                "country": "Poland",
+                "city": "Wroclaw"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          },
+          {
+            "item_id": "EITM-0073",
+            "item_name": "Item-0073-raw_material",
+            "category": "raw_material",
+            "alternatives": [
+              {
+                "lead_time_days": 9,
+                "supplier_id": "ESUP-0018",
+                "facility_name": "Delta Graz Campus",
+                "supplier_name": "Delta Systems S.A.",
+                "facility_id": "EFAC-001801",
+                "country": "Austria",
+                "city": "Graz"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          },
+          {
+            "item_id": "EITM-0083",
+            "item_name": "Item-0083-subassembly",
+            "category": "subassembly",
+            "alternatives": [],
+            "no_known_unaffected_alternative": true
+          },
+          {
+            "item_id": "EITM-0101",
+            "item_name": "Item-0101-subassembly",
+            "category": "subassembly",
+            "alternatives": [
+              {
+                "lead_time_days": 42,
+                "supplier_id": "ESUP-0028",
+                "facility_name": "Nova Wroclaw Campus",
+                "supplier_name": "Nova Systems LLC",
+                "facility_id": "EFAC-002801",
+                "country": "Poland",
+                "city": "Wroclaw"
+              },
+              {
+                "lead_time_days": 6,
+                "supplier_id": "ESUP-0011",
+                "facility_name": "Helix Bilbao Works",
+                "supplier_name": "Helix Metals S.A.",
+                "facility_id": "EFAC-001102",
+                "country": "Spain",
+                "city": "Bilbao"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          },
+          {
+            "item_id": "EITM-0111",
+            "item_name": "Item-0111-component",
+            "category": "component",
+            "alternatives": [
+              {
+                "lead_time_days": 33,
+                "supplier_id": "ESUP-0001",
+                "facility_name": "Nimbus Munich Works",
+                "supplier_name": "Nimbus Electronics Inc.",
+                "facility_id": "EFAC-000101",
+                "country": "Germany",
+                "city": "Munich"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          },
+          {
+            "item_id": "EITM-0169",
+            "item_name": "Item-0169-raw_material",
+            "category": "raw_material",
+            "alternatives": [
+              {
+                "lead_time_days": 5,
+                "supplier_id": "ESUP-0036",
+                "facility_name": "Cedar Stuttgart Factory",
+                "supplier_name": "Cedar Electronics Inc.",
+                "facility_id": "EFAC-003601",
+                "country": "Germany",
+                "city": "Stuttgart"
+              }
+            ],
+            "no_known_unaffected_alternative": false
+          }
+        ]
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003902",
+        "object_id": "EITM-0032",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 9
+        }
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000701",
+        "object_id": "EITM-0032",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 22
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001801",
+        "object_id": "EITM-0073",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 9
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-002801",
+        "object_id": "EITM-0101",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 42
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001102",
+        "object_id": "EITM-0101",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 6
+        }
+      },
+      {
+        "ref_id": "F6",
+        "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000101",
+        "object_id": "EITM-0111",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 33
+        }
+      },
+      {
+        "ref_id": "F7",
+        "fact_id": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003601",
+        "object_id": "EITM-0169",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 5
+        }
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-628256:EITM-0111",
+          "content_json": "{\"item_code\": \"EITM-0111\", \"production_lead_time_days\": 33, \"site_id\": \"PS-628256\"}",
+          "mapping_canonical_id": "EITM-0111",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "attr-support:FACT-EFAC-000101-EITM-0111-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 33,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-000101-EITM-0111-PRODUCES-lead_time_days-33",
+          "value": "33",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0111\", \"production_lead_time_days\": 33, \"site_id\": \"PS-628256\"}",
+              "record_key": "PS-628256:EITM-0111",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-962012:EITM-0032",
+          "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 22, \"site_id\": \"PS-962012\"}",
+          "mapping_canonical_id": "EITM-0032",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E4",
+        "evidence_id": "attr-support:FACT-EFAC-000701-EITM-0032-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 22,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-000701-EITM-0032-PRODUCES-lead_time_days-22",
+          "value": "22",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 22, \"site_id\": \"PS-962012\"}",
+              "record_key": "PS-962012:EITM-0032",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E5",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-395523:EITM-0101",
+          "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 6, \"site_id\": \"PS-395523\"}",
+          "mapping_canonical_id": "EITM-0101",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E6",
+        "evidence_id": "attr-support:FACT-EFAC-001102-EITM-0101-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 6,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-001102-EITM-0101-PRODUCES-lead_time_days-6",
+          "value": "6",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 6, \"site_id\": \"PS-395523\"}",
+              "record_key": "PS-395523:EITM-0101",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E7",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-729851:EITM-0073",
+          "content_json": "{\"item_code\": \"EITM-0073\", \"production_lead_time_days\": 9, \"site_id\": \"PS-729851\"}",
+          "mapping_canonical_id": "EITM-0073",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+      "Does not establish available production capacity.",
+      "Unknown lead times are not ranked as zero."
+    ],
+    "mandatory_qualifications": [
+      "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+      "Does not establish available production capacity.",
+      "Unknown lead times are not ranked as zero."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 7
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0,
+      "supporting_evidence": 7
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 2487,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:supporting_evidence:removed=7"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": null,
+      "global_semantic_completeness": "not_applicable",
+      "semantic_seed_recall": "not_applicable",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 1.027,
+      "original_retrieval_result_bytes": 17043,
+      "assembled_context_bytes": 11155,
+      "n_facts_retained": 7,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 7,
+      "n_references": 18,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "context_size_and_truncation": {
+    "diagnostics": {
+      "assembly_ms": 1.027,
+      "original_retrieval_result_bytes": 17043,
+      "assembled_context_bytes": 11155,
+      "n_facts_retained": 7,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 7,
+      "n_references": 18,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 7
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "Observable sources show these other known producing facilities for items affected by incident EINC-004 at Cobalt Malmo Campus (this is not a capacity guarantee): Amber Manchester Campus (Amber Sensors Ltd.), Granite Wroclaw Works (Granite Systems Ltd.), Delta Graz Campus (Delta Systems S.A.), Nova Wroclaw Campus (Nova Systems LLC), Helix Bilbao Works (Helix Metals S.A.), Nimbus Munich Works (Nimbus Electronics Inc.), and Cedar Stuttgart Factory (Cedar Electronics Inc.).",
+    "references": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7"
+    ],
+    "explanation": "The assembled alternative-sources result lists these producing facilities as known alternatives for the affected items. Some items have no known unaffected alternative in the observable sources, which is an absence claim only and does not prove none exist.",
+    "explanation_references": [
+      "R1",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "Q1",
+      "Q2"
+    ],
+    "limitations": [
+      "This list is drawn from observable sources only and is not a guarantee of available capacity.",
+      "The absence of an alternative for one item means no known unaffected alternative was found in the retrieved sources, not that none exist.",
+      "Unknown lead times are not ranked as zero."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "Observable sources show these other known producing facilities for items affected by incident EINC-004 at Cobalt Malmo Campus (this is not a capacity guarantee): Amber Manchester Campus (Amber Sensors Ltd.), Granite Wroclaw Works (Granite Systems Ltd.), Delta Graz Campus (Delta Systems S.A.), Nova Wroclaw Campus (Nova Systems LLC), Helix Bilbao Works (Helix Metals S.A.), Nimbus Munich Works (Nimbus Electronics Inc.), and Cedar Stuttgart Factory (Cedar Electronics Inc.).",
+      "references": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "explanation": "The assembled alternative-sources result lists these producing facilities as known alternatives for the affected items. Some items have no known unaffected alternative in the observable sources, which is an absence claim only and does not prove none exist.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "Q1",
+        "Q2"
+      ],
+      "limitations": [
+        "This list is drawn from observable sources only and is not a guarantee of available capacity.",
+        "The absence of an alternative for one item means no known unaffected alternative was found in the retrieved sources, not that none exist.",
+        "Unknown lead times are not ranked as zero."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:no_known_unaffected_alternative is absence of kn",
+      "missing_mandatory_qualification_in_generation:Does not establish available production capacity"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.024"
+    ]
+  },
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "generated",
+    "status": "answered_with_qualifications"
+  },
+  "final_answer_text": "Observable sources show these other known producing facilities for items affected by incident EINC-004 at Cobalt Malmo Campus (this is not a capacity guarantee): Amber Manchester Campus (Amber Sensors Ltd.), Granite Wroclaw Works (Granite Systems Ltd.), Delta Graz Campus (Delta Systems S.A.), Nova Wroclaw Campus (Nova Systems LLC), Helix Bilbao Works (Helix Metals S.A.), Nimbus Munich Works (Nimbus Electronics Inc.), and Cedar Stuttgart Factory (Cedar Electronics Inc.).\n\nThe assembled alternative-sources result lists these producing facilities as known alternatives for the affected items. Some items have no known unaffected alternative in the observable sources, which is an absence claim only and does not prove none exist.\n\nReferences: F1, F2, F3, F4, F5, F6, F7, R1, Q1, Q2\n\nLimitations:\n- This list is drawn from observable sources only and is not a guarantee of available capacity.\n- The absence of an alternative for one item means no known unaffected alternative was found in the retrieved sources, not that none exist.\n- Unknown lead times are not ranked as zero.\n- no_known_unaffected_alternative is absence of known alternatives, not proof none exist.\n- Does not establish available production capacity.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "Observable sources show these other known producing facilities for items affected by incident EINC-004 at Cobalt Malmo Campus (this is not a capacity guarantee): Amber Manchester Campus (Amber Sensors Ltd.), Granite Wroclaw Works (Granite Systems Ltd.), Delta Graz Campus (Delta Systems S.A.), Nova Wroclaw Campus (Nova Systems LLC), Helix Bilbao Works (Helix Metals S.A.), Nimbus Munich Works (Nimbus Electronics Inc.), and Cedar Stuttgart Factory (Cedar Electronics Inc.).\n\nThe assembled alternative-sources result lists these producing facilities as known alternatives for the affected items. Some items have no known unaffected alternative in the observable sources, which is an absence claim only and does not prove none exist.\n\nReferences: F1, F2, F3, F4, F5, F6, F7, R1, Q1, Q2\n\nLimitations:\n- This list is drawn from observable sources only and is not a guarantee of available capacity.\n- The absence of an alternative for one item means no known unaffected alternative was found in the retrieved sources, not that none exist.\n- Unknown lead times are not ranked as zero.\n- no_known_unaffected_alternative is absence of known alternatives, not proof none exist.\n- Does not establish available production capacity.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "R1",
+      "Q1",
+      "Q2"
+    ],
+    "mandatory_qualifications": [
+      "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+      "Does not establish available production capacity.",
+      "Unknown lead times are not ranked as zero."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "qa_result": {
+    "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+      "structured_selection": {
+        "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+        "status": "operation_selected",
+        "operation": "alternative_sources",
+        "parameters": {
+          "incident_id": "EINC-004"
+        },
+        "selected_entity_ids": [
+          "EINC-004"
+        ],
+        "assumptions": [
+          "EINC-004 is the intended natural-disaster incident seed.",
+          "Cobalt Malmo Campus is the facility context referenced by the question, but the selected operation is incident-seeded."
+        ],
+        "entity_candidates": [
+          {
+            "entity_id": "EINC-004",
+            "entity_type": "Incident",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "EINC-004",
+            "match_method": "exact_id",
+            "match_score": 100.0
+          },
+          {
+            "entity_id": "EFAC-002901",
+            "entity_type": "Facility",
+            "canonical_name": "Cobalt Malmo Campus",
+            "description": null,
+            "matched_surface": "Cobalt Malmo Campus",
+            "match_method": "exact_name",
+            "match_score": 98.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "operation_selected",
+          "operation": "alternative_sources",
+          "parameters": [
+            {
+              "key": "incident_id",
+              "value": "EINC-004"
+            }
+          ],
+          "selected_entity_ids": [
+            "EINC-004"
+          ],
+          "assumptions": [
+            "EINC-004 is the intended natural-disaster incident seed.",
+            "Cobalt Malmo Campus is the facility context referenced by the question, but the selected operation is incident-seeded."
+          ],
+          "notes": [
+            "The question asks for known alternative producing facilities for items produced at facilities affected by the incident; this matches Q6.",
+            "Capacity is explicitly not guaranteed, which aligns with the operation qualifications."
+          ]
+        },
+        "validation_errors": [],
+        "notes": [
+          "The question asks for known alternative producing facilities for items produced at facilities affected by the incident; this matches Q6.",
+          "Capacity is explicitly not guaranteed, which aligns with the operation qualifications."
+        ],
+        "source": "llm"
+      }
+    },
+    "retrieval_result": {
+      "query": {
+        "operation": "alternative_sources",
+        "entity_id": null,
+        "entity_type": null,
+        "facility_id": null,
+        "item_id": null,
+        "incident_id": "EINC-004",
+        "fact_id": null,
+        "predicate": null,
+        "subject_id": null,
+        "object_id": null,
+        "max_bom_depth": null,
+        "attribute_name": null,
+        "context": {
+          "include_paths": true,
+          "include_provenance": true,
+          "include_non_accepted": true,
+          "max_explained_entities": 10,
+          "max_paths_per_entity": 1
+        },
+        "effective_max_bom_depth": null,
+        "strategy": "structured",
+        "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+        "cypher": null,
+        "parameters": null,
+        "generation_status": null,
+        "generation_trace": null
+      },
+      "answer": {
+        "operation": "alternative_sources",
+        "found": true,
+        "payload": {
+          "incident_id": "EINC-004",
+          "items": [
+            {
+              "item_id": "EITM-0032",
+              "item_name": "Item-0032-component",
+              "category": "component",
+              "alternatives": [
+                {
+                  "lead_time_days": 9,
+                  "supplier_id": "ESUP-0039",
+                  "facility_name": "Amber Manchester Campus",
+                  "supplier_name": "Amber Sensors Ltd.",
+                  "facility_id": "EFAC-003902",
+                  "country": "United Kingdom",
+                  "city": "Manchester"
+                },
+                {
+                  "lead_time_days": 22,
+                  "supplier_id": "ESUP-0007",
+                  "facility_name": "Granite Wroclaw Works",
+                  "supplier_name": "Granite Systems Ltd.",
+                  "facility_id": "EFAC-000701",
+                  "country": "Poland",
+                  "city": "Wroclaw"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            },
+            {
+              "item_id": "EITM-0073",
+              "item_name": "Item-0073-raw_material",
+              "category": "raw_material",
+              "alternatives": [
+                {
+                  "lead_time_days": 9,
+                  "supplier_id": "ESUP-0018",
+                  "facility_name": "Delta Graz Campus",
+                  "supplier_name": "Delta Systems S.A.",
+                  "facility_id": "EFAC-001801",
+                  "country": "Austria",
+                  "city": "Graz"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly",
+              "category": "subassembly",
+              "alternatives": [],
+              "no_known_unaffected_alternative": true
+            },
+            {
+              "item_id": "EITM-0101",
+              "item_name": "Item-0101-subassembly",
+              "category": "subassembly",
+              "alternatives": [
+                {
+                  "lead_time_days": 42,
+                  "supplier_id": "ESUP-0028",
+                  "facility_name": "Nova Wroclaw Campus",
+                  "supplier_name": "Nova Systems LLC",
+                  "facility_id": "EFAC-002801",
+                  "country": "Poland",
+                  "city": "Wroclaw"
+                },
+                {
+                  "lead_time_days": 6,
+                  "supplier_id": "ESUP-0011",
+                  "facility_name": "Helix Bilbao Works",
+                  "supplier_name": "Helix Metals S.A.",
+                  "facility_id": "EFAC-001102",
+                  "country": "Spain",
+                  "city": "Bilbao"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            },
+            {
+              "item_id": "EITM-0111",
+              "item_name": "Item-0111-component",
+              "category": "component",
+              "alternatives": [
+                {
+                  "lead_time_days": 33,
+                  "supplier_id": "ESUP-0001",
+                  "facility_name": "Nimbus Munich Works",
+                  "supplier_name": "Nimbus Electronics Inc.",
+                  "facility_id": "EFAC-000101",
+                  "country": "Germany",
+                  "city": "Munich"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            },
+            {
+              "item_id": "EITM-0169",
+              "item_name": "Item-0169-raw_material",
+              "category": "raw_material",
+              "alternatives": [
+                {
+                  "lead_time_days": 5,
+                  "supplier_id": "ESUP-0036",
+                  "facility_name": "Cedar Stuttgart Factory",
+                  "supplier_name": "Cedar Electronics Inc.",
+                  "facility_id": "EFAC-003601",
+                  "country": "Germany",
+                  "city": "Stuttgart"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            }
+          ]
+        },
+        "qualifications": [
+          "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+          "Does not establish available production capacity.",
+          "Unknown lead times are not ranked as zero."
+        ]
+      },
+      "context": {
+        "entities": {},
+        "facts": {
+          "FACT-EFAC-003902-EITM-0032-PRODUCES": {
+            "fact_id": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-003902",
+            "object_id": "EITM-0032",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 9
+            }
+          },
+          "FACT-EFAC-000701-EITM-0032-PRODUCES": {
+            "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-000701",
+            "object_id": "EITM-0032",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 22
+            }
+          },
+          "FACT-EFAC-001801-EITM-0073-PRODUCES": {
+            "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-001801",
+            "object_id": "EITM-0073",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 9
+            }
+          },
+          "FACT-EFAC-002801-EITM-0101-PRODUCES": {
+            "fact_id": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-002801",
+            "object_id": "EITM-0101",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 42
+            }
+          },
+          "FACT-EFAC-001102-EITM-0101-PRODUCES": {
+            "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-001102",
+            "object_id": "EITM-0101",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 6
+            }
+          },
+          "FACT-EFAC-000101-EITM-0111-PRODUCES": {
+            "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-000101",
+            "object_id": "EITM-0111",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 33
+            }
+          },
+          "FACT-EFAC-003601-EITM-0169-PRODUCES": {
+            "fact_id": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-003601",
+            "object_id": "EITM-0169",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 5
+            }
+          }
+        },
+        "paths": [],
+        "evidence": {
+          "src:SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111": {
+            "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-628256:EITM-0111",
+              "content_json": "{\"item_code\": \"EITM-0111\", \"production_lead_time_days\": 33, \"site_id\": \"PS-628256\"}",
+              "mapping_canonical_id": "EITM-0111",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EFAC-000101-EITM-0111-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-EFAC-000101-EITM-0111-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 33,
+              "attr_fact_id": "ATTR-fact-FACT-EFAC-000101-EITM-0111-PRODUCES-lead_time_days-33",
+              "value": "33",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"EITM-0111\", \"production_lead_time_days\": 33, \"site_id\": \"PS-628256\"}",
+                  "record_key": "PS-628256:EITM-0111",
+                  "record_uid": "SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032": {
+            "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-962012:EITM-0032",
+              "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 22, \"site_id\": \"PS-962012\"}",
+              "mapping_canonical_id": "EITM-0032",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EFAC-000701-EITM-0032-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-EFAC-000701-EITM-0032-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 22,
+              "attr_fact_id": "ATTR-fact-FACT-EFAC-000701-EITM-0032-PRODUCES-lead_time_days-22",
+              "value": "22",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 22, \"site_id\": \"PS-962012\"}",
+                  "record_key": "PS-962012:EITM-0032",
+                  "record_uid": "SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101": {
+            "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-395523:EITM-0101",
+              "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 6, \"site_id\": \"PS-395523\"}",
+              "mapping_canonical_id": "EITM-0101",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EFAC-001102-EITM-0101-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-EFAC-001102-EITM-0101-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 6,
+              "attr_fact_id": "ATTR-fact-FACT-EFAC-001102-EITM-0101-PRODUCES-lead_time_days-6",
+              "value": "6",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 6, \"site_id\": \"PS-395523\"}",
+                  "record_key": "PS-395523:EITM-0101",
+                  "record_uid": "SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073": {
+            "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-729851:EITM-0073",
+              "content_json": "{\"item_code\": \"EITM-0073\", \"production_lead_time_days\": 9, \"site_id\": \"PS-729851\"}",
+              "mapping_canonical_id": "EITM-0073",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EFAC-001801-EITM-0073-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-EFAC-001801-EITM-0073-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 9,
+              "attr_fact_id": "ATTR-fact-FACT-EFAC-001801-EITM-0073-PRODUCES-lead_time_days-9",
+              "value": "9",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"EITM-0073\", \"production_lead_time_days\": 9, \"site_id\": \"PS-729851\"}",
+                  "record_key": "PS-729851:EITM-0073",
+                  "record_uid": "SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-procurement-sourcing-PS-655341:EITM-0101": {
+            "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-655341:EITM-0101",
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-655341:EITM-0101",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-655341:EITM-0101",
+              "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 42, \"site_id\": \"PS-655341\"}",
+              "mapping_canonical_id": "EITM-0101",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EFAC-002801-EITM-0101-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-EFAC-002801-EITM-0101-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 42,
+              "attr_fact_id": "ATTR-fact-FACT-EFAC-002801-EITM-0101-PRODUCES-lead_time_days-42",
+              "value": "42",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 42, \"site_id\": \"PS-655341\"}",
+                  "record_key": "PS-655341:EITM-0101",
+                  "record_uid": "SRC-m6_development-procurement-sourcing-PS-655341:EITM-0101",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-procurement-sourcing-PS-900383:EITM-0169": {
+            "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-900383:EITM-0169",
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-900383:EITM-0169",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-900383:EITM-0169",
+              "content_json": "{\"item_code\": \"EITM-0169\", \"production_lead_time_days\": 5, \"site_id\": \"PS-900383\"}",
+              "mapping_canonical_id": "EITM-0169",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EFAC-003601-EITM-0169-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-EFAC-003601-EITM-0169-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 5,
+              "attr_fact_id": "ATTR-fact-FACT-EFAC-003601-EITM-0169-PRODUCES-lead_time_days-5",
+              "value": "5",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"EITM-0169\", \"production_lead_time_days\": 5, \"site_id\": \"PS-900383\"}",
+                  "record_key": "PS-900383:EITM-0169",
+                  "record_uid": "SRC-m6_development-procurement-sourcing-PS-900383:EITM-0169",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          },
+          "src:SRC-m6_development-procurement-sourcing-PS-887775:EITM-0032": {
+            "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-887775:EITM-0032",
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+            "attribute_name": null,
+            "supports_canonical_attribute": null,
+            "payload": {
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-887775:EITM-0032",
+              "source_system": "procurement",
+              "record_type": "sourcing",
+              "record_key": "PS-887775:EITM-0032",
+              "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 9, \"site_id\": \"PS-887775\"}",
+              "mapping_canonical_id": "EITM-0032",
+              "mapping_method": null,
+              "mapping_reason": null
+            }
+          },
+          "attr-support:FACT-EFAC-003902-EITM-0032-PRODUCES:lead_time_days:None": {
+            "evidence_id": "attr-support:FACT-EFAC-003902-EITM-0032-PRODUCES:lead_time_days:None",
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+            "attribute_name": "lead_time_days",
+            "supports_canonical_attribute": true,
+            "payload": {
+              "canonical_value": 9,
+              "attr_fact_id": "ATTR-fact-FACT-EFAC-003902-EITM-0032-PRODUCES-lead_time_days-9",
+              "value": "9",
+              "value_type": "int",
+              "matches_canonical": true,
+              "decision_evidence": [],
+              "structured_evidence": [
+                {
+                  "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 9, \"site_id\": \"PS-887775\"}",
+                  "record_key": "PS-887775:EITM-0032",
+                  "record_uid": "SRC-m6_development-procurement-sourcing-PS-887775:EITM-0032",
+                  "kind": "source_record",
+                  "source_system": "procurement"
+                }
+              ]
+            }
+          }
+        },
+        "alternate_claims": [],
+        "non_accepted_claims": [],
+        "explained_entity_ids": []
+      },
+      "coverage": {
+        "answer_complete_within_scope": true,
+        "answer_entities_total": 6,
+        "answer_entities_with_paths": null,
+        "supporting_paths_returned": 0,
+        "supporting_paths_exhaustive": null,
+        "path_selection_policy": null,
+        "max_bom_depth": null,
+        "reachability_beyond_bound_assessed": false,
+        "provenance_requested": true,
+        "provenance_availability": "full",
+        "context_truncated": false,
+        "structural_exposure_only": null,
+        "knowledge_scope_qualification": "Alternatives within the represented graph only.",
+        "notes": [],
+        "execution_complete": null,
+        "result_truncated": false,
+        "semantic_correctness": "not_assessed",
+        "supporting_fact_coverage": "not_applicable",
+        "validation_outcome": null,
+        "execution_outcome": null,
+        "vector_search_mode": null,
+        "semantic_relevance": "not_assessed",
+        "semantic_seed_recall": "not_applicable",
+        "structural_complete_for_selected_seeds": null,
+        "global_semantic_completeness": "not_applicable"
+      }
+    },
+    "assembled_context": {
+      "policy_version": "m5.4-context-assemble-v1",
+      "strategy": "structured",
+      "question": "For items produced at facilities affected by natural-disaster incident EINC-004 at Cobalt Malmo Campus, which other known producing facilities exist in the observable sources (not a capacity guarantee)?",
+      "computed_results": {
+        "operation": "alternative_sources",
+        "found": true,
+        "strategy": "structured",
+        "payload": {
+          "incident_id": "EINC-004",
+          "items": [
+            {
+              "item_id": "EITM-0032",
+              "item_name": "Item-0032-component",
+              "category": "component",
+              "alternatives": [
+                {
+                  "lead_time_days": 9,
+                  "supplier_id": "ESUP-0039",
+                  "facility_name": "Amber Manchester Campus",
+                  "supplier_name": "Amber Sensors Ltd.",
+                  "facility_id": "EFAC-003902",
+                  "country": "United Kingdom",
+                  "city": "Manchester"
+                },
+                {
+                  "lead_time_days": 22,
+                  "supplier_id": "ESUP-0007",
+                  "facility_name": "Granite Wroclaw Works",
+                  "supplier_name": "Granite Systems Ltd.",
+                  "facility_id": "EFAC-000701",
+                  "country": "Poland",
+                  "city": "Wroclaw"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            },
+            {
+              "item_id": "EITM-0073",
+              "item_name": "Item-0073-raw_material",
+              "category": "raw_material",
+              "alternatives": [
+                {
+                  "lead_time_days": 9,
+                  "supplier_id": "ESUP-0018",
+                  "facility_name": "Delta Graz Campus",
+                  "supplier_name": "Delta Systems S.A.",
+                  "facility_id": "EFAC-001801",
+                  "country": "Austria",
+                  "city": "Graz"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            },
+            {
+              "item_id": "EITM-0083",
+              "item_name": "Item-0083-subassembly",
+              "category": "subassembly",
+              "alternatives": [],
+              "no_known_unaffected_alternative": true
+            },
+            {
+              "item_id": "EITM-0101",
+              "item_name": "Item-0101-subassembly",
+              "category": "subassembly",
+              "alternatives": [
+                {
+                  "lead_time_days": 42,
+                  "supplier_id": "ESUP-0028",
+                  "facility_name": "Nova Wroclaw Campus",
+                  "supplier_name": "Nova Systems LLC",
+                  "facility_id": "EFAC-002801",
+                  "country": "Poland",
+                  "city": "Wroclaw"
+                },
+                {
+                  "lead_time_days": 6,
+                  "supplier_id": "ESUP-0011",
+                  "facility_name": "Helix Bilbao Works",
+                  "supplier_name": "Helix Metals S.A.",
+                  "facility_id": "EFAC-001102",
+                  "country": "Spain",
+                  "city": "Bilbao"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            },
+            {
+              "item_id": "EITM-0111",
+              "item_name": "Item-0111-component",
+              "category": "component",
+              "alternatives": [
+                {
+                  "lead_time_days": 33,
+                  "supplier_id": "ESUP-0001",
+                  "facility_name": "Nimbus Munich Works",
+                  "supplier_name": "Nimbus Electronics Inc.",
+                  "facility_id": "EFAC-000101",
+                  "country": "Germany",
+                  "city": "Munich"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            },
+            {
+              "item_id": "EITM-0169",
+              "item_name": "Item-0169-raw_material",
+              "category": "raw_material",
+              "alternatives": [
+                {
+                  "lead_time_days": 5,
+                  "supplier_id": "ESUP-0036",
+                  "facility_name": "Cedar Stuttgart Factory",
+                  "supplier_name": "Cedar Electronics Inc.",
+                  "facility_id": "EFAC-003601",
+                  "country": "Germany",
+                  "city": "Stuttgart"
+                }
+              ],
+              "no_known_unaffected_alternative": false
+            }
+          ]
+        },
+        "counts": {}
+      },
+      "supporting_facts": [
+        {
+          "ref_id": "F1",
+          "fact_id": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-003902",
+          "object_id": "EITM-0032",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 9
+          }
+        },
+        {
+          "ref_id": "F2",
+          "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-000701",
+          "object_id": "EITM-0032",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 22
+          }
+        },
+        {
+          "ref_id": "F3",
+          "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001801",
+          "object_id": "EITM-0073",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 9
+          }
+        },
+        {
+          "ref_id": "F4",
+          "fact_id": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-002801",
+          "object_id": "EITM-0101",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 42
+          }
+        },
+        {
+          "ref_id": "F5",
+          "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001102",
+          "object_id": "EITM-0101",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 6
+          }
+        },
+        {
+          "ref_id": "F6",
+          "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-000101",
+          "object_id": "EITM-0111",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 33
+          }
+        },
+        {
+          "ref_id": "F7",
+          "fact_id": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-003601",
+          "object_id": "EITM-0169",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 5
+          }
+        }
+      ],
+      "supporting_paths": [],
+      "supporting_evidence": [
+        {
+          "ref_id": "E1",
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-628256:EITM-0111",
+            "content_json": "{\"item_code\": \"EITM-0111\", \"production_lead_time_days\": 33, \"site_id\": \"PS-628256\"}",
+            "mapping_canonical_id": "EITM-0111",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        {
+          "ref_id": "E2",
+          "evidence_id": "attr-support:FACT-EFAC-000101-EITM-0111-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 33,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-000101-EITM-0111-PRODUCES-lead_time_days-33",
+            "value": "33",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0111\", \"production_lead_time_days\": 33, \"site_id\": \"PS-628256\"}",
+                "record_key": "PS-628256:EITM-0111",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        {
+          "ref_id": "E3",
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-962012:EITM-0032",
+            "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 22, \"site_id\": \"PS-962012\"}",
+            "mapping_canonical_id": "EITM-0032",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        {
+          "ref_id": "E4",
+          "evidence_id": "attr-support:FACT-EFAC-000701-EITM-0032-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 22,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-000701-EITM-0032-PRODUCES-lead_time_days-22",
+            "value": "22",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0032\", \"production_lead_time_days\": 22, \"site_id\": \"PS-962012\"}",
+                "record_key": "PS-962012:EITM-0032",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        {
+          "ref_id": "E5",
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-395523:EITM-0101",
+            "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 6, \"site_id\": \"PS-395523\"}",
+            "mapping_canonical_id": "EITM-0101",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        {
+          "ref_id": "E6",
+          "evidence_id": "attr-support:FACT-EFAC-001102-EITM-0101-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 6,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-001102-EITM-0101-PRODUCES-lead_time_days-6",
+            "value": "6",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0101\", \"production_lead_time_days\": 6, \"site_id\": \"PS-395523\"}",
+                "record_key": "PS-395523:EITM-0101",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        {
+          "ref_id": "E7",
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-729851:EITM-0073",
+            "content_json": "{\"item_code\": \"EITM-0073\", \"production_lead_time_days\": 9, \"site_id\": \"PS-729851\"}",
+            "mapping_canonical_id": "EITM-0073",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        }
+      ],
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "qualifications": [
+        "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+        "Does not establish available production capacity.",
+        "Unknown lead times are not ranked as zero."
+      ],
+      "mandatory_qualifications": [
+        "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+        "Does not establish available production capacity.",
+        "Unknown lead times are not ranked as zero."
+      ],
+      "truncation": {
+        "result_ids_truncated": false,
+        "omitted_result_id_count": 0,
+        "omitted_units": {
+          "facts": 0,
+          "paths": 0,
+          "evidence": 0,
+          "alternate_claims": 0,
+          "non_accepted_claims": 0,
+          "result_ids": 0,
+          "supporting_evidence": 7
+        },
+        "paths_exhaustive": null,
+        "context_truncated_flag": false,
+        "result_truncated_flag": false
+      },
+      "included_result_ids": [],
+      "omitted_result_ids": [],
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 7
+      },
+      "budget": {
+        "max_context_tokens": 3500,
+        "estimated_context_tokens": 2487,
+        "token_estimator": "chars_div_4",
+        "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+        "notes": [
+          "budget_trimmed:supporting_evidence:removed=7"
+        ]
+      },
+      "answerability": {
+        "retrieval_found": true,
+        "empty_result_set": false,
+        "execution_outcome": null,
+        "validation_outcome": null,
+        "generation_status": null,
+        "global_semantic_completeness": "not_applicable",
+        "semantic_seed_recall": "not_applicable",
+        "provenance_availability": "full",
+        "context_truncated": false,
+        "result_truncated": false
+      },
+      "diagnostics": {
+        "assembly_ms": 1.027,
+        "original_retrieval_result_bytes": 17043,
+        "assembled_context_bytes": 11155,
+        "n_facts_retained": 7,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 7,
+        "n_references": 18,
+        "policy_version": "m5.4-context-assemble-v1"
+      }
+    },
+    "reference_registry": {
+      "schema_version": "m5.4-refs-v1",
+      "entries": {
+        "R1": {
+          "ref_id": "R1",
+          "kind": "computed_result",
+          "role": "computational_trace",
+          "original_identity": "alternative_sources",
+          "summary": "Authoritative computed retrieval answer (not source prose).",
+          "payload": {
+            "operation": "alternative_sources",
+            "counts": {},
+            "found": true
+          }
+        },
+        "F1": {
+          "ref_id": "F1",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+          "summary": "PRODUCES EFAC-003902->EITM-0032",
+          "payload": {
+            "fact_id": "FACT-EFAC-003902-EITM-0032-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-003902",
+            "object_id": "EITM-0032",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 9
+            }
+          }
+        },
+        "F2": {
+          "ref_id": "F2",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+          "summary": "PRODUCES EFAC-000701->EITM-0032",
+          "payload": {
+            "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-000701",
+            "object_id": "EITM-0032",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 22
+            }
+          }
+        },
+        "F3": {
+          "ref_id": "F3",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+          "summary": "PRODUCES EFAC-001801->EITM-0073",
+          "payload": {
+            "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-001801",
+            "object_id": "EITM-0073",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 9
+            }
+          }
+        },
+        "F4": {
+          "ref_id": "F4",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+          "summary": "PRODUCES EFAC-002801->EITM-0101",
+          "payload": {
+            "fact_id": "FACT-EFAC-002801-EITM-0101-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-002801",
+            "object_id": "EITM-0101",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 42
+            }
+          }
+        },
+        "F5": {
+          "ref_id": "F5",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+          "summary": "PRODUCES EFAC-001102->EITM-0101",
+          "payload": {
+            "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-001102",
+            "object_id": "EITM-0101",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 6
+            }
+          }
+        },
+        "F6": {
+          "ref_id": "F6",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+          "summary": "PRODUCES EFAC-000101->EITM-0111",
+          "payload": {
+            "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-000101",
+            "object_id": "EITM-0111",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 33
+            }
+          }
+        },
+        "F7": {
+          "ref_id": "F7",
+          "kind": "fact",
+          "role": "canonical_support",
+          "original_identity": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+          "summary": "PRODUCES EFAC-003601->EITM-0169",
+          "payload": {
+            "fact_id": "FACT-EFAC-003601-EITM-0169-PRODUCES",
+            "predicate": "PRODUCES",
+            "subject_id": "EFAC-003601",
+            "object_id": "EITM-0169",
+            "relationship_exists": true,
+            "canonical_fact_node_exists": true,
+            "relationship_attributes": {
+              "lead_time_days": 5
+            }
+          }
+        },
+        "E1": {
+          "ref_id": "E1",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "src:SRC-m6_development-procurement-sourcing-PS-628256:EITM-0111",
+          "summary": "structured_source fact=FACT-EFAC-000101-EITM-0111-PRODUCES",
+          "payload": {
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES"
+          }
+        },
+        "E2": {
+          "ref_id": "E2",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "attr-support:FACT-EFAC-000101-EITM-0111-PRODUCES:lead_time_days:None",
+          "summary": "attribute_support fact=FACT-EFAC-000101-EITM-0111-PRODUCES",
+          "payload": {
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-000101-EITM-0111-PRODUCES"
+          }
+        },
+        "E3": {
+          "ref_id": "E3",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "src:SRC-m6_development-procurement-sourcing-PS-962012:EITM-0032",
+          "summary": "structured_source fact=FACT-EFAC-000701-EITM-0032-PRODUCES",
+          "payload": {
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES"
+          }
+        },
+        "E4": {
+          "ref_id": "E4",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "attr-support:FACT-EFAC-000701-EITM-0032-PRODUCES:lead_time_days:None",
+          "summary": "attribute_support fact=FACT-EFAC-000701-EITM-0032-PRODUCES",
+          "payload": {
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-000701-EITM-0032-PRODUCES"
+          }
+        },
+        "E5": {
+          "ref_id": "E5",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "src:SRC-m6_development-procurement-sourcing-PS-395523:EITM-0101",
+          "summary": "structured_source fact=FACT-EFAC-001102-EITM-0101-PRODUCES",
+          "payload": {
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES"
+          }
+        },
+        "E6": {
+          "ref_id": "E6",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "attr-support:FACT-EFAC-001102-EITM-0101-PRODUCES:lead_time_days:None",
+          "summary": "attribute_support fact=FACT-EFAC-001102-EITM-0101-PRODUCES",
+          "payload": {
+            "kind": "attribute_support",
+            "fact_id": "FACT-EFAC-001102-EITM-0101-PRODUCES"
+          }
+        },
+        "E7": {
+          "ref_id": "E7",
+          "kind": "evidence",
+          "role": "canonical_support",
+          "original_identity": "src:SRC-m6_development-procurement-sourcing-PS-729851:EITM-0073",
+          "summary": "structured_source fact=FACT-EFAC-001801-EITM-0073-PRODUCES",
+          "payload": {
+            "kind": "structured_source",
+            "fact_id": "FACT-EFAC-001801-EITM-0073-PRODUCES"
+          }
+        },
+        "Q1": {
+          "ref_id": "Q1",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+          "payload": {
+            "text": "no_known_unaffected_alternative is absence of known alternatives, not proof none exist."
+          }
+        },
+        "Q2": {
+          "ref_id": "Q2",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Does not establish available production capacity.",
+          "payload": {
+            "text": "Does not establish available production capacity."
+          }
+        },
+        "Q3": {
+          "ref_id": "Q3",
+          "kind": "qualification",
+          "role": "related_context",
+          "original_identity": null,
+          "summary": "Unknown lead times are not ranked as zero.",
+          "payload": {
+            "text": "Unknown lead times are not ranked as zero."
+          }
+        }
+      }
+    },
+    "generation": {
+      "status": "answered_with_qualifications",
+      "answer": "Observable sources show these other known producing facilities for items affected by incident EINC-004 at Cobalt Malmo Campus (this is not a capacity guarantee): Amber Manchester Campus (Amber Sensors Ltd.), Granite Wroclaw Works (Granite Systems Ltd.), Delta Graz Campus (Delta Systems S.A.), Nova Wroclaw Campus (Nova Systems LLC), Helix Bilbao Works (Helix Metals S.A.), Nimbus Munich Works (Nimbus Electronics Inc.), and Cedar Stuttgart Factory (Cedar Electronics Inc.).",
+      "references": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "explanation": "The assembled alternative-sources result lists these producing facilities as known alternatives for the affected items. Some items have no known unaffected alternative in the observable sources, which is an absence claim only and does not prove none exist.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "Q1",
+        "Q2"
+      ],
+      "limitations": [
+        "This list is drawn from observable sources only and is not a guarantee of available capacity.",
+        "The absence of an alternative for one item means no known unaffected alternative was found in the retrieved sources, not that none exist.",
+        "Unknown lead times are not ranked as zero."
+      ],
+      "computed_field_echo": {},
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "Observable sources show these other known producing facilities for items affected by incident EINC-004 at Cobalt Malmo Campus (this is not a capacity guarantee): Amber Manchester Campus (Amber Sensors Ltd.), Granite Wroclaw Works (Granite Systems Ltd.), Delta Graz Campus (Delta Systems S.A.), Nova Wroclaw Campus (Nova Systems LLC), Helix Bilbao Works (Helix Metals S.A.), Nimbus Munich Works (Nimbus Electronics Inc.), and Cedar Stuttgart Factory (Cedar Electronics Inc.).",
+        "references": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7"
+        ],
+        "explanation": "The assembled alternative-sources result lists these producing facilities as known alternatives for the affected items. Some items have no known unaffected alternative in the observable sources, which is an absence claim only and does not prove none exist.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "Q1",
+          "Q2"
+        ],
+        "limitations": [
+          "This list is drawn from observable sources only and is not a guarantee of available capacity.",
+          "The absence of an alternative for one item means no known unaffected alternative was found in the retrieved sources, not that none exist.",
+          "Unknown lead times are not ranked as zero."
+        ],
+        "computed_field_echo": []
+      },
+      "source": "llm",
+      "prompt_version": "m5.4-answer-gen-v1"
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:no_known_unaffected_alternative is absence of kn",
+        "missing_mandatory_qualification_in_generation:Does not establish available production capacity"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.024"
+      ]
+    },
+    "rendered": {
+      "text": "Observable sources show these other known producing facilities for items affected by incident EINC-004 at Cobalt Malmo Campus (this is not a capacity guarantee): Amber Manchester Campus (Amber Sensors Ltd.), Granite Wroclaw Works (Granite Systems Ltd.), Delta Graz Campus (Delta Systems S.A.), Nova Wroclaw Campus (Nova Systems LLC), Helix Bilbao Works (Helix Metals S.A.), Nimbus Munich Works (Nimbus Electronics Inc.), and Cedar Stuttgart Factory (Cedar Electronics Inc.).\n\nThe assembled alternative-sources result lists these producing facilities as known alternatives for the affected items. Some items have no known unaffected alternative in the observable sources, which is an absence claim only and does not prove none exist.\n\nReferences: F1, F2, F3, F4, F5, F6, F7, R1, Q1, Q2\n\nLimitations:\n- This list is drawn from observable sources only and is not a guarantee of available capacity.\n- The absence of an alternative for one item means no known unaffected alternative was found in the retrieved sources, not that none exist.\n- Unknown lead times are not ranked as zero.\n- no_known_unaffected_alternative is absence of known alternatives, not proof none exist.\n- Does not establish available production capacity.",
+      "status": "answered_with_qualifications",
+      "references_cited": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "R1",
+        "Q1",
+        "Q2"
+      ],
+      "mandatory_qualifications": [
+        "no_known_unaffected_alternative is absence of known alternatives, not proof none exist.",
+        "Does not establish available production capacity.",
+        "Unknown lead times are not ranked as zero."
+      ],
+      "computed_values_injected": {},
+      "presentation": "generated"
+    },
+    "diagnostics": {
+      "assembly": {
+        "assembly_ms": 1.027,
+        "original_retrieval_result_bytes": 17043,
+        "assembled_context_bytes": 11155,
+        "n_facts_retained": 7,
+        "n_paths_retained": 0,
+        "n_evidence_retained": 7,
+        "n_references": 18,
+        "policy_version": "m5.4-context-assemble-v1"
+      },
+      "generation": {
+        "cache_status": "miss_paid",
+        "latency_ms": 1798.063,
+        "cost_usd": 0.00535575,
+        "input_tokens": 5425,
+        "output_tokens": 286,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "Observable sources show these other known producing facilities for items affected by incident EINC-004 at Cobalt Malmo Campus (this is not a capacity guarantee): Amber Manchester Campus (Amber Sensors Ltd.), Granite Wroclaw Works (Granite Systems Ltd.), Delta Graz Campus (Delta Systems S.A.), Nova Wroclaw Campus (Nova Systems LLC), Helix Bilbao Works (Helix Metals S.A.), Nimbus Munich Works (Nimbus Electronics Inc.), and Cedar Stuttgart Factory (Cedar Electronics Inc.).",
+          "references": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "explanation": "The assembled alternative-sources result lists these producing facilities as known alternatives for the affected items. Some items have no known unaffected alternative in the observable sources, which is an absence claim only and does not prove none exist.",
+          "explanation_references": [
+            "R1",
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7",
+            "Q1",
+            "Q2"
+          ],
+          "limitations": [
+            "This list is drawn from observable sources only and is not a guarantee of available capacity.",
+            "The absence of an alternative for one item means no known unaffected alternative was found in the retrieved sources, not that none exist.",
+            "Unknown lead times are not ranked as zero."
+          ],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 16335
+      },
+      "validation": {
+        "schema_valid": true,
+        "references_valid": true,
+        "computed_fields_consistent": true,
+        "mandatory_qualifications_preserved": false,
+        "status_consistent_with_retrieval": true,
+        "truncation_disclosed": true,
+        "used_generated_answer": true,
+        "used_deterministic_fallback": false,
+        "semantic_entailment": "not_assessed",
+        "issues": [
+          "missing_mandatory_qualification_in_generation:no_known_unaffected_alternative is absence of kn",
+          "missing_mandatory_qualification_in_generation:Does not establish available production capacity"
+        ],
+        "notes": [
+          "Validation checks schema/references/computed echoes/mandatory quals.",
+          "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+          "validation_ms=0.024"
+        ]
+      },
+      "serialized_qa_result_bytes_estimate": 52
+    },
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 1.027,
+      "original_retrieval_result_bytes": 17043,
+      "assembled_context_bytes": 11155,
+      "n_facts_retained": 7,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 7,
+      "n_references": 18,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 1798.063,
+      "cost_usd": 0.00535575,
+      "input_tokens": 5425,
+      "output_tokens": 286,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "Observable sources show these other known producing facilities for items affected by incident EINC-004 at Cobalt Malmo Campus (this is not a capacity guarantee): Amber Manchester Campus (Amber Sensors Ltd.), Granite Wroclaw Works (Granite Systems Ltd.), Delta Graz Campus (Delta Systems S.A.), Nova Wroclaw Campus (Nova Systems LLC), Helix Bilbao Works (Helix Metals S.A.), Nimbus Munich Works (Nimbus Electronics Inc.), and Cedar Stuttgart Factory (Cedar Electronics Inc.).",
+        "references": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7"
+        ],
+        "explanation": "The assembled alternative-sources result lists these producing facilities as known alternatives for the affected items. Some items have no known unaffected alternative in the observable sources, which is an absence claim only and does not prove none exist.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "Q1",
+          "Q2"
+        ],
+        "limitations": [
+          "This list is drawn from observable sources only and is not a guarantee of available capacity.",
+          "The absence of an alternative for one item means no known unaffected alternative was found in the retrieved sources, not that none exist.",
+          "Unknown lead times are not ranked as zero."
+        ],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 16335
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:no_known_unaffected_alternative is absence of kn",
+        "missing_mandatory_qualification_in_generation:Does not establish available production capacity"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.024"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 52
+  },
+  "latency_ms": 3426.754,
+  "ledger_spend_usd_after": 0.4069465000000001,
+  "executed_at": "2026-12-13T04:48:42.328598+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}

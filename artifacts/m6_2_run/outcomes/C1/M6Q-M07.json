@@ -1,0 +1,238 @@
+{
+  "schema_version": "m6.2-primary-outcome-1.0.0",
+  "question_id": "M6Q-M07",
+  "system_id": "C1",
+  "question_text": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "runtime_input": {
+    "question_id": "M6Q-M07",
+    "question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+    "strategy": "structured"
+  },
+  "interpretation_and_selection": {
+    "strategy": "structured",
+    "question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+    "structured_selection": {
+      "question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+      "status": "unsupported_composition",
+      "operation": null,
+      "parameters": {},
+      "selected_entity_ids": [
+        "GITM-0038",
+        "GITM-0080",
+        "GITM-0122",
+        "GITM-0164"
+      ],
+      "assumptions": [],
+      "entity_candidates": [
+        {
+          "entity_id": "GITM-0038",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "pump impeller",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0080",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "pump impeller",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0122",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "pump impeller",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        },
+        {
+          "entity_id": "GITM-0164",
+          "entity_type": "Item",
+          "canonical_name": null,
+          "description": null,
+          "matched_surface": "pump impeller",
+          "match_method": "exact_alias",
+          "match_score": 95.0
+        }
+      ],
+      "known_entities": [],
+      "model_output": {
+        "status": "unsupported_composition",
+        "operation": null,
+        "parameters": [],
+        "selected_entity_ids": [
+          "GITM-0038",
+          "GITM-0080",
+          "GITM-0122",
+          "GITM-0164"
+        ],
+        "assumptions": [],
+        "notes": [
+          "The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.",
+          "The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously."
+        ]
+      },
+      "validation_errors": [
+        "The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.",
+        "The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously."
+      ],
+      "notes": [
+        "The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.",
+        "The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously."
+      ],
+      "source": "llm"
+    },
+    "selection_failed": true
+  },
+  "complete_retrieval_result": null,
+  "assembled_generation_context": null,
+  "context_size_and_truncation": null,
+  "raw_generation": null,
+  "validation": null,
+  "deterministic_fallback_status": {
+    "used_fallback": false,
+    "presentation": "deterministic_non_answer",
+    "status": "abstained_unsupported"
+  },
+  "final_answer_text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.; The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously.\n\nQualifications:\n- The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.\n- The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously.",
+  "final_status": "abstained_unsupported",
+  "rendered": {
+    "text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.; The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously.\n\nQualifications:\n- The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.\n- The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously.",
+    "status": "abstained_unsupported",
+    "references_cited": [],
+    "mandatory_qualifications": [
+      "The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.",
+      "The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_non_answer"
+  },
+  "qa_result": {
+    "question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+    "strategy": "structured",
+    "retrieval_trace": {
+      "strategy": "structured",
+      "question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+      "structured_selection": {
+        "question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+        "status": "unsupported_composition",
+        "operation": null,
+        "parameters": {},
+        "selected_entity_ids": [
+          "GITM-0038",
+          "GITM-0080",
+          "GITM-0122",
+          "GITM-0164"
+        ],
+        "assumptions": [],
+        "entity_candidates": [
+          {
+            "entity_id": "GITM-0038",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "pump impeller",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0080",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "pump impeller",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0122",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "pump impeller",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          },
+          {
+            "entity_id": "GITM-0164",
+            "entity_type": "Item",
+            "canonical_name": null,
+            "description": null,
+            "matched_surface": "pump impeller",
+            "match_method": "exact_alias",
+            "match_score": 95.0
+          }
+        ],
+        "known_entities": [],
+        "model_output": {
+          "status": "unsupported_composition",
+          "operation": null,
+          "parameters": [],
+          "selected_entity_ids": [
+            "GITM-0038",
+            "GITM-0080",
+            "GITM-0122",
+            "GITM-0164"
+          ],
+          "assumptions": [],
+          "notes": [
+            "The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.",
+            "The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously."
+          ]
+        },
+        "validation_errors": [
+          "The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.",
+          "The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously."
+        ],
+        "notes": [
+          "The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.",
+          "The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously."
+        ],
+        "source": "llm"
+      },
+      "selection_failed": true
+    },
+    "retrieval_result": null,
+    "assembled_context": null,
+    "reference_registry": null,
+    "generation": null,
+    "validation": null,
+    "rendered": {
+      "text": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.; The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously.\n\nQualifications:\n- The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.\n- The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously.",
+      "status": "abstained_unsupported",
+      "references_cited": [],
+      "mandatory_qualifications": [
+        "The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.",
+        "The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously."
+      ],
+      "computed_values_injected": {},
+      "presentation": "deterministic_non_answer"
+    },
+    "diagnostics": {},
+    "usage": {
+      "paid_calls": 0,
+      "mode": "offline_m54a"
+    }
+  },
+  "retrieval_mutated_by_assembly": false,
+  "usage": {
+    "paid_calls": 0,
+    "mode": "offline_m54a"
+  },
+  "diagnostics": {},
+  "latency_ms": 1234.347,
+  "ledger_spend_usd_after": 0.4675217500000002,
+  "executed_at": "2026-12-13T04:49:11.410726+00:00",
+  "notes": [
+    "Final delivered answer is rendered.answer_text, not hidden computed results.",
+    "Complete retrieval result is stored before context truncation.",
+    "Artifact completeness patch: final delivered text copied from rendered.text; no regeneration."
+  ]
+}
