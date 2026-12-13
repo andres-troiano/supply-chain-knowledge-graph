@@ -1,0 +1,676 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-M07",
+  "condition": "seed_local",
+  "question_text": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+      "semantic_subquery": "Identify the compact pump impeller component and find pending orders that depend on it through any transitive dependency chain.",
+      "requested_seed_type": "any",
+      "structural_operation": "transitive_dependencies",
+      "filters": {
+        "description": "compact pump impeller"
+      },
+      "constraints": [
+        "find pending orders",
+        "depend on it transitively"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected the item matching 'compact pump impeller'. No order-related candidate units were provided, only item and production assertions.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:EITM-0080"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Item",
+        "entity_id": "EITM-0080",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Item:EITM-0080"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "n_matched_assertions": 0,
+    "n_excluded_claims": 0
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Item:EITM-0080"
+    ],
+    "n_matched_assertions": 0,
+    "n_excluded_claims": 0,
+    "local_entity_ids": [
+      "EFAC-001402",
+      "EFAC-003201",
+      "EITM-0056",
+      "EITM-0080"
+    ],
+    "local_fact_ids": [
+      "FACT-EFAC-001402-EITM-0080-PRODUCES",
+      "FACT-EFAC-003201-EITM-0080-PRODUCES",
+      "FACT-EITM-0056-EITM-0080-USED_IN"
+    ],
+    "n_local_facts": 3,
+    "n_evidence": 6,
+    "n_non_accepted": 0,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+          "semantic_subquery": "Identify the compact pump impeller component and find pending orders that depend on it through any transitive dependency chain.",
+          "requested_seed_type": "any",
+          "structural_operation": "transitive_dependencies",
+          "filters": {
+            "description": "compact pump impeller"
+          },
+          "constraints": [
+            "find pending orders",
+            "depend on it transitively"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected the item matching 'compact pump impeller'. No order-related candidate units were provided, only item and production assertions.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Item:EITM-0080"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0080",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Item:EITM-0080"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "matched_assertions": [],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+        ],
+        "aggregated_answer": {
+          "operation": "transitive_dependencies",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-001402",
+            "EFAC-003201",
+            "EITM-0056",
+            "EITM-0080"
+          ],
+          "local_fact_ids": [
+            "FACT-EFAC-001402-EITM-0080-PRODUCES",
+            "FACT-EFAC-003201-EITM-0080-PRODUCES",
+            "FACT-EITM-0056-EITM-0080-USED_IN"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EFAC-001402-EITM-0080-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001402",
+        "object_id": "EITM-0080",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 11
+        }
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-003201-EITM-0080-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003201",
+        "object_id": "EITM-0080",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 23
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EITM-0056-EITM-0080-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0056",
+        "object_id": "EITM-0080",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-658263:EITM-0080",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-001402-EITM-0080-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-658263:EITM-0080",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-658263:EITM-0080",
+          "content_json": "{\"item_code\": \"EITM-0080\", \"production_lead_time_days\": 11, \"site_id\": \"PS-658263\"}",
+          "mapping_canonical_id": "EITM-0080",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "asrt:EDOC011:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-001402-EITM-0080-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC011:A1",
+          "disposition": "eligible_relationship_corroboration",
+          "reason_codes_json": "[\"relationship_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC011:A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 138, \"quote\": \"As before, Granite Busan Foundry manufactures pump impeller, compact type.\", \"start\": 64}]",
+          "document_id": "EDOC011",
+          "content_hash": "2f551393d8c3d3b3810ccc0784fd0766d26cf4a095917df96e7b2ca02396dcb2",
+          "title": "Network update",
+          "resolved_evidence_spans": [
+            {
+              "quote": "As before, Granite Busan Foundry manufactures pump impeller, compact type.",
+              "start": 64,
+              "end": 138,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 138,
+              "quote": "As before, Granite Busan Foundry manufactures pump impeller, compact type.",
+              "start": 64
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "attr-support:FACT-EFAC-001402-EITM-0080-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-001402-EITM-0080-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 11,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-001402-EITM-0080-PRODUCES-lead_time_days-11",
+          "value": "11",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0080\", \"production_lead_time_days\": 11, \"site_id\": \"PS-658263\"}",
+              "record_key": "PS-658263:EITM-0080",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-658263:EITM-0080",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E4",
+        "evidence_id": "asrt:EDOC012:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-003201-EITM-0080-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC012:A1",
+          "disposition": "eligible_novel_fact",
+          "reason_codes_json": "[\"eligible_novel_produces\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC012:A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 156, \"quote\": \"Nova Manchester Factory has confirmed that it produces pump impeller, compact type.\", \"start\": 73}, {\"end\": 190, \"quote\": \"Lead time for this item: 23 days.\", \"start\": 157}]",
+          "document_id": "EDOC012",
+          "content_hash": "da75ee41d141debd4d67fe0168ae18c8b836818e9a047e3a25975dc821236b9d",
+          "title": "Supply update: pump impeller, compact type from Nova Manchester Factory",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Nova Manchester Factory has confirmed that it produces pump impeller, compact type.",
+              "start": 73,
+              "end": 156,
+              "resolution": "span_resolved"
+            },
+            {
+              "quote": "Lead time for this item: 23 days.",
+              "start": 157,
+              "end": 190,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 156,
+              "quote": "Nova Manchester Factory has confirmed that it produces pump impeller, compact type.",
+              "start": 73
+            },
+            {
+              "end": 190,
+              "quote": "Lead time for this item: 23 days.",
+              "start": 157
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E5",
+        "evidence_id": "attr-support:FACT-EFAC-003201-EITM-0080-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-003201-EITM-0080-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 23,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-003201-EITM-0080-PRODUCES-lead_time_days-23",
+          "value": "23",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [
+            {
+              "assertion_uid": "EDOC012:A1",
+              "document_id": "EDOC012",
+              "evidence_spans_json": "[{\"end\": 156, \"quote\": \"Nova Manchester Factory has confirmed that it produces pump impeller, compact type.\", \"start\": 73}, {\"end\": 190, \"quote\": \"Lead time for this item: 23 days.\", \"start\": 157}]",
+              "kind": "decision",
+              "decision_uid": "DEC-EDOC012:A1"
+            }
+          ],
+          "structured_evidence": []
+        }
+      },
+      {
+        "ref_id": "E6",
+        "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0056:EITM-0080",
+        "kind": "structured_source",
+        "fact_id": "FACT-EITM-0056-EITM-0080-USED_IN",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-erp-bom-EITM-0056:EITM-0080",
+          "source_system": "erp",
+          "record_type": "bom",
+          "record_key": "EITM-0056:EITM-0080",
+          "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0056:EITM-0080\"}",
+          "mapping_canonical_id": null,
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 2417,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.463,
+      "original_retrieval_result_bytes": 12596,
+      "assembled_context_bytes": 10922,
+      "n_facts_retained": 3,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 6,
+      "n_references": 16,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The compact pump impeller is entity:Item:EITM-0080. The retrieved context supports two producers for it: EFAC-001402 and EFAC-003201. It also shows one direct USED_IN relation: EITM-0056 -> EITM-0080. However, the assembled context does not provide any pending order entities or a transitive dependency chain from this item to pending orders, so I cannot identify pending orders that depend on it from the supplied context alone.",
+    "references": [
+      "R1",
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "explanation": "The semantic retrieval selected EITM-0080 as the item matching 'compact pump impeller'. Canonical support includes two PRODUCES facts and one USED_IN fact. The answerable portion is therefore the item identity and its supported local relations. The request to determine which pending orders depend on it transitively is not satisfied by the supplied context because no pending order entities or transitive dependency path to orders are present, and the retrieval is explicitly seed-local rather than a global exhaustive answer.",
+    "explanation_references": [
+      "R1",
+      "F1",
+      "F2",
+      "F3",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "limitations": [
+      "No pending order entities are provided in the assembled context.",
+      "No transitive dependency chain to pending orders is available in the supplied context.",
+      "The retrieval is seed-local and not exhaustive.",
+      "Semantic seed recall is unknown; absence of orders in the result does not prove none exist."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The compact pump impeller is entity:Item:EITM-0080. The retrieved context supports two producers for it: EFAC-001402 and EFAC-003201. It also shows one direct USED_IN relation: EITM-0056 -> EITM-0080. However, the assembled context does not provide any pending order entities or a transitive dependency chain from this item to pending orders, so I cannot identify pending orders that depend on it from the supplied context alone.",
+      "references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "explanation": "The semantic retrieval selected EITM-0080 as the item matching 'compact pump impeller'. Canonical support includes two PRODUCES facts and one USED_IN fact. The answerable portion is therefore the item identity and its supported local relations. The request to determine which pending orders depend on it transitively is not satisfied by the supplied context because no pending order entities or transitive dependency path to orders are present, and the retrieval is explicitly seed-local rather than a global exhaustive answer.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "No pending order entities are provided in the assembled context.",
+        "No transitive dependency chain to pending orders is available in the supplied context.",
+        "The retrieval is seed-local and not exhaustive.",
+        "Semantic seed recall is unknown; absence of orders in the result does not prove none exist."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.033"
+    ]
+  },
+  "final_answer_text": "The compact pump impeller is entity:Item:EITM-0080. The retrieved context supports two producers for it: EFAC-001402 and EFAC-003201. It also shows one direct USED_IN relation: EITM-0056 -> EITM-0080. However, the assembled context does not provide any pending order entities or a transitive dependency chain from this item to pending orders, so I cannot identify pending orders that depend on it from the supplied context alone.\n\nThe semantic retrieval selected EITM-0080 as the item matching 'compact pump impeller'. Canonical support includes two PRODUCES facts and one USED_IN fact. The answerable portion is therefore the item identity and its supported local relations. The request to determine which pending orders depend on it transitively is not satisfied by the supplied context because no pending order entities or transitive dependency path to orders are present, and the retrieval is explicitly seed-local rather than a global exhaustive answer.\n\nReferences: R1, F1, F2, F3, Q4, Q5, Q6\n\nLimitations:\n- No pending order entities are provided in the assembled context.\n- No transitive dependency chain to pending orders is available in the supplied context.\n- The retrieval is seed-local and not exhaustive.\n- Semantic seed recall is unknown; absence of orders in the result does not prove none exist.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "The compact pump impeller is entity:Item:EITM-0080. The retrieved context supports two producers for it: EFAC-001402 and EFAC-003201. It also shows one direct USED_IN relation: EITM-0056 -> EITM-0080. However, the assembled context does not provide any pending order entities or a transitive dependency chain from this item to pending orders, so I cannot identify pending orders that depend on it from the supplied context alone.\n\nThe semantic retrieval selected EITM-0080 as the item matching 'compact pump impeller'. Canonical support includes two PRODUCES facts and one USED_IN fact. The answerable portion is therefore the item identity and its supported local relations. The request to determine which pending orders depend on it transitively is not satisfied by the supplied context because no pending order entities or transitive dependency path to orders are present, and the retrieval is explicitly seed-local rather than a global exhaustive answer.\n\nReferences: R1, F1, F2, F3, Q4, Q5, Q6\n\nLimitations:\n- No pending order entities are provided in the assembled context.\n- No transitive dependency chain to pending orders is available in the supplied context.\n- The retrieval is seed-local and not exhaustive.\n- Semantic seed recall is unknown; absence of orders in the result does not prove none exist.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "R1",
+      "F1",
+      "F2",
+      "F3",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.463,
+      "original_retrieval_result_bytes": 12596,
+      "assembled_context_bytes": 10922,
+      "n_facts_retained": 3,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 6,
+      "n_references": 16,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2071.653,
+      "cost_usd": 0.0051165,
+      "input_tokens": 4878,
+      "output_tokens": 324,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The compact pump impeller is entity:Item:EITM-0080. The retrieved context supports two producers for it: EFAC-001402 and EFAC-003201. It also shows one direct USED_IN relation: EITM-0056 -> EITM-0080. However, the assembled context does not provide any pending order entities or a transitive dependency chain from this item to pending orders, so I cannot identify pending orders that depend on it from the supplied context alone.",
+        "references": [
+          "R1",
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "explanation": "The semantic retrieval selected EITM-0080 as the item matching 'compact pump impeller'. Canonical support includes two PRODUCES facts and one USED_IN fact. The answerable portion is therefore the item identity and its supported local relations. The request to determine which pending orders depend on it transitively is not satisfied by the supplied context because no pending order entities or transitive dependency path to orders are present, and the retrieval is explicitly seed-local rather than a global exhaustive answer.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "F2",
+          "F3",
+          "Q4",
+          "Q5",
+          "Q6"
+        ],
+        "limitations": [
+          "No pending order entities are provided in the assembled context.",
+          "No transitive dependency chain to pending orders is available in the supplied context.",
+          "The retrieval is seed-local and not exhaustive.",
+          "Semantic seed recall is unknown; absence of orders in the result does not prove none exist."
+        ],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 15664
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+        "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+        "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+        "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.033"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 52
+  },
+  "latency_ms": 2076.193,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 2071.653,
+    "cost_usd": 0.0051165,
+    "input_tokens": 4878,
+    "output_tokens": 324,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The compact pump impeller is entity:Item:EITM-0080. The retrieved context supports two producers for it: EFAC-001402 and EFAC-003201. It also shows one direct USED_IN relation: EITM-0056 -> EITM-0080. However, the assembled context does not provide any pending order entities or a transitive dependency chain from this item to pending orders, so I cannot identify pending orders that depend on it from the supplied context alone.",
+      "references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "explanation": "The semantic retrieval selected EITM-0080 as the item matching 'compact pump impeller'. Canonical support includes two PRODUCES facts and one USED_IN fact. The answerable portion is therefore the item identity and its supported local relations. The request to determine which pending orders depend on it transitively is not satisfied by the supplied context because no pending order entities or transitive dependency path to orders are present, and the retrieval is explicitly seed-local rather than a global exhaustive answer.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "No pending order entities are provided in the assembled context.",
+        "No transitive dependency chain to pending orders is available in the supplied context.",
+        "The retrieval is seed-local and not exhaustive.",
+        "Semantic seed recall is unknown; absence of orders in the result does not prove none exist."
+      ],
+      "computed_field_echo": []
+    },
+    "estimated_prompt_chars": 15664
+  },
+  "ledger_spend_usd_after": 0.015591
+}

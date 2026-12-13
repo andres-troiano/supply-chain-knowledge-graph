@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "parsed": {
+    "status": "answered_with_qualifications",
+    "answer": "The structurally exposed customer identified in the supplied context is EFAC-003801 (Summit Eindhoven Factory). One supporting evidence path is: F1 (FACT-EINC-002-EFAC-003801, AFFECTS EINC-002 -> EFAC-003801) supported by E1 (structured_source mapping incident EINC-002 to EFAC-003801).",
+    "references": [
+      "F1",
+      "E1"
+    ],
+    "explanation": "The context provides a canonical incident-to-facility fact showing EINC-002 affects EFAC-003801, and a structured source record mapping the incident to that facility. However, the context also explicitly warns that seed-local retrieval and structural exposure do not establish exhaustive discovery or broader customer impact beyond the supplied evidence.",
+    "explanation_references": [
+      "F1",
+      "E1",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "limitations": [
+      "Structural exposure is the retrieved relationship here; it should not be treated as proof of operational delay or as exhaustive customer discovery.",
+      "The context contains a non-accepted negative production claim (E2/N1) that is not positive support for exposure.",
+      "Semantic seed recall is unknown, so absence of additional customers in the context does not prove none exist."
+    ],
+    "computed_field_echo": []
+  },
+  "model": "gpt-5.4-mini-2026-03-17"
+}

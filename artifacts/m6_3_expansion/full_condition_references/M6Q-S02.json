@@ -1,0 +1,181 @@
+{
+  "question_id": "M6Q-S02",
+  "source_outcome": "artifacts/m6_2_run/outcomes/C3/M6Q-S02.json",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+      "semantic_subquery": "Find customers structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and retrieve one evidence path supporting the exposure relationship.",
+      "requested_seed_type": "Incident",
+      "structural_operation": "exposed_customers",
+      "filters": {
+        "incident_id": "EINC-002",
+        "facility_name": "Summit Eindhoven Factory"
+      },
+      "constraints": [
+        "Provide one supporting evidence path"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "EINC-002 matches the incident in the question; EFAC-003801 is Summit Eindhoven Factory.",
+        "EDOC007:A1 supports an exposure path by stating Summit Eindhoven Factory does not produce compact cooling fan, which is relevant for tracing customer exposure if the incident concerns that item or downstream supply impact.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Incident:EINC-002",
+        "entity:Facility:EFAC-003801",
+        "assertion:EDOC007:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "EINC-002",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:EINC-002"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 1
+  },
+  "full_knowledge": {
+    "interpretation": {
+      "original_question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+      "semantic_subquery": "Find customers structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and retrieve one evidence path supporting the exposure relationship.",
+      "requested_seed_type": "Incident",
+      "structural_operation": "exposed_customers",
+      "filters": {
+        "incident_id": "EINC-002",
+        "facility_name": "Summit Eindhoven Factory"
+      },
+      "constraints": [
+        "Provide one supporting evidence path"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "EINC-002 matches the incident in the question; EFAC-003801 is Summit Eindhoven Factory.",
+        "EDOC007:A1 supports an exposure path by stating Summit Eindhoven Factory does not produce compact cooling fan, which is relevant for tracing customer exposure if the incident concerns that item or downstream supply impact.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Incident:EINC-002",
+        "entity:Facility:EFAC-003801",
+        "assertion:EDOC007:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "EINC-002",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:EINC-002"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "fact_ids": [
+      "FACT-ECUS-006-EORD-0001-PLACES",
+      "FACT-ECUS-010-EORD-0011-PLACES",
+      "FACT-ECUS-011-EORD-0059-PLACES",
+      "FACT-ECUS-017-EORD-0032-PLACES",
+      "FACT-ECUS-022-EORD-0031-PLACES",
+      "FACT-ECUS-023-EORD-0004-PLACES",
+      "FACT-ECUS-025-EORD-0017-PLACES",
+      "FACT-ECUS-025-EORD-0034-PLACES",
+      "FACT-ECUS-033-EORD-0040-PLACES",
+      "FACT-ECUS-036-EORD-0065-PLACES",
+      "FACT-EFAC-003801-EITM-0041-PRODUCES",
+      "FACT-EFAC-003801-EITM-0124-PRODUCES",
+      "FACT-EFAC-003801-EITM-0156-PRODUCES",
+      "FACT-EFAC-003801-EITM-0194-PRODUCES",
+      "FACT-EINC-002-EFAC-003801",
+      "FACT-EITM-0041-EITM-0078-USED_IN",
+      "FACT-EITM-0078-EORD-0001-REQUIRED_BY",
+      "FACT-EITM-0078-EORD-0031-REQUIRED_BY",
+      "FACT-EITM-0124-EITM-0132-USED_IN",
+      "FACT-EITM-0132-EORD-0004-REQUIRED_BY",
+      "FACT-EITM-0132-EORD-0034-REQUIRED_BY",
+      "FACT-EITM-0156-EORD-0017-REQUIRED_BY",
+      "FACT-EITM-0156-EORD-0032-REQUIRED_BY",
+      "FACT-EITM-0156-EORD-0040-REQUIRED_BY",
+      "FACT-EITM-0156-EORD-0059-REQUIRED_BY",
+      "FACT-EITM-0156-EORD-0065-REQUIRED_BY",
+      "FACT-EITM-0194-EITM-0198-USED_IN",
+      "FACT-EITM-0198-EORD-0011-REQUIRED_BY"
+    ],
+    "n_facts": 28,
+    "n_paths": 10,
+    "n_evidence": 32,
+    "computed_ids": [],
+    "aggregated_keys": [
+      "distinct_customer_count",
+      "distinct_customer_ids",
+      "operation",
+      "per_seed"
+    ],
+    "assembled_bytes": 14832,
+    "assembled_tokens_estimate": 3708,
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 5,
+        "evidence": 12,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 20,
+        "supporting_paths": 5
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "final_status": "answered_with_qualifications",
+    "final_answer_text": "The structurally exposed customers for incident EINC-002 at Summit Eindhoven Factory are ECUS-001, ECUS-004, ECUS-006, ECUS-009, ECUS-010, ECUS-011, ECUS-013, ECUS-014, ECUS-017, ECUS-018, ECUS-019, ECUS-020, ECUS-021, ECUS-022, ECUS-023, ECUS-025, ECUS-027, ECUS-029, ECUS-030, ECUS-033, ECUS-034, ECUS-035, ECUS-036, and ECUS-039. One supporting evidence path is: EINC-002 AFFECTS EFAC-003801; EFAC-003801 PRODUCES EITM-0041; EITM-0041 USED_IN EITM-0078; EITM-0078 REQUIRED_BY EORD-0001; ECUS-006 PLACES EORD-0001.\n\nThis answer uses the authoritative computed exposure result for incident EINC-002 and provides one supporting path from the supplied canonical facts. The path shows a chain from the incident to the affected factory, from the factory to a produced item, then to a downstream item and order placed by a customer. The exposure result is structurally derived and should be treated with the supplied qualifications.\n\nReferences: F1, F2, F3, F4, F5, R1\n\nLimitations:\n- Structural exposure only; the context explicitly says structural completeness is conditional on selected seeds and traversal scope.\n- The provided path is one supporting evidence path, not an exhaustive proof of all exposed customers.\n- Do not treat semantic retrieval completeness as established.\n- Distinct customer/customer count in the computed result is authoritative; do not recompute.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: distinct_customer_count=0"
+  },
+  "final_answer_text": "The structurally exposed customers for incident EINC-002 at Summit Eindhoven Factory are ECUS-001, ECUS-004, ECUS-006, ECUS-009, ECUS-010, ECUS-011, ECUS-013, ECUS-014, ECUS-017, ECUS-018, ECUS-019, ECUS-020, ECUS-021, ECUS-022, ECUS-023, ECUS-025, ECUS-027, ECUS-029, ECUS-030, ECUS-033, ECUS-034, ECUS-035, ECUS-036, and ECUS-039. One supporting evidence path is: EINC-002 AFFECTS EFAC-003801; EFAC-003801 PRODUCES EITM-0041; EITM-0041 USED_IN EITM-0078; EITM-0078 REQUIRED_BY EORD-0001; ECUS-006 PLACES EORD-0001.\n\nThis answer uses the authoritative computed exposure result for incident EINC-002 and provides one supporting path from the supplied canonical facts. The path shows a chain from the incident to the affected factory, from the factory to a produced item, then to a downstream item and order placed by a customer. The exposure result is structurally derived and should be treated with the supplied qualifications.\n\nReferences: F1, F2, F3, F4, F5, R1\n\nLimitations:\n- Structural exposure only; the context explicitly says structural completeness is conditional on selected seeds and traversal scope.\n- The provided path is one supporting evidence path, not an exhaustive proof of all exposed customers.\n- Do not treat semantic retrieval completeness as established.\n- Distinct customer/customer count in the computed result is authoritative; do not recompute.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: distinct_customer_count=0",
+  "final_status": "answered_with_qualifications",
+  "note": "Captured primary C3 outcome reused as the full expansion condition. Not regenerated."
+}

@@ -297,6 +297,44 @@ def test_e02_schema_unavailability_is_not_epistemic_success():
     assert schema_only.diagnostic_class == "unsupported_query_is_not_epistemic_conclusion"
 
 
+def test_m07_scores_empty_pending_order_set_not_item_id():
+    q = _q(
+        "M6Q-M07",
+        {
+            "type": "set_equality",
+            "ids_path": "references/sets/M6Q-M07.json",
+            "empty_allowed": True,
+            "also_require_item_identification": True,
+        },
+        family="semantic",
+    )
+    success = score_delivered_answer(
+        question=q,
+        outcome=_out(
+            "C3",
+            "The compact pump impeller is EITM-0080. The transitive dependency search found no pending orders depending on it.",
+            "answered_with_qualifications",
+        ),
+        index=INDEX,
+        response_id="M6Q-M07::C3",
+    )
+    abstain = score_delivered_answer(
+        question=q,
+        outcome=_out(
+            "A",
+            "The compact pump impeller is EITM-0080, but I cannot determine which pending orders depend on it.",
+            "abstained_insufficient_context",
+        ),
+        index=INDEX,
+        response_id="M6Q-M07::A",
+    )
+    assert success.strict_success is True
+    assert success.extracted["predicted_ids"] == []
+    assert success.extracted["kind"] == "order"
+    assert abstain.strict_success is False
+    assert abstain.diagnostic_class == "incorrect_abstention"
+
+
 def test_scoring_uses_only_delivered_text():
     q = _q("M6Q-L07", {"type": "exact_id", "item_id": "EITM-0020"})
     score = score_delivered_answer(

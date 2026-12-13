@@ -1,0 +1,754 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-M01",
+  "condition": "seed_local",
+  "question_text": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+      "semantic_subquery": "Find the catalog product corresponding to a low-noise motor stator description, and identify one producing facility from structured sources.",
+      "requested_seed_type": "any",
+      "structural_operation": "facility_production",
+      "filters": {
+        "description": "low-noise motor stator"
+      },
+      "constraints": [
+        "Need one facility that produces the matched catalog product according to structured sources"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": true,
+      "unresolved": true,
+      "unsupported": false,
+      "notes": [
+        "The exact product match is not uniquely determined from the query alone; structured-source validation is needed to confirm the catalog product and a producing facility."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "EITM-0148 matches the low-noise motor stator catalog product.",
+        "EDOC036:A1 and EDOC098:A1 directly state production of the low-noise motor stator / motor stator, low-noise type.",
+        "EDOC084:A1 is a broader production statement for motor stator and is less specific but still relevant.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:EITM-0148",
+        "assertion:EDOC036:A1",
+        "assertion:EDOC098:A1",
+        "assertion:EDOC084:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-000202",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:EDOC098:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-EFAC-000202-EITM-0148-PRODUCES"
+        ],
+        "matched_predicates": [
+          "PRODUCES"
+        ],
+        "matched_assertion_uids": [
+          "EDOC098:A1"
+        ],
+        "notes": [
+          "facility_from_produces_assertion"
+        ]
+      }
+    ],
+    "n_matched_assertions": 3,
+    "n_excluded_claims": 2
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Facility:EFAC-000202"
+    ],
+    "n_matched_assertions": 3,
+    "n_excluded_claims": 2,
+    "local_entity_ids": [
+      "DOCINC-EDOC004-EV1",
+      "EFAC-000202",
+      "EITM-0087",
+      "EITM-0148",
+      "EITM-0161",
+      "ESUP-0002"
+    ],
+    "local_fact_ids": [
+      "FACT-DOCINC-EDOC004-EV1-EFAC-000202",
+      "FACT-EFAC-000202-EITM-0087-PRODUCES",
+      "FACT-EFAC-000202-EITM-0148-PRODUCES",
+      "FACT-EFAC-000202-EITM-0161-PRODUCES",
+      "FACT-ESUP-0002-EFAC-000202-OPERATES"
+    ],
+    "n_local_facts": 5,
+    "n_evidence": 13,
+    "n_non_accepted": 3,
+    "n_alternate": 1,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+          "semantic_subquery": "Find the catalog product corresponding to a low-noise motor stator description, and identify one producing facility from structured sources.",
+          "requested_seed_type": "any",
+          "structural_operation": "facility_production",
+          "filters": {
+            "description": "low-noise motor stator"
+          },
+          "constraints": [
+            "Need one facility that produces the matched catalog product according to structured sources"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": true,
+          "unresolved": true,
+          "unsupported": false,
+          "notes": [
+            "The exact product match is not uniquely determined from the query alone; structured-source validation is needed to confirm the catalog product and a producing facility."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EITM-0148 matches the low-noise motor stator catalog product.",
+            "EDOC036:A1 and EDOC098:A1 directly state production of the low-noise motor stator / motor stator, low-noise type.",
+            "EDOC084:A1 is a broader production statement for motor stator and is less specific but still relevant.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Item:EITM-0148",
+            "assertion:EDOC036:A1",
+            "assertion:EDOC098:A1",
+            "assertion:EDOC084:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-000202",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC098:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-000202-EITM-0148-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC098:A1"
+            ],
+            "notes": [
+              "facility_from_produces_assertion"
+            ]
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC036:A1",
+            "document_id": "EDOC036",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_canonical_id": "EFAC-000601",
+            "object_canonical_id": "EITM-0148",
+            "unit_id": "assertion:EDOC036:A1",
+            "evidence_quotes": [
+              "Nordic Graz Campus remains an established producer of low-noise motor stator.",
+              "Lead time for this item: 16 days."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC098:A1",
+            "document_id": "EDOC098",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_relationship_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-000202-EITM-0148-PRODUCES",
+            "subject_canonical_id": "EFAC-000202",
+            "object_canonical_id": "EITM-0148",
+            "unit_id": "assertion:EDOC098:A1",
+            "evidence_quotes": [
+              "Nordic Austin Campus remains an established producer of motor stator, low-noise type."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC084:A1",
+            "document_id": "EDOC084",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "ambiguous_entity",
+            "support_role": "unresolved",
+            "materialization_status": "withheld",
+            "fact_id": null,
+            "subject_canonical_id": "EFAC-000601",
+            "object_canonical_id": null,
+            "unit_id": "assertion:EDOC084:A1",
+            "evidence_quotes": [
+              "Nordic Graz Campus continues to produce motor stator.",
+              "Production lead time stands at 10 days."
+            ]
+          }
+        ],
+        "excluded_claims": [
+          {
+            "assertion_uid": "EDOC036:A1",
+            "reason": "disposition:attribute_conflict",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_id": "EFAC-000601",
+            "object_id": "EITM-0148",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC036:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          },
+          {
+            "assertion_uid": "EDOC084:A1",
+            "reason": "disposition:ambiguous_entity",
+            "disposition": "ambiguous_entity",
+            "support_role": "unresolved",
+            "materialization_status": "withheld",
+            "fact_id": null,
+            "subject_id": "EFAC-000601",
+            "object_id": null,
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC084:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        ],
+        "unsupported_mapping_cases": [
+          "entity_type_incompatible_with_operation:Item:facility_production:EITM-0148"
+        ],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}.",
+          "produces_scope_preserved:facility=EFAC-000202:item=EITM-0148:fact=FACT-EFAC-000202-EITM-0148-PRODUCES"
+        ],
+        "aggregated_answer": {
+          "operation": "facility_production",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "DOCINC-EDOC004-EV1",
+            "EFAC-000202",
+            "EITM-0087",
+            "EITM-0148",
+            "EITM-0161",
+            "ESUP-0002"
+          ],
+          "local_fact_ids": [
+            "FACT-DOCINC-EDOC004-EV1-EFAC-000202",
+            "FACT-EFAC-000202-EITM-0087-PRODUCES",
+            "FACT-EFAC-000202-EITM-0148-PRODUCES",
+            "FACT-EFAC-000202-EITM-0161-PRODUCES",
+            "FACT-ESUP-0002-EFAC-000202-OPERATES"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-DOCINC-EDOC004-EV1-EFAC-000202",
+        "predicate": "AFFECTS",
+        "subject_id": "DOCINC-EDOC004-EV1",
+        "object_id": "EFAC-000202",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-000202-EITM-0087-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000202",
+        "object_id": "EITM-0087",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 34
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EFAC-000202-EITM-0148-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000202",
+        "object_id": "EITM-0148",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 29
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EFAC-000202-EITM-0161-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000202",
+        "object_id": "EITM-0161",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 43
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-ESUP-0002-EFAC-000202-OPERATES",
+        "predicate": "OPERATES",
+        "subject_id": "ESUP-0002",
+        "object_id": "EFAC-000202",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "asrt:EDOC004:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-DOCINC-EDOC004-EV1-EFAC-000202",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC004:A1",
+          "disposition": "eligible_novel_fact",
+          "reason_codes_json": "[\"eligible_novel_affects\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC004:A1",
+          "predicate": "AFFECTS",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 127, \"quote\": \"Following a quality escape on 2026-02-15, Nordic Austin Campus has had to scale back activity.\", \"start\": 33}]",
+          "document_id": "EDOC004",
+          "content_hash": "c9c9bbb40503d3f0dc4fe96a55c82691bfdfacdbbc97820e09856066c8c1410c",
+          "title": "Nordic Austin Campus: product quality concern",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Following a quality escape on 2026-02-15, Nordic Austin Campus has had to scale back activity.",
+              "start": 33,
+              "end": 127,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 127,
+              "quote": "Following a quality escape on 2026-02-15, Nordic Austin Campus has had to scale back activity.",
+              "start": 33
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-620860:EITM-0087",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-000202-EITM-0087-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-620860:EITM-0087",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-620860:EITM-0087",
+          "content_json": "{\"item_code\": \"EITM-0087\", \"production_lead_time_days\": 34, \"site_id\": \"PS-620860\"}",
+          "mapping_canonical_id": "EITM-0087",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "asrt:EDOC077:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-000202-EITM-0087-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC077:A1",
+          "disposition": "eligible_attribute_corroboration",
+          "reason_codes_json": "[\"attribute_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC077:A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 158, \"quote\": \"Supply of heavy-duty ball bearing continues to come from Nordic Austin Campus. Orders are typically fulfilled within 34 days.\", \"start\": 33}]",
+          "document_id": "EDOC077",
+          "content_hash": "26fc61dc03046e2841215968bab44374084e4f9a80bfc1b19fcb48e14092dffd",
+          "title": "Nordic Austin Campus product range note",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Supply of heavy-duty ball bearing continues to come from Nordic Austin Campus. Orders are typically fulfilled within 34 days.",
+              "start": 33,
+              "end": 158,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 158,
+              "quote": "Supply of heavy-duty ball bearing continues to come from Nordic Austin Campus. Orders are typically fulfilled within 34 days.",
+              "start": 33
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E4",
+        "evidence_id": "attr-support:FACT-EFAC-000202-EITM-0087-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-000202-EITM-0087-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 34,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-000202-EITM-0087-PRODUCES-lead_time_days-34",
+          "value": "34",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [
+            {
+              "assertion_uid": "EDOC077:A1",
+              "document_id": "EDOC077",
+              "evidence_spans_json": "[{\"end\": 158, \"quote\": \"Supply of heavy-duty ball bearing continues to come from Nordic Austin Campus. Orders are typically fulfilled within 34 days.\", \"start\": 33}]",
+              "kind": "decision",
+              "decision_uid": "DEC-EDOC077:A1"
+            }
+          ],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0087\", \"production_lead_time_days\": 34, \"site_id\": \"PS-620860\"}",
+              "record_key": "PS-620860:EITM-0087",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-620860:EITM-0087",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 1,
+        "non_accepted_claims": 3,
+        "result_ids": 0,
+        "supporting_evidence": 9
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 1,
+      "non_accepted_claims": 3,
+      "result_ids": 0,
+      "supporting_evidence": 9
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 3102,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:alternate_claims:removed=1",
+        "budget_trimmed:non_accepted_claims:removed=1",
+        "budget_trimmed:non_accepted_claims:removed=1",
+        "budget_trimmed:non_accepted_claims:removed=1",
+        "budget_trimmed:supporting_evidence:removed=6",
+        "budget_trimmed:supporting_evidence:removed=3"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.944,
+      "original_retrieval_result_bytes": 26467,
+      "assembled_context_bytes": 14002,
+      "n_facts_retained": 5,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 4,
+      "n_references": 16,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The catalog product is EITM-0148. One facility that produces it, according to structured sources, is EFAC-000202 (Nordic Austin Campus / Austin Campus in the structured-source evidence).",
+    "references": [
+      "F3",
+      "E2",
+      "R1"
+    ],
+    "explanation": "The assembled context’s selected match identifies EITM-0148 as the low-noise motor stator catalog product. For production, the structured-source evidence attached to the relevant PRODUCES fact supports EFAC-000202 as a producing facility. The context also notes another facility-related assertion for EFAC-000601, but that claim is withheld or non-accepted in the canonical support, so EFAC-000202 is the accepted structured-source facility to cite here.",
+    "explanation_references": [
+      "F3",
+      "E2",
+      "E3"
+    ],
+    "limitations": [
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The catalog product is EITM-0148. One facility that produces it, according to structured sources, is EFAC-000202 (Nordic Austin Campus / Austin Campus in the structured-source evidence).",
+      "references": [
+        "F3",
+        "E2",
+        "R1"
+      ],
+      "explanation": "The assembled context’s selected match identifies EITM-0148 as the low-noise motor stator catalog product. For production, the structured-source evidence attached to the relevant PRODUCES fact supports EFAC-000202 as a producing facility. The context also notes another facility-related assertion for EFAC-000601, but that claim is withheld or non-accepted in the canonical support, so EFAC-000202 is the accepted structured-source facility to cite here.",
+      "explanation_references": [
+        "F3",
+        "E2",
+        "E3"
+      ],
+      "limitations": [
+        "Semantic seed retrieval does not establish exhaustive discovery.",
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "Similarity scores are not calibrated probabilities."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.023"
+    ]
+  },
+  "final_answer_text": "The catalog product is EITM-0148. One facility that produces it, according to structured sources, is EFAC-000202 (Nordic Austin Campus / Austin Campus in the structured-source evidence).\n\nThe assembled context’s selected match identifies EITM-0148 as the low-noise motor stator catalog product. For production, the structured-source evidence attached to the relevant PRODUCES fact supports EFAC-000202 as a producing facility. The context also notes another facility-related assertion for EFAC-000601, but that claim is withheld or non-accepted in the canonical support, so EFAC-000202 is the accepted structured-source facility to cite here.\n\nReferences: F3, E2, R1, E3\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "The catalog product is EITM-0148. One facility that produces it, according to structured sources, is EFAC-000202 (Nordic Austin Campus / Austin Campus in the structured-source evidence).\n\nThe assembled context’s selected match identifies EITM-0148 as the low-noise motor stator catalog product. For production, the structured-source evidence attached to the relevant PRODUCES fact supports EFAC-000202 as a producing facility. The context also notes another facility-related assertion for EFAC-000601, but that claim is withheld or non-accepted in the canonical support, so EFAC-000202 is the accepted structured-source facility to cite here.\n\nReferences: F3, E2, R1, E3\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "F3",
+      "E2",
+      "R1",
+      "E3"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.944,
+      "original_retrieval_result_bytes": 26467,
+      "assembled_context_bytes": 14002,
+      "n_facts_retained": 5,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 4,
+      "n_references": 16,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2838.161,
+      "cost_usd": 0.00529425,
+      "input_tokens": 5739,
+      "output_tokens": 220,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The catalog product is EITM-0148. One facility that produces it, according to structured sources, is EFAC-000202 (Nordic Austin Campus / Austin Campus in the structured-source evidence).",
+        "references": [
+          "F3",
+          "E2",
+          "R1"
+        ],
+        "explanation": "The assembled context’s selected match identifies EITM-0148 as the low-noise motor stator catalog product. For production, the structured-source evidence attached to the relevant PRODUCES fact supports EFAC-000202 as a producing facility. The context also notes another facility-related assertion for EFAC-000601, but that claim is withheld or non-accepted in the canonical support, so EFAC-000202 is the accepted structured-source facility to cite here.",
+        "explanation_references": [
+          "F3",
+          "E2",
+          "E3"
+        ],
+        "limitations": [
+          "Semantic seed retrieval does not establish exhaustive discovery.",
+          "Exact vector search ≠ exhaustive semantic discovery.",
+          "Similarity scores are not calibrated probabilities."
+        ],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 18683
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+        "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.023"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 52
+  },
+  "latency_ms": 2840.874,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 2838.161,
+    "cost_usd": 0.00529425,
+    "input_tokens": 5739,
+    "output_tokens": 220,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The catalog product is EITM-0148. One facility that produces it, according to structured sources, is EFAC-000202 (Nordic Austin Campus / Austin Campus in the structured-source evidence).",
+      "references": [
+        "F3",
+        "E2",
+        "R1"
+      ],
+      "explanation": "The assembled context’s selected match identifies EITM-0148 as the low-noise motor stator catalog product. For production, the structured-source evidence attached to the relevant PRODUCES fact supports EFAC-000202 as a producing facility. The context also notes another facility-related assertion for EFAC-000601, but that claim is withheld or non-accepted in the canonical support, so EFAC-000202 is the accepted structured-source facility to cite here.",
+      "explanation_references": [
+        "F3",
+        "E2",
+        "E3"
+      ],
+      "limitations": [
+        "Semantic seed retrieval does not establish exhaustive discovery.",
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "Similarity scores are not calibrated probabilities."
+      ],
+      "computed_field_echo": []
+    },
+    "estimated_prompt_chars": 18683
+  },
+  "ledger_spend_usd_after": 0.00529425
+}

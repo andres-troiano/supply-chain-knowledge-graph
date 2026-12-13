@@ -1,0 +1,39 @@
+{
+  "status": "success",
+  "parsed": {
+    "status": "answered_with_qualifications",
+    "answer": "Structured sourcing supports that Nordic Graz Campus (EFAC-000601) produces the low-noise motor stator (EITM-0148): the canonical fact F3 states the PRODUCES relationship EFAC-000601 -> EITM-0148, and the supporting structured source E6 maps a procurement sourcing record for EITM-0148 to that fact. The same fact\u2019s attribute support E7 confirms the canonical lead time value of 10 days. In contrast, EDOC036:A1 is retained only as a non-accepted, conflicting documentary lead-time lead: it asserts the same production relationship but is marked disposition attribute_conflict / materialization_status withheld, so it should not be treated as accepted sourcing support. For comparison, the context also includes accepted structured sourcing for other products at the same facility (F1, F2, F4) and a separate documentary corroboration for a different item (E2), but those do not change the accepted support for EITM-0148.",
+    "references": [
+      "F3",
+      "E6",
+      "E7"
+    ],
+    "explanation": "The question asks for source support while distinguishing accepted structured sourcing from the conflicting documentary claim in EDOC036. The accepted canonical support for Nordic Graz Campus producing low-noise motor stator is the fact node F3, with structured source E6 and attribute support E7. EDOC036:A1 is specifically identified in the retrieved context as a conflicting documentary assertion with attribute_conflict / withheld status, so it is not accepted as positive expansion support, even though it mentions the same facility and product. The answer therefore separates accepted structured sourcing from the non-accepted documentary lead-time claim.",
+    "explanation_references": [
+      "F3",
+      "E6",
+      "E7",
+      "R1"
+    ],
+    "limitations": [
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Exact vector search \u2260 exhaustive semantic discovery.",
+      "EDOC036:A1 is conflict-marked and withheld, so it is only usable as related non-supporting context."
+    ],
+    "computed_field_echo": [
+      {
+        "key": "operation",
+        "value": "semantic_graphrag"
+      },
+      {
+        "key": "found",
+        "value": "true"
+      },
+      {
+        "key": "strategy",
+        "value": "semantic_graphrag"
+      }
+    ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17"
+}

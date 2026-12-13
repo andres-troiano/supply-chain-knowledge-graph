@@ -1,0 +1,26 @@
+{
+  "schema": "m6.3-expansion-1.0.0",
+  "generation_model": "gpt-5.4-mini-2026-03-17",
+  "generation_prompt": "m5.4-answer-gen-v1",
+  "generation_max_output_tokens": 2048,
+  "context_budget_tokens": 3500,
+  "token_estimator": "chars_div_4",
+  "pricing_version": "m3.2-pricing-gpt-5.4-mini-2026-03-17-v1",
+  "budget_usd": 1.0,
+  "approved_subset": [
+    "M6Q-M01",
+    "M6Q-M02",
+    "M6Q-M07",
+    "M6Q-S01",
+    "M6Q-S02",
+    "M6Q-S06",
+    "M6Q-S12",
+    "M6Q-E05",
+    "M6Q-L06",
+    "M6Q-M08"
+  ],
+  "full_condition": "captured_primary_c3",
+  "seed_local_condition": "same_seeds_local_facts_no_multihop",
+  "t2c_live_generated_execution": false,
+  "no_new_embedding_or_interpretation_calls": true
+}

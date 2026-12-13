@@ -1,0 +1,734 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-M02",
+  "condition": "seed_local",
+  "question_text": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+      "semantic_subquery": "Identify the supplier update describing a plant halted by an extended electrical outage on 6 February 2026 and return the plant name.",
+      "requested_seed_type": "any",
+      "structural_operation": "claim_retrieval",
+      "filters": {
+        "date": "2026-02-06",
+        "event": "extended electrical outage",
+        "status": "halted"
+      },
+      "constraints": [
+        "Find the plant described in the supplier update.",
+        "Use the specific date 6 February 2026.",
+        "Match the description of an extended electrical outage causing a halt."
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "The supplier update about an extended electrical outage on 6 February 2026 points to Willow Basel Plant; Helix Basel Campus is the incident description, not the plant name requested.",
+        "EDOC002:A1 explicitly names Willow Basel Plant as affected since 2026-02-05, matching the halted plant.",
+        "EDOC001 items refer to Helix Basel Campus outage on 2026-02-06, which is related but less directly the plant name answer.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Facility:EFAC-001601",
+        "assertion:EDOC002:A1"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Incident:DOCINC-EDOC001-EV1",
+        "assertion:EDOC001:A1"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-001601",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Facility:EFAC-001601"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": [
+          "entity_hit_under_claim_retrieval"
+        ]
+      }
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 0
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Facility:EFAC-001601"
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 0,
+    "local_entity_ids": [
+      "DOCINC-EDOC002-EV1",
+      "EFAC-001601",
+      "EITM-0039",
+      "EITM-0042",
+      "EITM-0109",
+      "ESUP-0016"
+    ],
+    "local_fact_ids": [
+      "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+      "FACT-EFAC-001601-EITM-0039-PRODUCES",
+      "FACT-EFAC-001601-EITM-0042-PRODUCES",
+      "FACT-EFAC-001601-EITM-0109-PRODUCES",
+      "FACT-ESUP-0016-EFAC-001601-OPERATES"
+    ],
+    "n_local_facts": 5,
+    "n_evidence": 11,
+    "n_non_accepted": 0,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+          "semantic_subquery": "Identify the supplier update describing a plant halted by an extended electrical outage on 6 February 2026 and return the plant name.",
+          "requested_seed_type": "any",
+          "structural_operation": "claim_retrieval",
+          "filters": {
+            "date": "2026-02-06",
+            "event": "extended electrical outage",
+            "status": "halted"
+          },
+          "constraints": [
+            "Find the plant described in the supplier update.",
+            "Use the specific date 6 February 2026.",
+            "Match the description of an extended electrical outage causing a halt."
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "The supplier update about an extended electrical outage on 6 February 2026 points to Willow Basel Plant; Helix Basel Campus is the incident description, not the plant name requested.",
+            "EDOC002:A1 explicitly names Willow Basel Plant as affected since 2026-02-05, matching the halted plant.",
+            "EDOC001 items refer to Helix Basel Campus outage on 2026-02-06, which is related but less directly the plant name answer.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-001601",
+            "assertion:EDOC002:A1"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-001601",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-001601"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": [
+              "entity_hit_under_claim_retrieval"
+            ]
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC002:A1",
+            "document_id": "EDOC002",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001102",
+            "subject_canonical_id": "DOCINC-EDOC002-EV1",
+            "object_canonical_id": "EFAC-001102",
+            "unit_id": "assertion:EDOC002:A1",
+            "evidence_quotes": [
+              "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05."
+            ]
+          }
+        ],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+        ],
+        "aggregated_answer": {
+          "operation": "claim_retrieval",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "DOCINC-EDOC002-EV1",
+            "EFAC-001601",
+            "EITM-0039",
+            "EITM-0042",
+            "EITM-0109",
+            "ESUP-0016"
+          ],
+          "local_fact_ids": [
+            "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+            "FACT-EFAC-001601-EITM-0039-PRODUCES",
+            "FACT-EFAC-001601-EITM-0042-PRODUCES",
+            "FACT-EFAC-001601-EITM-0109-PRODUCES",
+            "FACT-ESUP-0016-EFAC-001601-OPERATES"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+        "predicate": "AFFECTS",
+        "subject_id": "DOCINC-EDOC002-EV1",
+        "object_id": "EFAC-001601",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001601",
+        "object_id": "EITM-0039",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 16
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001601",
+        "object_id": "EITM-0042",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 31
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EFAC-001601-EITM-0109-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001601",
+        "object_id": "EITM-0109",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 26
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-ESUP-0016-EFAC-001601-OPERATES",
+        "predicate": "OPERATES",
+        "subject_id": "ESUP-0016",
+        "object_id": "EFAC-001601",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "asrt:EDOC002:A2",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC002:A2",
+          "disposition": "eligible_novel_fact",
+          "reason_codes_json": "[\"eligible_novel_affects\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC002:A2",
+          "predicate": "AFFECTS",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 164, \"quote\": \"Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\", \"start\": 63}]",
+          "document_id": "EDOC002",
+          "content_hash": "16141facf9782546fcccb0094e394a171c2e32db9873aa9c2916bdd33151a3ce",
+          "title": "Multi-site disruption reported",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+              "start": 63,
+              "end": 164,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 164,
+              "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+              "start": 63
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-951373:EITM-0039",
+          "content_json": "{\"item_code\": \"EITM-0039\", \"production_lead_time_days\": 16, \"site_id\": \"PS-951373\"}",
+          "mapping_canonical_id": "EITM-0039",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "asrt:EDOC046:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC046:A1",
+          "disposition": "eligible_attribute_corroboration",
+          "reason_codes_json": "[\"attribute_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC046:A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 128, \"quote\": \"Willow Basel Plant manufactures stainless gear wheel.\", \"start\": 75}, {\"end\": 175, \"quote\": \"Orders are typically fulfilled within 16 days.\", \"start\": 129}]",
+          "document_id": "EDOC046",
+          "content_hash": "55e196d3b532c6acb43db2f6ec7f08f9b78f33c8859e938a2a3f00984ae3bf2a",
+          "title": "Supply continuity: stainless gear wheel",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Willow Basel Plant manufactures stainless gear wheel.",
+              "start": 75,
+              "end": 128,
+              "resolution": "span_resolved"
+            },
+            {
+              "quote": "Orders are typically fulfilled within 16 days.",
+              "start": 129,
+              "end": 175,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 128,
+              "quote": "Willow Basel Plant manufactures stainless gear wheel.",
+              "start": 75
+            },
+            {
+              "end": 175,
+              "quote": "Orders are typically fulfilled within 16 days.",
+              "start": 129
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E4",
+        "evidence_id": "attr-support:FACT-EFAC-001601-EITM-0039-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 16,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-001601-EITM-0039-PRODUCES-lead_time_days-16",
+          "value": "16",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [
+            {
+              "assertion_uid": "EDOC046:A1",
+              "document_id": "EDOC046",
+              "evidence_spans_json": "[{\"end\": 128, \"quote\": \"Willow Basel Plant manufactures stainless gear wheel.\", \"start\": 75}, {\"end\": 175, \"quote\": \"Orders are typically fulfilled within 16 days.\", \"start\": 129}]",
+              "kind": "decision",
+              "decision_uid": "DEC-EDOC046:A1"
+            }
+          ],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0039\", \"production_lead_time_days\": 16, \"site_id\": \"PS-951373\"}",
+              "record_key": "PS-951373:EITM-0039",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E5",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0042",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0042",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-951373:EITM-0042",
+          "content_json": "{\"item_code\": \"EITM-0042\", \"production_lead_time_days\": 31, \"site_id\": \"PS-951373\"}",
+          "mapping_canonical_id": "EITM-0042",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E6",
+        "evidence_id": "asrt:EDOC095:A2",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC095:A2",
+          "disposition": "eligible_attribute_corroboration",
+          "reason_codes_json": "[\"attribute_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC095:A2",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 205, \"quote\": \"As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.\", \"start\": 103}]",
+          "document_id": "EDOC095",
+          "content_hash": "3ca17f7113602ff4e25d0d0ef3bb4247156682adf4f4370abeb230319e96dc04",
+          "title": "Combined site update",
+          "resolved_evidence_spans": [
+            {
+              "quote": "As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.",
+              "start": 103,
+              "end": 205,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 205,
+              "quote": "As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.",
+              "start": 103
+            }
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 5
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0,
+      "supporting_evidence": 5
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 3059,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:supporting_evidence:removed=5"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.504,
+      "original_retrieval_result_bytes": 19821,
+      "assembled_context_bytes": 13550,
+      "n_facts_retained": 5,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 6,
+      "n_references": 18,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "Willow Basel Plant.",
+    "references": [
+      "F1",
+      "E1"
+    ],
+    "explanation": "The assembled context’s selected supplier-update interpretation points to Willow Basel Plant as the halted plant. The supporting evidence says Willow Basel Plant was unable to run normal production since 2026-02-05, and the retrieval trace explicitly selects EFAC-001601 / Willow Basel Plant as the answer target. However, the context also notes semantic seed retrieval is not exhaustive and that related incident descriptions exist for Helix Basel Campus.",
+    "explanation_references": [
+      "R1",
+      "F1",
+      "E1"
+    ],
+    "limitations": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "Willow Basel Plant.",
+      "references": [
+        "F1",
+        "E1"
+      ],
+      "explanation": "The assembled context’s selected supplier-update interpretation points to Willow Basel Plant as the halted plant. The supporting evidence says Willow Basel Plant was unable to run normal production since 2026-02-05, and the retrieval trace explicitly selects EFAC-001601 / Willow Basel Plant as the answer target. However, the context also notes semantic seed retrieval is not exhaustive and that related incident descriptions exist for Helix Basel Campus.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "E1"
+      ],
+      "limitations": [
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "Similarity scores are not calibrated probabilities.",
+        "Semantic seed retrieval does not establish exhaustive discovery.",
+        "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.033"
+    ]
+  },
+  "final_answer_text": "Willow Basel Plant.\n\nThe assembled context’s selected supplier-update interpretation points to Willow Basel Plant as the halted plant. The supporting evidence says Willow Basel Plant was unable to run normal production since 2026-02-05, and the retrieval trace explicitly selects EFAC-001601 / Willow Basel Plant as the answer target. However, the context also notes semantic seed retrieval is not exhaustive and that related incident descriptions exist for Helix Basel Campus.\n\nReferences: F1, E1, R1\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "Willow Basel Plant.\n\nThe assembled context’s selected supplier-update interpretation points to Willow Basel Plant as the halted plant. The supporting evidence says Willow Basel Plant was unable to run normal production since 2026-02-05, and the retrieval trace explicitly selects EFAC-001601 / Willow Basel Plant as the answer target. However, the context also notes semantic seed retrieval is not exhaustive and that related incident descriptions exist for Helix Basel Campus.\n\nReferences: F1, E1, R1\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "F1",
+      "E1",
+      "R1"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.504,
+      "original_retrieval_result_bytes": 19821,
+      "assembled_context_bytes": 13550,
+      "n_facts_retained": 5,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 6,
+      "n_references": 18,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2072.631,
+      "cost_usd": 0.00518025,
+      "input_tokens": 5791,
+      "output_tokens": 186,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "Willow Basel Plant.",
+        "references": [
+          "F1",
+          "E1"
+        ],
+        "explanation": "The assembled context’s selected supplier-update interpretation points to Willow Basel Plant as the halted plant. The supporting evidence says Willow Basel Plant was unable to run normal production since 2026-02-05, and the retrieval trace explicitly selects EFAC-001601 / Willow Basel Plant as the answer target. However, the context also notes semantic seed retrieval is not exhaustive and that related incident descriptions exist for Helix Basel Campus.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "E1"
+        ],
+        "limitations": [
+          "Exact vector search ≠ exhaustive semantic discovery.",
+          "Similarity scores are not calibrated probabilities.",
+          "Semantic seed retrieval does not establish exhaustive discovery.",
+          "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+        ],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 18592
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.033"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 52
+  },
+  "latency_ms": 2076.166,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 2072.631,
+    "cost_usd": 0.00518025,
+    "input_tokens": 5791,
+    "output_tokens": 186,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "Willow Basel Plant.",
+      "references": [
+        "F1",
+        "E1"
+      ],
+      "explanation": "The assembled context’s selected supplier-update interpretation points to Willow Basel Plant as the halted plant. The supporting evidence says Willow Basel Plant was unable to run normal production since 2026-02-05, and the retrieval trace explicitly selects EFAC-001601 / Willow Basel Plant as the answer target. However, the context also notes semantic seed retrieval is not exhaustive and that related incident descriptions exist for Helix Basel Campus.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "E1"
+      ],
+      "limitations": [
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "Similarity scores are not calibrated probabilities.",
+        "Semantic seed retrieval does not establish exhaustive discovery.",
+        "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+      ],
+      "computed_field_echo": []
+    },
+    "estimated_prompt_chars": 18592
+  },
+  "ledger_spend_usd_after": 0.010474500000000001
+}

@@ -1,0 +1,53 @@
+{
+  "judgment_status": "owner_approved_assistant_supported",
+  "preserved_pending_review": "artifacts/m6_3_expansion/pending_human_judgments.json",
+  "n": 5,
+  "items": [
+    {
+      "review_id": "HR-EXP-M07-01",
+      "question_id": "M6Q-M07",
+      "condition": "seed_local",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "rationale": "Correctly identifies the product but does not establish the required pending-order result.",
+      "judgment_status": "owner_approved_assistant_supported"
+    },
+    {
+      "review_id": "HR-EXP-E05-01",
+      "question_id": "M6Q-E05",
+      "condition": "seed_local",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "rationale": "Preserves the structured value and conflict recognition but omits the documentary value.",
+      "judgment_status": "owner_approved_assistant_supported"
+    },
+    {
+      "review_id": "HR-EXP-S06-01",
+      "question_id": "M6Q-S06",
+      "condition": "seed_local",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "rationale": "Delivers a correct but incomplete subset of transitive parents.",
+      "judgment_status": "owner_approved_assistant_supported"
+    },
+    {
+      "review_id": "HR-EXP-S12-01",
+      "question_id": "M6Q-S12",
+      "condition": "seed_local",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "rationale": "Recovers one of the two required products.",
+      "judgment_status": "owner_approved_assistant_supported"
+    },
+    {
+      "review_id": "HR-EXP-M08-01",
+      "question_id": "M6Q-M08",
+      "condition": "seed_local",
+      "rubric_score": 0.0,
+      "strict_task_success": false,
+      "rationale": "The delivered fallback does not identify the required documents. Rejected raw generation is not credited as the delivered answer.",
+      "judgment_status": "owner_approved_assistant_supported"
+    }
+  ],
+  "unresolved": []
+}

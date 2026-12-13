@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "parsed": {
+    "status": "answered_with_qualifications",
+    "answer": "Willow Basel Plant.",
+    "references": [
+      "F1",
+      "E1"
+    ],
+    "explanation": "The assembled context\u2019s selected supplier-update interpretation points to Willow Basel Plant as the halted plant. The supporting evidence says Willow Basel Plant was unable to run normal production since 2026-02-05, and the retrieval trace explicitly selects EFAC-001601 / Willow Basel Plant as the answer target. However, the context also notes semantic seed retrieval is not exhaustive and that related incident descriptions exist for Helix Basel Campus.",
+    "explanation_references": [
+      "R1",
+      "F1",
+      "E1"
+    ],
+    "limitations": [
+      "Exact vector search \u2260 exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_field_echo": []
+  },
+  "model": "gpt-5.4-mini-2026-03-17"
+}

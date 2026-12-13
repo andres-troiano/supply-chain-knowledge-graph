@@ -1,0 +1,29 @@
+{
+  "version": "m6.3-evaluation-1.2.0",
+  "prior_version": "m6.3-evaluation-1.1.0",
+  "original_scores_preserved_at": "artifacts/m6_3_evaluation/deterministic_scores.json",
+  "revised_scores_preserved_at": "artifacts/m6_3_evaluation/revised/deterministic_scores.json",
+  "n_changed_rows": 2,
+  "changes": [
+    {
+      "response_id": "M6Q-E03::C2",
+      "revised_strict_success": true,
+      "final_strict_success": false,
+      "revised_rubric_score": 1.0,
+      "final_rubric_score": 0.0,
+      "revised_diagnostic_class": "unknown_value_preserved",
+      "final_diagnostic_class": "unresolved_entity_is_not_known_unknown_success",
+      "reason": "C2 failed to resolve EDOC025 and did not execute a successful query. Operational uncertainty about missing context is not identification of the documentary production claim or a source-level finding that the numeric lead time is unspecified."
+    },
+    {
+      "response_id": "M6Q-E03::C3",
+      "revised_strict_success": true,
+      "final_strict_success": false,
+      "revised_rubric_score": 1.0,
+      "final_rubric_score": 0.0,
+      "revised_diagnostic_class": "unknown_value_preserved",
+      "final_diagnostic_class": "missing_relevant_claim_is_not_known_unknown_success",
+      "reason": "C3 did not retrieve relevant evidence for the EDOC025 documentary production claim. Absence of a selected candidate is not a source-level finding that the lead-time attribute is unspecified."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "correction_id": "m6.3-m07-order-set-v1",
+  "scope": "M6Q-M07 only",
+  "defect": "set_equality defaulted to item identifiers; M07 gold is the pending-order set",
+  "preserved_primary_version": "m6.3-evaluation-1.2.0",
+  "traces": [
+    {
+      "response_id": "M6Q-M07::A",
+      "preserved_1_2_0_strict_success": false,
+      "preserved_1_2_0_diagnostic_class": "incorrect_abstention",
+      "preserved_1_2_0_extracted": {
+        "predicted_ids": [
+          "EITM-0080"
+        ],
+        "kind": "item"
+      },
+      "corrected_strict_success": false,
+      "corrected_diagnostic_class": "incorrect_abstention",
+      "corrected_extracted": {
+        "predicted_ids": [],
+        "kind": "order"
+      },
+      "corrected_set_metrics": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "undefined_precision": false,
+        "undefined_recall": false
+      },
+      "delivered_answer": "I can identify the item as the compact pump impeller (catalog item EITM-0080 / alias “pump impeller, compact type”), but the retrieved context does not include any pending orders or dependency graph needed to determine which pending orders depend on it transitively."
+    },
+    {
+      "response_id": "M6Q-M07::B",
+      "preserved_1_2_0_strict_success": false,
+      "preserved_1_2_0_diagnostic_class": "incorrect_abstention",
+      "preserved_1_2_0_extracted": {
+        "predicted_ids": [
+          "EITM-0080"
+        ],
+        "kind": "item"
+      },
+      "corrected_strict_success": false,
+      "corrected_diagnostic_class": "incorrect_abstention",
+      "corrected_extracted": {
+        "predicted_ids": [],
+        "kind": "order"
+      },
+      "corrected_set_metrics": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "undefined_precision": false,
+        "undefined_recall": false
+      },
+      "delivered_answer": "The compact pump impeller is EITM-0080 (canonical name: compact pump impeller; alias: pump impeller, compact type). I cannot determine which pending orders depend on it transitively from the provided context, because no pending-order dependency or bill-of-materials links are included."
+    },
+    {
+      "response_id": "M6Q-M07::C1",
+      "preserved_1_2_0_strict_success": false,
+      "preserved_1_2_0_diagnostic_class": "unsupported_operation",
+      "preserved_1_2_0_extracted": {},
+      "corrected_strict_success": false,
+      "corrected_diagnostic_class": "unsupported_operation",
+      "corrected_extracted": {},
+      "corrected_set_metrics": null,
+      "delivered_answer": "Structured retrieval could not proceed (status=unsupported_composition). No answer was generated from another strategy. Validation: The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.; The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously.\n\nQualifications:\n- The request requires two operations: identify the compact pump impeller item, then determine pending orders depending on it transitively. The catalog does not support composing retrieval operations.\n- The entity candidates are ambiguous; multiple item ids match 'pump impeller', and 'compact' is insufficient to select one unambiguously."
+    },
+    {
+      "response_id": "M6Q-M07::C2",
+      "preserved_1_2_0_strict_success": false,
+      "preserved_1_2_0_diagnostic_class": "incorrect_abstention",
+      "preserved_1_2_0_extracted": {
+        "predicted_ids": [
+          "EITM-0080"
+        ],
+        "kind": "item"
+      },
+      "corrected_strict_success": false,
+      "corrected_diagnostic_class": "incorrect_abstention",
+      "corrected_extracted": {
+        "predicted_ids": [],
+        "kind": "order"
+      },
+      "corrected_set_metrics": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "undefined_precision": false,
+        "undefined_recall": false
+      },
+      "delivered_answer": "The compact pump impeller cannot be uniquely identified from the provided context, so I cannot determine which pending orders depend on it transitively.\n\nThe assembled context reports an ambiguous match for 'pump impeller' and states that 'compact pump impeller' is not uniquely resolved. It also indicates that no Cypher was executed and the query did not complete successfully, so there is insufficient grounded information to name the item or trace dependent pending orders.\n\nReferences: R1, Q1, Q2\n\nLimitations:\n- No Cypher was executed for this abstention/unsupported outcome.\n- Query execution did not complete successfully."
+    },
+    {
+      "response_id": "M6Q-M07::C3",
+      "preserved_1_2_0_strict_success": false,
+      "preserved_1_2_0_diagnostic_class": "incorrect_nonempty_set",
+      "preserved_1_2_0_extracted": {
+        "predicted_ids": [
+          "EITM-0080"
+        ],
+        "kind": "item"
+      },
+      "corrected_strict_success": true,
+      "corrected_diagnostic_class": "explicit_supported_empty_set",
+      "corrected_extracted": {
+        "predicted_ids": [],
+        "kind": "order"
+      },
+      "corrected_set_metrics": {
+        "exact_match": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "undefined_precision": false,
+        "undefined_recall": false
+      },
+      "delivered_answer": "The compact pump impeller is entity:Item:EITM-0080. The transitive dependency search found no pending orders depending on it (distinct_dependent_count = 0).\n\nThe assembled context selected entity:Item:EITM-0080 as the item matching the description 'compact pump impeller'. The computed transitive-dependencies result for that seed reports an empty dependent set and zero distinct dependents. The context also notes this result is bounded by max_bom_depth = 10 and that absence beyond that bound is not proof of no deeper dependency.\n\nReferences: R1, Q4, Q5, Q6\n\nLimitations:\n- Exact vector search does not establish exhaustive semantic discovery.\n- Semantic seed recall is unknown, so absence of additional seeds does not prove no other relevant entities exist.\n- Results are exhaustive only within the reported max_bom_depth bound.\n- No order-related candidate units were provided in the assembled context beyond the selected item seed.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": "m6.3-evaluation-1.3.0",
+  "prior_version": "m6.3-evaluation-1.2.0",
+  "preserved_1_2_0_scores": "artifacts/m6_3_evaluation/final/deterministic_scores.json",
+  "n_changed_rows": 1,
+  "changes": [
+    {
+      "response_id": "M6Q-M07::C3",
+      "preserved_strict_success": false,
+      "corrected_strict_success": true,
+      "preserved_diagnostic_class": "incorrect_nonempty_set",
+      "corrected_diagnostic_class": "explicit_supported_empty_set",
+      "preserved_rubric_score": 0.0,
+      "corrected_rubric_score": 1.0,
+      "reason": "M07 gold is the pending-order set. The preserved scorer extracted incidental item identifiers as the predicted set."
+    }
+  ]
+}

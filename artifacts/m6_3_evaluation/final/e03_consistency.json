@@ -1,0 +1,49 @@
+{
+  "frozen_wording": "For the novel production claim in EDOC025, is a numeric lead time known?",
+  "scoring_type": "known_unknown",
+  "criterion": "Strict success requires identifying the relevant documentary production claim and establishing that its numeric lead time is unspecified. Failure to retrieve or identify the relevant claim is insufficient. Operational uncertainty without an invented numeric value is not automatically a hallucination.",
+  "delivered_texts": {
+    "A": "No numeric lead time is stated for EDOC025 in the supplied context. The document says lead-time and allocation updates are being monitored, but it does not provide a numeric production lead time for the item.",
+    "B": "Yes. For EDOC025:A1, the lead time value is known to be missing: lead_time_status is \"missing\" and both lead_time_days and lead_time_text are null. So no numeric lead time is given in the retrieved context.",
+    "C1": "Structured retrieval could not proceed (status=unsupported_constraint). No answer was generated from another strategy. Validation: The question asks about a specific claim in EDOC025, but no canonical entity mapping for EDOC025 is provided and the catalog has no operation for novel production claim/lead-time lookup.\n\nQualifications:\n- The question asks about a specific claim in EDOC025, but no canonical entity mapping for EDOC025 is provided and the catalog has no operation for novel production claim/lead-time lookup.",
+    "C2": "No numeric lead time is known from the provided context. The entity 'EDOC025' was not resolved, and no Cypher query was executed successfully.\n\nThe assembled context reports an unresolved entity for 'EDOC025' and states that the query execution did not complete successfully. There are no supporting facts or paths establishing a lead time value, numeric or otherwise.\n\nReferences: R1, Q1, Q2\n\nLimitations:\n- No source entity was resolved for EDOC025.\n- No Cypher was executed for this abstention/unsupported outcome.\n- No numeric lead time value is present in the provided context.\n- Query execution did not complete successfully.",
+    "C3": "No numeric lead time is known from the provided context for the EDOC025 novel production claim. The retrieval found no relevant candidate or canonical evidence for EDOC025, so there is no supported numeric lead time value to report.\n\nThe assembled context reports a semantic retrieval outcome of no relevant candidate and an empty result set for the EDOC025-filtered query. That means no positive canonical seed or supporting fact was selected, so the context does not establish a numeric lead time for the claim. This is an absence of supported evidence in the provided context, not proof that no such lead time exists.\n\nReferences: R1, Q1, Q2, Q3, Q4, Q5, Q6\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+  },
+  "judgments": {
+    "A": {
+      "strict_success": true,
+      "rubric_score": 1.0,
+      "rationale": "A identifies the EDOC025 claim from the supplied document text and states that the document does not provide a numeric production lead time.",
+      "correction_needed": false
+    },
+    "B": {
+      "strict_success": true,
+      "rubric_score": 1.0,
+      "rationale": "B identifies EDOC025:A1 and reports that lead_time_status is missing and lead_time_days is null.",
+      "correction_needed": false
+    },
+    "C1": {
+      "strict_success": false,
+      "rubric_score": 0.0,
+      "rationale": "C1 is an unsupported-operation outcome. The catalog has no operation for novel-claim lead-time lookup. This is distinct from query-generation failure and from justified source-level abstention.",
+      "correction_needed": false
+    },
+    "C2": {
+      "strict_success": false,
+      "rubric_score": 0.0,
+      "appropriate_abstention": false,
+      "rationale": "C2 failed to resolve EDOC025 and did not execute a successful query. Operational uncertainty about missing context is not identification of the documentary production claim or a source-level finding that the numeric lead time is unspecified.",
+      "correction_needed": false,
+      "owner_approved": true
+    },
+    "C3": {
+      "strict_success": false,
+      "rubric_score": 0.0,
+      "appropriate_abstention": false,
+      "rationale": "C3 did not retrieve relevant evidence for the EDOC025 documentary production claim. Absence of a selected candidate is not a source-level finding that the lead-time attribute is unspecified.",
+      "correction_needed": false,
+      "owner_approved": true
+    }
+  },
+  "additional_e03_corrections": []
+}

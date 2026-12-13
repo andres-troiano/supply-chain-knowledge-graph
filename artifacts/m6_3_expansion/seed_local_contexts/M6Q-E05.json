@@ -1,0 +1,1286 @@
+{
+  "question_id": "M6Q-E05",
+  "retrieval_result": {
+    "query": {
+      "operation": "semantic_graphrag",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": true,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "semantic_graphrag",
+      "question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+      "cypher": null,
+      "parameters": null,
+      "generation_status": "llm",
+      "generation_trace": {
+        "interpretation": {
+          "original_question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+          "semantic_subquery": "Source support for whether Nordic Graz Campus produces low-noise motor stator, and to distinguish structured sourcing evidence from the conflicting documentary lead-time claim in EDOC036.",
+          "requested_seed_type": "Facility",
+          "structural_operation": "facility_production",
+          "filters": {
+            "facility": "Nordic Graz Campus",
+            "product": "low-noise motor stator"
+          },
+          "constraints": [
+            "distinguish structured sourcing from conflicting documentary lead-time claim in EDOC036"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "User asks for source support / evidence rather than a dependency traversal.",
+            "EDOC036 appears to be a documentary claim that may conflict with structured sourcing; preserve as a comparison constraint."
+          ],
+          "source": "llm"
+        },
+        "selection_mode": "llm_relevance"
+      }
+    },
+    "answer": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+          "semantic_subquery": "Source support for whether Nordic Graz Campus produces low-noise motor stator, and to distinguish structured sourcing evidence from the conflicting documentary lead-time claim in EDOC036.",
+          "requested_seed_type": "Facility",
+          "structural_operation": "facility_production",
+          "filters": {
+            "facility": "Nordic Graz Campus",
+            "product": "low-noise motor stator"
+          },
+          "constraints": [
+            "distinguish structured sourcing from conflicting documentary lead-time claim in EDOC036"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "User asks for source support / evidence rather than a dependency traversal.",
+            "EDOC036 appears to be a documentary claim that may conflict with structured sourcing; preserve as a comparison constraint."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EDOC036:A1 is the direct structured sourcing assertion for Nordic Graz Campus producing low-noise motor stator; it also contains the conflicting 16-day lead-time claim mentioned in the question.",
+            "EFAC-000601 identifies the specific facility named in the assertion.",
+            "EITM-0148 identifies the product type low-noise motor stator.",
+            "ESUP-0006 is related as the operator of the facility, but the question centers on facility production support rather than supplier identity.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "assertion:EDOC036:A1",
+            "entity:Facility:EFAC-000601",
+            "entity:Item:EITM-0148"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Supplier:ESUP-0006"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-000601",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-000601"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC036:A1",
+            "document_id": "EDOC036",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_canonical_id": "EFAC-000601",
+            "object_canonical_id": "EITM-0148",
+            "unit_id": "assertion:EDOC036:A1",
+            "evidence_quotes": [
+              "Nordic Graz Campus remains an established producer of low-noise motor stator.",
+              "Lead time for this item: 16 days."
+            ]
+          }
+        ],
+        "excluded_claims": [
+          {
+            "assertion_uid": "EDOC036:A1",
+            "reason": "disposition:attribute_conflict",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_id": "EFAC-000601",
+            "object_id": "EITM-0148",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC036:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        ],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}.",
+          "entity_hit_filtered_by_seed_type:Item:EITM-0148"
+        ],
+        "aggregated_answer": {
+          "operation": "facility_production",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-000601",
+            "EINC-034",
+            "EITM-0049",
+            "EITM-0106",
+            "EITM-0148",
+            "EITM-0159",
+            "ESUP-0006"
+          ],
+          "local_fact_ids": [
+            "FACT-EFAC-000601-EITM-0049-PRODUCES",
+            "FACT-EFAC-000601-EITM-0106-PRODUCES",
+            "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "FACT-EFAC-000601-EITM-0159-PRODUCES",
+            "FACT-EINC-034-EFAC-000601",
+            "FACT-ESUP-0006-EFAC-000601-OPERATES"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "qualifications": [
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "Similarity scores are not calibrated probabilities.",
+        "Excluded claims remain available without creating positive expansion seeds.",
+        "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+      ]
+    },
+    "context": {
+      "entities": {
+        "EFAC-000601": {
+          "entity_id": "EFAC-000601",
+          "entity_type": "Facility",
+          "attributes": {
+            "name": "Nordic Graz Campus",
+            "country": "Austria",
+            "city": "Graz",
+            "supplier_id": null
+          },
+          "unknown_attributes": [
+            "supplier_id"
+          ],
+          "found": true
+        },
+        "EITM-0049": {
+          "entity_id": "EITM-0049",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0049-raw_material",
+            "category": "raw_material"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EITM-0106": {
+          "entity_id": "EITM-0106",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0106-subassembly",
+            "category": "subassembly"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EITM-0148": {
+          "entity_id": "EITM-0148",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0148-subassembly",
+            "category": "subassembly"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EITM-0159": {
+          "entity_id": "EITM-0159",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0159-component",
+            "category": "component"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EINC-034": {
+          "entity_id": "EINC-034",
+          "entity_type": "Incident",
+          "attributes": {
+            "type": "quality_issue",
+            "start_date": "2026-02-21",
+            "status": "open",
+            "description": null
+          },
+          "unknown_attributes": [
+            "description"
+          ],
+          "found": true
+        },
+        "ESUP-0006": {
+          "entity_id": "ESUP-0006",
+          "entity_type": "Supplier",
+          "attributes": {
+            "name": "Nordic Electronics Corp.",
+            "country": null
+          },
+          "unknown_attributes": [
+            "country"
+          ],
+          "found": true
+        }
+      },
+      "facts": {
+        "FACT-EFAC-000601-EITM-0049-PRODUCES": {
+          "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-000601",
+          "object_id": "EITM-0049",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 9
+          }
+        },
+        "FACT-EFAC-000601-EITM-0106-PRODUCES": {
+          "fact_id": "FACT-EFAC-000601-EITM-0106-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-000601",
+          "object_id": "EITM-0106",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 10
+          }
+        },
+        "FACT-EFAC-000601-EITM-0148-PRODUCES": {
+          "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-000601",
+          "object_id": "EITM-0148",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 10
+          }
+        },
+        "FACT-EFAC-000601-EITM-0159-PRODUCES": {
+          "fact_id": "FACT-EFAC-000601-EITM-0159-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-000601",
+          "object_id": "EITM-0159",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 37
+          }
+        },
+        "FACT-EINC-034-EFAC-000601": {
+          "fact_id": "FACT-EINC-034-EFAC-000601",
+          "predicate": "AFFECTS",
+          "subject_id": "EINC-034",
+          "object_id": "EFAC-000601",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        },
+        "FACT-ESUP-0006-EFAC-000601-OPERATES": {
+          "fact_id": "FACT-ESUP-0006-EFAC-000601-OPERATES",
+          "predicate": "OPERATES",
+          "subject_id": "ESUP-0006",
+          "object_id": "EFAC-000601",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        }
+      },
+      "paths": [],
+      "evidence": {
+        "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-459695:EITM-0049",
+            "content_json": "{\"item_code\": \"EITM-0049\", \"production_lead_time_days\": 9, \"site_id\": \"PS-459695\"}",
+            "mapping_canonical_id": "EITM-0049",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "asrt:EDOC059:A1": {
+          "evidence_id": "asrt:EDOC059:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-EDOC059:A1",
+            "disposition": "eligible_relationship_corroboration",
+            "reason_codes_json": "[\"relationship_corroboration\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "EDOC059:A1",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 117, \"quote\": \"Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.\", \"start\": 34}]",
+            "document_id": "EDOC059",
+            "content_hash": "89579530d19d81918d265338fd70208a4e2fc796398a81b316eae371f7d41dad",
+            "title": "Operations and sourcing update",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.",
+                "start": 34,
+                "end": 117,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 117,
+                "quote": "Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.",
+                "start": 34
+              }
+            ]
+          }
+        },
+        "attr-support:FACT-EFAC-000601-EITM-0049-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0049-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 9,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0049-PRODUCES-lead_time_days-9",
+            "value": "9",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0049\", \"production_lead_time_days\": 9, \"site_id\": \"PS-459695\"}",
+                "record_key": "PS-459695:EITM-0049",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-000601-EITM-0106-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-459695:EITM-0106",
+            "content_json": "{\"item_code\": \"EITM-0106\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+            "mapping_canonical_id": "EITM-0106",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-000601-EITM-0106-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0106-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-000601-EITM-0106-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 10,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0106-PRODUCES-lead_time_days-10",
+            "value": "10",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0106\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+                "record_key": "PS-459695:EITM-0106",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-459695:EITM-0148",
+            "content_json": "{\"item_code\": \"EITM-0148\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+            "mapping_canonical_id": "EITM-0148",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-000601-EITM-0148-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0148-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 10,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0148-PRODUCES-lead_time_days-10",
+            "value": "10",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0148\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+                "record_key": "PS-459695:EITM-0148",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0159": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0159",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-000601-EITM-0159-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0159",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-459695:EITM-0159",
+            "content_json": "{\"item_code\": \"EITM-0159\", \"production_lead_time_days\": 37, \"site_id\": \"PS-459695\"}",
+            "mapping_canonical_id": "EITM-0159",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "asrt:EDOC059:A2": {
+          "evidence_id": "asrt:EDOC059:A2",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-000601-EITM-0159-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-EDOC059:A2",
+            "disposition": "eligible_relationship_corroboration",
+            "reason_codes_json": "[\"relationship_corroboration\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "EDOC059:A2",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 185, \"quote\": \"As before, Nordic Graz Campus manufactures low-noise cable harness.\", \"start\": 118}]",
+            "document_id": "EDOC059",
+            "content_hash": "89579530d19d81918d265338fd70208a4e2fc796398a81b316eae371f7d41dad",
+            "title": "Operations and sourcing update",
+            "resolved_evidence_spans": [
+              {
+                "quote": "As before, Nordic Graz Campus manufactures low-noise cable harness.",
+                "start": 118,
+                "end": 185,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 185,
+                "quote": "As before, Nordic Graz Campus manufactures low-noise cable harness.",
+                "start": 118
+              }
+            ]
+          }
+        },
+        "attr-support:FACT-EFAC-000601-EITM-0159-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0159-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-000601-EITM-0159-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 37,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0159-PRODUCES-lead_time_days-37",
+            "value": "37",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0159\", \"production_lead_time_days\": 37, \"site_id\": \"PS-459695\"}",
+                "record_key": "PS-459695:EITM-0159",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0159",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-risk-impact-EINC-034:RL-320450": {
+          "evidence_id": "src:SRC-m6_development-risk-impact-EINC-034:RL-320450",
+          "kind": "structured_source",
+          "fact_id": "FACT-EINC-034-EFAC-000601",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-risk-impact-EINC-034:RL-320450",
+            "source_system": "risk",
+            "record_type": "impact",
+            "record_key": "EINC-034:RL-320450",
+            "content_json": "{\"incident_ref\": \"EINC-034\", \"location_id\": \"RL-320450\"}",
+            "mapping_canonical_id": "EFAC-000601",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-affiliation-ESUP-0006:EFAC-000601": {
+          "evidence_id": "src:SRC-m6_development-erp-affiliation-ESUP-0006:EFAC-000601",
+          "kind": "structured_source",
+          "fact_id": "FACT-ESUP-0006-EFAC-000601-OPERATES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-affiliation-ESUP-0006:EFAC-000601",
+            "source_system": "erp",
+            "record_type": "affiliation",
+            "record_key": "ESUP-0006:EFAC-000601",
+            "content_json": "{\"facility_id\": \"EFAC-000601\", \"record_key\": \"ESUP-0006:EFAC-000601\", \"supplier_id\": \"ESUP-0006\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "matched:EDOC036:A1": {
+          "evidence_id": "matched:EDOC036:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "assertion_uid": "EDOC036:A1",
+            "document_id": "EDOC036",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_canonical_id": "EFAC-000601",
+            "object_canonical_id": "EITM-0148",
+            "unit_id": "assertion:EDOC036:A1",
+            "evidence_quotes": [
+              "Nordic Graz Campus remains an established producer of low-noise motor stator.",
+              "Lead time for this item: 16 days."
+            ]
+          }
+        }
+      },
+      "alternate_claims": [
+        {
+          "evidence_id": "attr-alt-claim:FACT-EFAC-000601-EITM-0148-PRODUCES:lead_time_days:DEC-EDOC036:A1",
+          "kind": "non_accepted_claim",
+          "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": false,
+          "payload": {
+            "note": "Alternate attribute claim from non-accepted assertion; not canonical support.",
+            "disposition": "attribute_conflict",
+            "claimed_value": 16,
+            "canonical_value": 10,
+            "assertion_uid": "EDOC036:A1",
+            "decision_uid": "DEC-EDOC036:A1",
+            "document_id": "EDOC036",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Nordic Graz Campus remains an established producer of low-noise motor stator.",
+                "start": 0,
+                "end": 77,
+                "resolution": "span_resolved"
+              },
+              {
+                "quote": "Lead time for this item: 16 days.",
+                "start": 78,
+                "end": 111,
+                "resolution": "span_resolved"
+              }
+            ]
+          }
+        }
+      ],
+      "non_accepted_claims": [
+        {
+          "evidence_id": "excluded:EDOC036:A1",
+          "kind": "non_accepted_claim",
+          "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "note": "Non-accepted or excluded claim; not a positive canonical fact.",
+            "assertion_uid": "EDOC036:A1",
+            "reason": "disposition:attribute_conflict",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_id": "EFAC-000601",
+            "object_id": "EITM-0148",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC036:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        },
+        {
+          "evidence_id": "nonacc:DEC-EDOC036:A1",
+          "kind": "non_accepted_claim",
+          "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "link_type": "PROV_RELATES_TO_FACT",
+            "decision_uid": "DEC-EDOC036:A1",
+            "disposition": "attribute_conflict",
+            "reason_codes_json": "[\"attribute_conflict_lead_time\"]",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "assertion_uid": "EDOC036:A1",
+            "polarity": "positive",
+            "modality": "asserted",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 77, \"quote\": \"Nordic Graz Campus remains an established producer of low-noise motor stator.\", \"start\": 0}, {\"end\": 111, \"quote\": \"Lead time for this item: 16 days.\", \"start\": 78}]",
+            "document_id": "EDOC036",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Nordic Graz Campus remains an established producer of low-noise motor stator.",
+                "start": 0,
+                "end": 77,
+                "resolution": "span_resolved"
+              },
+              {
+                "quote": "Lead time for this item: 16 days.",
+                "start": 78,
+                "end": 111,
+                "resolution": "span_resolved"
+              }
+            ],
+            "claimed_relationship_attributes": {
+              "ceased_as_of": null,
+              "ceased_as_of_precision": null,
+              "lead_time_days": 16,
+              "lead_time_status": "stated",
+              "lead_time_text": "16 days"
+            }
+          }
+        }
+      ],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": null,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "seed_local_condition",
+        "no_multi_hop_expansion",
+        "no_global_computed_answer",
+        "semantic_seed_recall=unknown"
+      ],
+      "execution_complete": null,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_applicable",
+      "validation_outcome": null,
+      "execution_outcome": null,
+      "vector_search_mode": "exact_cosine",
+      "semantic_relevance": "selector_selected",
+      "semantic_seed_recall": "unknown",
+      "structural_complete_for_selected_seeds": false,
+      "global_semantic_completeness": "not_established"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+          "semantic_subquery": "Source support for whether Nordic Graz Campus produces low-noise motor stator, and to distinguish structured sourcing evidence from the conflicting documentary lead-time claim in EDOC036.",
+          "requested_seed_type": "Facility",
+          "structural_operation": "facility_production",
+          "filters": {
+            "facility": "Nordic Graz Campus",
+            "product": "low-noise motor stator"
+          },
+          "constraints": [
+            "distinguish structured sourcing from conflicting documentary lead-time claim in EDOC036"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "User asks for source support / evidence rather than a dependency traversal.",
+            "EDOC036 appears to be a documentary claim that may conflict with structured sourcing; preserve as a comparison constraint."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EDOC036:A1 is the direct structured sourcing assertion for Nordic Graz Campus producing low-noise motor stator; it also contains the conflicting 16-day lead-time claim mentioned in the question.",
+            "EFAC-000601 identifies the specific facility named in the assertion.",
+            "EITM-0148 identifies the product type low-noise motor stator.",
+            "ESUP-0006 is related as the operator of the facility, but the question centers on facility production support rather than supplier identity.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "assertion:EDOC036:A1",
+            "entity:Facility:EFAC-000601",
+            "entity:Item:EITM-0148"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Supplier:ESUP-0006"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-000601",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-000601"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC036:A1",
+            "document_id": "EDOC036",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_canonical_id": "EFAC-000601",
+            "object_canonical_id": "EITM-0148",
+            "unit_id": "assertion:EDOC036:A1",
+            "evidence_quotes": [
+              "Nordic Graz Campus remains an established producer of low-noise motor stator.",
+              "Lead time for this item: 16 days."
+            ]
+          }
+        ],
+        "excluded_claims": [
+          {
+            "assertion_uid": "EDOC036:A1",
+            "reason": "disposition:attribute_conflict",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_id": "EFAC-000601",
+            "object_id": "EITM-0148",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC036:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        ],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}.",
+          "entity_hit_filtered_by_seed_type:Item:EITM-0148"
+        ],
+        "aggregated_answer": {
+          "operation": "facility_production",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-000601",
+            "EINC-034",
+            "EITM-0049",
+            "EITM-0106",
+            "EITM-0148",
+            "EITM-0159",
+            "ESUP-0006"
+          ],
+          "local_fact_ids": [
+            "FACT-EFAC-000601-EITM-0049-PRODUCES",
+            "FACT-EFAC-000601-EITM-0106-PRODUCES",
+            "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "FACT-EFAC-000601-EITM-0159-PRODUCES",
+            "FACT-EINC-034-EFAC-000601",
+            "FACT-ESUP-0006-EFAC-000601-OPERATES"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000601",
+        "object_id": "EITM-0049",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 9
+        }
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-000601-EITM-0106-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000601",
+        "object_id": "EITM-0106",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 10
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000601",
+        "object_id": "EITM-0148",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 10
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EFAC-000601-EITM-0159-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000601",
+        "object_id": "EITM-0159",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 37
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-EINC-034-EFAC-000601",
+        "predicate": "AFFECTS",
+        "subject_id": "EINC-034",
+        "object_id": "EFAC-000601",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      },
+      {
+        "ref_id": "F6",
+        "fact_id": "FACT-ESUP-0006-EFAC-000601-OPERATES",
+        "predicate": "OPERATES",
+        "subject_id": "ESUP-0006",
+        "object_id": "EFAC-000601",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-459695:EITM-0049",
+          "content_json": "{\"item_code\": \"EITM-0049\", \"production_lead_time_days\": 9, \"site_id\": \"PS-459695\"}",
+          "mapping_canonical_id": "EITM-0049",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "asrt:EDOC059:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC059:A1",
+          "disposition": "eligible_relationship_corroboration",
+          "reason_codes_json": "[\"relationship_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC059:A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 117, \"quote\": \"Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.\", \"start\": 34}]",
+          "document_id": "EDOC059",
+          "content_hash": "89579530d19d81918d265338fd70208a4e2fc796398a81b316eae371f7d41dad",
+          "title": "Operations and sourcing update",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.",
+              "start": 34,
+              "end": 117,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 117,
+              "quote": "Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.",
+              "start": 34
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0049-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 9,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0049-PRODUCES-lead_time_days-9",
+          "value": "9",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0049\", \"production_lead_time_days\": 9, \"site_id\": \"PS-459695\"}",
+              "record_key": "PS-459695:EITM-0049",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E4",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-000601-EITM-0106-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-459695:EITM-0106",
+          "content_json": "{\"item_code\": \"EITM-0106\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+          "mapping_canonical_id": "EITM-0106",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E5",
+        "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0106-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-000601-EITM-0106-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 10,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0106-PRODUCES-lead_time_days-10",
+          "value": "10",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0106\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+              "record_key": "PS-459695:EITM-0106",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E6",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-459695:EITM-0148",
+          "content_json": "{\"item_code\": \"EITM-0148\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+          "mapping_canonical_id": "EITM-0148",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E7",
+        "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0148-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 10,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0148-PRODUCES-lead_time_days-10",
+          "value": "10",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0148\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+              "record_key": "PS-459695:EITM-0148",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 1,
+        "non_accepted_claims": 2,
+        "result_ids": 0,
+        "supporting_evidence": 6
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 1,
+      "non_accepted_claims": 2,
+      "result_ids": 0,
+      "supporting_evidence": 6
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 3126,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:alternate_claims:removed=1",
+        "budget_trimmed:non_accepted_claims:removed=1",
+        "budget_trimmed:non_accepted_claims:removed=1",
+        "budget_trimmed:supporting_evidence:removed=6"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.61,
+      "original_retrieval_result_bytes": 24111,
+      "assembled_context_bytes": 14015,
+      "n_facts_retained": 6,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 7,
+      "n_references": 20,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Facility:EFAC-000601"
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 1,
+    "local_entity_ids": [
+      "EFAC-000601",
+      "EINC-034",
+      "EITM-0049",
+      "EITM-0106",
+      "EITM-0148",
+      "EITM-0159",
+      "ESUP-0006"
+    ],
+    "local_fact_ids": [
+      "FACT-EFAC-000601-EITM-0049-PRODUCES",
+      "FACT-EFAC-000601-EITM-0106-PRODUCES",
+      "FACT-EFAC-000601-EITM-0148-PRODUCES",
+      "FACT-EFAC-000601-EITM-0159-PRODUCES",
+      "FACT-EINC-034-EFAC-000601",
+      "FACT-ESUP-0006-EFAC-000601-OPERATES"
+    ],
+    "n_local_facts": 6,
+    "n_evidence": 13,
+    "n_non_accepted": 2,
+    "n_alternate": 1,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "leakage": {
+    "forbidden_computed_keys_present": [],
+    "n_supporting_paths": 0,
+    "n_paths_longer_than_one_hop": 0,
+    "per_seed_expansion_payload_present": false,
+    "aggregated_seed_local": true,
+    "extended_expansion_flag": false,
+    "ok": true
+  }
+}

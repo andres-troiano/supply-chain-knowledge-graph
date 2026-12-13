@@ -1,0 +1,638 @@
+{
+  "question_id": "M6Q-S02",
+  "retrieval_result": {
+    "query": {
+      "operation": "semantic_graphrag",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": true,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "semantic_graphrag",
+      "question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+      "cypher": null,
+      "parameters": null,
+      "generation_status": "llm",
+      "generation_trace": {
+        "interpretation": {
+          "original_question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+          "semantic_subquery": "Find customers structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and retrieve one evidence path supporting the exposure relationship.",
+          "requested_seed_type": "Incident",
+          "structural_operation": "exposed_customers",
+          "filters": {
+            "incident_id": "EINC-002",
+            "facility_name": "Summit Eindhoven Factory"
+          },
+          "constraints": [
+            "Provide one supporting evidence path"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection_mode": "llm_relevance"
+      }
+    },
+    "answer": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+          "semantic_subquery": "Find customers structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and retrieve one evidence path supporting the exposure relationship.",
+          "requested_seed_type": "Incident",
+          "structural_operation": "exposed_customers",
+          "filters": {
+            "incident_id": "EINC-002",
+            "facility_name": "Summit Eindhoven Factory"
+          },
+          "constraints": [
+            "Provide one supporting evidence path"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EINC-002 matches the incident in the question; EFAC-003801 is Summit Eindhoven Factory.",
+            "EDOC007:A1 supports an exposure path by stating Summit Eindhoven Factory does not produce compact cooling fan, which is relevant for tracing customer exposure if the incident concerns that item or downstream supply impact.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Incident:EINC-002",
+            "entity:Facility:EFAC-003801",
+            "assertion:EDOC007:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Incident",
+            "entity_id": "EINC-002",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Incident:EINC-002"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC007:A1",
+            "document_id": "EDOC007",
+            "predicate": "PRODUCES",
+            "polarity": "negative",
+            "modality": "asserted",
+            "disposition": "rejected_or_unendorsed",
+            "support_role": "negative",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+            "subject_canonical_id": "EFAC-003801",
+            "object_canonical_id": "EITM-0062",
+            "unit_id": "assertion:EDOC007:A1",
+            "evidence_quotes": [
+              "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan."
+            ]
+          }
+        ],
+        "excluded_claims": [
+          {
+            "assertion_uid": "EDOC007:A1",
+            "reason": "disposition:rejected_or_unendorsed",
+            "disposition": "rejected_or_unendorsed",
+            "support_role": "negative",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+            "subject_id": "EFAC-003801",
+            "object_id": "EITM-0062",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "negative",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC007:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        ],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}.",
+          "entity_hit_filtered_by_seed_type:Facility:EFAC-003801"
+        ],
+        "aggregated_answer": {
+          "operation": "exposed_customers",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-003801",
+            "EINC-002"
+          ],
+          "local_fact_ids": [
+            "FACT-EINC-002-EFAC-003801"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "qualifications": [
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "Similarity scores are not calibrated probabilities.",
+        "Excluded claims remain available without creating positive expansion seeds.",
+        "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+      ]
+    },
+    "context": {
+      "entities": {
+        "EINC-002": {
+          "entity_id": "EINC-002",
+          "entity_type": "Incident",
+          "attributes": {
+            "type": "quality_issue",
+            "start_date": "2026-02-20",
+            "status": "open",
+            "description": null
+          },
+          "unknown_attributes": [
+            "description"
+          ],
+          "found": true
+        },
+        "EFAC-003801": {
+          "entity_id": "EFAC-003801",
+          "entity_type": "Facility",
+          "attributes": {
+            "name": "Summit Eindhoven Factory",
+            "country": "Netherlands",
+            "city": "Eindhoven",
+            "supplier_id": null
+          },
+          "unknown_attributes": [
+            "supplier_id"
+          ],
+          "found": true
+        }
+      },
+      "facts": {
+        "FACT-EINC-002-EFAC-003801": {
+          "fact_id": "FACT-EINC-002-EFAC-003801",
+          "predicate": "AFFECTS",
+          "subject_id": "EINC-002",
+          "object_id": "EFAC-003801",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        }
+      },
+      "paths": [],
+      "evidence": {
+        "src:SRC-m6_development-risk-impact-EINC-002:RL-552415": {
+          "evidence_id": "src:SRC-m6_development-risk-impact-EINC-002:RL-552415",
+          "kind": "structured_source",
+          "fact_id": "FACT-EINC-002-EFAC-003801",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-risk-impact-EINC-002:RL-552415",
+            "source_system": "risk",
+            "record_type": "impact",
+            "record_key": "EINC-002:RL-552415",
+            "content_json": "{\"incident_ref\": \"EINC-002\", \"location_id\": \"RL-552415\"}",
+            "mapping_canonical_id": "EFAC-003801",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "matched:EDOC007:A1": {
+          "evidence_id": "matched:EDOC007:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "assertion_uid": "EDOC007:A1",
+            "document_id": "EDOC007",
+            "predicate": "PRODUCES",
+            "polarity": "negative",
+            "modality": "asserted",
+            "disposition": "rejected_or_unendorsed",
+            "support_role": "negative",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+            "subject_canonical_id": "EFAC-003801",
+            "object_canonical_id": "EITM-0062",
+            "unit_id": "assertion:EDOC007:A1",
+            "evidence_quotes": [
+              "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan."
+            ]
+          }
+        }
+      },
+      "alternate_claims": [],
+      "non_accepted_claims": [
+        {
+          "evidence_id": "excluded:EDOC007:A1",
+          "kind": "non_accepted_claim",
+          "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "note": "Non-accepted or excluded claim; not a positive canonical fact.",
+            "assertion_uid": "EDOC007:A1",
+            "reason": "disposition:rejected_or_unendorsed",
+            "disposition": "rejected_or_unendorsed",
+            "support_role": "negative",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+            "subject_id": "EFAC-003801",
+            "object_id": "EITM-0062",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "negative",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC007:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        }
+      ],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": null,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "seed_local_condition",
+        "no_multi_hop_expansion",
+        "no_global_computed_answer",
+        "semantic_seed_recall=unknown"
+      ],
+      "execution_complete": null,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_applicable",
+      "validation_outcome": null,
+      "execution_outcome": null,
+      "vector_search_mode": "exact_cosine",
+      "semantic_relevance": "selector_selected",
+      "semantic_seed_recall": "unknown",
+      "structural_complete_for_selected_seeds": false,
+      "global_semantic_completeness": "not_established"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+          "semantic_subquery": "Find customers structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and retrieve one evidence path supporting the exposure relationship.",
+          "requested_seed_type": "Incident",
+          "structural_operation": "exposed_customers",
+          "filters": {
+            "incident_id": "EINC-002",
+            "facility_name": "Summit Eindhoven Factory"
+          },
+          "constraints": [
+            "Provide one supporting evidence path"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EINC-002 matches the incident in the question; EFAC-003801 is Summit Eindhoven Factory.",
+            "EDOC007:A1 supports an exposure path by stating Summit Eindhoven Factory does not produce compact cooling fan, which is relevant for tracing customer exposure if the incident concerns that item or downstream supply impact.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Incident:EINC-002",
+            "entity:Facility:EFAC-003801",
+            "assertion:EDOC007:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Incident",
+            "entity_id": "EINC-002",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Incident:EINC-002"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC007:A1",
+            "document_id": "EDOC007",
+            "predicate": "PRODUCES",
+            "polarity": "negative",
+            "modality": "asserted",
+            "disposition": "rejected_or_unendorsed",
+            "support_role": "negative",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+            "subject_canonical_id": "EFAC-003801",
+            "object_canonical_id": "EITM-0062",
+            "unit_id": "assertion:EDOC007:A1",
+            "evidence_quotes": [
+              "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan."
+            ]
+          }
+        ],
+        "excluded_claims": [
+          {
+            "assertion_uid": "EDOC007:A1",
+            "reason": "disposition:rejected_or_unendorsed",
+            "disposition": "rejected_or_unendorsed",
+            "support_role": "negative",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+            "subject_id": "EFAC-003801",
+            "object_id": "EITM-0062",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "negative",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC007:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        ],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}.",
+          "entity_hit_filtered_by_seed_type:Facility:EFAC-003801"
+        ],
+        "aggregated_answer": {
+          "operation": "exposed_customers",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-003801",
+            "EINC-002"
+          ],
+          "local_fact_ids": [
+            "FACT-EINC-002-EFAC-003801"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EINC-002-EFAC-003801",
+        "predicate": "AFFECTS",
+        "subject_id": "EINC-002",
+        "object_id": "EFAC-003801",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-risk-impact-EINC-002:RL-552415",
+        "kind": "structured_source",
+        "fact_id": "FACT-EINC-002-EFAC-003801",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-risk-impact-EINC-002:RL-552415",
+          "source_system": "risk",
+          "record_type": "impact",
+          "record_key": "EINC-002:RL-552415",
+          "content_json": "{\"incident_ref\": \"EINC-002\", \"location_id\": \"RL-552415\"}",
+          "mapping_canonical_id": "EFAC-003801",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "matched:EDOC007:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "assertion_uid": "EDOC007:A1",
+          "document_id": "EDOC007",
+          "predicate": "PRODUCES",
+          "polarity": "negative",
+          "modality": "asserted",
+          "disposition": "rejected_or_unendorsed",
+          "support_role": "negative",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+          "subject_canonical_id": "EFAC-003801",
+          "object_canonical_id": "EITM-0062",
+          "unit_id": "assertion:EDOC007:A1",
+          "evidence_quotes": [
+            "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan."
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [
+      {
+        "ref_id": "N1",
+        "evidence_id": "excluded:EDOC007:A1",
+        "kind": "non_accepted_claim",
+        "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "note": "Non-accepted or excluded claim; not a positive canonical fact.",
+          "assertion_uid": "EDOC007:A1",
+          "reason": "disposition:rejected_or_unendorsed",
+          "disposition": "rejected_or_unendorsed",
+          "support_role": "negative",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+          "subject_id": "EFAC-003801",
+          "object_id": "EITM-0062",
+          "metadata": {
+            "predicate": "PRODUCES",
+            "polarity": "negative",
+            "modality": "asserted",
+            "unit_id": "assertion:EDOC007:A1",
+            "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+          }
+        }
+      }
+    ],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 1749,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.288,
+      "original_retrieval_result_bytes": 9494,
+      "assembled_context_bytes": 8318,
+      "n_facts_retained": 1,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 2,
+      "n_references": 11,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Incident:EINC-002"
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 1,
+    "local_entity_ids": [
+      "EFAC-003801",
+      "EINC-002"
+    ],
+    "local_fact_ids": [
+      "FACT-EINC-002-EFAC-003801"
+    ],
+    "n_local_facts": 1,
+    "n_evidence": 2,
+    "n_non_accepted": 1,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "leakage": {
+    "forbidden_computed_keys_present": [],
+    "n_supporting_paths": 0,
+    "n_paths_longer_than_one_hop": 0,
+    "per_seed_expansion_payload_present": false,
+    "aggregated_seed_local": true,
+    "extended_expansion_flag": false,
+    "ok": true
+  }
+}

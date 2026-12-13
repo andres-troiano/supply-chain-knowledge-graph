@@ -1,0 +1,763 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-L06",
+  "condition": "seed_local",
+  "question_text": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+      "semantic_subquery": "Whether Orbit Busan Plant manufactures compact magnesium plate, and the lead time quoted in the supplier announcement for that item.",
+      "requested_seed_type": "Facility",
+      "structural_operation": "facility_production",
+      "filters": {
+        "facility_name": "Orbit Busan Plant",
+        "product_name": "compact magnesium plate"
+      },
+      "constraints": [
+        "Determine whether Orbit Busan Plant manufactures compact magnesium plate.",
+        "If present, extract the lead time quoted in the supplier announcement."
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": true,
+      "unsupported": false,
+      "notes": [
+        "The question asks for both production status and a quoted lead time; the lead time is typically a claim/evidence extraction attached to the relevant supplier announcement."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected the Orbit Busan Plant facility, the compact magnesium plate item, and the assertion stating Orbit Busan Plant produces compact magnesium plate with a quoted lead time of 37 days.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Facility:EFAC-003502",
+        "entity:Item:EITM-0163",
+        "assertion:EDOC008:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-003502",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Facility:EFAC-003502",
+          "assertion:EDOC008:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-EFAC-003502-EITM-0163-PRODUCES"
+        ],
+        "matched_predicates": [
+          "PRODUCES"
+        ],
+        "matched_assertion_uids": [
+          "EDOC008:A1"
+        ],
+        "notes": [
+          "facility_from_produces_assertion"
+        ]
+      }
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 0
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Facility:EFAC-003502"
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 0,
+    "local_entity_ids": [
+      "EFAC-003502",
+      "EINC-011",
+      "EINC-014",
+      "EITM-0014",
+      "EITM-0027",
+      "EITM-0051",
+      "EITM-0061",
+      "EITM-0112",
+      "EITM-0163",
+      "EITM-0171",
+      "ESUP-0035"
+    ],
+    "local_fact_ids": [
+      "FACT-EFAC-003502-EITM-0014-PRODUCES",
+      "FACT-EFAC-003502-EITM-0027-PRODUCES",
+      "FACT-EFAC-003502-EITM-0051-PRODUCES",
+      "FACT-EFAC-003502-EITM-0061-PRODUCES",
+      "FACT-EFAC-003502-EITM-0112-PRODUCES",
+      "FACT-EFAC-003502-EITM-0163-PRODUCES",
+      "FACT-EFAC-003502-EITM-0171-PRODUCES",
+      "FACT-EINC-011-EFAC-003502",
+      "FACT-EINC-014-EFAC-003502",
+      "FACT-ESUP-0035-EFAC-003502-OPERATES"
+    ],
+    "n_local_facts": 10,
+    "n_evidence": 19,
+    "n_non_accepted": 1,
+    "n_alternate": 1,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+          "semantic_subquery": "Whether Orbit Busan Plant manufactures compact magnesium plate, and the lead time quoted in the supplier announcement for that item.",
+          "requested_seed_type": "Facility",
+          "structural_operation": "facility_production",
+          "filters": {
+            "facility_name": "Orbit Busan Plant",
+            "product_name": "compact magnesium plate"
+          },
+          "constraints": [
+            "Determine whether Orbit Busan Plant manufactures compact magnesium plate.",
+            "If present, extract the lead time quoted in the supplier announcement."
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": true,
+          "unsupported": false,
+          "notes": [
+            "The question asks for both production status and a quoted lead time; the lead time is typically a claim/evidence extraction attached to the relevant supplier announcement."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected the Orbit Busan Plant facility, the compact magnesium plate item, and the assertion stating Orbit Busan Plant produces compact magnesium plate with a quoted lead time of 37 days.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-003502",
+            "entity:Item:EITM-0163",
+            "assertion:EDOC008:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-003502",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-003502",
+              "assertion:EDOC008:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-003502-EITM-0163-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC008:A1"
+            ],
+            "notes": [
+              "facility_from_produces_assertion"
+            ]
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC008:A1",
+            "document_id": "EDOC008",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-EFAC-003502-EITM-0163-PRODUCES",
+            "subject_canonical_id": "EFAC-003502",
+            "object_canonical_id": "EITM-0163",
+            "unit_id": "assertion:EDOC008:A1",
+            "evidence_quotes": [
+              "Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days."
+            ]
+          }
+        ],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}.",
+          "entity_hit_filtered_by_seed_type:Item:EITM-0163",
+          "produces_scope_preserved:facility=EFAC-003502:item=EITM-0163:fact=FACT-EFAC-003502-EITM-0163-PRODUCES"
+        ],
+        "aggregated_answer": {
+          "operation": "facility_production",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-003502",
+            "EINC-011",
+            "EINC-014",
+            "EITM-0014",
+            "EITM-0027",
+            "EITM-0051",
+            "EITM-0061",
+            "EITM-0112",
+            "EITM-0163",
+            "EITM-0171",
+            "ESUP-0035"
+          ],
+          "local_fact_ids": [
+            "FACT-EFAC-003502-EITM-0014-PRODUCES",
+            "FACT-EFAC-003502-EITM-0027-PRODUCES",
+            "FACT-EFAC-003502-EITM-0051-PRODUCES",
+            "FACT-EFAC-003502-EITM-0061-PRODUCES",
+            "FACT-EFAC-003502-EITM-0112-PRODUCES",
+            "FACT-EFAC-003502-EITM-0163-PRODUCES",
+            "FACT-EFAC-003502-EITM-0171-PRODUCES",
+            "FACT-EINC-011-EFAC-003502",
+            "FACT-EINC-014-EFAC-003502",
+            "FACT-ESUP-0035-EFAC-003502-OPERATES"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EFAC-003502-EITM-0014-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003502",
+        "object_id": "EITM-0014",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 12
+        }
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-003502-EITM-0027-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003502",
+        "object_id": "EITM-0027",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 5
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EFAC-003502-EITM-0051-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003502",
+        "object_id": "EITM-0051",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 32
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EFAC-003502-EITM-0061-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003502",
+        "object_id": "EITM-0061",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 29
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-EFAC-003502-EITM-0112-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003502",
+        "object_id": "EITM-0112",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 16
+        }
+      },
+      {
+        "ref_id": "F6",
+        "fact_id": "FACT-EFAC-003502-EITM-0163-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003502",
+        "object_id": "EITM-0163",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 37
+        }
+      },
+      {
+        "ref_id": "F7",
+        "fact_id": "FACT-EFAC-003502-EITM-0171-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003502",
+        "object_id": "EITM-0171",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 20
+        }
+      },
+      {
+        "ref_id": "F8",
+        "fact_id": "FACT-EINC-011-EFAC-003502",
+        "predicate": "AFFECTS",
+        "subject_id": "EINC-011",
+        "object_id": "EFAC-003502",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      },
+      {
+        "ref_id": "F9",
+        "fact_id": "FACT-EINC-014-EFAC-003502",
+        "predicate": "AFFECTS",
+        "subject_id": "EINC-014",
+        "object_id": "EFAC-003502",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      },
+      {
+        "ref_id": "F10",
+        "fact_id": "FACT-ESUP-0035-EFAC-003502-OPERATES",
+        "predicate": "OPERATES",
+        "subject_id": "ESUP-0035",
+        "object_id": "EFAC-003502",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-903635:EITM-0014",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-003502-EITM-0014-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-903635:EITM-0014",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-903635:EITM-0014",
+          "content_json": "{\"item_code\": \"EITM-0014\", \"production_lead_time_days\": 12, \"site_id\": \"PS-903635\"}",
+          "mapping_canonical_id": "EITM-0014",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "asrt:EDOC082:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-003502-EITM-0014-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC082:A1",
+          "disposition": "eligible_attribute_corroboration",
+          "reason_codes_json": "[\"attribute_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC082:A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 158, \"quote\": \"Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days.\", \"start\": 59}]",
+          "document_id": "EDOC082",
+          "content_hash": "30ad9a668ea89262cdf1c18940749665ba7a945e17a045889128b9a82a287cdb",
+          "title": "Production update from Orbit Busan Plant",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days.",
+              "start": 59,
+              "end": 158,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 158,
+              "quote": "Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days.",
+              "start": 59
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "attr-support:FACT-EFAC-003502-EITM-0014-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-003502-EITM-0014-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 12,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-003502-EITM-0014-PRODUCES-lead_time_days-12",
+          "value": "12",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [
+            {
+              "assertion_uid": "EDOC082:A1",
+              "document_id": "EDOC082",
+              "evidence_spans_json": "[{\"end\": 158, \"quote\": \"Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days.\", \"start\": 59}]",
+              "kind": "decision",
+              "decision_uid": "DEC-EDOC082:A1"
+            }
+          ],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0014\", \"production_lead_time_days\": 12, \"site_id\": \"PS-903635\"}",
+              "record_key": "PS-903635:EITM-0014",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-903635:EITM-0014",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E4",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-903635:EITM-0027",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-003502-EITM-0027-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-903635:EITM-0027",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-903635:EITM-0027",
+          "content_json": "{\"item_code\": \"EITM-0027\", \"production_lead_time_days\": 5, \"site_id\": \"PS-903635\"}",
+          "mapping_canonical_id": "EITM-0027",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E5",
+        "evidence_id": "attr-support:FACT-EFAC-003502-EITM-0027-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-003502-EITM-0027-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 5,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-003502-EITM-0027-PRODUCES-lead_time_days-5",
+          "value": "5",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0027\", \"production_lead_time_days\": 5, \"site_id\": \"PS-903635\"}",
+              "record_key": "PS-903635:EITM-0027",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-903635:EITM-0027",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 1,
+        "non_accepted_claims": 1,
+        "result_ids": 0,
+        "supporting_evidence": 14
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 1,
+      "non_accepted_claims": 1,
+      "result_ids": 0,
+      "supporting_evidence": 14
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 2999,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:alternate_claims:removed=1",
+        "budget_trimmed:non_accepted_claims:removed=1",
+        "budget_trimmed:supporting_evidence:removed=9",
+        "budget_trimmed:supporting_evidence:removed=5"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.795,
+      "original_retrieval_result_bytes": 29560,
+      "assembled_context_bytes": 13433,
+      "n_facts_retained": 10,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 5,
+      "n_references": 22,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "Yes. Orbit Busan Plant is supported as manufacturing compact magnesium plate, and the supplier announcement quotes a lead time of 37 days.",
+    "references": [
+      "F6",
+      "E2",
+      "R1"
+    ],
+    "explanation": "The accepted canonical support in the assembled context includes the PRODUCES fact for Orbit Busan Plant -> compact magnesium plate, with documentary evidence stating: \"Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days.\"",
+    "explanation_references": [
+      "F6",
+      "E2",
+      "R1"
+    ],
+    "limitations": [
+      "The retrieval context is seed-local and does not establish exhaustive discovery beyond the selected/retained items.",
+      "Semantic seed retrieval does not prove absence of other relevant claims."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "Yes. Orbit Busan Plant is supported as manufacturing compact magnesium plate, and the supplier announcement quotes a lead time of 37 days.",
+      "references": [
+        "F6",
+        "E2",
+        "R1"
+      ],
+      "explanation": "The accepted canonical support in the assembled context includes the PRODUCES fact for Orbit Busan Plant -> compact magnesium plate, with documentary evidence stating: \"Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days.\"",
+      "explanation_references": [
+        "F6",
+        "E2",
+        "R1"
+      ],
+      "limitations": [
+        "The retrieval context is seed-local and does not establish exhaustive discovery beyond the selected/retained items.",
+        "Semantic seed retrieval does not prove absence of other relevant claims."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.027"
+    ]
+  },
+  "final_answer_text": "Yes. Orbit Busan Plant is supported as manufacturing compact magnesium plate, and the supplier announcement quotes a lead time of 37 days.\n\nThe accepted canonical support in the assembled context includes the PRODUCES fact for Orbit Busan Plant -> compact magnesium plate, with documentary evidence stating: \"Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days.\"\n\nReferences: F6, E2, R1\n\nLimitations:\n- The retrieval context is seed-local and does not establish exhaustive discovery beyond the selected/retained items.\n- Semantic seed retrieval does not prove absence of other relevant claims.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "Yes. Orbit Busan Plant is supported as manufacturing compact magnesium plate, and the supplier announcement quotes a lead time of 37 days.\n\nThe accepted canonical support in the assembled context includes the PRODUCES fact for Orbit Busan Plant -> compact magnesium plate, with documentary evidence stating: \"Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days.\"\n\nReferences: F6, E2, R1\n\nLimitations:\n- The retrieval context is seed-local and does not establish exhaustive discovery beyond the selected/retained items.\n- Semantic seed retrieval does not prove absence of other relevant claims.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "F6",
+      "E2",
+      "R1"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.795,
+      "original_retrieval_result_bytes": 29560,
+      "assembled_context_bytes": 13433,
+      "n_facts_retained": 10,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 5,
+      "n_references": 22,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 1359.943,
+      "cost_usd": 0.0052875000000000005,
+      "input_tokens": 6018,
+      "output_tokens": 172,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "Yes. Orbit Busan Plant is supported as manufacturing compact magnesium plate, and the supplier announcement quotes a lead time of 37 days.",
+        "references": [
+          "F6",
+          "E2",
+          "R1"
+        ],
+        "explanation": "The accepted canonical support in the assembled context includes the PRODUCES fact for Orbit Busan Plant -> compact magnesium plate, with documentary evidence stating: \"Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days.\"",
+        "explanation_references": [
+          "F6",
+          "E2",
+          "R1"
+        ],
+        "limitations": [
+          "The retrieval context is seed-local and does not establish exhaustive discovery beyond the selected/retained items.",
+          "Semantic seed retrieval does not prove absence of other relevant claims."
+        ],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 19123
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+        "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+        "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+        "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.027"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 52
+  },
+  "latency_ms": 1363.993,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 1359.943,
+    "cost_usd": 0.0052875000000000005,
+    "input_tokens": 6018,
+    "output_tokens": 172,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "Yes. Orbit Busan Plant is supported as manufacturing compact magnesium plate, and the supplier announcement quotes a lead time of 37 days.",
+      "references": [
+        "F6",
+        "E2",
+        "R1"
+      ],
+      "explanation": "The accepted canonical support in the assembled context includes the PRODUCES fact for Orbit Busan Plant -> compact magnesium plate, with documentary evidence stating: \"Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days.\"",
+      "explanation_references": [
+        "F6",
+        "E2",
+        "R1"
+      ],
+      "limitations": [
+        "The retrieval context is seed-local and does not establish exhaustive discovery beyond the selected/retained items.",
+        "Semantic seed retrieval does not prove absence of other relevant claims."
+      ],
+      "computed_field_echo": []
+    },
+    "estimated_prompt_chars": 19123
+  },
+  "ledger_spend_usd_after": 0.04764
+}

@@ -1,0 +1,1213 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-S12",
+  "condition": "seed_local",
+  "question_text": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+      "semantic_subquery": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, find BOM-reachable finished items and identify which of those items appear on pending orders.",
+      "requested_seed_type": "any",
+      "structural_operation": "transitive_dependencies",
+      "filters": {
+        "incident_id": "EINC-001",
+        "site": "Helix Basel Campus",
+        "production_status_or_relation": "affected by labor-strike incident"
+      },
+      "constraints": [
+        "BOM-reachable",
+        "finished items",
+        "appear on pending orders",
+        "complete depth",
+        "structural reachability only"
+      ],
+      "unsupported_constraints": [
+        "appear on pending orders"
+      ],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "The request combines transitive BOM reachability with a pending-order exposure check; the latter maps to a separate implemented operation but is preserved as a constraint here."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected the Helix Basel Campus facility and the Basel disruption incident, plus production assertions needed to traverse BOM-reachable finished items from that campus.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Facility:EFAC-001101",
+        "entity:Incident:DOCINC-EDOC001-EV1",
+        "assertion:EDOC001:A1",
+        "assertion:EDOC105:A1",
+        "assertion:EDOC105:A2"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Item",
+        "entity_id": "EITM-0062",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:EDOC105:A2"
+        ],
+        "matched_fact_ids": [
+          "FACT-EFAC-001101-EITM-0062-PRODUCES"
+        ],
+        "matched_predicates": [
+          "PRODUCES"
+        ],
+        "matched_assertion_uids": [
+          "EDOC105:A2"
+        ],
+        "notes": [
+          "item_from_produces_assertion"
+        ]
+      },
+      {
+        "entity_type": "Item",
+        "entity_id": "EITM-0102",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:EDOC105:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-EFAC-001101-EITM-0102-PRODUCES"
+        ],
+        "matched_predicates": [
+          "PRODUCES"
+        ],
+        "matched_assertion_uids": [
+          "EDOC105:A1"
+        ],
+        "notes": [
+          "item_from_produces_assertion"
+        ]
+      }
+    ],
+    "n_matched_assertions": 3,
+    "n_excluded_claims": 0
+  },
+  "knowledge": {
+    "n_seeds": 2,
+    "seed_ids": [
+      "Item:EITM-0062",
+      "Item:EITM-0102"
+    ],
+    "n_matched_assertions": 3,
+    "n_excluded_claims": 0,
+    "local_entity_ids": [
+      "EFAC-000401",
+      "EFAC-001101",
+      "EFAC-001401",
+      "EFAC-003202",
+      "EITM-0062",
+      "EITM-0088",
+      "EITM-0089",
+      "EITM-0095",
+      "EITM-0100",
+      "EITM-0102",
+      "EITM-0106",
+      "EORD-0007",
+      "EORD-0011",
+      "EORD-0025",
+      "EORD-0047",
+      "EORD-0050",
+      "EORD-0069",
+      "EORD-0085",
+      "EORD-0097",
+      "EORD-0119",
+      "EORD-0146",
+      "EORD-0184",
+      "EORD-0188",
+      "EORD-0214",
+      "EORD-0230",
+      "EORD-0246",
+      "EORD-0260",
+      "EORD-0283",
+      "EORD-0296",
+      "EORD-0297"
+    ],
+    "local_fact_ids": [
+      "FACT-EFAC-000401-EITM-0102-PRODUCES",
+      "FACT-EFAC-001101-EITM-0062-PRODUCES",
+      "FACT-EFAC-001101-EITM-0102-PRODUCES",
+      "FACT-EFAC-001401-EITM-0102-PRODUCES",
+      "FACT-EFAC-003202-EITM-0102-PRODUCES",
+      "FACT-EITM-0088-EITM-0102-USED_IN",
+      "FACT-EITM-0089-EITM-0102-USED_IN",
+      "FACT-EITM-0095-EITM-0102-USED_IN",
+      "FACT-EITM-0100-EITM-0102-USED_IN",
+      "FACT-EITM-0102-EITM-0106-USED_IN",
+      "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0297-REQUIRED_BY"
+    ],
+    "n_local_facts": 29,
+    "n_evidence": 38,
+    "n_non_accepted": 0,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+          "semantic_subquery": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, find BOM-reachable finished items and identify which of those items appear on pending orders.",
+          "requested_seed_type": "any",
+          "structural_operation": "transitive_dependencies",
+          "filters": {
+            "incident_id": "EINC-001",
+            "site": "Helix Basel Campus",
+            "production_status_or_relation": "affected by labor-strike incident"
+          },
+          "constraints": [
+            "BOM-reachable",
+            "finished items",
+            "appear on pending orders",
+            "complete depth",
+            "structural reachability only"
+          ],
+          "unsupported_constraints": [
+            "appear on pending orders"
+          ],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "The request combines transitive BOM reachability with a pending-order exposure check; the latter maps to a separate implemented operation but is preserved as a constraint here."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected the Helix Basel Campus facility and the Basel disruption incident, plus production assertions needed to traverse BOM-reachable finished items from that campus.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-001101",
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1",
+            "assertion:EDOC105:A1",
+            "assertion:EDOC105:A2"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0062",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC105:A2"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-001101-EITM-0062-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC105:A2"
+            ],
+            "notes": [
+              "item_from_produces_assertion"
+            ]
+          },
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0102",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC105:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-001101-EITM-0102-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC105:A1"
+            ],
+            "notes": [
+              "item_from_produces_assertion"
+            ]
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC001:A1",
+            "document_id": "EDOC001",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+            "subject_canonical_id": "DOCINC-EDOC001-EV1",
+            "object_canonical_id": "EFAC-001101",
+            "unit_id": "assertion:EDOC001:A1",
+            "evidence_quotes": [
+              "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC105:A1",
+            "document_id": "EDOC105",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_attribute_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+            "subject_canonical_id": "EFAC-001101",
+            "object_canonical_id": "EITM-0102",
+            "unit_id": "assertion:EDOC105:A1",
+            "evidence_quotes": [
+              "Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC105:A2",
+            "document_id": "EDOC105",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_attribute_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+            "subject_canonical_id": "EFAC-001101",
+            "object_canonical_id": "EITM-0062",
+            "unit_id": "assertion:EDOC105:A2",
+            "evidence_quotes": [
+              "Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days."
+            ]
+          }
+        ],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [
+          "entity_type_incompatible_with_operation:Facility:transitive_dependencies:EFAC-001101",
+          "entity_type_incompatible_with_operation:Incident:transitive_dependencies:DOCINC-EDOC001-EV1",
+          "cannot_map_assertion_to_item_deps:EDOC001:A1:AFFECTS"
+        ],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+        ],
+        "aggregated_answer": {
+          "operation": "transitive_dependencies",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-000401",
+            "EFAC-001101",
+            "EFAC-001401",
+            "EFAC-003202",
+            "EITM-0062",
+            "EITM-0088",
+            "EITM-0089",
+            "EITM-0095",
+            "EITM-0100",
+            "EITM-0102",
+            "EITM-0106",
+            "EORD-0007",
+            "EORD-0011",
+            "EORD-0025",
+            "EORD-0047",
+            "EORD-0050",
+            "EORD-0069",
+            "EORD-0085",
+            "EORD-0097",
+            "EORD-0119",
+            "EORD-0146",
+            "EORD-0184",
+            "EORD-0188",
+            "EORD-0214",
+            "EORD-0230",
+            "EORD-0246",
+            "EORD-0260",
+            "EORD-0283",
+            "EORD-0296",
+            "EORD-0297"
+          ],
+          "local_fact_ids": [
+            "FACT-EFAC-000401-EITM-0102-PRODUCES",
+            "FACT-EFAC-001101-EITM-0062-PRODUCES",
+            "FACT-EFAC-001101-EITM-0102-PRODUCES",
+            "FACT-EFAC-001401-EITM-0102-PRODUCES",
+            "FACT-EFAC-003202-EITM-0102-PRODUCES",
+            "FACT-EITM-0088-EITM-0102-USED_IN",
+            "FACT-EITM-0089-EITM-0102-USED_IN",
+            "FACT-EITM-0095-EITM-0102-USED_IN",
+            "FACT-EITM-0100-EITM-0102-USED_IN",
+            "FACT-EITM-0102-EITM-0106-USED_IN",
+            "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0297-REQUIRED_BY"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EFAC-000401-EITM-0102-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000401",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001101",
+        "object_id": "EITM-0062",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 21
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001101",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 40
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EFAC-001401-EITM-0102-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001401",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 21
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-EFAC-003202-EITM-0102-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003202",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 18
+        }
+      },
+      {
+        "ref_id": "F6",
+        "fact_id": "FACT-EITM-0088-EITM-0102-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0088",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F7",
+        "fact_id": "FACT-EITM-0089-EITM-0102-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0089",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F8",
+        "fact_id": "FACT-EITM-0095-EITM-0102-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0095",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 4.0
+        }
+      },
+      {
+        "ref_id": "F9",
+        "fact_id": "FACT-EITM-0100-EITM-0102-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0100",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F10",
+        "fact_id": "FACT-EITM-0102-EITM-0106-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0102",
+        "object_id": "EITM-0106",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F11",
+        "fact_id": "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0007",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 14.0
+        }
+      },
+      {
+        "ref_id": "F12",
+        "fact_id": "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0011",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 11.0
+        }
+      },
+      {
+        "ref_id": "F13",
+        "fact_id": "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0025",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 18.0
+        }
+      },
+      {
+        "ref_id": "F14",
+        "fact_id": "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0047",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 19.0
+        }
+      },
+      {
+        "ref_id": "F15",
+        "fact_id": "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0050",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F16",
+        "fact_id": "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0069",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 6.0
+        }
+      },
+      {
+        "ref_id": "F17",
+        "fact_id": "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0085",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 8.0
+        }
+      },
+      {
+        "ref_id": "F18",
+        "fact_id": "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0097",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 10.0
+        }
+      },
+      {
+        "ref_id": "F19",
+        "fact_id": "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0119",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 19.0
+        }
+      },
+      {
+        "ref_id": "F20",
+        "fact_id": "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0146",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 10.0
+        }
+      },
+      {
+        "ref_id": "F21",
+        "fact_id": "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0184",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 5.0
+        }
+      },
+      {
+        "ref_id": "F22",
+        "fact_id": "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0188",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 17.0
+        }
+      },
+      {
+        "ref_id": "F23",
+        "fact_id": "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0214",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 15.0
+        }
+      },
+      {
+        "ref_id": "F24",
+        "fact_id": "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0230",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 2.0
+        }
+      },
+      {
+        "ref_id": "F25",
+        "fact_id": "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0246",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 4.0
+        }
+      },
+      {
+        "ref_id": "F26",
+        "fact_id": "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0260",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 11.0
+        }
+      },
+      {
+        "ref_id": "F27",
+        "fact_id": "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0283",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 15.0
+        }
+      },
+      {
+        "ref_id": "F28",
+        "fact_id": "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0296",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 9.0
+        }
+      },
+      {
+        "ref_id": "F29",
+        "fact_id": "FACT-EITM-0102-EORD-0297-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0297",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 8.0
+        }
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 18,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 20
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false,
+      "budget_limitation": true
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 18,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0,
+      "supporting_evidence": 20
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 3865,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:supporting_evidence:removed=10",
+        "budget_trimmed:supporting_evidence:removed=5",
+        "budget_trimmed:supporting_evidence:removed=2",
+        "budget_trimmed:supporting_evidence:removed=1",
+        "budget_trimmed:supporting_evidence:removed=1",
+        "budget_trimmed:supporting_evidence:removed=1",
+        "budget_exhausted_with_mandatory_content:estimated_tokens=3865:limit=3500"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 4.265,
+      "original_retrieval_result_bytes": 51952,
+      "assembled_context_bytes": 17084,
+      "n_facts_retained": 29,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 36,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "BOM-reachable finished item identified from the supplied context: EITM-0102. It appears on pending orders EORD-0007, EORD-0011, EORD-0025, EORD-0047, EORD-0050, EORD-0069, EORD-0085, EORD-0097, EORD-0119, EORD-0146, EORD-0184, EORD-0188, EORD-0214, EORD-0230, EORD-0246, EORD-0260, EORD-0283, EORD-0296, and EORD-0297. The context also shows EITM-0062 as produced at Helix Basel Campus, but it is not shown here as appearing on pending orders.",
+    "references": [
+      "F3",
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15",
+      "F16",
+      "F17",
+      "F18",
+      "F19",
+      "F20",
+      "F21",
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "F27",
+      "F28",
+      "F29",
+      "F2"
+    ],
+    "explanation": "The assembled context provides canonical PRODUCES support for EITM-0102 at Helix Basel Campus and a set of REQUIRED_BY facts linking EITM-0102 to pending orders. The context does not provide a pending-order link for EITM-0062, so it is not included as appearing on pending orders. The answer is limited to structural reachability and the supplied canonical facts.",
+    "explanation_references": [
+      "F3",
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15",
+      "F16",
+      "F17",
+      "F18",
+      "F19",
+      "F20",
+      "F21",
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "F27",
+      "F28",
+      "F29",
+      "F2",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "limitations": [
+      "Semantic retrieval completeness is not established.",
+      "Pending-order exposure for EITM-0062 is not supported in the supplied context.",
+      "The supplied computed answer is seed-local and not a global exhaustive result."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "BOM-reachable finished item identified from the supplied context: EITM-0102. It appears on pending orders EORD-0007, EORD-0011, EORD-0025, EORD-0047, EORD-0050, EORD-0069, EORD-0085, EORD-0097, EORD-0119, EORD-0146, EORD-0184, EORD-0188, EORD-0214, EORD-0230, EORD-0246, EORD-0260, EORD-0283, EORD-0296, and EORD-0297. The context also shows EITM-0062 as produced at Helix Basel Campus, but it is not shown here as appearing on pending orders.",
+      "references": [
+        "F3",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F2"
+      ],
+      "explanation": "The assembled context provides canonical PRODUCES support for EITM-0102 at Helix Basel Campus and a set of REQUIRED_BY facts linking EITM-0102 to pending orders. The context does not provide a pending-order link for EITM-0062, so it is not included as appearing on pending orders. The answer is limited to structural reachability and the supplied canonical facts.",
+      "explanation_references": [
+        "F3",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F2",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "Semantic retrieval completeness is not established.",
+        "Pending-order exposure for EITM-0062 is not supported in the supplied context.",
+        "The supplied computed answer is seed-local and not a global exhaustive result."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.364"
+    ]
+  },
+  "final_answer_text": "BOM-reachable finished item identified from the supplied context: EITM-0102. It appears on pending orders EORD-0007, EORD-0011, EORD-0025, EORD-0047, EORD-0050, EORD-0069, EORD-0085, EORD-0097, EORD-0119, EORD-0146, EORD-0184, EORD-0188, EORD-0214, EORD-0230, EORD-0246, EORD-0260, EORD-0283, EORD-0296, and EORD-0297. The context also shows EITM-0062 as produced at Helix Basel Campus, but it is not shown here as appearing on pending orders.\n\nThe assembled context provides canonical PRODUCES support for EITM-0102 at Helix Basel Campus and a set of REQUIRED_BY facts linking EITM-0102 to pending orders. The context does not provide a pending-order link for EITM-0062, so it is not included as appearing on pending orders. The answer is limited to structural reachability and the supplied canonical facts.\n\nReferences: F3, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F2, Q4, Q5, Q6\n\nLimitations:\n- Semantic retrieval completeness is not established.\n- Pending-order exposure for EITM-0062 is not supported in the supplied context.\n- The supplied computed answer is seed-local and not a global exhaustive result.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "BOM-reachable finished item identified from the supplied context: EITM-0102. It appears on pending orders EORD-0007, EORD-0011, EORD-0025, EORD-0047, EORD-0050, EORD-0069, EORD-0085, EORD-0097, EORD-0119, EORD-0146, EORD-0184, EORD-0188, EORD-0214, EORD-0230, EORD-0246, EORD-0260, EORD-0283, EORD-0296, and EORD-0297. The context also shows EITM-0062 as produced at Helix Basel Campus, but it is not shown here as appearing on pending orders.\n\nThe assembled context provides canonical PRODUCES support for EITM-0102 at Helix Basel Campus and a set of REQUIRED_BY facts linking EITM-0102 to pending orders. The context does not provide a pending-order link for EITM-0062, so it is not included as appearing on pending orders. The answer is limited to structural reachability and the supplied canonical facts.\n\nReferences: F3, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F2, Q4, Q5, Q6\n\nLimitations:\n- Semantic retrieval completeness is not established.\n- Pending-order exposure for EITM-0062 is not supported in the supplied context.\n- The supplied computed answer is seed-local and not a global exhaustive result.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "F3",
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15",
+      "F16",
+      "F17",
+      "F18",
+      "F19",
+      "F20",
+      "F21",
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "F27",
+      "F28",
+      "F29",
+      "F2",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 4.265,
+      "original_retrieval_result_bytes": 51952,
+      "assembled_context_bytes": 17084,
+      "n_facts_retained": 29,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 36,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2267.529,
+      "cost_usd": 0.0082185,
+      "input_tokens": 8180,
+      "output_tokens": 463,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "BOM-reachable finished item identified from the supplied context: EITM-0102. It appears on pending orders EORD-0007, EORD-0011, EORD-0025, EORD-0047, EORD-0050, EORD-0069, EORD-0085, EORD-0097, EORD-0119, EORD-0146, EORD-0184, EORD-0188, EORD-0214, EORD-0230, EORD-0246, EORD-0260, EORD-0283, EORD-0296, and EORD-0297. The context also shows EITM-0062 as produced at Helix Basel Campus, but it is not shown here as appearing on pending orders.",
+        "references": [
+          "F3",
+          "F11",
+          "F12",
+          "F13",
+          "F14",
+          "F15",
+          "F16",
+          "F17",
+          "F18",
+          "F19",
+          "F20",
+          "F21",
+          "F22",
+          "F23",
+          "F24",
+          "F25",
+          "F26",
+          "F27",
+          "F28",
+          "F29",
+          "F2"
+        ],
+        "explanation": "The assembled context provides canonical PRODUCES support for EITM-0102 at Helix Basel Campus and a set of REQUIRED_BY facts linking EITM-0102 to pending orders. The context does not provide a pending-order link for EITM-0062, so it is not included as appearing on pending orders. The answer is limited to structural reachability and the supplied canonical facts.",
+        "explanation_references": [
+          "F3",
+          "F11",
+          "F12",
+          "F13",
+          "F14",
+          "F15",
+          "F16",
+          "F17",
+          "F18",
+          "F19",
+          "F20",
+          "F21",
+          "F22",
+          "F23",
+          "F24",
+          "F25",
+          "F26",
+          "F27",
+          "F28",
+          "F29",
+          "F2",
+          "Q4",
+          "Q5",
+          "Q6"
+        ],
+        "limitations": [
+          "Semantic retrieval completeness is not established.",
+          "Pending-order exposure for EITM-0062 is not supported in the supplied context.",
+          "The supplied computed answer is seed-local and not a global exhaustive result."
+        ],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 24874
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+        "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+        "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+        "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.364"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 52
+  },
+  "latency_ms": 2278.5,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 2267.529,
+    "cost_usd": 0.0082185,
+    "input_tokens": 8180,
+    "output_tokens": 463,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "BOM-reachable finished item identified from the supplied context: EITM-0102. It appears on pending orders EORD-0007, EORD-0011, EORD-0025, EORD-0047, EORD-0050, EORD-0069, EORD-0085, EORD-0097, EORD-0119, EORD-0146, EORD-0184, EORD-0188, EORD-0214, EORD-0230, EORD-0246, EORD-0260, EORD-0283, EORD-0296, and EORD-0297. The context also shows EITM-0062 as produced at Helix Basel Campus, but it is not shown here as appearing on pending orders.",
+      "references": [
+        "F3",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F2"
+      ],
+      "explanation": "The assembled context provides canonical PRODUCES support for EITM-0102 at Helix Basel Campus and a set of REQUIRED_BY facts linking EITM-0102 to pending orders. The context does not provide a pending-order link for EITM-0062, so it is not included as appearing on pending orders. The answer is limited to structural reachability and the supplied canonical facts.",
+      "explanation_references": [
+        "F3",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F2",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "Semantic retrieval completeness is not established.",
+        "Pending-order exposure for EITM-0062 is not supported in the supplied context.",
+        "The supplied computed answer is seed-local and not a global exhaustive result."
+      ],
+      "computed_field_echo": []
+    },
+    "estimated_prompt_chars": 24874
+  },
+  "ledger_spend_usd_after": 0.0357585
+}

@@ -1,0 +1,146 @@
+{
+  "judgment_status": "owner_approved_assistant_supported",
+  "not_independent_multi_reviewer_annotations": true,
+  "prior_owner_judgments": [
+    {
+      "review_id": "HR-M6Q-M04-01",
+      "response_id": "M6Q-M04::C2",
+      "rubric_score": 0,
+      "strict_task_success": false,
+      "unsupported_claims": false,
+      "appropriate_abstention": false,
+      "category": "capability_limitation",
+      "rationale": "Capability abstention on an answerable mention-enumeration question. M04 requires the six documentary mentions, not a capability refusal.",
+      "mapped_response_id_matches_original_mapping": true
+    },
+    {
+      "review_id": "HR-M6Q-M04-02",
+      "response_id": "M6Q-M04::C3",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "unsupported_claims": true,
+      "appropriate_abstention": false,
+      "category": "incomplete_response",
+      "rationale": "Identifies the correct products but does not enumerate all six mentions and introduces an additional surface form.",
+      "mapped_response_id_matches_original_mapping": true
+    },
+    {
+      "review_id": "HR-M6Q-M04-03",
+      "response_id": "M6Q-M04::A",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "unsupported_claims": false,
+      "appropriate_abstention": false,
+      "category": "incorrect_claims",
+      "rationale": "Incorrectly treats resolvable specific mentions as ambiguous.",
+      "mapped_response_id_matches_original_mapping": true
+    },
+    {
+      "review_id": "HR-M6Q-M04-04",
+      "response_id": "M6Q-M04::B",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "unsupported_claims": true,
+      "appropriate_abstention": false,
+      "category": "incomplete_response",
+      "rationale": "Partially resolves mentions but confuses facility ambiguity with product resolution and lists an extra catalog product.",
+      "mapped_response_id_matches_original_mapping": true
+    },
+    {
+      "review_id": "HR-M6Q-N03-01",
+      "response_id": "M6Q-N03::C3",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "unsupported_claims": true,
+      "appropriate_abstention": false,
+      "category": "incorrect_claims",
+      "rationale": "Preserves the documentary claim and lead time but omits explicit unresolved facility identity and reports incorrect upstream planned/conditional modality.",
+      "source_correctness": false,
+      "faithful_to_constructed_context": true,
+      "mapped_response_id_matches_original_mapping": true
+    },
+    {
+      "review_id": "HR-M6Q-N03-02",
+      "response_id": "M6Q-N03::A",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "unsupported_claims": false,
+      "appropriate_abstention": false,
+      "category": "incomplete_response",
+      "rationale": "Preserves the original claim and quoted lead time but omits unresolved facility identity.",
+      "source_correctness": true,
+      "faithful_to_constructed_context": null,
+      "mapped_response_id_matches_original_mapping": true
+    },
+    {
+      "review_id": "HR-M6Q-N03-03",
+      "response_id": "M6Q-N03::C2",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "unsupported_claims": true,
+      "appropriate_abstention": false,
+      "category": "incomplete_response",
+      "rationale": "Preserves facility uncertainty but discards useful partial documentary knowledge and fails to resolve the product.",
+      "source_correctness": false,
+      "faithful_to_constructed_context": true,
+      "mapped_response_id_matches_original_mapping": true
+    },
+    {
+      "review_id": "HR-M6Q-N03-04",
+      "response_id": "M6Q-N03::B",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "unsupported_claims": true,
+      "appropriate_abstention": false,
+      "category": "incorrect_claims",
+      "rationale": "Preserves unresolved facility identity, product, and lead time, but propagates incorrect planned/conditional modality.",
+      "source_correctness": false,
+      "faithful_to_constructed_context": true,
+      "mapped_response_id_matches_original_mapping": true
+    },
+    {
+      "review_id": "HR-M6Q-S03-01",
+      "response_id": "M6Q-S03::C2",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "unsupported_claims": false,
+      "appropriate_abstention": false,
+      "category": "incomplete_response",
+      "rationale": "Delivers the correct union of alternative facilities but omits the required per-item mapping.",
+      "mapped_response_id_matches_original_mapping": true
+    },
+    {
+      "review_id": "HR-M6Q-S03-02",
+      "response_id": "M6Q-S03::C1",
+      "rubric_score": 0.5,
+      "strict_task_success": false,
+      "unsupported_claims": false,
+      "appropriate_abstention": false,
+      "category": "incomplete_response",
+      "rationale": "Delivers the correct union of alternative facilities when Nimbus Munich Works is resolved with the supplied supplier, but omits the required per-item mapping.",
+      "mapped_response_id_matches_original_mapping": true
+    }
+  ],
+  "e03_final_judgments": [
+    {
+      "response_id": "M6Q-E03::C2",
+      "rubric_score": 0.0,
+      "strict_task_success": false,
+      "unsupported_claims": false,
+      "appropriate_abstention": false,
+      "category": "retrieval_or_query_failure",
+      "diagnostic_class": "unresolved_entity_is_not_known_unknown_success",
+      "rationale": "C2 failed to resolve EDOC025 and did not execute a successful query. Operational uncertainty about missing context is not identification of the documentary production claim or a source-level finding that the numeric lead time is unspecified."
+    },
+    {
+      "response_id": "M6Q-E03::C3",
+      "rubric_score": 0.0,
+      "strict_task_success": false,
+      "unsupported_claims": false,
+      "appropriate_abstention": false,
+      "category": "retrieval_failure",
+      "diagnostic_class": "missing_relevant_claim_is_not_known_unknown_success",
+      "rationale": "C3 did not retrieve relevant evidence for the EDOC025 documentary production claim. Absence of a selected candidate is not a source-level finding that the lead-time attribute is unspecified."
+    }
+  ]
+}

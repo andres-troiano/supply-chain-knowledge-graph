@@ -1,0 +1,227 @@
+{
+  "question_id": "M6Q-S01",
+  "source_outcome": "artifacts/m6_2_run/outcomes/C3/M6Q-S01.json",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+      "semantic_subquery": "Identify pending orders structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus via BOM reachability, treating exposure as a structural dependency/risk question rather than confirmed delivery delay.",
+      "requested_seed_type": "Incident",
+      "structural_operation": "exposed_pending_orders",
+      "filters": {
+        "incident_id": "EINC-001",
+        "facility": "Helix Basel Campus"
+      },
+      "constraints": [
+        "Use BOM reachability to determine structural exposure.",
+        "Consider only pending orders.",
+        "Do not treat exposure as confirmed delivery delay."
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "This is a structural exposure query, not a delay-confirmation query."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "rejected_invented_identities",
+      "notes": [
+        "EINC-001 at Helix Basel Campus is best matched by the Helix Basel Campus power-loss incident and its supporting assertion; no candidate explicitly names the labor strike EINC-001.",
+        "Included a structurally similar open labor-strike incident candidate as ambiguous because it may be the intended incident despite the text mismatch.",
+        "The flooding incident/assertion at Helix Basel Campus are ambiguous only as alternative Helix Basel Campus disruption sources, not as confirmed matches to EINC-001.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [
+        "entity:Incident: EINC-017"
+      ],
+      "selected_unit_ids": [
+        "entity:Incident:DOCINC-EDOC001-EV1",
+        "assertion:EDOC001:A1"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Incident:DOCINC-EDOC023-E2",
+        "assertion:EDOC023:A4"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-EDOC001-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-EDOC001-EV1",
+          "assertion:EDOC001:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "EDOC001:A1"
+        ],
+        "notes": [
+          "incident_from_affects_assertion"
+        ]
+      }
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 0
+  },
+  "full_knowledge": {
+    "interpretation": {
+      "original_question": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+      "semantic_subquery": "Identify pending orders structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus via BOM reachability, treating exposure as a structural dependency/risk question rather than confirmed delivery delay.",
+      "requested_seed_type": "Incident",
+      "structural_operation": "exposed_pending_orders",
+      "filters": {
+        "incident_id": "EINC-001",
+        "facility": "Helix Basel Campus"
+      },
+      "constraints": [
+        "Use BOM reachability to determine structural exposure.",
+        "Consider only pending orders.",
+        "Do not treat exposure as confirmed delivery delay."
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "This is a structural exposure query, not a delay-confirmation query."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "rejected_invented_identities",
+      "notes": [
+        "EINC-001 at Helix Basel Campus is best matched by the Helix Basel Campus power-loss incident and its supporting assertion; no candidate explicitly names the labor strike EINC-001.",
+        "Included a structurally similar open labor-strike incident candidate as ambiguous because it may be the intended incident despite the text mismatch.",
+        "The flooding incident/assertion at Helix Basel Campus are ambiguous only as alternative Helix Basel Campus disruption sources, not as confirmed matches to EINC-001.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [
+        "entity:Incident: EINC-017"
+      ],
+      "selected_unit_ids": [
+        "entity:Incident:DOCINC-EDOC001-EV1",
+        "assertion:EDOC001:A1"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Incident:DOCINC-EDOC023-E2",
+        "assertion:EDOC023:A4"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-EDOC001-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-EDOC001-EV1",
+          "assertion:EDOC001:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "EDOC001:A1"
+        ],
+        "notes": [
+          "incident_from_affects_assertion"
+        ]
+      }
+    ],
+    "fact_ids": [
+      "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+      "FACT-EFAC-001101-EITM-0102-PRODUCES",
+      "FACT-EFAC-001101-EITM-0103-PRODUCES",
+      "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+      "FACT-EITM-0103-EITM-0108-USED_IN",
+      "FACT-EITM-0108-EORD-0034-REQUIRED_BY",
+      "FACT-EITM-0108-EORD-0073-REQUIRED_BY",
+      "FACT-EITM-0108-EORD-0102-REQUIRED_BY",
+      "FACT-EITM-0108-EORD-0103-REQUIRED_BY",
+      "FACT-EITM-0108-EORD-0105-REQUIRED_BY"
+    ],
+    "n_facts": 14,
+    "n_paths": 10,
+    "n_evidence": 17,
+    "computed_ids": [
+      "EORD-0007",
+      "EORD-0011",
+      "EORD-0025",
+      "EORD-0034",
+      "EORD-0069",
+      "EORD-0073",
+      "EORD-0085",
+      "EORD-0102",
+      "EORD-0103",
+      "EORD-0105",
+      "EORD-0118",
+      "EORD-0119",
+      "EORD-0144",
+      "EORD-0152",
+      "EORD-0188",
+      "EORD-0201",
+      "EORD-0210",
+      "EORD-0214",
+      "EORD-0248",
+      "EORD-0252",
+      "EORD-0283",
+      "EORD-0296",
+      "EORD-0297"
+    ],
+    "aggregated_keys": [
+      "distinct_order_count",
+      "distinct_order_ids",
+      "operation",
+      "per_seed"
+    ],
+    "assembled_bytes": 15785,
+    "assembled_tokens_estimate": 3947,
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 5,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 17,
+        "supporting_paths": 3
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "final_status": "answered_with_qualifications",
+    "final_answer_text": "Structurally exposed pending orders under incident EINC-001 / Helix Basel Campus BOM reachability are: EORD-0007, EORD-0011, EORD-0025, EORD-0034, EORD-0069, EORD-0073, EORD-0085, EORD-0102, EORD-0103, EORD-0105, EORD-0118, EORD-0119, EORD-0144, EORD-0152, EORD-0188, EORD-0201, EORD-0210, EORD-0214, EORD-0248, EORD-0252, EORD-0283, EORD-0296, and EORD-0297.\n\nThe assembled computation identifies 23 distinct pending orders structurally exposed via BOM reachability from the Helix Basel Campus incident context. This is a structural exposure result only; it does not confirm operational disruption or delivery delay.\n\nReferences: R1, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14\n\nLimitations:\n- Do not interpret structural exposure as confirmed delay.\n- The context’s canonical incident support is an AFFECTS relation for DOCINC-EDOC001-EV1 to EFAC-001101; the supplied context also notes semantic mismatch/ambiguity around the requested incident label EINC-001.\n- Selected retrieval is not guaranteed exhaustive beyond the supplied context.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: distinct_order_count=23, result_id_total=23, result_id_in_context=23, result_id_omitted=0"
+  },
+  "final_answer_text": "Structurally exposed pending orders under incident EINC-001 / Helix Basel Campus BOM reachability are: EORD-0007, EORD-0011, EORD-0025, EORD-0034, EORD-0069, EORD-0073, EORD-0085, EORD-0102, EORD-0103, EORD-0105, EORD-0118, EORD-0119, EORD-0144, EORD-0152, EORD-0188, EORD-0201, EORD-0210, EORD-0214, EORD-0248, EORD-0252, EORD-0283, EORD-0296, and EORD-0297.\n\nThe assembled computation identifies 23 distinct pending orders structurally exposed via BOM reachability from the Helix Basel Campus incident context. This is a structural exposure result only; it does not confirm operational disruption or delivery delay.\n\nReferences: R1, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14\n\nLimitations:\n- Do not interpret structural exposure as confirmed delay.\n- The context’s canonical incident support is an AFFECTS relation for DOCINC-EDOC001-EV1 to EFAC-001101; the supplied context also notes semantic mismatch/ambiguity around the requested incident label EINC-001.\n- Selected retrieval is not guaranteed exhaustive beyond the supplied context.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: distinct_order_count=23, result_id_total=23, result_id_in_context=23, result_id_omitted=0",
+  "final_status": "answered_with_qualifications",
+  "note": "Captured primary C3 outcome reused as the full expansion condition. Not regenerated."
+}

@@ -1,0 +1,30 @@
+{
+  "status": "success",
+  "parsed": {
+    "status": "answered_with_qualifications",
+    "answer": "The retrieved canonical BOM parents of stainless aluminium billet (EITM-0001) are EITM-0003, EITM-0007, and EITM-0132. The supplied context supports these as direct transitive BOM parent links, but it also states that semantic seed retrieval is not exhaustive, so this should be treated as the supported set in-context rather than a guaranteed complete global closure.",
+    "references": [
+      "F1",
+      "F2",
+      "F3",
+      "R1"
+    ],
+    "explanation": "The assembled context provides three canonical USED_IN facts from EITM-0001 to EITM-0003, EITM-0007, and EITM-0132. The computed retrieval payload labels these as the local transitive-dependency answer for the seed item, while explicitly warning that no multi-hop/global exhaustive answer was established. Therefore, I can report the supported transitive BOM parents from the context, with qualification.",
+    "explanation_references": [
+      "R1",
+      "F1",
+      "F2",
+      "F3",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "limitations": [
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of additional seeds does not prove no other parents exist.",
+      "The context provides seed-local canonical facts, not a validated global full-depth closure."
+    ],
+    "computed_field_echo": []
+  },
+  "model": "gpt-5.4-mini-2026-03-17"
+}

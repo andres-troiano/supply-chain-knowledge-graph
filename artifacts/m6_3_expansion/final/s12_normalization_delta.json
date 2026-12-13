@@ -1,0 +1,41 @@
+{
+  "normalization_id": "m6.3-s12-seed-local-exclusion-normalization-v1",
+  "captured_answer_modified": false,
+  "delivered_answer": "BOM-reachable finished item identified from the supplied context: EITM-0102. It appears on pending orders EORD-0007, EORD-0011, EORD-0025, EORD-0047, EORD-0050, EORD-0069, EORD-0085, EORD-0097, EORD-0119, EORD-0146, EORD-0184, EORD-0188, EORD-0214, EORD-0230, EORD-0246, EORD-0260, EORD-0283, EORD-0296, and EORD-0297. The context also shows EITM-0062 as produced at Helix Basel Campus, but it is not shown here as appearing on pending orders.\n\nThe assembled context provides canonical PRODUCES support for EITM-0102 at Helix Basel Campus and a set of REQUIRED_BY facts linking EITM-0102 to pending orders. The context does not provide a pending-order link for EITM-0062, so it is not included as appearing on pending orders. The answer is limited to structural reachability and the supplied canonical facts.\n\nReferences: F3, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F2, Q4, Q5, Q6\n\nLimitations:\n- Semantic retrieval completeness is not established.\n- Pending-order exposure for EITM-0062 is not supported in the supplied context.\n- The supplied computed answer is seed-local and not a global exhaustive result.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "raw_extracted_prediction": [
+    "EITM-0062",
+    "EITM-0102"
+  ],
+  "normalized_positive_prediction": [
+    "EITM-0102"
+  ],
+  "gold": [
+    "EITM-0102",
+    "EITM-0108"
+  ],
+  "corrected_metrics": {
+    "exact_match": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666,
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "undefined_precision": false,
+    "undefined_recall": false,
+    "predicted": [
+      "EITM-0102"
+    ],
+    "gold": [
+      "EITM-0102",
+      "EITM-0108"
+    ],
+    "missing": [
+      "EITM-0108"
+    ],
+    "extra": []
+  },
+  "strict_success": false,
+  "rubric_score": 0.5,
+  "note": "EITM-0062 appears only in sentences that exclude it from pending-order membership. No general exclusion parser was added."
+}

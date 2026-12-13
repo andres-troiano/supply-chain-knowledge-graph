@@ -1,0 +1,648 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-S01",
+  "condition": "seed_local",
+  "question_text": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+      "semantic_subquery": "Identify pending orders structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus via BOM reachability, treating exposure as a structural dependency/risk question rather than confirmed delivery delay.",
+      "requested_seed_type": "Incident",
+      "structural_operation": "exposed_pending_orders",
+      "filters": {
+        "incident_id": "EINC-001",
+        "facility": "Helix Basel Campus"
+      },
+      "constraints": [
+        "Use BOM reachability to determine structural exposure.",
+        "Consider only pending orders.",
+        "Do not treat exposure as confirmed delivery delay."
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "This is a structural exposure query, not a delay-confirmation query."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "rejected_invented_identities",
+      "notes": [
+        "EINC-001 at Helix Basel Campus is best matched by the Helix Basel Campus power-loss incident and its supporting assertion; no candidate explicitly names the labor strike EINC-001.",
+        "Included a structurally similar open labor-strike incident candidate as ambiguous because it may be the intended incident despite the text mismatch.",
+        "The flooding incident/assertion at Helix Basel Campus are ambiguous only as alternative Helix Basel Campus disruption sources, not as confirmed matches to EINC-001.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [
+        "entity:Incident: EINC-017"
+      ],
+      "selected_unit_ids": [
+        "entity:Incident:DOCINC-EDOC001-EV1",
+        "assertion:EDOC001:A1"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Incident:DOCINC-EDOC023-E2",
+        "assertion:EDOC023:A4"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "DOCINC-EDOC001-EV1",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:DOCINC-EDOC001-EV1",
+          "assertion:EDOC001:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+        ],
+        "matched_predicates": [
+          "AFFECTS"
+        ],
+        "matched_assertion_uids": [
+          "EDOC001:A1"
+        ],
+        "notes": [
+          "incident_from_affects_assertion"
+        ]
+      }
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 0
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Incident:DOCINC-EDOC001-EV1"
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 0,
+    "local_entity_ids": [
+      "DOCINC-EDOC001-EV1",
+      "EFAC-001101"
+    ],
+    "local_fact_ids": [
+      "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+    ],
+    "n_local_facts": 1,
+    "n_evidence": 2,
+    "n_non_accepted": 0,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+          "semantic_subquery": "Identify pending orders structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus via BOM reachability, treating exposure as a structural dependency/risk question rather than confirmed delivery delay.",
+          "requested_seed_type": "Incident",
+          "structural_operation": "exposed_pending_orders",
+          "filters": {
+            "incident_id": "EINC-001",
+            "facility": "Helix Basel Campus"
+          },
+          "constraints": [
+            "Use BOM reachability to determine structural exposure.",
+            "Consider only pending orders.",
+            "Do not treat exposure as confirmed delivery delay."
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "This is a structural exposure query, not a delay-confirmation query."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "rejected_invented_identities",
+          "notes": [
+            "EINC-001 at Helix Basel Campus is best matched by the Helix Basel Campus power-loss incident and its supporting assertion; no candidate explicitly names the labor strike EINC-001.",
+            "Included a structurally similar open labor-strike incident candidate as ambiguous because it may be the intended incident despite the text mismatch.",
+            "The flooding incident/assertion at Helix Basel Campus are ambiguous only as alternative Helix Basel Campus disruption sources, not as confirmed matches to EINC-001.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [
+            "entity:Incident: EINC-017"
+          ],
+          "selected_unit_ids": [
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Incident:DOCINC-EDOC023-E2",
+            "assertion:EDOC023:A4"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Incident",
+            "entity_id": "DOCINC-EDOC001-EV1",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Incident:DOCINC-EDOC001-EV1",
+              "assertion:EDOC001:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+            ],
+            "matched_predicates": [
+              "AFFECTS"
+            ],
+            "matched_assertion_uids": [
+              "EDOC001:A1"
+            ],
+            "notes": [
+              "incident_from_affects_assertion"
+            ]
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC001:A1",
+            "document_id": "EDOC001",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+            "subject_canonical_id": "DOCINC-EDOC001-EV1",
+            "object_canonical_id": "EFAC-001101",
+            "unit_id": "assertion:EDOC001:A1",
+            "evidence_quotes": [
+              "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production."
+            ]
+          }
+        ],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}.",
+          "affects_scope_preserved:incident=DOCINC-EDOC001-EV1:facility=EFAC-001101:fact=FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+        ],
+        "aggregated_answer": {
+          "operation": "exposed_pending_orders",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "DOCINC-EDOC001-EV1",
+            "EFAC-001101"
+          ],
+          "local_fact_ids": [
+            "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+        "predicate": "AFFECTS",
+        "subject_id": "DOCINC-EDOC001-EV1",
+        "object_id": "EFAC-001101",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "asrt:EDOC001:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC001:A1",
+          "disposition": "eligible_novel_fact",
+          "reason_codes_json": "[\"eligible_novel_affects\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC001:A1",
+          "predicate": "AFFECTS",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 160, \"quote\": \"A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.\", \"start\": 63}]",
+          "document_id": "EDOC001",
+          "content_hash": "97bdf3c4f73c674ba5c10102ce7332e2c2c188ae53112c4aca94689d91843d55",
+          "title": "Helix Basel Campus: electrical outage",
+          "resolved_evidence_spans": [
+            {
+              "quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.",
+              "start": 63,
+              "end": 160,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 160,
+              "quote": "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production.",
+              "start": 63
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "matched:EDOC001:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "assertion_uid": "EDOC001:A1",
+          "document_id": "EDOC001",
+          "predicate": "AFFECTS",
+          "polarity": "positive",
+          "modality": "asserted",
+          "disposition": "eligible_novel_fact",
+          "support_role": "supports",
+          "materialization_status": "accepted",
+          "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+          "subject_canonical_id": "DOCINC-EDOC001-EV1",
+          "object_canonical_id": "EFAC-001101",
+          "unit_id": "assertion:EDOC001:A1",
+          "evidence_quotes": [
+            "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production."
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 1789,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.512,
+      "original_retrieval_result_bytes": 9996,
+      "assembled_context_bytes": 8515,
+      "n_facts_retained": 1,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 2,
+      "n_references": 10,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The assembled context supports only that incident EINC-001 is structurally associated with Helix Basel Campus via the canonical AFFECTS fact. It does not identify any specific pending orders, so I cannot name pending orders that are structurally exposed from the provided context alone.",
+    "references": [
+      "F1",
+      "E1",
+      "E2",
+      "R1"
+    ],
+    "explanation": "The retrieved canonical support is a facility-level AFFECTS relationship for the incident/facility pair, which establishes structural relevance to Helix Basel Campus but not a BOM-reachability-derived set of pending orders. The context explicitly frames the result as seed-local and notes that no multi-hop expansion or global computed answer was produced. It also warns that semantic seed retrieval is not exhaustive and that exposure should not be treated as confirmed delivery delay.",
+    "explanation_references": [
+      "F1",
+      "E1",
+      "E2",
+      "Q4",
+      "Q5",
+      "Q6",
+      "R1"
+    ],
+    "limitations": [
+      "No pending-order entities are identified in the supplied context.",
+      "Structural exposure is not evidence of confirmed delivery delay.",
+      "Semantic seed recall is unknown; absence of retrieved orders does not prove none exist.",
+      "The result is seed-local and not a global exhaustive BOM reachability answer."
+    ],
+    "computed_field_echo": {
+      "n_facts_retained": "1",
+      "n_paths_retained": "0",
+      "n_evidence_retained": "2",
+      "n_references": "10"
+    },
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The assembled context supports only that incident EINC-001 is structurally associated with Helix Basel Campus via the canonical AFFECTS fact. It does not identify any specific pending orders, so I cannot name pending orders that are structurally exposed from the provided context alone.",
+      "references": [
+        "F1",
+        "E1",
+        "E2",
+        "R1"
+      ],
+      "explanation": "The retrieved canonical support is a facility-level AFFECTS relationship for the incident/facility pair, which establishes structural relevance to Helix Basel Campus but not a BOM-reachability-derived set of pending orders. The context explicitly frames the result as seed-local and notes that no multi-hop expansion or global computed answer was produced. It also warns that semantic seed retrieval is not exhaustive and that exposure should not be treated as confirmed delivery delay.",
+      "explanation_references": [
+        "F1",
+        "E1",
+        "E2",
+        "Q4",
+        "Q5",
+        "Q6",
+        "R1"
+      ],
+      "limitations": [
+        "No pending-order entities are identified in the supplied context.",
+        "Structural exposure is not evidence of confirmed delivery delay.",
+        "Semantic seed recall is unknown; absence of retrieved orders does not prove none exist.",
+        "The result is seed-local and not a global exhaustive BOM reachability answer."
+      ],
+      "computed_field_echo": [
+        {
+          "key": "n_facts_retained",
+          "value": "1"
+        },
+        {
+          "key": "n_paths_retained",
+          "value": "0"
+        },
+        {
+          "key": "n_evidence_retained",
+          "value": "2"
+        },
+        {
+          "key": "n_references",
+          "value": "10"
+        }
+      ]
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.031"
+    ]
+  },
+  "final_answer_text": "The assembled context supports only that incident EINC-001 is structurally associated with Helix Basel Campus via the canonical AFFECTS fact. It does not identify any specific pending orders, so I cannot name pending orders that are structurally exposed from the provided context alone.\n\nThe retrieved canonical support is a facility-level AFFECTS relationship for the incident/facility pair, which establishes structural relevance to Helix Basel Campus but not a BOM-reachability-derived set of pending orders. The context explicitly frames the result as seed-local and notes that no multi-hop expansion or global computed answer was produced. It also warns that semantic seed retrieval is not exhaustive and that exposure should not be treated as confirmed delivery delay.\n\nReferences: F1, E1, E2, R1, Q4, Q5, Q6\n\nLimitations:\n- No pending-order entities are identified in the supplied context.\n- Structural exposure is not evidence of confirmed delivery delay.\n- Semantic seed recall is unknown; absence of retrieved orders does not prove none exist.\n- The result is seed-local and not a global exhaustive BOM reachability answer.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "The assembled context supports only that incident EINC-001 is structurally associated with Helix Basel Campus via the canonical AFFECTS fact. It does not identify any specific pending orders, so I cannot name pending orders that are structurally exposed from the provided context alone.\n\nThe retrieved canonical support is a facility-level AFFECTS relationship for the incident/facility pair, which establishes structural relevance to Helix Basel Campus but not a BOM-reachability-derived set of pending orders. The context explicitly frames the result as seed-local and notes that no multi-hop expansion or global computed answer was produced. It also warns that semantic seed retrieval is not exhaustive and that exposure should not be treated as confirmed delivery delay.\n\nReferences: F1, E1, E2, R1, Q4, Q5, Q6\n\nLimitations:\n- No pending-order entities are identified in the supplied context.\n- Structural exposure is not evidence of confirmed delivery delay.\n- Semantic seed recall is unknown; absence of retrieved orders does not prove none exist.\n- The result is seed-local and not a global exhaustive BOM reachability answer.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "F1",
+      "E1",
+      "E2",
+      "R1",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.512,
+      "original_retrieval_result_bytes": 9996,
+      "assembled_context_bytes": 8515,
+      "n_facts_retained": 1,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 2,
+      "n_references": 10,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2388.046,
+      "cost_usd": 0.0041115,
+      "input_tokens": 3610,
+      "output_tokens": 312,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The assembled context supports only that incident EINC-001 is structurally associated with Helix Basel Campus via the canonical AFFECTS fact. It does not identify any specific pending orders, so I cannot name pending orders that are structurally exposed from the provided context alone.",
+        "references": [
+          "F1",
+          "E1",
+          "E2",
+          "R1"
+        ],
+        "explanation": "The retrieved canonical support is a facility-level AFFECTS relationship for the incident/facility pair, which establishes structural relevance to Helix Basel Campus but not a BOM-reachability-derived set of pending orders. The context explicitly frames the result as seed-local and notes that no multi-hop expansion or global computed answer was produced. It also warns that semantic seed retrieval is not exhaustive and that exposure should not be treated as confirmed delivery delay.",
+        "explanation_references": [
+          "F1",
+          "E1",
+          "E2",
+          "Q4",
+          "Q5",
+          "Q6",
+          "R1"
+        ],
+        "limitations": [
+          "No pending-order entities are identified in the supplied context.",
+          "Structural exposure is not evidence of confirmed delivery delay.",
+          "Semantic seed recall is unknown; absence of retrieved orders does not prove none exist.",
+          "The result is seed-local and not a global exhaustive BOM reachability answer."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "n_facts_retained",
+            "value": "1"
+          },
+          {
+            "key": "n_paths_retained",
+            "value": "0"
+          },
+          {
+            "key": "n_evidence_retained",
+            "value": "2"
+          },
+          {
+            "key": "n_references",
+            "value": "10"
+          }
+        ]
+      },
+      "estimated_prompt_chars": 12157
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+        "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+        "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+        "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.031"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 50
+  },
+  "latency_ms": 2392.497,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 2388.046,
+    "cost_usd": 0.0041115,
+    "input_tokens": 3610,
+    "output_tokens": 312,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The assembled context supports only that incident EINC-001 is structurally associated with Helix Basel Campus via the canonical AFFECTS fact. It does not identify any specific pending orders, so I cannot name pending orders that are structurally exposed from the provided context alone.",
+      "references": [
+        "F1",
+        "E1",
+        "E2",
+        "R1"
+      ],
+      "explanation": "The retrieved canonical support is a facility-level AFFECTS relationship for the incident/facility pair, which establishes structural relevance to Helix Basel Campus but not a BOM-reachability-derived set of pending orders. The context explicitly frames the result as seed-local and notes that no multi-hop expansion or global computed answer was produced. It also warns that semantic seed retrieval is not exhaustive and that exposure should not be treated as confirmed delivery delay.",
+      "explanation_references": [
+        "F1",
+        "E1",
+        "E2",
+        "Q4",
+        "Q5",
+        "Q6",
+        "R1"
+      ],
+      "limitations": [
+        "No pending-order entities are identified in the supplied context.",
+        "Structural exposure is not evidence of confirmed delivery delay.",
+        "Semantic seed recall is unknown; absence of retrieved orders does not prove none exist.",
+        "The result is seed-local and not a global exhaustive BOM reachability answer."
+      ],
+      "computed_field_echo": [
+        {
+          "key": "n_facts_retained",
+          "value": "1"
+        },
+        {
+          "key": "n_paths_retained",
+          "value": "0"
+        },
+        {
+          "key": "n_evidence_retained",
+          "value": "2"
+        },
+        {
+          "key": "n_references",
+          "value": "10"
+        }
+      ]
+    },
+    "estimated_prompt_chars": 12157
+  },
+  "ledger_spend_usd_after": 0.0197025
+}

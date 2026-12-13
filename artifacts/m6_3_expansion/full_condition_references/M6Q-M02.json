@@ -1,0 +1,166 @@
+{
+  "question_id": "M6Q-M02",
+  "source_outcome": "artifacts/m6_2_run/outcomes/C3/M6Q-M02.json",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+      "semantic_subquery": "Identify the supplier update describing a plant halted by an extended electrical outage on 6 February 2026 and return the plant name.",
+      "requested_seed_type": "any",
+      "structural_operation": "claim_retrieval",
+      "filters": {
+        "date": "2026-02-06",
+        "event": "extended electrical outage",
+        "status": "halted"
+      },
+      "constraints": [
+        "Find the plant described in the supplier update.",
+        "Use the specific date 6 February 2026.",
+        "Match the description of an extended electrical outage causing a halt."
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "The supplier update about an extended electrical outage on 6 February 2026 points to Willow Basel Plant; Helix Basel Campus is the incident description, not the plant name requested.",
+        "EDOC002:A1 explicitly names Willow Basel Plant as affected since 2026-02-05, matching the halted plant.",
+        "EDOC001 items refer to Helix Basel Campus outage on 2026-02-06, which is related but less directly the plant name answer.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Facility:EFAC-001601",
+        "assertion:EDOC002:A1"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Incident:DOCINC-EDOC001-EV1",
+        "assertion:EDOC001:A1"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-001601",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Facility:EFAC-001601"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": [
+          "entity_hit_under_claim_retrieval"
+        ]
+      }
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 0
+  },
+  "full_knowledge": {
+    "interpretation": {
+      "original_question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+      "semantic_subquery": "Identify the supplier update describing a plant halted by an extended electrical outage on 6 February 2026 and return the plant name.",
+      "requested_seed_type": "any",
+      "structural_operation": "claim_retrieval",
+      "filters": {
+        "date": "2026-02-06",
+        "event": "extended electrical outage",
+        "status": "halted"
+      },
+      "constraints": [
+        "Find the plant described in the supplier update.",
+        "Use the specific date 6 February 2026.",
+        "Match the description of an extended electrical outage causing a halt."
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "The supplier update about an extended electrical outage on 6 February 2026 points to Willow Basel Plant; Helix Basel Campus is the incident description, not the plant name requested.",
+        "EDOC002:A1 explicitly names Willow Basel Plant as affected since 2026-02-05, matching the halted plant.",
+        "EDOC001 items refer to Helix Basel Campus outage on 2026-02-06, which is related but less directly the plant name answer.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Facility:EFAC-001601",
+        "assertion:EDOC002:A1"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Incident:DOCINC-EDOC001-EV1",
+        "assertion:EDOC001:A1"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-001601",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Facility:EFAC-001601"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": [
+          "entity_hit_under_claim_retrieval"
+        ]
+      }
+    ],
+    "fact_ids": [],
+    "n_facts": 0,
+    "n_paths": 0,
+    "n_evidence": 0,
+    "computed_ids": [],
+    "aggregated_keys": [
+      "claim_retrieval_only",
+      "operation",
+      "unsupported",
+      "unsupported_constraints"
+    ],
+    "assembled_bytes": 5213,
+    "assembled_tokens_estimate": 1304,
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "final_status": "answered_with_qualifications",
+    "final_answer_text": "Willow Basel Plant.\n\nThe authoritative computed retrieval selected EFAC-001601 and states that the supplier update points to Willow Basel Plant as the halted plant. The retrieved evidence also mentions that Willow Basel Plant had been unable to run normal production since 2026-02-05, which is consistent with the 6 February 2026 outage-related update.\n\nReferences: R1\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+  },
+  "final_answer_text": "Willow Basel Plant.\n\nThe authoritative computed retrieval selected EFAC-001601 and states that the supplier update points to Willow Basel Plant as the halted plant. The retrieved evidence also mentions that Willow Basel Plant had been unable to run normal production since 2026-02-05, which is consistent with the 6 February 2026 outage-related update.\n\nReferences: R1\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "note": "Captured primary C3 outcome reused as the full expansion condition. Not regenerated."
+}

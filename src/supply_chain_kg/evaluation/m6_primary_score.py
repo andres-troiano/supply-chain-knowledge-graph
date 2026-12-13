@@ -626,6 +626,9 @@ def score_delivered_answer(
             exclude = {"EITM-0003"}
         elif qid == "M6Q-S06":
             exclude = {"EITM-0001"}
+        elif qid == "M6Q-M07":
+            # Gold is the pending-order set, not the identified item.
+            kind = "order"
         also = None
         if qid == "M6Q-M07":
             item_ok = (

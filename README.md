@@ -152,8 +152,8 @@ When a production facility is disrupted, which products, pending customer orders
 | **M5.2** | Controlled Text-to-Cypher | **Complete** (pending owner review) |
 | **M5.3** | Semantic retrieval + typed graph expansion | **Complete** (pending owner review) |
 | **M5.4** | NL integration + grounded answer generation | **Complete** (pending owner review) |
-| **M6** | Comparative evaluation of GraphRAG vs simpler baselines | Later |
-| **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Later |
+| **M6** | Comparative evaluation of GraphRAG vs simpler baselines | **Complete** (pending owner review) |
+| **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Next planned milestone |
 
 **M4 required vs deferred:** see the retrospective §4–§6. M4 is **not** a general knowledge-management, event-sourcing, or authority-engine rewrite.
 
@@ -366,6 +366,22 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 
 ## Documentation
 
+### Reader-facing records
+
+- M6 experimental design: [`docs/m6_experimental_design.md`](docs/m6_experimental_design.md)
+- M6 scientific closure: [`docs/m6_closure_report.md`](docs/m6_closure_report.md)
+- M6.2 primary execution: [`docs/m6_2_comparative_execution_report.md`](docs/m6_2_comparative_execution_report.md)
+- M5.4 question answering / closure: [`docs/m5_4_question_answering.md`](docs/m5_4_question_answering.md), [`docs/m5_4_closure_report.md`](docs/m5_4_closure_report.md)
+
+### Supplementary scientific records
+
+- M6.0 execution plan: [`docs/m6_0_execution_plan.md`](docs/m6_0_execution_plan.md)
+- M6.1 construction and benchmark freeze: [`docs/m6_1_stage_a_report.md`](docs/m6_1_stage_a_report.md), [`docs/m6_1_stage_b_report.md`](docs/m6_1_stage_b_report.md), [`docs/m6_1_benchmark_review.md`](docs/m6_1_benchmark_review.md), [`docs/m6_1_benchmark_review_delta.md`](docs/m6_1_benchmark_review_delta.md), [`docs/m6_1_closure_report.md`](docs/m6_1_closure_report.md)
+- M6.2 baseline readiness: [`docs/m6_2_baseline_readiness_report.md`](docs/m6_2_baseline_readiness_report.md)
+- Earlier milestone documentation listed below remains available at the existing paths.
+
+### Milestone documentation
+
 - Domain model: [`docs/domain_model.md`](docs/domain_model.md)
 - M1 dataset & ground truth: [`docs/synthetic_dataset.md`](docs/synthetic_dataset.md)
 - M2 integration: [`docs/data_integration.md`](docs/data_integration.md)
@@ -383,6 +399,11 @@ Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:768
 - M5.2 Text-to-Cypher / pilot / closure: [`docs/m5_2_text_to_cypher.md`](docs/m5_2_text_to_cypher.md), [`docs/m5_2_pilot_proposal.md`](docs/m5_2_pilot_proposal.md), [`docs/m5_2_closure_report.md`](docs/m5_2_closure_report.md)
 - M5.3 semantic GraphRAG / pilot / closure: [`docs/m5_3_semantic_graphrag.md`](docs/m5_3_semantic_graphrag.md), [`docs/m5_3b_pilot_proposal.md`](docs/m5_3b_pilot_proposal.md), [`docs/m5_3_closure_report.md`](docs/m5_3_closure_report.md)
 - M5.4 question answering / pilot / closure: [`docs/m5_4_question_answering.md`](docs/m5_4_question_answering.md), [`docs/m5_4b_pilot_proposal.md`](docs/m5_4b_pilot_proposal.md), [`docs/m5_4_closure_report.md`](docs/m5_4_closure_report.md)
+- M6 design / closure: [`docs/m6_experimental_design.md`](docs/m6_experimental_design.md), [`docs/m6_closure_report.md`](docs/m6_closure_report.md)
+
+### M6 comparative findings
+
+M6 evaluated five architectures on a frozen 40-question primary benchmark and a separately reported ten-question expansion subset. The primary totals were A 19/40, B 17/40, C1 8/40, C2 17/40, and C3 22/40. These results do not establish a universal architecture ranking. Construction helped some identity and lookup tasks and lost some narrative detail. Graph computation helped selected structural and mixed semantic-structural questions. C1 left 28 questions unsupported. On the expansion subset, full C3 succeeded on six questions that the seed-local condition failed; S01, S02, and S06 are the clearest structural-computation cases. The expansion subset is not a general question population. M7 semantic ontologies are the next planned milestone.
 
 ## Current limitations
 
@@ -403,7 +424,7 @@ Authoritative roadmap: [`docs/architecture_retrospective_m3.md`](docs/architectu
 - **M5.2** — Controlled Text-to-Cypher (complete; pending owner review)
 - **M5.3** — Semantic GraphRAG (complete; pending owner review)
 - **M5.4** — Question answering (complete; pending owner review); functional M5 closed
-- **M6** — Comparative evaluation vs simpler baselines
-- **M7** — Bounded semantic ontologies / standards exploration (not wholesale migration)
+- **M6** — Comparative evaluation (complete; pending owner review). Design: [`docs/m6_experimental_design.md`](docs/m6_experimental_design.md). Closure: [`docs/m6_closure_report.md`](docs/m6_closure_report.md).
+- **M7** — Bounded semantic ontologies / standards exploration (next planned milestone; not wholesale migration)
 
 Deferred outside M4 commitment: general event resolution, full replay reconstruction, temporal maintenance engine, probabilistic truth discovery, broad longitudinal re-benchmark, owner human semantic review of frozen M3 packs.

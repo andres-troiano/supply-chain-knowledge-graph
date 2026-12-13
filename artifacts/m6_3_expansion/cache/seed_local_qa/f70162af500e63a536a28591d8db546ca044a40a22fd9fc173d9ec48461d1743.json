@@ -1,0 +1,40 @@
+{
+  "status": "success",
+  "parsed": {
+    "status": "answered_with_qualifications",
+    "answer": "The supplier documents in the retrieved context are EDOC078, EDOC010, EDOC082, and EDOC008. They discuss Orbit Busan Plant\u2019s production footprint or production-line claims, but two are non-accepted/related context rather than accepted canonical support: EDOC078 (planned/conditional; own production lines) and EDOC010 (attribute conflict; output continues to include ball bearing, precision type). EDOC082 (continues to produce relay switch, stainless type) is corroborating support, and EDOC008 (newly added compact magnesium plate) is accepted support. The context does not establish that this is an exhaustive set of all such supplier documents in the date range.",
+    "references": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "N1",
+      "N2",
+      "Q1",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "explanation": "I used only the retrieved supplier-document assertions in the supplied context. The selected documents are within the requested date window and concern Orbit Busan Plant production footprint or production-line claims. I distinguished accepted/corroborating support from excluded/non-accepted claims per the provided dispositions and materialization statuses. The retrieval context explicitly says semantic seed recall is unknown and not exhaustive, so I cannot claim completeness.",
+    "explanation_references": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "N1",
+      "N2",
+      "Q1",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "limitations": [
+      "Exact vector search does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of additional seeds does not prove there are no more relevant documents.",
+      "The context contains no explicit publication dates for the four documents beyond the retrieval filter, so I cannot independently verify dates from source prose.",
+      "Two retrieved documents are non-accepted/related context rather than accepted canonical support."
+    ],
+    "computed_field_echo": []
+  },
+  "model": "gpt-5.4-mini-2026-03-17"
+}

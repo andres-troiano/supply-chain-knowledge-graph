@@ -1,0 +1,547 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-S06",
+  "condition": "seed_local",
+  "question_text": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+  "upstream": {
+    "interpretation": {
+      "original_question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "semantic_subquery": "Find all transitive BOM parents of stainless aluminium billet (EITM-0001) across the full bill of materials hierarchy.",
+      "requested_seed_type": "Item",
+      "structural_operation": "transitive_dependencies",
+      "filters": {
+        "item": "stainless aluminium billet (EITM-0001)"
+      },
+      "constraints": [
+        "full BOM depth"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "The question asks for transitive BOM parents of the specified item; the item entity itself is the relevant anchor candidate.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:EITM-0001"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Item",
+        "entity_id": "EITM-0001",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Item:EITM-0001"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "n_matched_assertions": 0,
+    "n_excluded_claims": 0
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Item:EITM-0001"
+    ],
+    "n_matched_assertions": 0,
+    "n_excluded_claims": 0,
+    "local_entity_ids": [
+      "EITM-0001",
+      "EITM-0003",
+      "EITM-0007",
+      "EITM-0132"
+    ],
+    "local_fact_ids": [
+      "FACT-EITM-0001-EITM-0003-USED_IN",
+      "FACT-EITM-0001-EITM-0007-USED_IN",
+      "FACT-EITM-0001-EITM-0132-USED_IN"
+    ],
+    "n_local_facts": 3,
+    "n_evidence": 3,
+    "n_non_accepted": 0,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+          "semantic_subquery": "Find all transitive BOM parents of stainless aluminium billet (EITM-0001) across the full bill of materials hierarchy.",
+          "requested_seed_type": "Item",
+          "structural_operation": "transitive_dependencies",
+          "filters": {
+            "item": "stainless aluminium billet (EITM-0001)"
+          },
+          "constraints": [
+            "full BOM depth"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "The question asks for transitive BOM parents of the specified item; the item entity itself is the relevant anchor candidate.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Item:EITM-0001"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0001",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Item:EITM-0001"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "matched_assertions": [],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+        ],
+        "aggregated_answer": {
+          "operation": "transitive_dependencies",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EITM-0001",
+            "EITM-0003",
+            "EITM-0007",
+            "EITM-0132"
+          ],
+          "local_fact_ids": [
+            "FACT-EITM-0001-EITM-0003-USED_IN",
+            "FACT-EITM-0001-EITM-0007-USED_IN",
+            "FACT-EITM-0001-EITM-0132-USED_IN"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0001",
+        "object_id": "EITM-0003",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0001",
+        "object_id": "EITM-0007",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 2.0
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EITM-0001-EITM-0132-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0001",
+        "object_id": "EITM-0132",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 2.0
+        }
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+        "kind": "structured_source",
+        "fact_id": "FACT-EITM-0001-EITM-0003-USED_IN",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0003",
+          "source_system": "erp",
+          "record_type": "bom",
+          "record_key": "EITM-0001:EITM-0003",
+          "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0001:EITM-0003\"}",
+          "mapping_canonical_id": null,
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+        "kind": "structured_source",
+        "fact_id": "FACT-EITM-0001-EITM-0007-USED_IN",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0007",
+          "source_system": "erp",
+          "record_type": "bom",
+          "record_key": "EITM-0001:EITM-0007",
+          "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0001:EITM-0007\"}",
+          "mapping_canonical_id": null,
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0001:EITM-0132",
+        "kind": "structured_source",
+        "fact_id": "FACT-EITM-0001-EITM-0132-USED_IN",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-erp-bom-EITM-0001:EITM-0132",
+          "source_system": "erp",
+          "record_type": "bom",
+          "record_key": "EITM-0001:EITM-0132",
+          "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EITM-0001:EITM-0132\"}",
+          "mapping_canonical_id": null,
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 1440,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.439,
+      "original_retrieval_result_bytes": 8460,
+      "assembled_context_bytes": 7028,
+      "n_facts_retained": 3,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 3,
+      "n_references": 13,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The retrieved canonical BOM parents of stainless aluminium billet (EITM-0001) are EITM-0003, EITM-0007, and EITM-0132. The supplied context supports these as direct transitive BOM parent links, but it also states that semantic seed retrieval is not exhaustive, so this should be treated as the supported set in-context rather than a guaranteed complete global closure.",
+    "references": [
+      "F1",
+      "F2",
+      "F3",
+      "R1"
+    ],
+    "explanation": "The assembled context provides three canonical USED_IN facts from EITM-0001 to EITM-0003, EITM-0007, and EITM-0132. The computed retrieval payload labels these as the local transitive-dependency answer for the seed item, while explicitly warning that no multi-hop/global exhaustive answer was established. Therefore, I can report the supported transitive BOM parents from the context, with qualification.",
+    "explanation_references": [
+      "R1",
+      "F1",
+      "F2",
+      "F3",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "limitations": [
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of additional seeds does not prove no other parents exist.",
+      "The context provides seed-local canonical facts, not a validated global full-depth closure."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The retrieved canonical BOM parents of stainless aluminium billet (EITM-0001) are EITM-0003, EITM-0007, and EITM-0132. The supplied context supports these as direct transitive BOM parent links, but it also states that semantic seed retrieval is not exhaustive, so this should be treated as the supported set in-context rather than a guaranteed complete global closure.",
+      "references": [
+        "F1",
+        "F2",
+        "F3",
+        "R1"
+      ],
+      "explanation": "The assembled context provides three canonical USED_IN facts from EITM-0001 to EITM-0003, EITM-0007, and EITM-0132. The computed retrieval payload labels these as the local transitive-dependency answer for the seed item, while explicitly warning that no multi-hop/global exhaustive answer was established. Therefore, I can report the supported transitive BOM parents from the context, with qualification.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "Semantic seed retrieval does not establish exhaustive discovery.",
+        "Semantic seed recall is unknown; absence of additional seeds does not prove no other parents exist.",
+        "The context provides seed-local canonical facts, not a validated global full-depth closure."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.029"
+    ]
+  },
+  "final_answer_text": "The retrieved canonical BOM parents of stainless aluminium billet (EITM-0001) are EITM-0003, EITM-0007, and EITM-0132. The supplied context supports these as direct transitive BOM parent links, but it also states that semantic seed retrieval is not exhaustive, so this should be treated as the supported set in-context rather than a guaranteed complete global closure.\n\nThe assembled context provides three canonical USED_IN facts from EITM-0001 to EITM-0003, EITM-0007, and EITM-0132. The computed retrieval payload labels these as the local transitive-dependency answer for the seed item, while explicitly warning that no multi-hop/global exhaustive answer was established. Therefore, I can report the supported transitive BOM parents from the context, with qualification.\n\nReferences: F1, F2, F3, R1, Q4, Q5, Q6\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of additional seeds does not prove no other parents exist.\n- The context provides seed-local canonical facts, not a validated global full-depth closure.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "The retrieved canonical BOM parents of stainless aluminium billet (EITM-0001) are EITM-0003, EITM-0007, and EITM-0132. The supplied context supports these as direct transitive BOM parent links, but it also states that semantic seed retrieval is not exhaustive, so this should be treated as the supported set in-context rather than a guaranteed complete global closure.\n\nThe assembled context provides three canonical USED_IN facts from EITM-0001 to EITM-0003, EITM-0007, and EITM-0132. The computed retrieval payload labels these as the local transitive-dependency answer for the seed item, while explicitly warning that no multi-hop/global exhaustive answer was established. Therefore, I can report the supported transitive BOM parents from the context, with qualification.\n\nReferences: F1, F2, F3, R1, Q4, Q5, Q6\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of additional seeds does not prove no other parents exist.\n- The context provides seed-local canonical facts, not a validated global full-depth closure.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "F1",
+      "F2",
+      "F3",
+      "R1",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.439,
+      "original_retrieval_result_bytes": 8460,
+      "assembled_context_bytes": 7028,
+      "n_facts_retained": 3,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 3,
+      "n_references": 13,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2278.479,
+      "cost_usd": 0.003945000000000001,
+      "input_tokens": 3526,
+      "output_tokens": 289,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The retrieved canonical BOM parents of stainless aluminium billet (EITM-0001) are EITM-0003, EITM-0007, and EITM-0132. The supplied context supports these as direct transitive BOM parent links, but it also states that semantic seed retrieval is not exhaustive, so this should be treated as the supported set in-context rather than a guaranteed complete global closure.",
+        "references": [
+          "F1",
+          "F2",
+          "F3",
+          "R1"
+        ],
+        "explanation": "The assembled context provides three canonical USED_IN facts from EITM-0001 to EITM-0003, EITM-0007, and EITM-0132. The computed retrieval payload labels these as the local transitive-dependency answer for the seed item, while explicitly warning that no multi-hop/global exhaustive answer was established. Therefore, I can report the supported transitive BOM parents from the context, with qualification.",
+        "explanation_references": [
+          "R1",
+          "F1",
+          "F2",
+          "F3",
+          "Q4",
+          "Q5",
+          "Q6"
+        ],
+        "limitations": [
+          "Semantic seed retrieval does not establish exhaustive discovery.",
+          "Semantic seed recall is unknown; absence of additional seeds does not prove no other parents exist.",
+          "The context provides seed-local canonical facts, not a validated global full-depth closure."
+        ],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 11145
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+        "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+        "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.029"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 50
+  },
+  "latency_ms": 2283.064,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 2278.479,
+    "cost_usd": 0.003945000000000001,
+    "input_tokens": 3526,
+    "output_tokens": 289,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The retrieved canonical BOM parents of stainless aluminium billet (EITM-0001) are EITM-0003, EITM-0007, and EITM-0132. The supplied context supports these as direct transitive BOM parent links, but it also states that semantic seed retrieval is not exhaustive, so this should be treated as the supported set in-context rather than a guaranteed complete global closure.",
+      "references": [
+        "F1",
+        "F2",
+        "F3",
+        "R1"
+      ],
+      "explanation": "The assembled context provides three canonical USED_IN facts from EITM-0001 to EITM-0003, EITM-0007, and EITM-0132. The computed retrieval payload labels these as the local transitive-dependency answer for the seed item, while explicitly warning that no multi-hop/global exhaustive answer was established. Therefore, I can report the supported transitive BOM parents from the context, with qualification.",
+      "explanation_references": [
+        "R1",
+        "F1",
+        "F2",
+        "F3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "Semantic seed retrieval does not establish exhaustive discovery.",
+        "Semantic seed recall is unknown; absence of additional seeds does not prove no other parents exist.",
+        "The context provides seed-local canonical facts, not a validated global full-depth closure."
+      ],
+      "computed_field_echo": []
+    },
+    "estimated_prompt_chars": 11145
+  },
+  "ledger_spend_usd_after": 0.027540000000000002
+}

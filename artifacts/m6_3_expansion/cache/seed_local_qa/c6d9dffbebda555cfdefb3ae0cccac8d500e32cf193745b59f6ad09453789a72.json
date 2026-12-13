@@ -1,0 +1,48 @@
+{
+  "status": "success",
+  "parsed": {
+    "status": "answered_with_qualifications",
+    "answer": "The assembled context supports only that incident EINC-001 is structurally associated with Helix Basel Campus via the canonical AFFECTS fact. It does not identify any specific pending orders, so I cannot name pending orders that are structurally exposed from the provided context alone.",
+    "references": [
+      "F1",
+      "E1",
+      "E2",
+      "R1"
+    ],
+    "explanation": "The retrieved canonical support is a facility-level AFFECTS relationship for the incident/facility pair, which establishes structural relevance to Helix Basel Campus but not a BOM-reachability-derived set of pending orders. The context explicitly frames the result as seed-local and notes that no multi-hop expansion or global computed answer was produced. It also warns that semantic seed retrieval is not exhaustive and that exposure should not be treated as confirmed delivery delay.",
+    "explanation_references": [
+      "F1",
+      "E1",
+      "E2",
+      "Q4",
+      "Q5",
+      "Q6",
+      "R1"
+    ],
+    "limitations": [
+      "No pending-order entities are identified in the supplied context.",
+      "Structural exposure is not evidence of confirmed delivery delay.",
+      "Semantic seed recall is unknown; absence of retrieved orders does not prove none exist.",
+      "The result is seed-local and not a global exhaustive BOM reachability answer."
+    ],
+    "computed_field_echo": [
+      {
+        "key": "n_facts_retained",
+        "value": "1"
+      },
+      {
+        "key": "n_paths_retained",
+        "value": "0"
+      },
+      {
+        "key": "n_evidence_retained",
+        "value": "2"
+      },
+      {
+        "key": "n_references",
+        "value": "10"
+      }
+    ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17"
+}

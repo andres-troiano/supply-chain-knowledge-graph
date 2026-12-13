@@ -1,0 +1,558 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-S02",
+  "condition": "seed_local",
+  "question_text": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+      "semantic_subquery": "Find customers structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and retrieve one evidence path supporting the exposure relationship.",
+      "requested_seed_type": "Incident",
+      "structural_operation": "exposed_customers",
+      "filters": {
+        "incident_id": "EINC-002",
+        "facility_name": "Summit Eindhoven Factory"
+      },
+      "constraints": [
+        "Provide one supporting evidence path"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "EINC-002 matches the incident in the question; EFAC-003801 is Summit Eindhoven Factory.",
+        "EDOC007:A1 supports an exposure path by stating Summit Eindhoven Factory does not produce compact cooling fan, which is relevant for tracing customer exposure if the incident concerns that item or downstream supply impact.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Incident:EINC-002",
+        "entity:Facility:EFAC-003801",
+        "assertion:EDOC007:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Incident",
+        "entity_id": "EINC-002",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Incident:EINC-002"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 1
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Incident:EINC-002"
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 1,
+    "local_entity_ids": [
+      "EFAC-003801",
+      "EINC-002"
+    ],
+    "local_fact_ids": [
+      "FACT-EINC-002-EFAC-003801"
+    ],
+    "n_local_facts": 1,
+    "n_evidence": 2,
+    "n_non_accepted": 1,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+          "semantic_subquery": "Find customers structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and retrieve one evidence path supporting the exposure relationship.",
+          "requested_seed_type": "Incident",
+          "structural_operation": "exposed_customers",
+          "filters": {
+            "incident_id": "EINC-002",
+            "facility_name": "Summit Eindhoven Factory"
+          },
+          "constraints": [
+            "Provide one supporting evidence path"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EINC-002 matches the incident in the question; EFAC-003801 is Summit Eindhoven Factory.",
+            "EDOC007:A1 supports an exposure path by stating Summit Eindhoven Factory does not produce compact cooling fan, which is relevant for tracing customer exposure if the incident concerns that item or downstream supply impact.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Incident:EINC-002",
+            "entity:Facility:EFAC-003801",
+            "assertion:EDOC007:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Incident",
+            "entity_id": "EINC-002",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Incident:EINC-002"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC007:A1",
+            "document_id": "EDOC007",
+            "predicate": "PRODUCES",
+            "polarity": "negative",
+            "modality": "asserted",
+            "disposition": "rejected_or_unendorsed",
+            "support_role": "negative",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+            "subject_canonical_id": "EFAC-003801",
+            "object_canonical_id": "EITM-0062",
+            "unit_id": "assertion:EDOC007:A1",
+            "evidence_quotes": [
+              "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan."
+            ]
+          }
+        ],
+        "excluded_claims": [
+          {
+            "assertion_uid": "EDOC007:A1",
+            "reason": "disposition:rejected_or_unendorsed",
+            "disposition": "rejected_or_unendorsed",
+            "support_role": "negative",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+            "subject_id": "EFAC-003801",
+            "object_id": "EITM-0062",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "negative",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC007:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        ],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}.",
+          "entity_hit_filtered_by_seed_type:Facility:EFAC-003801"
+        ],
+        "aggregated_answer": {
+          "operation": "exposed_customers",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-003801",
+            "EINC-002"
+          ],
+          "local_fact_ids": [
+            "FACT-EINC-002-EFAC-003801"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EINC-002-EFAC-003801",
+        "predicate": "AFFECTS",
+        "subject_id": "EINC-002",
+        "object_id": "EFAC-003801",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-risk-impact-EINC-002:RL-552415",
+        "kind": "structured_source",
+        "fact_id": "FACT-EINC-002-EFAC-003801",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-risk-impact-EINC-002:RL-552415",
+          "source_system": "risk",
+          "record_type": "impact",
+          "record_key": "EINC-002:RL-552415",
+          "content_json": "{\"incident_ref\": \"EINC-002\", \"location_id\": \"RL-552415\"}",
+          "mapping_canonical_id": "EFAC-003801",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "matched:EDOC007:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "assertion_uid": "EDOC007:A1",
+          "document_id": "EDOC007",
+          "predicate": "PRODUCES",
+          "polarity": "negative",
+          "modality": "asserted",
+          "disposition": "rejected_or_unendorsed",
+          "support_role": "negative",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+          "subject_canonical_id": "EFAC-003801",
+          "object_canonical_id": "EITM-0062",
+          "unit_id": "assertion:EDOC007:A1",
+          "evidence_quotes": [
+            "Contrary to some assumptions, Summit Eindhoven Factory does not produce compact cooling fan."
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [
+      {
+        "ref_id": "N1",
+        "evidence_id": "excluded:EDOC007:A1",
+        "kind": "non_accepted_claim",
+        "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "note": "Non-accepted or excluded claim; not a positive canonical fact.",
+          "assertion_uid": "EDOC007:A1",
+          "reason": "disposition:rejected_or_unendorsed",
+          "disposition": "rejected_or_unendorsed",
+          "support_role": "negative",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-EFAC-003801-EITM-0062-PRODUCES",
+          "subject_id": "EFAC-003801",
+          "object_id": "EITM-0062",
+          "metadata": {
+            "predicate": "PRODUCES",
+            "polarity": "negative",
+            "modality": "asserted",
+            "unit_id": "assertion:EDOC007:A1",
+            "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+          }
+        }
+      }
+    ],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 1749,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.36,
+      "original_retrieval_result_bytes": 9494,
+      "assembled_context_bytes": 8318,
+      "n_facts_retained": 1,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 2,
+      "n_references": 11,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The structurally exposed customer identified in the supplied context is EFAC-003801 (Summit Eindhoven Factory). One supporting evidence path is: F1 (FACT-EINC-002-EFAC-003801, AFFECTS EINC-002 -> EFAC-003801) supported by E1 (structured_source mapping incident EINC-002 to EFAC-003801).",
+    "references": [
+      "F1",
+      "E1"
+    ],
+    "explanation": "The context provides a canonical incident-to-facility fact showing EINC-002 affects EFAC-003801, and a structured source record mapping the incident to that facility. However, the context also explicitly warns that seed-local retrieval and structural exposure do not establish exhaustive discovery or broader customer impact beyond the supplied evidence.",
+    "explanation_references": [
+      "F1",
+      "E1",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "limitations": [
+      "Structural exposure is the retrieved relationship here; it should not be treated as proof of operational delay or as exhaustive customer discovery.",
+      "The context contains a non-accepted negative production claim (E2/N1) that is not positive support for exposure.",
+      "Semantic seed recall is unknown, so absence of additional customers in the context does not prove none exist."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The structurally exposed customer identified in the supplied context is EFAC-003801 (Summit Eindhoven Factory). One supporting evidence path is: F1 (FACT-EINC-002-EFAC-003801, AFFECTS EINC-002 -> EFAC-003801) supported by E1 (structured_source mapping incident EINC-002 to EFAC-003801).",
+      "references": [
+        "F1",
+        "E1"
+      ],
+      "explanation": "The context provides a canonical incident-to-facility fact showing EINC-002 affects EFAC-003801, and a structured source record mapping the incident to that facility. However, the context also explicitly warns that seed-local retrieval and structural exposure do not establish exhaustive discovery or broader customer impact beyond the supplied evidence.",
+      "explanation_references": [
+        "F1",
+        "E1",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "Structural exposure is the retrieved relationship here; it should not be treated as proof of operational delay or as exhaustive customer discovery.",
+        "The context contains a non-accepted negative production claim (E2/N1) that is not positive support for exposure.",
+        "Semantic seed recall is unknown, so absence of additional customers in the context does not prove none exist."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.028"
+    ]
+  },
+  "final_answer_text": "The structurally exposed customer identified in the supplied context is EFAC-003801 (Summit Eindhoven Factory). One supporting evidence path is: F1 (FACT-EINC-002-EFAC-003801, AFFECTS EINC-002 -> EFAC-003801) supported by E1 (structured_source mapping incident EINC-002 to EFAC-003801).\n\nThe context provides a canonical incident-to-facility fact showing EINC-002 affects EFAC-003801, and a structured source record mapping the incident to that facility. However, the context also explicitly warns that seed-local retrieval and structural exposure do not establish exhaustive discovery or broader customer impact beyond the supplied evidence.\n\nReferences: F1, E1, Q4, Q5, Q6\n\nLimitations:\n- Structural exposure is the retrieved relationship here; it should not be treated as proof of operational delay or as exhaustive customer discovery.\n- The context contains a non-accepted negative production claim (E2/N1) that is not positive support for exposure.\n- Semantic seed recall is unknown, so absence of additional customers in the context does not prove none exist.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "The structurally exposed customer identified in the supplied context is EFAC-003801 (Summit Eindhoven Factory). One supporting evidence path is: F1 (FACT-EINC-002-EFAC-003801, AFFECTS EINC-002 -> EFAC-003801) supported by E1 (structured_source mapping incident EINC-002 to EFAC-003801).\n\nThe context provides a canonical incident-to-facility fact showing EINC-002 affects EFAC-003801, and a structured source record mapping the incident to that facility. However, the context also explicitly warns that seed-local retrieval and structural exposure do not establish exhaustive discovery or broader customer impact beyond the supplied evidence.\n\nReferences: F1, E1, Q4, Q5, Q6\n\nLimitations:\n- Structural exposure is the retrieved relationship here; it should not be treated as proof of operational delay or as exhaustive customer discovery.\n- The context contains a non-accepted negative production claim (E2/N1) that is not positive support for exposure.\n- Semantic seed recall is unknown, so absence of additional customers in the context does not prove none exist.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "F1",
+      "E1",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.36,
+      "original_retrieval_result_bytes": 9494,
+      "assembled_context_bytes": 8318,
+      "n_facts_retained": 1,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 2,
+      "n_references": 11,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2167.86,
+      "cost_usd": 0.0038925,
+      "input_tokens": 3576,
+      "output_tokens": 269,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The structurally exposed customer identified in the supplied context is EFAC-003801 (Summit Eindhoven Factory). One supporting evidence path is: F1 (FACT-EINC-002-EFAC-003801, AFFECTS EINC-002 -> EFAC-003801) supported by E1 (structured_source mapping incident EINC-002 to EFAC-003801).",
+        "references": [
+          "F1",
+          "E1"
+        ],
+        "explanation": "The context provides a canonical incident-to-facility fact showing EINC-002 affects EFAC-003801, and a structured source record mapping the incident to that facility. However, the context also explicitly warns that seed-local retrieval and structural exposure do not establish exhaustive discovery or broader customer impact beyond the supplied evidence.",
+        "explanation_references": [
+          "F1",
+          "E1",
+          "Q4",
+          "Q5",
+          "Q6"
+        ],
+        "limitations": [
+          "Structural exposure is the retrieved relationship here; it should not be treated as proof of operational delay or as exhaustive customer discovery.",
+          "The context contains a non-accepted negative production claim (E2/N1) that is not positive support for exposure.",
+          "Semantic seed recall is unknown, so absence of additional customers in the context does not prove none exist."
+        ],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 12123
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+        "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+        "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+        "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.028"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 50
+  },
+  "latency_ms": 2172.296,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 2167.86,
+    "cost_usd": 0.0038925,
+    "input_tokens": 3576,
+    "output_tokens": 269,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The structurally exposed customer identified in the supplied context is EFAC-003801 (Summit Eindhoven Factory). One supporting evidence path is: F1 (FACT-EINC-002-EFAC-003801, AFFECTS EINC-002 -> EFAC-003801) supported by E1 (structured_source mapping incident EINC-002 to EFAC-003801).",
+      "references": [
+        "F1",
+        "E1"
+      ],
+      "explanation": "The context provides a canonical incident-to-facility fact showing EINC-002 affects EFAC-003801, and a structured source record mapping the incident to that facility. However, the context also explicitly warns that seed-local retrieval and structural exposure do not establish exhaustive discovery or broader customer impact beyond the supplied evidence.",
+      "explanation_references": [
+        "F1",
+        "E1",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "Structural exposure is the retrieved relationship here; it should not be treated as proof of operational delay or as exhaustive customer discovery.",
+        "The context contains a non-accepted negative production claim (E2/N1) that is not positive support for exposure.",
+        "Semantic seed recall is unknown, so absence of additional customers in the context does not prove none exist."
+      ],
+      "computed_field_echo": []
+    },
+    "estimated_prompt_chars": 12123
+  },
+  "ledger_spend_usd_after": 0.023595
+}

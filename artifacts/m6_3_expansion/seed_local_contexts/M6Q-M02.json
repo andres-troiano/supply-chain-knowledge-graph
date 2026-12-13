@@ -1,0 +1,1142 @@
+{
+  "question_id": "M6Q-M02",
+  "retrieval_result": {
+    "query": {
+      "operation": "semantic_graphrag",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": true,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "semantic_graphrag",
+      "question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+      "cypher": null,
+      "parameters": null,
+      "generation_status": "llm",
+      "generation_trace": {
+        "interpretation": {
+          "original_question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+          "semantic_subquery": "Identify the supplier update describing a plant halted by an extended electrical outage on 6 February 2026 and return the plant name.",
+          "requested_seed_type": "any",
+          "structural_operation": "claim_retrieval",
+          "filters": {
+            "date": "2026-02-06",
+            "event": "extended electrical outage",
+            "status": "halted"
+          },
+          "constraints": [
+            "Find the plant described in the supplier update.",
+            "Use the specific date 6 February 2026.",
+            "Match the description of an extended electrical outage causing a halt."
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection_mode": "llm_relevance"
+      }
+    },
+    "answer": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+          "semantic_subquery": "Identify the supplier update describing a plant halted by an extended electrical outage on 6 February 2026 and return the plant name.",
+          "requested_seed_type": "any",
+          "structural_operation": "claim_retrieval",
+          "filters": {
+            "date": "2026-02-06",
+            "event": "extended electrical outage",
+            "status": "halted"
+          },
+          "constraints": [
+            "Find the plant described in the supplier update.",
+            "Use the specific date 6 February 2026.",
+            "Match the description of an extended electrical outage causing a halt."
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "The supplier update about an extended electrical outage on 6 February 2026 points to Willow Basel Plant; Helix Basel Campus is the incident description, not the plant name requested.",
+            "EDOC002:A1 explicitly names Willow Basel Plant as affected since 2026-02-05, matching the halted plant.",
+            "EDOC001 items refer to Helix Basel Campus outage on 2026-02-06, which is related but less directly the plant name answer.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-001601",
+            "assertion:EDOC002:A1"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-001601",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-001601"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": [
+              "entity_hit_under_claim_retrieval"
+            ]
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC002:A1",
+            "document_id": "EDOC002",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001102",
+            "subject_canonical_id": "DOCINC-EDOC002-EV1",
+            "object_canonical_id": "EFAC-001102",
+            "unit_id": "assertion:EDOC002:A1",
+            "evidence_quotes": [
+              "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05."
+            ]
+          }
+        ],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+        ],
+        "aggregated_answer": {
+          "operation": "claim_retrieval",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "DOCINC-EDOC002-EV1",
+            "EFAC-001601",
+            "EITM-0039",
+            "EITM-0042",
+            "EITM-0109",
+            "ESUP-0016"
+          ],
+          "local_fact_ids": [
+            "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+            "FACT-EFAC-001601-EITM-0039-PRODUCES",
+            "FACT-EFAC-001601-EITM-0042-PRODUCES",
+            "FACT-EFAC-001601-EITM-0109-PRODUCES",
+            "FACT-ESUP-0016-EFAC-001601-OPERATES"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "qualifications": [
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "Similarity scores are not calibrated probabilities.",
+        "Excluded claims remain available without creating positive expansion seeds.",
+        "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+      ]
+    },
+    "context": {
+      "entities": {
+        "EFAC-001601": {
+          "entity_id": "EFAC-001601",
+          "entity_type": "Facility",
+          "attributes": {
+            "name": "Willow Basel Plant",
+            "country": "Switzerland",
+            "city": "Basel",
+            "supplier_id": null
+          },
+          "unknown_attributes": [
+            "supplier_id"
+          ],
+          "found": true
+        },
+        "DOCINC-EDOC002-EV1": {
+          "entity_id": "DOCINC-EDOC002-EV1",
+          "entity_type": "Incident",
+          "attributes": {
+            "type": null,
+            "start_date": "2026-02-05",
+            "status": "open",
+            "description": "Production disruption affecting Helix Bilbao Works and Willow Basel Plant; both have been unable to run normal production."
+          },
+          "unknown_attributes": [
+            "type"
+          ],
+          "found": true
+        },
+        "EITM-0039": {
+          "entity_id": "EITM-0039",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0039-component",
+            "category": "component"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EITM-0042": {
+          "entity_id": "EITM-0042",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0042-finished_product",
+            "category": "finished_product"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EITM-0109": {
+          "entity_id": "EITM-0109",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0109-raw_material",
+            "category": "raw_material"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "ESUP-0016": {
+          "entity_id": "ESUP-0016",
+          "entity_type": "Supplier",
+          "attributes": {
+            "name": "Willow Components Corp.",
+            "country": null
+          },
+          "unknown_attributes": [
+            "country"
+          ],
+          "found": true
+        }
+      },
+      "facts": {
+        "FACT-DOCINC-EDOC002-EV1-EFAC-001601": {
+          "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+          "predicate": "AFFECTS",
+          "subject_id": "DOCINC-EDOC002-EV1",
+          "object_id": "EFAC-001601",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        },
+        "FACT-EFAC-001601-EITM-0039-PRODUCES": {
+          "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001601",
+          "object_id": "EITM-0039",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 16
+          }
+        },
+        "FACT-EFAC-001601-EITM-0042-PRODUCES": {
+          "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001601",
+          "object_id": "EITM-0042",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 31
+          }
+        },
+        "FACT-EFAC-001601-EITM-0109-PRODUCES": {
+          "fact_id": "FACT-EFAC-001601-EITM-0109-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001601",
+          "object_id": "EITM-0109",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 26
+          }
+        },
+        "FACT-ESUP-0016-EFAC-001601-OPERATES": {
+          "fact_id": "FACT-ESUP-0016-EFAC-001601-OPERATES",
+          "predicate": "OPERATES",
+          "subject_id": "ESUP-0016",
+          "object_id": "EFAC-001601",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        }
+      },
+      "paths": [],
+      "evidence": {
+        "asrt:EDOC002:A2": {
+          "evidence_id": "asrt:EDOC002:A2",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-EDOC002:A2",
+            "disposition": "eligible_novel_fact",
+            "reason_codes_json": "[\"eligible_novel_affects\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "EDOC002:A2",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "historical",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 164, \"quote\": \"Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\", \"start\": 63}]",
+            "document_id": "EDOC002",
+            "content_hash": "16141facf9782546fcccb0094e394a171c2e32db9873aa9c2916bdd33151a3ce",
+            "title": "Multi-site disruption reported",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+                "start": 63,
+                "end": 164,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 164,
+                "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+                "start": 63
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-951373:EITM-0039",
+            "content_json": "{\"item_code\": \"EITM-0039\", \"production_lead_time_days\": 16, \"site_id\": \"PS-951373\"}",
+            "mapping_canonical_id": "EITM-0039",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "asrt:EDOC046:A1": {
+          "evidence_id": "asrt:EDOC046:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-EDOC046:A1",
+            "disposition": "eligible_attribute_corroboration",
+            "reason_codes_json": "[\"attribute_corroboration\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "EDOC046:A1",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 128, \"quote\": \"Willow Basel Plant manufactures stainless gear wheel.\", \"start\": 75}, {\"end\": 175, \"quote\": \"Orders are typically fulfilled within 16 days.\", \"start\": 129}]",
+            "document_id": "EDOC046",
+            "content_hash": "55e196d3b532c6acb43db2f6ec7f08f9b78f33c8859e938a2a3f00984ae3bf2a",
+            "title": "Supply continuity: stainless gear wheel",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Willow Basel Plant manufactures stainless gear wheel.",
+                "start": 75,
+                "end": 128,
+                "resolution": "span_resolved"
+              },
+              {
+                "quote": "Orders are typically fulfilled within 16 days.",
+                "start": 129,
+                "end": 175,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 128,
+                "quote": "Willow Basel Plant manufactures stainless gear wheel.",
+                "start": 75
+              },
+              {
+                "end": 175,
+                "quote": "Orders are typically fulfilled within 16 days.",
+                "start": 129
+              }
+            ]
+          }
+        },
+        "attr-support:FACT-EFAC-001601-EITM-0039-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-001601-EITM-0039-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 16,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-001601-EITM-0039-PRODUCES-lead_time_days-16",
+            "value": "16",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [
+              {
+                "assertion_uid": "EDOC046:A1",
+                "document_id": "EDOC046",
+                "evidence_spans_json": "[{\"end\": 128, \"quote\": \"Willow Basel Plant manufactures stainless gear wheel.\", \"start\": 75}, {\"end\": 175, \"quote\": \"Orders are typically fulfilled within 16 days.\", \"start\": 129}]",
+                "kind": "decision",
+                "decision_uid": "DEC-EDOC046:A1"
+              }
+            ],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0039\", \"production_lead_time_days\": 16, \"site_id\": \"PS-951373\"}",
+                "record_key": "PS-951373:EITM-0039",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0042": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0042",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0042",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-951373:EITM-0042",
+            "content_json": "{\"item_code\": \"EITM-0042\", \"production_lead_time_days\": 31, \"site_id\": \"PS-951373\"}",
+            "mapping_canonical_id": "EITM-0042",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "asrt:EDOC095:A2": {
+          "evidence_id": "asrt:EDOC095:A2",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-EDOC095:A2",
+            "disposition": "eligible_attribute_corroboration",
+            "reason_codes_json": "[\"attribute_corroboration\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "EDOC095:A2",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 205, \"quote\": \"As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.\", \"start\": 103}]",
+            "document_id": "EDOC095",
+            "content_hash": "3ca17f7113602ff4e25d0d0ef3bb4247156682adf4f4370abeb230319e96dc04",
+            "title": "Combined site update",
+            "resolved_evidence_spans": [
+              {
+                "quote": "As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.",
+                "start": 103,
+                "end": 205,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 205,
+                "quote": "As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.",
+                "start": 103
+              }
+            ]
+          }
+        },
+        "attr-support:FACT-EFAC-001601-EITM-0042-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-001601-EITM-0042-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 31,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-001601-EITM-0042-PRODUCES-lead_time_days-31",
+            "value": "31",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [
+              {
+                "assertion_uid": "EDOC095:A2",
+                "document_id": "EDOC095",
+                "evidence_spans_json": "[{\"end\": 205, \"quote\": \"As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.\", \"start\": 103}]",
+                "kind": "decision",
+                "decision_uid": "DEC-EDOC095:A2"
+              }
+            ],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0042\", \"production_lead_time_days\": 31, \"site_id\": \"PS-951373\"}",
+                "record_key": "PS-951373:EITM-0042",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0042",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0109": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0109",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001601-EITM-0109-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0109",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-951373:EITM-0109",
+            "content_json": "{\"item_code\": \"EITM-0109\", \"production_lead_time_days\": 26, \"site_id\": \"PS-951373\"}",
+            "mapping_canonical_id": "EITM-0109",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-001601-EITM-0109-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-001601-EITM-0109-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-001601-EITM-0109-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 26,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-001601-EITM-0109-PRODUCES-lead_time_days-26",
+            "value": "26",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0109\", \"production_lead_time_days\": 26, \"site_id\": \"PS-951373\"}",
+                "record_key": "PS-951373:EITM-0109",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0109",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-affiliation-ESUP-0016:EFAC-001601": {
+          "evidence_id": "src:SRC-m6_development-erp-affiliation-ESUP-0016:EFAC-001601",
+          "kind": "structured_source",
+          "fact_id": "FACT-ESUP-0016-EFAC-001601-OPERATES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-affiliation-ESUP-0016:EFAC-001601",
+            "source_system": "erp",
+            "record_type": "affiliation",
+            "record_key": "ESUP-0016:EFAC-001601",
+            "content_json": "{\"facility_id\": \"EFAC-001601\", \"record_key\": \"ESUP-0016:EFAC-001601\", \"supplier_id\": \"ESUP-0016\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "matched:EDOC002:A1": {
+          "evidence_id": "matched:EDOC002:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001102",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "assertion_uid": "EDOC002:A1",
+            "document_id": "EDOC002",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001102",
+            "subject_canonical_id": "DOCINC-EDOC002-EV1",
+            "object_canonical_id": "EFAC-001102",
+            "unit_id": "assertion:EDOC002:A1",
+            "evidence_quotes": [
+              "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05."
+            ]
+          }
+        }
+      },
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": null,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "seed_local_condition",
+        "no_multi_hop_expansion",
+        "no_global_computed_answer",
+        "semantic_seed_recall=unknown"
+      ],
+      "execution_complete": null,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_applicable",
+      "validation_outcome": null,
+      "execution_outcome": null,
+      "vector_search_mode": "exact_cosine",
+      "semantic_relevance": "selector_selected",
+      "semantic_seed_recall": "unknown",
+      "structural_complete_for_selected_seeds": false,
+      "global_semantic_completeness": "not_established"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+          "semantic_subquery": "Identify the supplier update describing a plant halted by an extended electrical outage on 6 February 2026 and return the plant name.",
+          "requested_seed_type": "any",
+          "structural_operation": "claim_retrieval",
+          "filters": {
+            "date": "2026-02-06",
+            "event": "extended electrical outage",
+            "status": "halted"
+          },
+          "constraints": [
+            "Find the plant described in the supplier update.",
+            "Use the specific date 6 February 2026.",
+            "Match the description of an extended electrical outage causing a halt."
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "The supplier update about an extended electrical outage on 6 February 2026 points to Willow Basel Plant; Helix Basel Campus is the incident description, not the plant name requested.",
+            "EDOC002:A1 explicitly names Willow Basel Plant as affected since 2026-02-05, matching the halted plant.",
+            "EDOC001 items refer to Helix Basel Campus outage on 2026-02-06, which is related but less directly the plant name answer.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-001601",
+            "assertion:EDOC002:A1"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-001601",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-001601"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": [
+              "entity_hit_under_claim_retrieval"
+            ]
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC002:A1",
+            "document_id": "EDOC002",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001102",
+            "subject_canonical_id": "DOCINC-EDOC002-EV1",
+            "object_canonical_id": "EFAC-001102",
+            "unit_id": "assertion:EDOC002:A1",
+            "evidence_quotes": [
+              "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05."
+            ]
+          }
+        ],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+        ],
+        "aggregated_answer": {
+          "operation": "claim_retrieval",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "DOCINC-EDOC002-EV1",
+            "EFAC-001601",
+            "EITM-0039",
+            "EITM-0042",
+            "EITM-0109",
+            "ESUP-0016"
+          ],
+          "local_fact_ids": [
+            "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+            "FACT-EFAC-001601-EITM-0039-PRODUCES",
+            "FACT-EFAC-001601-EITM-0042-PRODUCES",
+            "FACT-EFAC-001601-EITM-0109-PRODUCES",
+            "FACT-ESUP-0016-EFAC-001601-OPERATES"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+        "predicate": "AFFECTS",
+        "subject_id": "DOCINC-EDOC002-EV1",
+        "object_id": "EFAC-001601",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001601",
+        "object_id": "EITM-0039",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 16
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001601",
+        "object_id": "EITM-0042",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 31
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EFAC-001601-EITM-0109-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001601",
+        "object_id": "EITM-0109",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 26
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-ESUP-0016-EFAC-001601-OPERATES",
+        "predicate": "OPERATES",
+        "subject_id": "ESUP-0016",
+        "object_id": "EFAC-001601",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "asrt:EDOC002:A2",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC002:A2",
+          "disposition": "eligible_novel_fact",
+          "reason_codes_json": "[\"eligible_novel_affects\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC002:A2",
+          "predicate": "AFFECTS",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "historical",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 164, \"quote\": \"Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.\", \"start\": 63}]",
+          "document_id": "EDOC002",
+          "content_hash": "16141facf9782546fcccb0094e394a171c2e32db9873aa9c2916bdd33151a3ce",
+          "title": "Multi-site disruption reported",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+              "start": 63,
+              "end": 164,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 164,
+              "quote": "Helix Bilbao Works and Willow Basel Plant have been unable to run normal production since 2026-02-05.",
+              "start": 63
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-951373:EITM-0039",
+          "content_json": "{\"item_code\": \"EITM-0039\", \"production_lead_time_days\": 16, \"site_id\": \"PS-951373\"}",
+          "mapping_canonical_id": "EITM-0039",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "asrt:EDOC046:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC046:A1",
+          "disposition": "eligible_attribute_corroboration",
+          "reason_codes_json": "[\"attribute_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC046:A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 128, \"quote\": \"Willow Basel Plant manufactures stainless gear wheel.\", \"start\": 75}, {\"end\": 175, \"quote\": \"Orders are typically fulfilled within 16 days.\", \"start\": 129}]",
+          "document_id": "EDOC046",
+          "content_hash": "55e196d3b532c6acb43db2f6ec7f08f9b78f33c8859e938a2a3f00984ae3bf2a",
+          "title": "Supply continuity: stainless gear wheel",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Willow Basel Plant manufactures stainless gear wheel.",
+              "start": 75,
+              "end": 128,
+              "resolution": "span_resolved"
+            },
+            {
+              "quote": "Orders are typically fulfilled within 16 days.",
+              "start": 129,
+              "end": 175,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 128,
+              "quote": "Willow Basel Plant manufactures stainless gear wheel.",
+              "start": 75
+            },
+            {
+              "end": 175,
+              "quote": "Orders are typically fulfilled within 16 days.",
+              "start": 129
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E4",
+        "evidence_id": "attr-support:FACT-EFAC-001601-EITM-0039-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-001601-EITM-0039-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 16,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-001601-EITM-0039-PRODUCES-lead_time_days-16",
+          "value": "16",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [
+            {
+              "assertion_uid": "EDOC046:A1",
+              "document_id": "EDOC046",
+              "evidence_spans_json": "[{\"end\": 128, \"quote\": \"Willow Basel Plant manufactures stainless gear wheel.\", \"start\": 75}, {\"end\": 175, \"quote\": \"Orders are typically fulfilled within 16 days.\", \"start\": 129}]",
+              "kind": "decision",
+              "decision_uid": "DEC-EDOC046:A1"
+            }
+          ],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0039\", \"production_lead_time_days\": 16, \"site_id\": \"PS-951373\"}",
+              "record_key": "PS-951373:EITM-0039",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0039",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E5",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-951373:EITM-0042",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-951373:EITM-0042",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-951373:EITM-0042",
+          "content_json": "{\"item_code\": \"EITM-0042\", \"production_lead_time_days\": 31, \"site_id\": \"PS-951373\"}",
+          "mapping_canonical_id": "EITM-0042",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E6",
+        "evidence_id": "asrt:EDOC095:A2",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-001601-EITM-0042-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC095:A2",
+          "disposition": "eligible_attribute_corroboration",
+          "reason_codes_json": "[\"attribute_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC095:A2",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 205, \"quote\": \"As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.\", \"start\": 103}]",
+          "document_id": "EDOC095",
+          "content_hash": "3ca17f7113602ff4e25d0d0ef3bb4247156682adf4f4370abeb230319e96dc04",
+          "title": "Combined site update",
+          "resolved_evidence_spans": [
+            {
+              "quote": "As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.",
+              "start": 103,
+              "end": 205,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 205,
+              "quote": "As before, Willow Basel Plant manufactures stainless cooling module. Lead time for this item: 31 days.",
+              "start": 103
+            }
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 5
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0,
+      "supporting_evidence": 5
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 3059,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:supporting_evidence:removed=5"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.75,
+      "original_retrieval_result_bytes": 19821,
+      "assembled_context_bytes": 13550,
+      "n_facts_retained": 5,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 6,
+      "n_references": 18,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Facility:EFAC-001601"
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 0,
+    "local_entity_ids": [
+      "DOCINC-EDOC002-EV1",
+      "EFAC-001601",
+      "EITM-0039",
+      "EITM-0042",
+      "EITM-0109",
+      "ESUP-0016"
+    ],
+    "local_fact_ids": [
+      "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+      "FACT-EFAC-001601-EITM-0039-PRODUCES",
+      "FACT-EFAC-001601-EITM-0042-PRODUCES",
+      "FACT-EFAC-001601-EITM-0109-PRODUCES",
+      "FACT-ESUP-0016-EFAC-001601-OPERATES"
+    ],
+    "n_local_facts": 5,
+    "n_evidence": 11,
+    "n_non_accepted": 0,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "leakage": {
+    "forbidden_computed_keys_present": [],
+    "n_supporting_paths": 0,
+    "n_paths_longer_than_one_hop": 0,
+    "per_seed_expansion_payload_present": false,
+    "aggregated_seed_local": true,
+    "extended_expansion_flag": false,
+    "ok": true
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "question_id": "M6Q-M01",
+  "source_outcome": "artifacts/m6_2_run/outcomes/C3/M6Q-M01.json",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+      "semantic_subquery": "Find the catalog product corresponding to a low-noise motor stator description, and identify one producing facility from structured sources.",
+      "requested_seed_type": "any",
+      "structural_operation": "facility_production",
+      "filters": {
+        "description": "low-noise motor stator"
+      },
+      "constraints": [
+        "Need one facility that produces the matched catalog product according to structured sources"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": true,
+      "unresolved": true,
+      "unsupported": false,
+      "notes": [
+        "The exact product match is not uniquely determined from the query alone; structured-source validation is needed to confirm the catalog product and a producing facility."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "EITM-0148 matches the low-noise motor stator catalog product.",
+        "EDOC036:A1 and EDOC098:A1 directly state production of the low-noise motor stator / motor stator, low-noise type.",
+        "EDOC084:A1 is a broader production statement for motor stator and is less specific but still relevant.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:EITM-0148",
+        "assertion:EDOC036:A1",
+        "assertion:EDOC098:A1",
+        "assertion:EDOC084:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-000202",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:EDOC098:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-EFAC-000202-EITM-0148-PRODUCES"
+        ],
+        "matched_predicates": [
+          "PRODUCES"
+        ],
+        "matched_assertion_uids": [
+          "EDOC098:A1"
+        ],
+        "notes": [
+          "facility_from_produces_assertion"
+        ]
+      }
+    ],
+    "n_matched_assertions": 3,
+    "n_excluded_claims": 2
+  },
+  "full_knowledge": {
+    "interpretation": {
+      "original_question": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+      "semantic_subquery": "Find the catalog product corresponding to a low-noise motor stator description, and identify one producing facility from structured sources.",
+      "requested_seed_type": "any",
+      "structural_operation": "facility_production",
+      "filters": {
+        "description": "low-noise motor stator"
+      },
+      "constraints": [
+        "Need one facility that produces the matched catalog product according to structured sources"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": true,
+      "unresolved": true,
+      "unsupported": false,
+      "notes": [
+        "The exact product match is not uniquely determined from the query alone; structured-source validation is needed to confirm the catalog product and a producing facility."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "EITM-0148 matches the low-noise motor stator catalog product.",
+        "EDOC036:A1 and EDOC098:A1 directly state production of the low-noise motor stator / motor stator, low-noise type.",
+        "EDOC084:A1 is a broader production statement for motor stator and is less specific but still relevant.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:EITM-0148",
+        "assertion:EDOC036:A1",
+        "assertion:EDOC098:A1",
+        "assertion:EDOC084:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-000202",
+        "source": "assertion_mapping",
+        "matched_unit_ids": [
+          "assertion:EDOC098:A1"
+        ],
+        "matched_fact_ids": [
+          "FACT-EFAC-000202-EITM-0148-PRODUCES"
+        ],
+        "matched_predicates": [
+          "PRODUCES"
+        ],
+        "matched_assertion_uids": [
+          "EDOC098:A1"
+        ],
+        "notes": [
+          "facility_from_produces_assertion"
+        ]
+      }
+    ],
+    "fact_ids": [
+      "FACT-EFAC-000202-EITM-0087-PRODUCES",
+      "FACT-EFAC-000202-EITM-0148-PRODUCES",
+      "FACT-EFAC-000202-EITM-0161-PRODUCES"
+    ],
+    "n_facts": 3,
+    "n_paths": 0,
+    "n_evidence": 8,
+    "computed_ids": [
+      "EITM-0087",
+      "EITM-0148",
+      "EITM-0161"
+    ],
+    "aggregated_keys": [
+      "distinct_item_ids",
+      "operation",
+      "per_seed"
+    ],
+    "assembled_bytes": 13028,
+    "assembled_tokens_estimate": 3257,
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 4
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "final_status": "answered_with_qualifications",
+    "final_answer_text": "The matched catalog product is EITM-0148. One facility that produces it according to structured sources is EFAC-000202.\n\nThe assembled context’s semantic selection identifies EITM-0148 as the low-noise motor stator catalog product. Structured-source support includes a fact showing EFAC-000202 produces EITM-0148, with corroborating structured evidence attached to that fact.\n\nReferences: E4, F2, R1\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n\nAuthoritative computed values: result_id_total=3, result_id_in_context=3, result_id_omitted=0"
+  },
+  "final_answer_text": "The matched catalog product is EITM-0148. One facility that produces it according to structured sources is EFAC-000202.\n\nThe assembled context’s semantic selection identifies EITM-0148 as the low-noise motor stator catalog product. Structured-source support includes a fact showing EFAC-000202 produces EITM-0148, with corroborating structured evidence attached to that fact.\n\nReferences: E4, F2, R1\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n\nAuthoritative computed values: result_id_total=3, result_id_in_context=3, result_id_omitted=0",
+  "final_status": "answered_with_qualifications",
+  "note": "Captured primary C3 outcome reused as the full expansion condition. Not regenerated."
+}

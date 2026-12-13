@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "parsed": {
+    "status": "answered_with_qualifications",
+    "answer": "The compact pump impeller is entity:Item:EITM-0080. The retrieved context supports two producers for it: EFAC-001402 and EFAC-003201. It also shows one direct USED_IN relation: EITM-0056 -> EITM-0080. However, the assembled context does not provide any pending order entities or a transitive dependency chain from this item to pending orders, so I cannot identify pending orders that depend on it from the supplied context alone.",
+    "references": [
+      "R1",
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "explanation": "The semantic retrieval selected EITM-0080 as the item matching 'compact pump impeller'. Canonical support includes two PRODUCES facts and one USED_IN fact. The answerable portion is therefore the item identity and its supported local relations. The request to determine which pending orders depend on it transitively is not satisfied by the supplied context because no pending order entities or transitive dependency path to orders are present, and the retrieval is explicitly seed-local rather than a global exhaustive answer.",
+    "explanation_references": [
+      "R1",
+      "F1",
+      "F2",
+      "F3",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "limitations": [
+      "No pending order entities are provided in the assembled context.",
+      "No transitive dependency chain to pending orders is available in the supplied context.",
+      "The retrieval is seed-local and not exhaustive.",
+      "Semantic seed recall is unknown; absence of orders in the result does not prove none exist."
+    ],
+    "computed_field_echo": []
+  },
+  "model": "gpt-5.4-mini-2026-03-17"
+}

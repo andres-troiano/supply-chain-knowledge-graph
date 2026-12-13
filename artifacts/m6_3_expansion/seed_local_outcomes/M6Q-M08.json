@@ -1,0 +1,725 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-M08",
+  "condition": "seed_local",
+  "question_text": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+      "semantic_subquery": "supplier documents discussing Orbit Busan Plant's production footprint or production-line claims",
+      "requested_seed_type": "any",
+      "structural_operation": "fact_evidence",
+      "filters": {
+        "document publication date": "between 23 February 2026 and 30 April 2026",
+        "supplier document subject": "Orbit Busan Plant"
+      },
+      "constraints": [
+        "documents must be published between 23 February 2026 and 30 April 2026",
+        "documents must discuss Orbit Busan Plant's production footprint or production-line claims"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "User is asking for supplier documents, not parts or facilities.",
+        "No specific supplier names were provided, so retrieval should search across supplier documents matching the topic and date range."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected supplier-document assertions about Orbit Busan Plant's production footprint/production-line claims within the date range context.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "assertion:EDOC078:A1",
+        "assertion:EDOC010:A1",
+        "assertion:EDOC082:A1",
+        "assertion:EDOC008:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [],
+    "n_matched_assertions": 4,
+    "n_excluded_claims": 2
+  },
+  "knowledge": {
+    "n_seeds": 0,
+    "seed_ids": [],
+    "n_matched_assertions": 4,
+    "n_excluded_claims": 2,
+    "local_entity_ids": [],
+    "local_fact_ids": [],
+    "n_local_facts": 0,
+    "n_evidence": 4,
+    "n_non_accepted": 2,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+          "semantic_subquery": "supplier documents discussing Orbit Busan Plant's production footprint or production-line claims",
+          "requested_seed_type": "any",
+          "structural_operation": "fact_evidence",
+          "filters": {
+            "document publication date": "between 23 February 2026 and 30 April 2026",
+            "supplier document subject": "Orbit Busan Plant"
+          },
+          "constraints": [
+            "documents must be published between 23 February 2026 and 30 April 2026",
+            "documents must discuss Orbit Busan Plant's production footprint or production-line claims"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "User is asking for supplier documents, not parts or facilities.",
+            "No specific supplier names were provided, so retrieval should search across supplier documents matching the topic and date range."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected supplier-document assertions about Orbit Busan Plant's production footprint/production-line claims within the date range context.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "assertion:EDOC078:A1",
+            "assertion:EDOC010:A1",
+            "assertion:EDOC082:A1",
+            "assertion:EDOC008:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC078:A1",
+            "document_id": "EDOC078",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "planned",
+            "disposition": "planned_or_conditional",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003502-EITM-0149-PRODUCES",
+            "subject_canonical_id": "EFAC-003502",
+            "object_canonical_id": "EITM-0149",
+            "unit_id": "assertion:EDOC078:A1",
+            "evidence_quotes": [
+              "Starting this quarter, Orbit Busan Plant supplies low-noise valve manifold from its own production lines."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC010:A1",
+            "document_id": "EDOC010",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003502-EITM-0171-PRODUCES",
+            "subject_canonical_id": "EFAC-003502",
+            "object_canonical_id": "EITM-0171",
+            "unit_id": "assertion:EDOC010:A1",
+            "evidence_quotes": [
+              "The output at Orbit Busan Plant continues to include ball bearing, precision type.",
+              "The quoted production lead time is 15 days."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC082:A1",
+            "document_id": "EDOC082",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_attribute_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-003502-EITM-0014-PRODUCES",
+            "subject_canonical_id": "EFAC-003502",
+            "object_canonical_id": "EITM-0014",
+            "unit_id": "assertion:EDOC082:A1",
+            "evidence_quotes": [
+              "Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC008:A1",
+            "document_id": "EDOC008",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-EFAC-003502-EITM-0163-PRODUCES",
+            "subject_canonical_id": "EFAC-003502",
+            "object_canonical_id": "EITM-0163",
+            "unit_id": "assertion:EDOC008:A1",
+            "evidence_quotes": [
+              "Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days."
+            ]
+          }
+        ],
+        "excluded_claims": [
+          {
+            "assertion_uid": "EDOC078:A1",
+            "reason": "disposition:planned_or_conditional",
+            "disposition": "planned_or_conditional",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003502-EITM-0149-PRODUCES",
+            "subject_id": "EFAC-003502",
+            "object_id": "EITM-0149",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "planned",
+              "unit_id": "assertion:EDOC078:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          },
+          {
+            "assertion_uid": "EDOC010:A1",
+            "reason": "disposition:attribute_conflict",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-003502-EITM-0171-PRODUCES",
+            "subject_id": "EFAC-003502",
+            "object_id": "EITM-0171",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC010:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        ],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+        ],
+        "aggregated_answer": {
+          "operation": "fact_evidence",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [],
+          "local_fact_ids": [],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "matched:EDOC078:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-003502-EITM-0149-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "assertion_uid": "EDOC078:A1",
+          "document_id": "EDOC078",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "planned",
+          "disposition": "planned_or_conditional",
+          "support_role": "relates_non_supporting",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-EFAC-003502-EITM-0149-PRODUCES",
+          "subject_canonical_id": "EFAC-003502",
+          "object_canonical_id": "EITM-0149",
+          "unit_id": "assertion:EDOC078:A1",
+          "evidence_quotes": [
+            "Starting this quarter, Orbit Busan Plant supplies low-noise valve manifold from its own production lines."
+          ]
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "matched:EDOC010:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-003502-EITM-0171-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "assertion_uid": "EDOC010:A1",
+          "document_id": "EDOC010",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "disposition": "attribute_conflict",
+          "support_role": "relates_non_supporting",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-EFAC-003502-EITM-0171-PRODUCES",
+          "subject_canonical_id": "EFAC-003502",
+          "object_canonical_id": "EITM-0171",
+          "unit_id": "assertion:EDOC010:A1",
+          "evidence_quotes": [
+            "The output at Orbit Busan Plant continues to include ball bearing, precision type.",
+            "The quoted production lead time is 15 days."
+          ]
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "matched:EDOC082:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-003502-EITM-0014-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "assertion_uid": "EDOC082:A1",
+          "document_id": "EDOC082",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "disposition": "eligible_attribute_corroboration",
+          "support_role": "supports",
+          "materialization_status": "corroboration_only",
+          "fact_id": "FACT-EFAC-003502-EITM-0014-PRODUCES",
+          "subject_canonical_id": "EFAC-003502",
+          "object_canonical_id": "EITM-0014",
+          "unit_id": "assertion:EDOC082:A1",
+          "evidence_quotes": [
+            "Orbit Busan Plant continues to produce relay switch, stainless type. Standard lead time is 12 days."
+          ]
+        }
+      },
+      {
+        "ref_id": "E4",
+        "evidence_id": "matched:EDOC008:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-003502-EITM-0163-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "assertion_uid": "EDOC008:A1",
+          "document_id": "EDOC008",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "disposition": "eligible_novel_fact",
+          "support_role": "supports",
+          "materialization_status": "accepted",
+          "fact_id": "FACT-EFAC-003502-EITM-0163-PRODUCES",
+          "subject_canonical_id": "EFAC-003502",
+          "object_canonical_id": "EITM-0163",
+          "unit_id": "assertion:EDOC008:A1",
+          "evidence_quotes": [
+            "Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days."
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [
+      {
+        "ref_id": "N1",
+        "evidence_id": "excluded:EDOC010:A1",
+        "kind": "non_accepted_claim",
+        "fact_id": "FACT-EFAC-003502-EITM-0171-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "note": "Non-accepted or excluded claim; not a positive canonical fact.",
+          "assertion_uid": "EDOC010:A1",
+          "reason": "disposition:attribute_conflict",
+          "disposition": "attribute_conflict",
+          "support_role": "relates_non_supporting",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-EFAC-003502-EITM-0171-PRODUCES",
+          "subject_id": "EFAC-003502",
+          "object_id": "EITM-0171",
+          "metadata": {
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "unit_id": "assertion:EDOC010:A1",
+            "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+          }
+        }
+      },
+      {
+        "ref_id": "N2",
+        "evidence_id": "excluded:EDOC078:A1",
+        "kind": "non_accepted_claim",
+        "fact_id": "FACT-EFAC-003502-EITM-0149-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "note": "Non-accepted or excluded claim; not a positive canonical fact.",
+          "assertion_uid": "EDOC078:A1",
+          "reason": "disposition:planned_or_conditional",
+          "disposition": "planned_or_conditional",
+          "support_role": "relates_non_supporting",
+          "materialization_status": "withheld",
+          "fact_id": "FACT-EFAC-003502-EITM-0149-PRODUCES",
+          "subject_id": "EFAC-003502",
+          "object_id": "EITM-0149",
+          "metadata": {
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "planned",
+            "unit_id": "assertion:EDOC078:A1",
+            "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+          }
+        }
+      }
+    ],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 2831,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": []
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "not_applicable",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.602,
+      "original_retrieval_result_bytes": 13598,
+      "assembled_context_bytes": 12647,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 4,
+      "n_references": 13,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "The supplier documents in the retrieved context are EDOC078, EDOC010, EDOC082, and EDOC008. They discuss Orbit Busan Plant’s production footprint or production-line claims, but two are non-accepted/related context rather than accepted canonical support: EDOC078 (planned/conditional; own production lines) and EDOC010 (attribute conflict; output continues to include ball bearing, precision type). EDOC082 (continues to produce relay switch, stainless type) is corroborating support, and EDOC008 (newly added compact magnesium plate) is accepted support. The context does not establish that this is an exhaustive set of all such supplier documents in the date range.",
+    "references": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "N1",
+      "N2",
+      "Q1",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "explanation": "I used only the retrieved supplier-document assertions in the supplied context. The selected documents are within the requested date window and concern Orbit Busan Plant production footprint or production-line claims. I distinguished accepted/corroborating support from excluded/non-accepted claims per the provided dispositions and materialization statuses. The retrieval context explicitly says semantic seed recall is unknown and not exhaustive, so I cannot claim completeness.",
+    "explanation_references": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "N1",
+      "N2",
+      "Q1",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "limitations": [
+      "Exact vector search does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of additional seeds does not prove there are no more relevant documents.",
+      "The context contains no explicit publication dates for the four documents beyond the retrieval filter, so I cannot independently verify dates from source prose.",
+      "Two retrieved documents are non-accepted/related context rather than accepted canonical support."
+    ],
+    "computed_field_echo": {},
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The supplier documents in the retrieved context are EDOC078, EDOC010, EDOC082, and EDOC008. They discuss Orbit Busan Plant’s production footprint or production-line claims, but two are non-accepted/related context rather than accepted canonical support: EDOC078 (planned/conditional; own production lines) and EDOC010 (attribute conflict; output continues to include ball bearing, precision type). EDOC082 (continues to produce relay switch, stainless type) is corroborating support, and EDOC008 (newly added compact magnesium plate) is accepted support. The context does not establish that this is an exhaustive set of all such supplier documents in the date range.",
+      "references": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "N1",
+        "N2",
+        "Q1",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "explanation": "I used only the retrieved supplier-document assertions in the supplied context. The selected documents are within the requested date window and concern Orbit Busan Plant production footprint or production-line claims. I distinguished accepted/corroborating support from excluded/non-accepted claims per the provided dispositions and materialization statuses. The retrieval context explicitly says semantic seed recall is unknown and not exhaustive, so I cannot claim completeness.",
+      "explanation_references": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "N1",
+        "N2",
+        "Q1",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "Exact vector search does not establish exhaustive discovery.",
+        "Semantic seed recall is unknown; absence of additional seeds does not prove there are no more relevant documents.",
+        "The context contains no explicit publication dates for the four documents beyond the retrieval filter, so I cannot independently verify dates from source prose.",
+        "Two retrieved documents are non-accepted/related context rather than accepted canonical support."
+      ],
+      "computed_field_echo": []
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": false,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": false,
+    "used_deterministic_fallback": true,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "non_accepted_claim_as_answer_support:N1",
+      "non_accepted_claim_as_answer_support:N2",
+      "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+      "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.06"
+    ]
+  },
+  "final_answer_text": "Computed retrieval result for operation `semantic_graphrag`.\nMandatory qualifications:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\n[Generation rejected; deterministic fallback used. Issues: non_accepted_claim_as_answer_support:N1; non_accepted_claim_as_answer_support:N2; missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov; missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti; missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin; missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as; missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau; missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed]",
+  "final_status": "generation_invalid",
+  "rendered": {
+    "text": "Computed retrieval result for operation `semantic_graphrag`.\nMandatory qualifications:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\n[Generation rejected; deterministic fallback used. Issues: non_accepted_claim_as_answer_support:N1; non_accepted_claim_as_answer_support:N2; missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov; missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti; missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin; missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as; missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau; missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed]",
+    "status": "generation_invalid",
+    "references_cited": [
+      "R1"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "deterministic_fallback"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 0.602,
+      "original_retrieval_result_bytes": 13598,
+      "assembled_context_bytes": 12647,
+      "n_facts_retained": 0,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 4,
+      "n_references": 13,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2408.16,
+      "cost_usd": 0.00550575,
+      "input_tokens": 5007,
+      "output_tokens": 389,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "The supplier documents in the retrieved context are EDOC078, EDOC010, EDOC082, and EDOC008. They discuss Orbit Busan Plant’s production footprint or production-line claims, but two are non-accepted/related context rather than accepted canonical support: EDOC078 (planned/conditional; own production lines) and EDOC010 (attribute conflict; output continues to include ball bearing, precision type). EDOC082 (continues to produce relay switch, stainless type) is corroborating support, and EDOC008 (newly added compact magnesium plate) is accepted support. The context does not establish that this is an exhaustive set of all such supplier documents in the date range.",
+        "references": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "N1",
+          "N2",
+          "Q1",
+          "Q4",
+          "Q5",
+          "Q6"
+        ],
+        "explanation": "I used only the retrieved supplier-document assertions in the supplied context. The selected documents are within the requested date window and concern Orbit Busan Plant production footprint or production-line claims. I distinguished accepted/corroborating support from excluded/non-accepted claims per the provided dispositions and materialization statuses. The retrieval context explicitly says semantic seed recall is unknown and not exhaustive, so I cannot claim completeness.",
+        "explanation_references": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "N1",
+          "N2",
+          "Q1",
+          "Q4",
+          "Q5",
+          "Q6"
+        ],
+        "limitations": [
+          "Exact vector search does not establish exhaustive discovery.",
+          "Semantic seed recall is unknown; absence of additional seeds does not prove there are no more relevant documents.",
+          "The context contains no explicit publication dates for the four documents beyond the retrieval filter, so I cannot independently verify dates from source prose.",
+          "Two retrieved documents are non-accepted/related context rather than accepted canonical support."
+        ],
+        "computed_field_echo": []
+      },
+      "estimated_prompt_chars": 16833
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": false,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": false,
+      "used_deterministic_fallback": true,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "non_accepted_claim_as_answer_support:N1",
+        "non_accepted_claim_as_answer_support:N2",
+        "missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov",
+        "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+        "missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau",
+        "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.06"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 52
+  },
+  "latency_ms": 2412.721,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 2408.16,
+    "cost_usd": 0.00550575,
+    "input_tokens": 5007,
+    "output_tokens": 389,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "The supplier documents in the retrieved context are EDOC078, EDOC010, EDOC082, and EDOC008. They discuss Orbit Busan Plant’s production footprint or production-line claims, but two are non-accepted/related context rather than accepted canonical support: EDOC078 (planned/conditional; own production lines) and EDOC010 (attribute conflict; output continues to include ball bearing, precision type). EDOC082 (continues to produce relay switch, stainless type) is corroborating support, and EDOC008 (newly added compact magnesium plate) is accepted support. The context does not establish that this is an exhaustive set of all such supplier documents in the date range.",
+      "references": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "N1",
+        "N2",
+        "Q1",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "explanation": "I used only the retrieved supplier-document assertions in the supplied context. The selected documents are within the requested date window and concern Orbit Busan Plant production footprint or production-line claims. I distinguished accepted/corroborating support from excluded/non-accepted claims per the provided dispositions and materialization statuses. The retrieval context explicitly says semantic seed recall is unknown and not exhaustive, so I cannot claim completeness.",
+      "explanation_references": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "N1",
+        "N2",
+        "Q1",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "limitations": [
+        "Exact vector search does not establish exhaustive discovery.",
+        "Semantic seed recall is unknown; absence of additional seeds does not prove there are no more relevant documents.",
+        "The context contains no explicit publication dates for the four documents beyond the retrieval filter, so I cannot independently verify dates from source prose.",
+        "Two retrieved documents are non-accepted/related context rather than accepted canonical support."
+      ],
+      "computed_field_echo": []
+    },
+    "estimated_prompt_chars": 16833
+  },
+  "ledger_spend_usd_after": 0.053145750000000005
+}

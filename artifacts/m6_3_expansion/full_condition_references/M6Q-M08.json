@@ -1,0 +1,131 @@
+{
+  "question_id": "M6Q-M08",
+  "source_outcome": "artifacts/m6_2_run/outcomes/C3/M6Q-M08.json",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+      "semantic_subquery": "supplier documents discussing Orbit Busan Plant's production footprint or production-line claims",
+      "requested_seed_type": "any",
+      "structural_operation": "fact_evidence",
+      "filters": {
+        "document publication date": "between 23 February 2026 and 30 April 2026",
+        "supplier document subject": "Orbit Busan Plant"
+      },
+      "constraints": [
+        "documents must be published between 23 February 2026 and 30 April 2026",
+        "documents must discuss Orbit Busan Plant's production footprint or production-line claims"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "User is asking for supplier documents, not parts or facilities.",
+        "No specific supplier names were provided, so retrieval should search across supplier documents matching the topic and date range."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected supplier-document assertions about Orbit Busan Plant's production footprint/production-line claims within the date range context.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "assertion:EDOC078:A1",
+        "assertion:EDOC010:A1",
+        "assertion:EDOC082:A1",
+        "assertion:EDOC008:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [],
+    "n_matched_assertions": 4,
+    "n_excluded_claims": 2
+  },
+  "full_knowledge": {
+    "interpretation": {
+      "original_question": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+      "semantic_subquery": "supplier documents discussing Orbit Busan Plant's production footprint or production-line claims",
+      "requested_seed_type": "any",
+      "structural_operation": "fact_evidence",
+      "filters": {
+        "document publication date": "between 23 February 2026 and 30 April 2026",
+        "supplier document subject": "Orbit Busan Plant"
+      },
+      "constraints": [
+        "documents must be published between 23 February 2026 and 30 April 2026",
+        "documents must discuss Orbit Busan Plant's production footprint or production-line claims"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "User is asking for supplier documents, not parts or facilities.",
+        "No specific supplier names were provided, so retrieval should search across supplier documents matching the topic and date range."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected supplier-document assertions about Orbit Busan Plant's production footprint/production-line claims within the date range context.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "assertion:EDOC078:A1",
+        "assertion:EDOC010:A1",
+        "assertion:EDOC082:A1",
+        "assertion:EDOC008:A1"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [],
+    "fact_ids": [],
+    "n_facts": 0,
+    "n_paths": 0,
+    "n_evidence": 0,
+    "computed_ids": [],
+    "aggregated_keys": [
+      "empty_seeds",
+      "note",
+      "operation"
+    ],
+    "assembled_bytes": 7620,
+    "assembled_tokens_estimate": 1905,
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "final_status": "empty_result",
+    "final_answer_text": "No supplier documents meeting the date range and topic constraints were returned as positive canonical results in the assembled context. The retrieval trace indicates four related supplier-document assertions about Orbit Busan Plant, but they were not yielded as positive canonical seeds or accepted supporting facts.\n\nThe assembled context reports retrieval_found=true but empty_result_set=true, with no supporting facts, paths, or evidence retained. It does list four selected supplier-document assertions (EDOC078, EDOC010, EDOC082, EDOC008), but the trace distinguishes semantic relevance from epistemic acceptance and shows that only one claim was materialized as accepted while the overall aggregated answer says there were no positive canonical seeds after epistemic filtering. Because the question asks which supplier documents discuss Orbit Busan Plant's production footprint or production-line claims, and the assembled context does not provide a positive canonical result set for that query, the result must be treated as empty/insufficient rather than confirmed exhaustive.\n\nReferences: R1, Q1, Q3, Q4, Q5, Q6\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+  },
+  "final_answer_text": "No supplier documents meeting the date range and topic constraints were returned as positive canonical results in the assembled context. The retrieval trace indicates four related supplier-document assertions about Orbit Busan Plant, but they were not yielded as positive canonical seeds or accepted supporting facts.\n\nThe assembled context reports retrieval_found=true but empty_result_set=true, with no supporting facts, paths, or evidence retained. It does list four selected supplier-document assertions (EDOC078, EDOC010, EDOC082, EDOC008), but the trace distinguishes semantic relevance from epistemic acceptance and shows that only one claim was materialized as accepted while the overall aggregated answer says there were no positive canonical seeds after epistemic filtering. Because the question asks which supplier documents discuss Orbit Busan Plant's production footprint or production-line claims, and the assembled context does not provide a positive canonical result set for that query, the result must be treated as empty/insufficient rather than confirmed exhaustive.\n\nReferences: R1, Q1, Q3, Q4, Q5, Q6\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "empty_result",
+  "note": "Captured primary C3 outcome reused as the full expansion condition. Not regenerated."
+}

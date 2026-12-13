@@ -1,0 +1,2566 @@
+{
+  "question_id": "M6Q-S12",
+  "retrieval_result": {
+    "query": {
+      "operation": "semantic_graphrag",
+      "entity_id": null,
+      "entity_type": null,
+      "facility_id": null,
+      "item_id": null,
+      "incident_id": null,
+      "fact_id": null,
+      "predicate": null,
+      "subject_id": null,
+      "object_id": null,
+      "max_bom_depth": null,
+      "attribute_name": null,
+      "context": {
+        "include_paths": true,
+        "include_provenance": true,
+        "include_non_accepted": false,
+        "max_explained_entities": 10,
+        "max_paths_per_entity": 1
+      },
+      "effective_max_bom_depth": null,
+      "strategy": "semantic_graphrag",
+      "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+      "cypher": null,
+      "parameters": null,
+      "generation_status": "llm",
+      "generation_trace": {
+        "interpretation": {
+          "original_question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+          "semantic_subquery": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, find BOM-reachable finished items and identify which of those items appear on pending orders.",
+          "requested_seed_type": "any",
+          "structural_operation": "transitive_dependencies",
+          "filters": {
+            "incident_id": "EINC-001",
+            "site": "Helix Basel Campus",
+            "production_status_or_relation": "affected by labor-strike incident"
+          },
+          "constraints": [
+            "BOM-reachable",
+            "finished items",
+            "appear on pending orders",
+            "complete depth",
+            "structural reachability only"
+          ],
+          "unsupported_constraints": [
+            "appear on pending orders"
+          ],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "The request combines transitive BOM reachability with a pending-order exposure check; the latter maps to a separate implemented operation but is preserved as a constraint here."
+          ],
+          "source": "llm"
+        },
+        "selection_mode": "llm_relevance"
+      }
+    },
+    "answer": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+          "semantic_subquery": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, find BOM-reachable finished items and identify which of those items appear on pending orders.",
+          "requested_seed_type": "any",
+          "structural_operation": "transitive_dependencies",
+          "filters": {
+            "incident_id": "EINC-001",
+            "site": "Helix Basel Campus",
+            "production_status_or_relation": "affected by labor-strike incident"
+          },
+          "constraints": [
+            "BOM-reachable",
+            "finished items",
+            "appear on pending orders",
+            "complete depth",
+            "structural reachability only"
+          ],
+          "unsupported_constraints": [
+            "appear on pending orders"
+          ],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "The request combines transitive BOM reachability with a pending-order exposure check; the latter maps to a separate implemented operation but is preserved as a constraint here."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected the Helix Basel Campus facility and the Basel disruption incident, plus production assertions needed to traverse BOM-reachable finished items from that campus.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-001101",
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1",
+            "assertion:EDOC105:A1",
+            "assertion:EDOC105:A2"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0062",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC105:A2"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-001101-EITM-0062-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC105:A2"
+            ],
+            "notes": [
+              "item_from_produces_assertion"
+            ]
+          },
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0102",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC105:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-001101-EITM-0102-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC105:A1"
+            ],
+            "notes": [
+              "item_from_produces_assertion"
+            ]
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC001:A1",
+            "document_id": "EDOC001",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+            "subject_canonical_id": "DOCINC-EDOC001-EV1",
+            "object_canonical_id": "EFAC-001101",
+            "unit_id": "assertion:EDOC001:A1",
+            "evidence_quotes": [
+              "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC105:A1",
+            "document_id": "EDOC105",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_attribute_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+            "subject_canonical_id": "EFAC-001101",
+            "object_canonical_id": "EITM-0102",
+            "unit_id": "assertion:EDOC105:A1",
+            "evidence_quotes": [
+              "Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC105:A2",
+            "document_id": "EDOC105",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_attribute_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+            "subject_canonical_id": "EFAC-001101",
+            "object_canonical_id": "EITM-0062",
+            "unit_id": "assertion:EDOC105:A2",
+            "evidence_quotes": [
+              "Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days."
+            ]
+          }
+        ],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [
+          "entity_type_incompatible_with_operation:Facility:transitive_dependencies:EFAC-001101",
+          "entity_type_incompatible_with_operation:Incident:transitive_dependencies:DOCINC-EDOC001-EV1",
+          "cannot_map_assertion_to_item_deps:EDOC001:A1:AFFECTS"
+        ],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+        ],
+        "aggregated_answer": {
+          "operation": "transitive_dependencies",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-000401",
+            "EFAC-001101",
+            "EFAC-001401",
+            "EFAC-003202",
+            "EITM-0062",
+            "EITM-0088",
+            "EITM-0089",
+            "EITM-0095",
+            "EITM-0100",
+            "EITM-0102",
+            "EITM-0106",
+            "EORD-0007",
+            "EORD-0011",
+            "EORD-0025",
+            "EORD-0047",
+            "EORD-0050",
+            "EORD-0069",
+            "EORD-0085",
+            "EORD-0097",
+            "EORD-0119",
+            "EORD-0146",
+            "EORD-0184",
+            "EORD-0188",
+            "EORD-0214",
+            "EORD-0230",
+            "EORD-0246",
+            "EORD-0260",
+            "EORD-0283",
+            "EORD-0296",
+            "EORD-0297"
+          ],
+          "local_fact_ids": [
+            "FACT-EFAC-000401-EITM-0102-PRODUCES",
+            "FACT-EFAC-001101-EITM-0062-PRODUCES",
+            "FACT-EFAC-001101-EITM-0102-PRODUCES",
+            "FACT-EFAC-001401-EITM-0102-PRODUCES",
+            "FACT-EFAC-003202-EITM-0102-PRODUCES",
+            "FACT-EITM-0088-EITM-0102-USED_IN",
+            "FACT-EITM-0089-EITM-0102-USED_IN",
+            "FACT-EITM-0095-EITM-0102-USED_IN",
+            "FACT-EITM-0100-EITM-0102-USED_IN",
+            "FACT-EITM-0102-EITM-0106-USED_IN",
+            "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0297-REQUIRED_BY"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "qualifications": [
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "Similarity scores are not calibrated probabilities.",
+        "Excluded claims remain available without creating positive expansion seeds.",
+        "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+      ]
+    },
+    "context": {
+      "entities": {
+        "EITM-0062": {
+          "entity_id": "EITM-0062",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0062-component",
+            "category": "component"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EFAC-001101": {
+          "entity_id": "EFAC-001101",
+          "entity_type": "Facility",
+          "attributes": {
+            "name": "Helix Basel Campus",
+            "country": "Switzerland",
+            "city": "Basel",
+            "supplier_id": null
+          },
+          "unknown_attributes": [
+            "supplier_id"
+          ],
+          "found": true
+        },
+        "EITM-0102": {
+          "entity_id": "EITM-0102",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0102-finished_product",
+            "category": "finished_product"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EFAC-000401": {
+          "entity_id": "EFAC-000401",
+          "entity_type": "Facility",
+          "attributes": {
+            "name": "Lumen Austin Factory",
+            "country": "United States",
+            "city": "Austin",
+            "supplier_id": null
+          },
+          "unknown_attributes": [
+            "supplier_id"
+          ],
+          "found": true
+        },
+        "EFAC-001401": {
+          "entity_id": "EFAC-001401",
+          "entity_type": "Facility",
+          "attributes": {
+            "name": "Granite Birmingham Factory",
+            "country": "United Kingdom",
+            "city": "Birmingham",
+            "supplier_id": null
+          },
+          "unknown_attributes": [
+            "supplier_id"
+          ],
+          "found": true
+        },
+        "EFAC-003202": {
+          "entity_id": "EFAC-003202",
+          "entity_type": "Facility",
+          "attributes": {
+            "name": "Nova Hamilton Campus",
+            "country": "Canada",
+            "city": "Hamilton",
+            "supplier_id": null
+          },
+          "unknown_attributes": [
+            "supplier_id"
+          ],
+          "found": true
+        },
+        "EITM-0088": {
+          "entity_id": "EITM-0088",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0088-subassembly",
+            "category": "subassembly"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EITM-0089": {
+          "entity_id": "EITM-0089",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0089-subassembly",
+            "category": "subassembly"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EITM-0095": {
+          "entity_id": "EITM-0095",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0095-subassembly",
+            "category": "subassembly"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EITM-0100": {
+          "entity_id": "EITM-0100",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0100-subassembly",
+            "category": "subassembly"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EITM-0106": {
+          "entity_id": "EITM-0106",
+          "entity_type": "Item",
+          "attributes": {
+            "name": "Item-0106-subassembly",
+            "category": "subassembly"
+          },
+          "unknown_attributes": [],
+          "found": true
+        },
+        "EORD-0007": {
+          "entity_id": "EORD-0007",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-05-20",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0011": {
+          "entity_id": "EORD-0011",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-03-14",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0025": {
+          "entity_id": "EORD-0025",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-04-14",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0047": {
+          "entity_id": "EORD-0047",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "completed",
+            "due_date": "2026-07-01",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0050": {
+          "entity_id": "EORD-0050",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "completed",
+            "due_date": "2026-03-09",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0069": {
+          "entity_id": "EORD-0069",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-03-18",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0085": {
+          "entity_id": "EORD-0085",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-04-18",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0097": {
+          "entity_id": "EORD-0097",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "completed",
+            "due_date": "2026-07-03",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0119": {
+          "entity_id": "EORD-0119",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-05-07",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0146": {
+          "entity_id": "EORD-0146",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "completed",
+            "due_date": "2026-05-03",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0184": {
+          "entity_id": "EORD-0184",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "completed",
+            "due_date": "2026-04-28",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0188": {
+          "entity_id": "EORD-0188",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-05-08",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0214": {
+          "entity_id": "EORD-0214",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-02-09",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0230": {
+          "entity_id": "EORD-0230",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "completed",
+            "due_date": "2026-07-16",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0246": {
+          "entity_id": "EORD-0246",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "completed",
+            "due_date": "2026-04-23",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0260": {
+          "entity_id": "EORD-0260",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "completed",
+            "due_date": "2026-03-18",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0283": {
+          "entity_id": "EORD-0283",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-06-09",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0296": {
+          "entity_id": "EORD-0296",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-01-03",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        },
+        "EORD-0297": {
+          "entity_id": "EORD-0297",
+          "entity_type": "Order",
+          "attributes": {
+            "status": "pending",
+            "due_date": "2026-06-25",
+            "customer_id": null
+          },
+          "unknown_attributes": [
+            "customer_id"
+          ],
+          "found": true
+        }
+      },
+      "facts": {
+        "FACT-EFAC-000401-EITM-0102-PRODUCES": {
+          "fact_id": "FACT-EFAC-000401-EITM-0102-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-000401",
+          "object_id": "EITM-0102",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {}
+        },
+        "FACT-EFAC-001101-EITM-0062-PRODUCES": {
+          "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001101",
+          "object_id": "EITM-0062",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 21
+          }
+        },
+        "FACT-EFAC-001101-EITM-0102-PRODUCES": {
+          "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001101",
+          "object_id": "EITM-0102",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 40
+          }
+        },
+        "FACT-EFAC-001401-EITM-0102-PRODUCES": {
+          "fact_id": "FACT-EFAC-001401-EITM-0102-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-001401",
+          "object_id": "EITM-0102",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 21
+          }
+        },
+        "FACT-EFAC-003202-EITM-0102-PRODUCES": {
+          "fact_id": "FACT-EFAC-003202-EITM-0102-PRODUCES",
+          "predicate": "PRODUCES",
+          "subject_id": "EFAC-003202",
+          "object_id": "EITM-0102",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "lead_time_days": 18
+          }
+        },
+        "FACT-EITM-0088-EITM-0102-USED_IN": {
+          "fact_id": "FACT-EITM-0088-EITM-0102-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0088",
+          "object_id": "EITM-0102",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0089-EITM-0102-USED_IN": {
+          "fact_id": "FACT-EITM-0089-EITM-0102-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0089",
+          "object_id": "EITM-0102",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0095-EITM-0102-USED_IN": {
+          "fact_id": "FACT-EITM-0095-EITM-0102-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0095",
+          "object_id": "EITM-0102",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        "FACT-EITM-0100-EITM-0102-USED_IN": {
+          "fact_id": "FACT-EITM-0100-EITM-0102-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0100",
+          "object_id": "EITM-0102",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0102-EITM-0106-USED_IN": {
+          "fact_id": "FACT-EITM-0102-EITM-0106-USED_IN",
+          "predicate": "USED_IN",
+          "subject_id": "EITM-0102",
+          "object_id": "EITM-0106",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0007-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0007",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 14.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0011-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0011",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 11.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0025-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0025",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 18.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0047-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0047",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 19.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0050-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0050",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 1.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0069-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0069",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 6.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0085-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0085",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 8.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0097-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0097",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 10.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0119-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0119",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 19.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0146-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0146",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 10.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0184-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0184",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 5.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0188-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0188",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 17.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0214-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0214",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 15.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0230-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0230",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 2.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0246-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0246",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 4.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0260-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0260",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 11.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0283-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0283",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 15.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0296-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0296",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 9.0
+          }
+        },
+        "FACT-EITM-0102-EORD-0297-REQUIRED_BY": {
+          "fact_id": "FACT-EITM-0102-EORD-0297-REQUIRED_BY",
+          "predicate": "REQUIRED_BY",
+          "subject_id": "EITM-0102",
+          "object_id": "EORD-0297",
+          "relationship_exists": true,
+          "canonical_fact_node_exists": true,
+          "relationship_attributes": {
+            "quantity": 8.0
+          }
+        }
+      },
+      "paths": [],
+      "evidence": {
+        "asrt:EDOC109:A1": {
+          "evidence_id": "asrt:EDOC109:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-000401-EITM-0102-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-EDOC109:A1",
+            "disposition": "eligible_novel_fact",
+            "reason_codes_json": "[\"eligible_novel_produces\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "EDOC109:A1",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 108, \"quote\": \"Starting this quarter, Lumen Austin Factory supplies compact motor controller from its own production lines.\", \"start\": 0}]",
+            "document_id": "EDOC109",
+            "content_hash": "756f65435d08b7b138059f3c382e9860122ae14c685d33fa2f9f59bd87c4a296",
+            "title": "Supply update: compact motor controller from Lumen Austin Factory",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Starting this quarter, Lumen Austin Factory supplies compact motor controller from its own production lines.",
+                "start": 0,
+                "end": 108,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 108,
+                "quote": "Starting this quarter, Lumen Austin Factory supplies compact motor controller from its own production lines.",
+                "start": 0
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-109219:EITM-0062": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-109219:EITM-0062",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-109219:EITM-0062",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-109219:EITM-0062",
+            "content_json": "{\"item_code\": \"EITM-0062\", \"production_lead_time_days\": 21, \"site_id\": \"PS-109219\"}",
+            "mapping_canonical_id": "EITM-0062",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "asrt:EDOC105:A2": {
+          "evidence_id": "asrt:EDOC105:A2",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-EDOC105:A2",
+            "disposition": "eligible_attribute_corroboration",
+            "reason_codes_json": "[\"attribute_corroboration\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "EDOC105:A2",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 300, \"quote\": \"Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days.\", \"start\": 184}]",
+            "document_id": "EDOC105",
+            "content_hash": "f8523c27c944e99124e640bbb63a85967b27e48ea6408cf506180dc3346b91b1",
+            "title": "Network update",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days.",
+                "start": 184,
+                "end": 300,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 300,
+                "quote": "Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days.",
+                "start": 184
+              }
+            ]
+          }
+        },
+        "attr-support:FACT-EFAC-001101-EITM-0062-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-001101-EITM-0062-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 21,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-001101-EITM-0062-PRODUCES-lead_time_days-21",
+            "value": "21",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [
+              {
+                "assertion_uid": "EDOC105:A2",
+                "document_id": "EDOC105",
+                "evidence_spans_json": "[{\"end\": 300, \"quote\": \"Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days.\", \"start\": 184}]",
+                "kind": "decision",
+                "decision_uid": "DEC-EDOC105:A2"
+              }
+            ],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0062\", \"production_lead_time_days\": 21, \"site_id\": \"PS-109219\"}",
+                "record_key": "PS-109219:EITM-0062",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-109219:EITM-0062",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-109219:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-109219:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-109219:EITM-0102",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-109219:EITM-0102",
+            "content_json": "{\"item_code\": \"EITM-0102\", \"production_lead_time_days\": 40, \"site_id\": \"PS-109219\"}",
+            "mapping_canonical_id": "EITM-0102",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "asrt:EDOC105:A1": {
+          "evidence_id": "asrt:EDOC105:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "decision_uid": "DEC-EDOC105:A1",
+            "disposition": "eligible_attribute_corroboration",
+            "reason_codes_json": "[\"attribute_corroboration\"]",
+            "policy_version": "m4.1-promotion-1.0.0",
+            "assertion_uid": "EDOC105:A1",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "temporal_scope": "current_at_publication",
+            "source_stance": "endorsed",
+            "evidence_spans_json": "[{\"end\": 182, \"quote\": \"Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days.\", \"start\": 63}]",
+            "document_id": "EDOC105",
+            "content_hash": "f8523c27c944e99124e640bbb63a85967b27e48ea6408cf506180dc3346b91b1",
+            "title": "Network update",
+            "resolved_evidence_spans": [
+              {
+                "quote": "Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days.",
+                "start": 63,
+                "end": 182,
+                "resolution": "span_resolved"
+              }
+            ],
+            "evidence_spans": [
+              {
+                "end": 182,
+                "quote": "Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days.",
+                "start": 63
+              }
+            ]
+          }
+        },
+        "attr-support:FACT-EFAC-001101-EITM-0102-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-001101-EITM-0102-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 40,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-001101-EITM-0102-PRODUCES-lead_time_days-40",
+            "value": "40",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [
+              {
+                "assertion_uid": "EDOC105:A1",
+                "document_id": "EDOC105",
+                "evidence_spans_json": "[{\"end\": 182, \"quote\": \"Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days.\", \"start\": 63}]",
+                "kind": "decision",
+                "decision_uid": "DEC-EDOC105:A1"
+              }
+            ],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0102\", \"production_lead_time_days\": 40, \"site_id\": \"PS-109219\"}",
+                "record_key": "PS-109219:EITM-0102",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-109219:EITM-0102",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-163281:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-163281:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-001401-EITM-0102-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-163281:EITM-0102",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-163281:EITM-0102",
+            "content_json": "{\"item_code\": \"EITM-0102\", \"production_lead_time_days\": 21, \"site_id\": \"PS-163281\"}",
+            "mapping_canonical_id": "EITM-0102",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-001401-EITM-0102-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-001401-EITM-0102-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-001401-EITM-0102-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 21,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-001401-EITM-0102-PRODUCES-lead_time_days-21",
+            "value": "21",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0102\", \"production_lead_time_days\": 21, \"site_id\": \"PS-163281\"}",
+                "record_key": "PS-163281:EITM-0102",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-163281:EITM-0102",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-procurement-sourcing-PS-836314:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-836314:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EFAC-003202-EITM-0102-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-procurement-sourcing-PS-836314:EITM-0102",
+            "source_system": "procurement",
+            "record_type": "sourcing",
+            "record_key": "PS-836314:EITM-0102",
+            "content_json": "{\"item_code\": \"EITM-0102\", \"production_lead_time_days\": 18, \"site_id\": \"PS-836314\"}",
+            "mapping_canonical_id": "EITM-0102",
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "attr-support:FACT-EFAC-003202-EITM-0102-PRODUCES:lead_time_days:None": {
+          "evidence_id": "attr-support:FACT-EFAC-003202-EITM-0102-PRODUCES:lead_time_days:None",
+          "kind": "attribute_support",
+          "fact_id": "FACT-EFAC-003202-EITM-0102-PRODUCES",
+          "attribute_name": "lead_time_days",
+          "supports_canonical_attribute": true,
+          "payload": {
+            "canonical_value": 18,
+            "attr_fact_id": "ATTR-fact-FACT-EFAC-003202-EITM-0102-PRODUCES-lead_time_days-18",
+            "value": "18",
+            "value_type": "int",
+            "matches_canonical": true,
+            "decision_evidence": [],
+            "structured_evidence": [
+              {
+                "content_json": "{\"item_code\": \"EITM-0102\", \"production_lead_time_days\": 18, \"site_id\": \"PS-836314\"}",
+                "record_key": "PS-836314:EITM-0102",
+                "record_uid": "SRC-m6_development-procurement-sourcing-PS-836314:EITM-0102",
+                "kind": "source_record",
+                "source_system": "procurement"
+              }
+            ]
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0088:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0088:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0088-EITM-0102-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0088:EITM-0102",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0088:EITM-0102",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0088:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0089:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0089:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0089-EITM-0102-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0089:EITM-0102",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0089:EITM-0102",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0089:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0095:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0095:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0095-EITM-0102-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0095:EITM-0102",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0095:EITM-0102",
+            "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EITM-0095:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0100:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0100:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0100-EITM-0102-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0100:EITM-0102",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0100:EITM-0102",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0100:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-bom-EITM-0102:EITM-0106": {
+          "evidence_id": "src:SRC-m6_development-erp-bom-EITM-0102:EITM-0106",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EITM-0106-USED_IN",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-bom-EITM-0102:EITM-0106",
+            "source_system": "erp",
+            "record_type": "bom",
+            "record_key": "EITM-0102:EITM-0106",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EITM-0102:EITM-0106\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0007:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0007:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0007:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0007:EITM-0102",
+            "content_json": "{\"quantity\": \"14.0\", \"record_key\": \"EORD-0007:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0011:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0011:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0011:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0011:EITM-0102",
+            "content_json": "{\"quantity\": \"11.0\", \"record_key\": \"EORD-0011:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0025:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0025:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0025:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0025:EITM-0102",
+            "content_json": "{\"quantity\": \"18.0\", \"record_key\": \"EORD-0025:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0047:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0047:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0047:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0047:EITM-0102",
+            "content_json": "{\"quantity\": \"19.0\", \"record_key\": \"EORD-0047:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0050:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0050:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0050:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0050:EITM-0102",
+            "content_json": "{\"quantity\": \"1.0\", \"record_key\": \"EORD-0050:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0069:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0069:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0069:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0069:EITM-0102",
+            "content_json": "{\"quantity\": \"6.0\", \"record_key\": \"EORD-0069:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0085:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0085:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0085:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0085:EITM-0102",
+            "content_json": "{\"quantity\": \"8.0\", \"record_key\": \"EORD-0085:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0097:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0097:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0097:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0097:EITM-0102",
+            "content_json": "{\"quantity\": \"10.0\", \"record_key\": \"EORD-0097:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0119:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0119:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0119:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0119:EITM-0102",
+            "content_json": "{\"quantity\": \"19.0\", \"record_key\": \"EORD-0119:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0146:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0146:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0146:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0146:EITM-0102",
+            "content_json": "{\"quantity\": \"10.0\", \"record_key\": \"EORD-0146:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0184:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0184:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0184:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0184:EITM-0102",
+            "content_json": "{\"quantity\": \"5.0\", \"record_key\": \"EORD-0184:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0188:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0188:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0188:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0188:EITM-0102",
+            "content_json": "{\"quantity\": \"17.0\", \"record_key\": \"EORD-0188:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0214:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0214:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0214:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0214:EITM-0102",
+            "content_json": "{\"quantity\": \"15.0\", \"record_key\": \"EORD-0214:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0230:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0230:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0230:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0230:EITM-0102",
+            "content_json": "{\"quantity\": \"2.0\", \"record_key\": \"EORD-0230:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0246:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0246:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0246:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0246:EITM-0102",
+            "content_json": "{\"quantity\": \"4.0\", \"record_key\": \"EORD-0246:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0260:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0260:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0260:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0260:EITM-0102",
+            "content_json": "{\"quantity\": \"11.0\", \"record_key\": \"EORD-0260:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0283:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0283:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0283:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0283:EITM-0102",
+            "content_json": "{\"quantity\": \"15.0\", \"record_key\": \"EORD-0283:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0296:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0296:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0296:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0296:EITM-0102",
+            "content_json": "{\"quantity\": \"9.0\", \"record_key\": \"EORD-0296:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "src:SRC-m6_development-erp-order_line-EORD-0297:EITM-0102": {
+          "evidence_id": "src:SRC-m6_development-erp-order_line-EORD-0297:EITM-0102",
+          "kind": "structured_source",
+          "fact_id": "FACT-EITM-0102-EORD-0297-REQUIRED_BY",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "record_uid": "SRC-m6_development-erp-order_line-EORD-0297:EITM-0102",
+            "source_system": "erp",
+            "record_type": "order_line",
+            "record_key": "EORD-0297:EITM-0102",
+            "content_json": "{\"quantity\": \"8.0\", \"record_key\": \"EORD-0297:EITM-0102\"}",
+            "mapping_canonical_id": null,
+            "mapping_method": null,
+            "mapping_reason": null
+          }
+        },
+        "matched:EDOC001:A1": {
+          "evidence_id": "matched:EDOC001:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "assertion_uid": "EDOC001:A1",
+            "document_id": "EDOC001",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+            "subject_canonical_id": "DOCINC-EDOC001-EV1",
+            "object_canonical_id": "EFAC-001101",
+            "unit_id": "assertion:EDOC001:A1",
+            "evidence_quotes": [
+              "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production."
+            ]
+          }
+        },
+        "matched:EDOC105:A1": {
+          "evidence_id": "matched:EDOC105:A1",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "assertion_uid": "EDOC105:A1",
+            "document_id": "EDOC105",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_attribute_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+            "subject_canonical_id": "EFAC-001101",
+            "object_canonical_id": "EITM-0102",
+            "unit_id": "assertion:EDOC105:A1",
+            "evidence_quotes": [
+              "Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days."
+            ]
+          }
+        },
+        "matched:EDOC105:A2": {
+          "evidence_id": "matched:EDOC105:A2",
+          "kind": "documentary_assertion",
+          "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+          "attribute_name": null,
+          "supports_canonical_attribute": null,
+          "payload": {
+            "assertion_uid": "EDOC105:A2",
+            "document_id": "EDOC105",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_attribute_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+            "subject_canonical_id": "EFAC-001101",
+            "object_canonical_id": "EITM-0062",
+            "unit_id": "assertion:EDOC105:A2",
+            "evidence_quotes": [
+              "Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days."
+            ]
+          }
+        }
+      },
+      "alternate_claims": [],
+      "non_accepted_claims": [],
+      "explained_entity_ids": []
+    },
+    "coverage": {
+      "answer_complete_within_scope": true,
+      "answer_entities_total": null,
+      "answer_entities_with_paths": null,
+      "supporting_paths_returned": 0,
+      "supporting_paths_exhaustive": null,
+      "path_selection_policy": null,
+      "max_bom_depth": null,
+      "reachability_beyond_bound_assessed": false,
+      "provenance_requested": true,
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "structural_exposure_only": null,
+      "knowledge_scope_qualification": null,
+      "notes": [
+        "seed_local_condition",
+        "no_multi_hop_expansion",
+        "no_global_computed_answer",
+        "semantic_seed_recall=unknown"
+      ],
+      "execution_complete": null,
+      "result_truncated": false,
+      "semantic_correctness": "not_assessed",
+      "supporting_fact_coverage": "not_applicable",
+      "validation_outcome": null,
+      "execution_outcome": null,
+      "vector_search_mode": "exact_cosine",
+      "semantic_relevance": "selector_selected",
+      "semantic_seed_recall": "unknown",
+      "structural_complete_for_selected_seeds": false,
+      "global_semantic_completeness": "not_established"
+    }
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+          "semantic_subquery": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, find BOM-reachable finished items and identify which of those items appear on pending orders.",
+          "requested_seed_type": "any",
+          "structural_operation": "transitive_dependencies",
+          "filters": {
+            "incident_id": "EINC-001",
+            "site": "Helix Basel Campus",
+            "production_status_or_relation": "affected by labor-strike incident"
+          },
+          "constraints": [
+            "BOM-reachable",
+            "finished items",
+            "appear on pending orders",
+            "complete depth",
+            "structural reachability only"
+          ],
+          "unsupported_constraints": [
+            "appear on pending orders"
+          ],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "The request combines transitive BOM reachability with a pending-order exposure check; the latter maps to a separate implemented operation but is preserved as a constraint here."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected the Helix Basel Campus facility and the Basel disruption incident, plus production assertions needed to traverse BOM-reachable finished items from that campus.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-001101",
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1",
+            "assertion:EDOC105:A1",
+            "assertion:EDOC105:A2"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0062",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC105:A2"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-001101-EITM-0062-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC105:A2"
+            ],
+            "notes": [
+              "item_from_produces_assertion"
+            ]
+          },
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0102",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC105:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-001101-EITM-0102-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC105:A1"
+            ],
+            "notes": [
+              "item_from_produces_assertion"
+            ]
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC001:A1",
+            "document_id": "EDOC001",
+            "predicate": "AFFECTS",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_novel_fact",
+            "support_role": "supports",
+            "materialization_status": "accepted",
+            "fact_id": "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+            "subject_canonical_id": "DOCINC-EDOC001-EV1",
+            "object_canonical_id": "EFAC-001101",
+            "unit_id": "assertion:EDOC001:A1",
+            "evidence_quotes": [
+              "A prolonged loss of mains power struck Helix Basel Campus on 2026-02-06, interrupting production."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC105:A1",
+            "document_id": "EDOC105",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_attribute_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+            "subject_canonical_id": "EFAC-001101",
+            "object_canonical_id": "EITM-0102",
+            "unit_id": "assertion:EDOC105:A1",
+            "evidence_quotes": [
+              "Helix Basel Campus remains an established producer of compact motor controller. Production lead time stands at 40 days."
+            ]
+          },
+          {
+            "assertion_uid": "EDOC105:A2",
+            "document_id": "EDOC105",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "eligible_attribute_corroboration",
+            "support_role": "supports",
+            "materialization_status": "corroboration_only",
+            "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+            "subject_canonical_id": "EFAC-001101",
+            "object_canonical_id": "EITM-0062",
+            "unit_id": "assertion:EDOC105:A2",
+            "evidence_quotes": [
+              "Supply of compact cooling fan continues to come from Helix Basel Campus. The quoted production lead time is 21 days."
+            ]
+          }
+        ],
+        "excluded_claims": [],
+        "unsupported_mapping_cases": [
+          "entity_type_incompatible_with_operation:Facility:transitive_dependencies:EFAC-001101",
+          "entity_type_incompatible_with_operation:Incident:transitive_dependencies:DOCINC-EDOC001-EV1",
+          "cannot_map_assertion_to_item_deps:EDOC001:A1:AFFECTS"
+        ],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}."
+        ],
+        "aggregated_answer": {
+          "operation": "transitive_dependencies",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-000401",
+            "EFAC-001101",
+            "EFAC-001401",
+            "EFAC-003202",
+            "EITM-0062",
+            "EITM-0088",
+            "EITM-0089",
+            "EITM-0095",
+            "EITM-0100",
+            "EITM-0102",
+            "EITM-0106",
+            "EORD-0007",
+            "EORD-0011",
+            "EORD-0025",
+            "EORD-0047",
+            "EORD-0050",
+            "EORD-0069",
+            "EORD-0085",
+            "EORD-0097",
+            "EORD-0119",
+            "EORD-0146",
+            "EORD-0184",
+            "EORD-0188",
+            "EORD-0214",
+            "EORD-0230",
+            "EORD-0246",
+            "EORD-0260",
+            "EORD-0283",
+            "EORD-0296",
+            "EORD-0297"
+          ],
+          "local_fact_ids": [
+            "FACT-EFAC-000401-EITM-0102-PRODUCES",
+            "FACT-EFAC-001101-EITM-0062-PRODUCES",
+            "FACT-EFAC-001101-EITM-0102-PRODUCES",
+            "FACT-EFAC-001401-EITM-0102-PRODUCES",
+            "FACT-EFAC-003202-EITM-0102-PRODUCES",
+            "FACT-EITM-0088-EITM-0102-USED_IN",
+            "FACT-EITM-0089-EITM-0102-USED_IN",
+            "FACT-EITM-0095-EITM-0102-USED_IN",
+            "FACT-EITM-0100-EITM-0102-USED_IN",
+            "FACT-EITM-0102-EITM-0106-USED_IN",
+            "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+            "FACT-EITM-0102-EORD-0297-REQUIRED_BY"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EFAC-000401-EITM-0102-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000401",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-001101-EITM-0062-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001101",
+        "object_id": "EITM-0062",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 21
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EFAC-001101-EITM-0102-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001101",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 40
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EFAC-001401-EITM-0102-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-001401",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 21
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-EFAC-003202-EITM-0102-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-003202",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 18
+        }
+      },
+      {
+        "ref_id": "F6",
+        "fact_id": "FACT-EITM-0088-EITM-0102-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0088",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F7",
+        "fact_id": "FACT-EITM-0089-EITM-0102-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0089",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F8",
+        "fact_id": "FACT-EITM-0095-EITM-0102-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0095",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 4.0
+        }
+      },
+      {
+        "ref_id": "F9",
+        "fact_id": "FACT-EITM-0100-EITM-0102-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0100",
+        "object_id": "EITM-0102",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F10",
+        "fact_id": "FACT-EITM-0102-EITM-0106-USED_IN",
+        "predicate": "USED_IN",
+        "subject_id": "EITM-0102",
+        "object_id": "EITM-0106",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F11",
+        "fact_id": "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0007",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 14.0
+        }
+      },
+      {
+        "ref_id": "F12",
+        "fact_id": "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0011",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 11.0
+        }
+      },
+      {
+        "ref_id": "F13",
+        "fact_id": "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0025",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 18.0
+        }
+      },
+      {
+        "ref_id": "F14",
+        "fact_id": "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0047",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 19.0
+        }
+      },
+      {
+        "ref_id": "F15",
+        "fact_id": "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0050",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 1.0
+        }
+      },
+      {
+        "ref_id": "F16",
+        "fact_id": "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0069",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 6.0
+        }
+      },
+      {
+        "ref_id": "F17",
+        "fact_id": "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0085",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 8.0
+        }
+      },
+      {
+        "ref_id": "F18",
+        "fact_id": "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0097",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 10.0
+        }
+      },
+      {
+        "ref_id": "F19",
+        "fact_id": "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0119",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 19.0
+        }
+      },
+      {
+        "ref_id": "F20",
+        "fact_id": "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0146",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 10.0
+        }
+      },
+      {
+        "ref_id": "F21",
+        "fact_id": "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0184",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 5.0
+        }
+      },
+      {
+        "ref_id": "F22",
+        "fact_id": "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0188",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 17.0
+        }
+      },
+      {
+        "ref_id": "F23",
+        "fact_id": "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0214",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 15.0
+        }
+      },
+      {
+        "ref_id": "F24",
+        "fact_id": "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0230",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 2.0
+        }
+      },
+      {
+        "ref_id": "F25",
+        "fact_id": "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0246",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 4.0
+        }
+      },
+      {
+        "ref_id": "F26",
+        "fact_id": "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0260",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 11.0
+        }
+      },
+      {
+        "ref_id": "F27",
+        "fact_id": "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0283",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 15.0
+        }
+      },
+      {
+        "ref_id": "F28",
+        "fact_id": "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0296",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 9.0
+        }
+      },
+      {
+        "ref_id": "F29",
+        "fact_id": "FACT-EITM-0102-EORD-0297-REQUIRED_BY",
+        "predicate": "REQUIRED_BY",
+        "subject_id": "EITM-0102",
+        "object_id": "EORD-0297",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "quantity": 8.0
+        }
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 18,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 20
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false,
+      "budget_limitation": true
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 18,
+      "alternate_claims": 0,
+      "non_accepted_claims": 0,
+      "result_ids": 0,
+      "supporting_evidence": 20
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 3865,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:supporting_evidence:removed=10",
+        "budget_trimmed:supporting_evidence:removed=5",
+        "budget_trimmed:supporting_evidence:removed=2",
+        "budget_trimmed:supporting_evidence:removed=1",
+        "budget_trimmed:supporting_evidence:removed=1",
+        "budget_trimmed:supporting_evidence:removed=1",
+        "budget_exhausted_with_mandatory_content:estimated_tokens=3865:limit=3500"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 0.956,
+      "original_retrieval_result_bytes": 51952,
+      "assembled_context_bytes": 17084,
+      "n_facts_retained": 29,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 0,
+      "n_references": 36,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "knowledge": {
+    "n_seeds": 2,
+    "seed_ids": [
+      "Item:EITM-0062",
+      "Item:EITM-0102"
+    ],
+    "n_matched_assertions": 3,
+    "n_excluded_claims": 0,
+    "local_entity_ids": [
+      "EFAC-000401",
+      "EFAC-001101",
+      "EFAC-001401",
+      "EFAC-003202",
+      "EITM-0062",
+      "EITM-0088",
+      "EITM-0089",
+      "EITM-0095",
+      "EITM-0100",
+      "EITM-0102",
+      "EITM-0106",
+      "EORD-0007",
+      "EORD-0011",
+      "EORD-0025",
+      "EORD-0047",
+      "EORD-0050",
+      "EORD-0069",
+      "EORD-0085",
+      "EORD-0097",
+      "EORD-0119",
+      "EORD-0146",
+      "EORD-0184",
+      "EORD-0188",
+      "EORD-0214",
+      "EORD-0230",
+      "EORD-0246",
+      "EORD-0260",
+      "EORD-0283",
+      "EORD-0296",
+      "EORD-0297"
+    ],
+    "local_fact_ids": [
+      "FACT-EFAC-000401-EITM-0102-PRODUCES",
+      "FACT-EFAC-001101-EITM-0062-PRODUCES",
+      "FACT-EFAC-001101-EITM-0102-PRODUCES",
+      "FACT-EFAC-001401-EITM-0102-PRODUCES",
+      "FACT-EFAC-003202-EITM-0102-PRODUCES",
+      "FACT-EITM-0088-EITM-0102-USED_IN",
+      "FACT-EITM-0089-EITM-0102-USED_IN",
+      "FACT-EITM-0095-EITM-0102-USED_IN",
+      "FACT-EITM-0100-EITM-0102-USED_IN",
+      "FACT-EITM-0102-EITM-0106-USED_IN",
+      "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+      "FACT-EITM-0102-EORD-0297-REQUIRED_BY"
+    ],
+    "n_local_facts": 29,
+    "n_evidence": 38,
+    "n_non_accepted": 0,
+    "n_alternate": 0,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "leakage": {
+    "forbidden_computed_keys_present": [],
+    "n_supporting_paths": 0,
+    "n_paths_longer_than_one_hop": 0,
+    "per_seed_expansion_payload_present": false,
+    "aggregated_seed_local": true,
+    "extended_expansion_flag": false,
+    "ok": true
+  }
+}

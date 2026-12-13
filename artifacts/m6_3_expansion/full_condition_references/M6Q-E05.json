@@ -1,0 +1,174 @@
+{
+  "question_id": "M6Q-E05",
+  "source_outcome": "artifacts/m6_2_run/outcomes/C3/M6Q-E05.json",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+      "semantic_subquery": "Source support for whether Nordic Graz Campus produces low-noise motor stator, and to distinguish structured sourcing evidence from the conflicting documentary lead-time claim in EDOC036.",
+      "requested_seed_type": "Facility",
+      "structural_operation": "facility_production",
+      "filters": {
+        "facility": "Nordic Graz Campus",
+        "product": "low-noise motor stator"
+      },
+      "constraints": [
+        "distinguish structured sourcing from conflicting documentary lead-time claim in EDOC036"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "User asks for source support / evidence rather than a dependency traversal.",
+        "EDOC036 appears to be a documentary claim that may conflict with structured sourcing; preserve as a comparison constraint."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "EDOC036:A1 is the direct structured sourcing assertion for Nordic Graz Campus producing low-noise motor stator; it also contains the conflicting 16-day lead-time claim mentioned in the question.",
+        "EFAC-000601 identifies the specific facility named in the assertion.",
+        "EITM-0148 identifies the product type low-noise motor stator.",
+        "ESUP-0006 is related as the operator of the facility, but the question centers on facility production support rather than supplier identity.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "assertion:EDOC036:A1",
+        "entity:Facility:EFAC-000601",
+        "entity:Item:EITM-0148"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Supplier:ESUP-0006"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-000601",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Facility:EFAC-000601"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 1
+  },
+  "full_knowledge": {
+    "interpretation": {
+      "original_question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+      "semantic_subquery": "Source support for whether Nordic Graz Campus produces low-noise motor stator, and to distinguish structured sourcing evidence from the conflicting documentary lead-time claim in EDOC036.",
+      "requested_seed_type": "Facility",
+      "structural_operation": "facility_production",
+      "filters": {
+        "facility": "Nordic Graz Campus",
+        "product": "low-noise motor stator"
+      },
+      "constraints": [
+        "distinguish structured sourcing from conflicting documentary lead-time claim in EDOC036"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "User asks for source support / evidence rather than a dependency traversal.",
+        "EDOC036 appears to be a documentary claim that may conflict with structured sourcing; preserve as a comparison constraint."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "EDOC036:A1 is the direct structured sourcing assertion for Nordic Graz Campus producing low-noise motor stator; it also contains the conflicting 16-day lead-time claim mentioned in the question.",
+        "EFAC-000601 identifies the specific facility named in the assertion.",
+        "EITM-0148 identifies the product type low-noise motor stator.",
+        "ESUP-0006 is related as the operator of the facility, but the question centers on facility production support rather than supplier identity.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "assertion:EDOC036:A1",
+        "entity:Facility:EFAC-000601",
+        "entity:Item:EITM-0148"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Supplier:ESUP-0006"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-000601",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Facility:EFAC-000601"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "fact_ids": [
+      "FACT-EFAC-000601-EITM-0049-PRODUCES",
+      "FACT-EFAC-000601-EITM-0106-PRODUCES",
+      "FACT-EFAC-000601-EITM-0148-PRODUCES",
+      "FACT-EFAC-000601-EITM-0159-PRODUCES"
+    ],
+    "n_facts": 4,
+    "n_paths": 0,
+    "n_evidence": 10,
+    "computed_ids": [
+      "EITM-0049",
+      "EITM-0106",
+      "EITM-0148",
+      "EITM-0159"
+    ],
+    "aggregated_keys": [
+      "distinct_item_ids",
+      "operation",
+      "per_seed"
+    ],
+    "assembled_bytes": 12385,
+    "assembled_tokens_estimate": 3097,
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0,
+        "supporting_evidence": 5
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "final_status": "answered_with_qualifications",
+    "final_answer_text": "Structured support exists for Nordic Graz Campus producing the target item: the canonical fact F3 states PRODUCES EFAC-000601 -> EITM-0148, where EITM-0148 is the low-noise motor stator. The structured sourcing evidence for that relationship is the procurement record tied to the same fact (E3), and the supported attribute value is lead_time_days = 10. For contrast, EDOC036:A1 is present as a documentary assertion saying Nordic Graz Campus is an established producer of low-noise motor stator, but it is marked disposition: attribute_conflict / withheld for the conflicting 16-day lead-time claim, so it should be treated as related non-accepted context rather than additional positive support. In short: accept F3 with E3 as structured sourcing support; treat EDOC036:A1 as conflicting documentary lead-time context, not as the basis for the production claim.\n\nThe assembled context provides canonical production support for EFAC-000601 producing EITM-0148. The question asks specifically to distinguish structured sourcing from the conflicting documentary lead-time claim in EDOC036. The relevant documentary assertion EDOC036:A1 is explicitly labeled attribute_conflict and withheld as a non-supporting relation, even though it contains the textual claim about Nordic Graz Campus. The structured procurement record tied to the same fact is the accepted support for the production relationship and its lead-time attribute.\n\nReferences: F3, E3, E1, E2\n\nLimitations:\n- EDOC036:A1 is not accepted as positive expansion support because the context marks it attribute_conflict / withheld.\n- The context does not establish exhaustive discovery beyond the retained facts and evidence.\n- Unknown values should be preserved as unknown; do not infer more than the provided canonical support.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: result_id_total=4, result_id_in_context=4, result_id_omitted=0"
+  },
+  "final_answer_text": "Structured support exists for Nordic Graz Campus producing the target item: the canonical fact F3 states PRODUCES EFAC-000601 -> EITM-0148, where EITM-0148 is the low-noise motor stator. The structured sourcing evidence for that relationship is the procurement record tied to the same fact (E3), and the supported attribute value is lead_time_days = 10. For contrast, EDOC036:A1 is present as a documentary assertion saying Nordic Graz Campus is an established producer of low-noise motor stator, but it is marked disposition: attribute_conflict / withheld for the conflicting 16-day lead-time claim, so it should be treated as related non-accepted context rather than additional positive support. In short: accept F3 with E3 as structured sourcing support; treat EDOC036:A1 as conflicting documentary lead-time context, not as the basis for the production claim.\n\nThe assembled context provides canonical production support for EFAC-000601 producing EITM-0148. The question asks specifically to distinguish structured sourcing from the conflicting documentary lead-time claim in EDOC036. The relevant documentary assertion EDOC036:A1 is explicitly labeled attribute_conflict and withheld as a non-supporting relation, even though it contains the textual claim about Nordic Graz Campus. The structured procurement record tied to the same fact is the accepted support for the production relationship and its lead-time attribute.\n\nReferences: F3, E3, E1, E2\n\nLimitations:\n- EDOC036:A1 is not accepted as positive expansion support because the context marks it attribute_conflict / withheld.\n- The context does not establish exhaustive discovery beyond the retained facts and evidence.\n- Unknown values should be preserved as unknown; do not infer more than the provided canonical support.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: result_id_total=4, result_id_in_context=4, result_id_omitted=0",
+  "final_status": "answered_with_qualifications",
+  "note": "Captured primary C3 outcome reused as the full expansion condition. Not regenerated."
+}

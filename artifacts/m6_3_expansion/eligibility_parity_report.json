@@ -1,0 +1,2588 @@
+{
+  "built_at": "2026-12-13T05:59:25.513615+00:00",
+  "approved_subset": [
+    "M6Q-M01",
+    "M6Q-M02",
+    "M6Q-M07",
+    "M6Q-S01",
+    "M6Q-S02",
+    "M6Q-S06",
+    "M6Q-S12",
+    "M6Q-E05",
+    "M6Q-L06",
+    "M6Q-M08"
+  ],
+  "frozen_subset": {
+    "n": 10,
+    "question_ids": [
+      "M6Q-M01",
+      "M6Q-M02",
+      "M6Q-M07",
+      "M6Q-S01",
+      "M6Q-S02",
+      "M6Q-S06",
+      "M6Q-S12",
+      "M6Q-E05",
+      "M6Q-L06",
+      "M6Q-M08"
+    ],
+    "status": "proposed_with_documented_substitutions",
+    "selection_rule": "Task semantics + supported StructuralOperation catalog; not held-out performance",
+    "eligibility": {
+      "multi_hop_expansion_applicable": {
+        "M6Q-S01": "exposed_pending_orders (incident seed)",
+        "M6Q-S02": "exposed_customers (incident seed)",
+        "M6Q-S06": "transitive_dependencies (item seed)",
+        "M6Q-S12": "compositional incident→produces→USED_IN*→pending finished items",
+        "M6Q-M07": "semantic item ID then transitive/order dependency (empty result retained)"
+      },
+      "local_or_no_expansion_controls": {
+        "M6Q-M01": "semantic_entity_discovery + facility_production",
+        "M6Q-M02": "claim_retrieval / semantic facility ID",
+        "M6Q-L06": "claim_retrieval / documentary PRODUCES lookup",
+        "M6Q-M08": "bounded claim/document membership",
+        "M6Q-E05": "fact_evidence / multi-source provenance"
+      },
+      "removed_as_unsupported_or_ill_fit": {
+        "M6Q-M03": "Hypothetical facility-seeded exposure without an incident seed is outside the EXPOSED_ORDERS operation contract",
+        "M6Q-S10": "Question-scoped documentary-admit then exposure delta is not a catalog StructuralOperation; keep in primary 40 but not expansion subset"
+      }
+    },
+    "changes": [
+      {
+        "replace": "M6Q-M03",
+        "with": "M6Q-S02",
+        "reason": "Add supported multi-hop customer exposure; M03 facility-hypothetical unsupported by catalog"
+      },
+      {
+        "replace": "M6Q-S10",
+        "with": "M6Q-S06",
+        "reason": "Add supported transitive BOM expansion; S10 admit-delta not a catalog op"
+      }
+    ],
+    "notes": [
+      "Subset size 10 within 8–12. Preserves meaningful empty-result case M6Q-M07.",
+      "Primary benchmark still contains M03 and S10 with reconciled empty/empty-delta references."
+    ]
+  },
+  "integrity": {
+    "m6_world": {
+      "freeze_aggregate": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+      "ok": true,
+      "n_mismatches": 0,
+      "n_missing": 0
+    },
+    "m5_world": {
+      "freeze_aggregate": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+      "ok": true,
+      "n_mismatches": 0,
+      "n_missing": 0
+    },
+    "benchmark": {
+      "ok": true,
+      "subset_ids": [
+        "M6Q-M01",
+        "M6Q-M02",
+        "M6Q-M07",
+        "M6Q-S01",
+        "M6Q-S02",
+        "M6Q-S06",
+        "M6Q-S12",
+        "M6Q-E05",
+        "M6Q-L06",
+        "M6Q-M08"
+      ],
+      "subset_matches_approved": true,
+      "n_mismatches": 0
+    },
+    "c_configuration_ok": true,
+    "primary_c3_hashes": {
+      "M6Q-M01": "ce5fd7962b5e80b54b9319fab47458cb5193e0df3c7bf9ea6caebb25de008ad6",
+      "M6Q-M02": "ed364e2e19bf0e059da2a43a528956454fbf2fbcdd53e1a8b05d05457f663e37",
+      "M6Q-M07": "dbf6fe26c597eb46ab117483e05543136bc32245c5b88e14625fc6ae84bcfdc1",
+      "M6Q-S01": "8696daa5d5aa887c95b519762949d7364767ac5a46a8fb820fe073db105cfa40",
+      "M6Q-S02": "4b164de2eb86fb2855040422251a954fb65ac7a5a16035dcfa48a37e4897af9a",
+      "M6Q-S06": "f85e5d1adda4f3ca3017cb3f51af21fead82a82064ca6675d169637db3074307",
+      "M6Q-S12": "0d7cef67f6155424a769e8ffdaccfe714276d26bb9da6b243dff40fc6589edc3",
+      "M6Q-E05": "1e4cd056ac32b4e69dbe9bd32cba46d5ecb02e1f73d95a27050c31522402742d",
+      "M6Q-L06": "bf58c71423d42de9e30ec7f1a11f345508146a7a7a2546c2613a17a1a33f1dca",
+      "M6Q-M08": "a26231a3d60e183d20ce041725107f35d9d1d0fa90656fbddfdf9113e6311419"
+    },
+    "graph": {
+      "uri": "bolt://127.0.0.1:7688",
+      "isolated_port": true,
+      "dev_uri_rejected": true,
+      "t2c_live_gate_default": true,
+      "read_ok": true,
+      "live_nodes": 5533,
+      "live_rels": 5957,
+      "label_counts": {
+        "ProvSourceRecord": 1572,
+        "CanonicalFact": 1607,
+        "ProvDecision": 146,
+        "Supplier": 40,
+        "Facility": 60,
+        "Item": 200,
+        "Customer": 40,
+        "Order": 350,
+        "Incident": 37,
+        "ProvDocument": 103,
+        "ProvAssertion": 146,
+        "AttributeFact": 1232
+      },
+      "matches_m6_2_integrity_record": true,
+      "ok": true
+    },
+    "openai_api_key_present": true,
+    "ok": true
+  },
+  "n_subset": 10,
+  "n_applicable": 10,
+  "n_non_applicable": 0,
+  "conservative_estimated_generation_cost_usd": 0.125975,
+  "budget_usd": 1.0,
+  "budget_ok": true,
+  "pairs": [
+    {
+      "question_id": "M6Q-M01",
+      "question_text": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [
+          "Captured full C3 expansion for this question is already local or 1-hop. The pair remains applicable; incremental expansion contribution may be small."
+        ],
+        "poor_or_empty_full_result": false
+      },
+      "parity": {
+        "question_id": "M6Q-M01",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "facility_production",
+        "n_seeds": 1,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "Which catalog product matches a low-noise motor stator description, and name one facility that produces it according to structured sources?",
+          "semantic_subquery": "Find the catalog product corresponding to a low-noise motor stator description, and identify one producing facility from structured sources.",
+          "requested_seed_type": "any",
+          "structural_operation": "facility_production",
+          "filters": {
+            "description": "low-noise motor stator"
+          },
+          "constraints": [
+            "Need one facility that produces the matched catalog product according to structured sources"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": true,
+          "unresolved": true,
+          "unsupported": false,
+          "notes": [
+            "The exact product match is not uniquely determined from the query alone; structured-source validation is needed to confirm the catalog product and a producing facility."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EITM-0148 matches the low-noise motor stator catalog product.",
+            "EDOC036:A1 and EDOC098:A1 directly state production of the low-noise motor stator / motor stator, low-noise type.",
+            "EDOC084:A1 is a broader production statement for motor stator and is less specific but still relevant.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Item:EITM-0148",
+            "assertion:EDOC036:A1",
+            "assertion:EDOC098:A1",
+            "assertion:EDOC084:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-000202",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC098:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-000202-EITM-0148-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC098:A1"
+            ],
+            "notes": [
+              "facility_from_produces_assertion"
+            ]
+          }
+        ],
+        "n_matched_assertions": 3,
+        "n_excluded_claims": 2
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 1,
+        "seed_ids": [
+          "Facility:EFAC-000202"
+        ],
+        "n_matched_assertions": 3,
+        "n_excluded_claims": 2,
+        "local_entity_ids": [
+          "DOCINC-EDOC004-EV1",
+          "EFAC-000202",
+          "EITM-0087",
+          "EITM-0148",
+          "EITM-0161",
+          "ESUP-0002"
+        ],
+        "local_fact_ids": [
+          "FACT-DOCINC-EDOC004-EV1-EFAC-000202",
+          "FACT-EFAC-000202-EITM-0087-PRODUCES",
+          "FACT-EFAC-000202-EITM-0148-PRODUCES",
+          "FACT-EFAC-000202-EITM-0161-PRODUCES",
+          "FACT-ESUP-0002-EFAC-000202-OPERATES"
+        ],
+        "n_local_facts": 5,
+        "n_evidence": 13,
+        "n_non_accepted": 3,
+        "n_alternate": 1,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [
+          "FACT-EFAC-000202-EITM-0087-PRODUCES",
+          "FACT-EFAC-000202-EITM-0148-PRODUCES",
+          "FACT-EFAC-000202-EITM-0161-PRODUCES"
+        ],
+        "n_facts": 3,
+        "n_paths": 0,
+        "n_evidence": 8,
+        "computed_ids": [
+          "EITM-0087",
+          "EITM-0148",
+          "EITM-0161"
+        ],
+        "aggregated_keys": [
+          "distinct_item_ids",
+          "operation",
+          "per_seed"
+        ],
+        "assembled_bytes": 13028,
+        "assembled_tokens_estimate": 3257,
+        "final_status": "answered_with_qualifications"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-DOCINC-EDOC004-EV1-EFAC-000202",
+          "FACT-ESUP-0002-EFAC-000202-OPERATES"
+        ],
+        "shared_facts": [
+          "FACT-EFAC-000202-EITM-0087-PRODUCES",
+          "FACT-EFAC-000202-EITM-0148-PRODUCES",
+          "FACT-EFAC-000202-EITM-0161-PRODUCES"
+        ],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0087",
+          "EITM-0148",
+          "EITM-0161"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 14002,
+        "diagnostics": {
+          "assembly_ms": 2.12,
+          "original_retrieval_result_bytes": 26467,
+          "assembled_context_bytes": 14002,
+          "n_facts_retained": 5,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 4,
+          "n_references": 16,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 1,
+            "non_accepted_claims": 3,
+            "result_ids": 0,
+            "supporting_evidence": 9
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        },
+        "n_supporting_facts": 5,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 4
+      },
+      "full_context": {
+        "assembled_bytes": 13028,
+        "assembled_tokens_estimate": 3257,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0,
+            "supporting_evidence": 4
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 4960,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.012936,
+        "prompt_chars": 18682
+      },
+      "family": "semantic"
+    },
+    {
+      "question_id": "M6Q-M02",
+      "question_text": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [
+          "Captured full C3 used claim_retrieval and did not execute typed graph expansion. The captured full answer is reused without rerun."
+        ],
+        "poor_or_empty_full_result": false
+      },
+      "parity": {
+        "question_id": "M6Q-M02",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "claim_retrieval",
+        "n_seeds": 1,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "Which plant does the supplier update describe as halted by an extended electrical outage on 6 February 2026?",
+          "semantic_subquery": "Identify the supplier update describing a plant halted by an extended electrical outage on 6 February 2026 and return the plant name.",
+          "requested_seed_type": "any",
+          "structural_operation": "claim_retrieval",
+          "filters": {
+            "date": "2026-02-06",
+            "event": "extended electrical outage",
+            "status": "halted"
+          },
+          "constraints": [
+            "Find the plant described in the supplier update.",
+            "Use the specific date 6 February 2026.",
+            "Match the description of an extended electrical outage causing a halt."
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "The supplier update about an extended electrical outage on 6 February 2026 points to Willow Basel Plant; Helix Basel Campus is the incident description, not the plant name requested.",
+            "EDOC002:A1 explicitly names Willow Basel Plant as affected since 2026-02-05, matching the halted plant.",
+            "EDOC001 items refer to Helix Basel Campus outage on 2026-02-06, which is related but less directly the plant name answer.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-001601",
+            "assertion:EDOC002:A1"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-001601",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-001601"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": [
+              "entity_hit_under_claim_retrieval"
+            ]
+          }
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 0
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 1,
+        "seed_ids": [
+          "Facility:EFAC-001601"
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 0,
+        "local_entity_ids": [
+          "DOCINC-EDOC002-EV1",
+          "EFAC-001601",
+          "EITM-0039",
+          "EITM-0042",
+          "EITM-0109",
+          "ESUP-0016"
+        ],
+        "local_fact_ids": [
+          "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+          "FACT-EFAC-001601-EITM-0039-PRODUCES",
+          "FACT-EFAC-001601-EITM-0042-PRODUCES",
+          "FACT-EFAC-001601-EITM-0109-PRODUCES",
+          "FACT-ESUP-0016-EFAC-001601-OPERATES"
+        ],
+        "n_local_facts": 5,
+        "n_evidence": 11,
+        "n_non_accepted": 0,
+        "n_alternate": 0,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [],
+        "n_facts": 0,
+        "n_paths": 0,
+        "n_evidence": 0,
+        "computed_ids": [],
+        "aggregated_keys": [
+          "claim_retrieval_only",
+          "operation",
+          "unsupported",
+          "unsupported_constraints"
+        ],
+        "assembled_bytes": 5213,
+        "assembled_tokens_estimate": 1304,
+        "final_status": "answered_with_qualifications"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+          "FACT-EFAC-001601-EITM-0039-PRODUCES",
+          "FACT-EFAC-001601-EITM-0042-PRODUCES",
+          "FACT-EFAC-001601-EITM-0109-PRODUCES",
+          "FACT-ESUP-0016-EFAC-001601-OPERATES"
+        ],
+        "shared_facts": [],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 13550,
+        "diagnostics": {
+          "assembly_ms": 0.75,
+          "original_retrieval_result_bytes": 19821,
+          "assembled_context_bytes": 13550,
+          "n_facts_retained": 5,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 6,
+          "n_references": 18,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0,
+            "supporting_evidence": 5
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        },
+        "n_supporting_facts": 5,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 6
+      },
+      "full_context": {
+        "assembled_bytes": 5213,
+        "assembled_tokens_estimate": 1304,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 4937,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.01291875,
+        "prompt_chars": 18591
+      },
+      "family": "semantic"
+    },
+    {
+      "question_id": "M6Q-M07",
+      "question_text": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [],
+        "poor_or_empty_full_result": false
+      },
+      "parity": {
+        "question_id": "M6Q-M07",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "transitive_dependencies",
+        "n_seeds": 1,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+          "semantic_subquery": "Identify the compact pump impeller component and find pending orders that depend on it through any transitive dependency chain.",
+          "requested_seed_type": "any",
+          "structural_operation": "transitive_dependencies",
+          "filters": {
+            "description": "compact pump impeller"
+          },
+          "constraints": [
+            "find pending orders",
+            "depend on it transitively"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected the item matching 'compact pump impeller'. No order-related candidate units were provided, only item and production assertions.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Item:EITM-0080"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0080",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Item:EITM-0080"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "n_matched_assertions": 0,
+        "n_excluded_claims": 0
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 1,
+        "seed_ids": [
+          "Item:EITM-0080"
+        ],
+        "n_matched_assertions": 0,
+        "n_excluded_claims": 0,
+        "local_entity_ids": [
+          "EFAC-001402",
+          "EFAC-003201",
+          "EITM-0056",
+          "EITM-0080"
+        ],
+        "local_fact_ids": [
+          "FACT-EFAC-001402-EITM-0080-PRODUCES",
+          "FACT-EFAC-003201-EITM-0080-PRODUCES",
+          "FACT-EITM-0056-EITM-0080-USED_IN"
+        ],
+        "n_local_facts": 3,
+        "n_evidence": 6,
+        "n_non_accepted": 0,
+        "n_alternate": 0,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [],
+        "n_facts": 0,
+        "n_paths": 0,
+        "n_evidence": 0,
+        "computed_ids": [],
+        "aggregated_keys": [
+          "distinct_dependent_ids",
+          "operation",
+          "per_seed"
+        ],
+        "assembled_bytes": 4761,
+        "assembled_tokens_estimate": 1191,
+        "final_status": "answered_with_qualifications"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-EFAC-001402-EITM-0080-PRODUCES",
+          "FACT-EFAC-003201-EITM-0080-PRODUCES",
+          "FACT-EITM-0056-EITM-0080-USED_IN"
+        ],
+        "shared_facts": [],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 10922,
+        "diagnostics": {
+          "assembly_ms": 0.425,
+          "original_retrieval_result_bytes": 12596,
+          "assembled_context_bytes": 10922,
+          "n_facts_retained": 3,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 6,
+          "n_references": 16,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        },
+        "n_supporting_facts": 3,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 6
+      },
+      "full_context": {
+        "assembled_bytes": 4761,
+        "assembled_tokens_estimate": 1191,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 4205,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.01236975,
+        "prompt_chars": 15664
+      },
+      "family": "semantic"
+    },
+    {
+      "question_id": "M6Q-S01",
+      "question_text": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [],
+        "poor_or_empty_full_result": false
+      },
+      "parity": {
+        "question_id": "M6Q-S01",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "exposed_pending_orders",
+        "n_seeds": 1,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "Which pending orders are structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus (BOM reachability), without treating exposure as confirmed delivery delay?",
+          "semantic_subquery": "Identify pending orders structurally exposed by labor-strike incident EINC-001 at Helix Basel Campus via BOM reachability, treating exposure as a structural dependency/risk question rather than confirmed delivery delay.",
+          "requested_seed_type": "Incident",
+          "structural_operation": "exposed_pending_orders",
+          "filters": {
+            "incident_id": "EINC-001",
+            "facility": "Helix Basel Campus"
+          },
+          "constraints": [
+            "Use BOM reachability to determine structural exposure.",
+            "Consider only pending orders.",
+            "Do not treat exposure as confirmed delivery delay."
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "This is a structural exposure query, not a delay-confirmation query."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "rejected_invented_identities",
+          "notes": [
+            "EINC-001 at Helix Basel Campus is best matched by the Helix Basel Campus power-loss incident and its supporting assertion; no candidate explicitly names the labor strike EINC-001.",
+            "Included a structurally similar open labor-strike incident candidate as ambiguous because it may be the intended incident despite the text mismatch.",
+            "The flooding incident/assertion at Helix Basel Campus are ambiguous only as alternative Helix Basel Campus disruption sources, not as confirmed matches to EINC-001.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [
+            "entity:Incident: EINC-017"
+          ],
+          "selected_unit_ids": [
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Incident:DOCINC-EDOC023-E2",
+            "assertion:EDOC023:A4"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Incident",
+            "entity_id": "DOCINC-EDOC001-EV1",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Incident:DOCINC-EDOC001-EV1",
+              "assertion:EDOC001:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+            ],
+            "matched_predicates": [
+              "AFFECTS"
+            ],
+            "matched_assertion_uids": [
+              "EDOC001:A1"
+            ],
+            "notes": [
+              "incident_from_affects_assertion"
+            ]
+          }
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 0
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 1,
+        "seed_ids": [
+          "Incident:DOCINC-EDOC001-EV1"
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 0,
+        "local_entity_ids": [
+          "DOCINC-EDOC001-EV1",
+          "EFAC-001101"
+        ],
+        "local_fact_ids": [
+          "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+        ],
+        "n_local_facts": 1,
+        "n_evidence": 2,
+        "n_non_accepted": 0,
+        "n_alternate": 0,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [
+          "FACT-DOCINC-EDOC001-EV1-EFAC-001101",
+          "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "FACT-EFAC-001101-EITM-0103-PRODUCES",
+          "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+          "FACT-EITM-0103-EITM-0108-USED_IN",
+          "FACT-EITM-0108-EORD-0034-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0073-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0102-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0103-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0105-REQUIRED_BY"
+        ],
+        "n_facts": 14,
+        "n_paths": 10,
+        "n_evidence": 17,
+        "computed_ids": [
+          "EORD-0007",
+          "EORD-0011",
+          "EORD-0025",
+          "EORD-0034",
+          "EORD-0069",
+          "EORD-0073",
+          "EORD-0085",
+          "EORD-0102",
+          "EORD-0103",
+          "EORD-0105",
+          "EORD-0118",
+          "EORD-0119",
+          "EORD-0144",
+          "EORD-0152",
+          "EORD-0188",
+          "EORD-0201",
+          "EORD-0210",
+          "EORD-0214",
+          "EORD-0248",
+          "EORD-0252",
+          "EORD-0283",
+          "EORD-0296",
+          "EORD-0297"
+        ],
+        "aggregated_keys": [
+          "distinct_order_count",
+          "distinct_order_ids",
+          "operation",
+          "per_seed"
+        ],
+        "assembled_bytes": 15785,
+        "assembled_tokens_estimate": 3947,
+        "final_status": "answered_with_qualifications"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [
+          "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "FACT-EFAC-001101-EITM-0103-PRODUCES",
+          "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+          "FACT-EITM-0103-EITM-0108-USED_IN",
+          "FACT-EITM-0108-EORD-0034-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0073-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0102-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0103-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0105-REQUIRED_BY"
+        ],
+        "facts_only_in_seed_local": [],
+        "shared_facts": [
+          "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+        ],
+        "full_n_paths": 10,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EORD-0007",
+          "EORD-0011",
+          "EORD-0025",
+          "EORD-0034",
+          "EORD-0069",
+          "EORD-0073",
+          "EORD-0085",
+          "EORD-0102",
+          "EORD-0103",
+          "EORD-0105",
+          "EORD-0118",
+          "EORD-0119",
+          "EORD-0144",
+          "EORD-0152",
+          "EORD-0188",
+          "EORD-0201",
+          "EORD-0210",
+          "EORD-0214",
+          "EORD-0248",
+          "EORD-0252",
+          "EORD-0283",
+          "EORD-0296",
+          "EORD-0297"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 8515,
+        "diagnostics": {
+          "assembly_ms": 0.337,
+          "original_retrieval_result_bytes": 9996,
+          "assembled_context_bytes": 8515,
+          "n_facts_retained": 1,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 2,
+          "n_references": 10,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        },
+        "n_supporting_facts": 1,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 2
+      },
+      "full_context": {
+        "assembled_bytes": 15785,
+        "assembled_tokens_estimate": 3947,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 5,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0,
+            "supporting_evidence": 17,
+            "supporting_paths": 3
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 3329,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.011712750000000001,
+        "prompt_chars": 12157
+      },
+      "family": "structural"
+    },
+    {
+      "question_id": "M6Q-S02",
+      "question_text": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [],
+        "poor_or_empty_full_result": false
+      },
+      "parity": {
+        "question_id": "M6Q-S02",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "exposed_customers",
+        "n_seeds": 1,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "Which customers are structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and provide one supporting evidence path?",
+          "semantic_subquery": "Find customers structurally exposed by quality-issue incident EINC-002 at Summit Eindhoven Factory, and retrieve one evidence path supporting the exposure relationship.",
+          "requested_seed_type": "Incident",
+          "structural_operation": "exposed_customers",
+          "filters": {
+            "incident_id": "EINC-002",
+            "facility_name": "Summit Eindhoven Factory"
+          },
+          "constraints": [
+            "Provide one supporting evidence path"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EINC-002 matches the incident in the question; EFAC-003801 is Summit Eindhoven Factory.",
+            "EDOC007:A1 supports an exposure path by stating Summit Eindhoven Factory does not produce compact cooling fan, which is relevant for tracing customer exposure if the incident concerns that item or downstream supply impact.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Incident:EINC-002",
+            "entity:Facility:EFAC-003801",
+            "assertion:EDOC007:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Incident",
+            "entity_id": "EINC-002",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Incident:EINC-002"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 1
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 1,
+        "seed_ids": [
+          "Incident:EINC-002"
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 1,
+        "local_entity_ids": [
+          "EFAC-003801",
+          "EINC-002"
+        ],
+        "local_fact_ids": [
+          "FACT-EINC-002-EFAC-003801"
+        ],
+        "n_local_facts": 1,
+        "n_evidence": 2,
+        "n_non_accepted": 1,
+        "n_alternate": 0,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [
+          "FACT-ECUS-006-EORD-0001-PLACES",
+          "FACT-ECUS-010-EORD-0011-PLACES",
+          "FACT-ECUS-011-EORD-0059-PLACES",
+          "FACT-ECUS-017-EORD-0032-PLACES",
+          "FACT-ECUS-022-EORD-0031-PLACES",
+          "FACT-ECUS-023-EORD-0004-PLACES",
+          "FACT-ECUS-025-EORD-0017-PLACES",
+          "FACT-ECUS-025-EORD-0034-PLACES",
+          "FACT-ECUS-033-EORD-0040-PLACES",
+          "FACT-ECUS-036-EORD-0065-PLACES",
+          "FACT-EFAC-003801-EITM-0041-PRODUCES",
+          "FACT-EFAC-003801-EITM-0124-PRODUCES",
+          "FACT-EFAC-003801-EITM-0156-PRODUCES",
+          "FACT-EFAC-003801-EITM-0194-PRODUCES",
+          "FACT-EINC-002-EFAC-003801",
+          "FACT-EITM-0041-EITM-0078-USED_IN",
+          "FACT-EITM-0078-EORD-0001-REQUIRED_BY",
+          "FACT-EITM-0078-EORD-0031-REQUIRED_BY",
+          "FACT-EITM-0124-EITM-0132-USED_IN",
+          "FACT-EITM-0132-EORD-0004-REQUIRED_BY",
+          "FACT-EITM-0132-EORD-0034-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0017-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0032-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0040-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0059-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0065-REQUIRED_BY",
+          "FACT-EITM-0194-EITM-0198-USED_IN",
+          "FACT-EITM-0198-EORD-0011-REQUIRED_BY"
+        ],
+        "n_facts": 28,
+        "n_paths": 10,
+        "n_evidence": 32,
+        "computed_ids": [],
+        "aggregated_keys": [
+          "distinct_customer_count",
+          "distinct_customer_ids",
+          "operation",
+          "per_seed"
+        ],
+        "assembled_bytes": 14832,
+        "assembled_tokens_estimate": 3708,
+        "final_status": "answered_with_qualifications"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [
+          "FACT-ECUS-006-EORD-0001-PLACES",
+          "FACT-ECUS-010-EORD-0011-PLACES",
+          "FACT-ECUS-011-EORD-0059-PLACES",
+          "FACT-ECUS-017-EORD-0032-PLACES",
+          "FACT-ECUS-022-EORD-0031-PLACES",
+          "FACT-ECUS-023-EORD-0004-PLACES",
+          "FACT-ECUS-025-EORD-0017-PLACES",
+          "FACT-ECUS-025-EORD-0034-PLACES",
+          "FACT-ECUS-033-EORD-0040-PLACES",
+          "FACT-ECUS-036-EORD-0065-PLACES",
+          "FACT-EFAC-003801-EITM-0041-PRODUCES",
+          "FACT-EFAC-003801-EITM-0124-PRODUCES",
+          "FACT-EFAC-003801-EITM-0156-PRODUCES",
+          "FACT-EFAC-003801-EITM-0194-PRODUCES",
+          "FACT-EITM-0041-EITM-0078-USED_IN",
+          "FACT-EITM-0078-EORD-0001-REQUIRED_BY",
+          "FACT-EITM-0078-EORD-0031-REQUIRED_BY",
+          "FACT-EITM-0124-EITM-0132-USED_IN",
+          "FACT-EITM-0132-EORD-0004-REQUIRED_BY",
+          "FACT-EITM-0132-EORD-0034-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0017-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0032-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0040-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0059-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0065-REQUIRED_BY",
+          "FACT-EITM-0194-EITM-0198-USED_IN",
+          "FACT-EITM-0198-EORD-0011-REQUIRED_BY"
+        ],
+        "facts_only_in_seed_local": [],
+        "shared_facts": [
+          "FACT-EINC-002-EFAC-003801"
+        ],
+        "full_n_paths": 10,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 8318,
+        "diagnostics": {
+          "assembly_ms": 0.288,
+          "original_retrieval_result_bytes": 9494,
+          "assembled_context_bytes": 8318,
+          "n_facts_retained": 1,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 2,
+          "n_references": 11,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        },
+        "n_supporting_facts": 1,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 2
+      },
+      "full_context": {
+        "assembled_bytes": 14832,
+        "assembled_tokens_estimate": 3708,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 5,
+            "evidence": 12,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0,
+            "supporting_evidence": 20,
+            "supporting_paths": 5
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 3320,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.011706000000000001,
+        "prompt_chars": 12124
+      },
+      "family": "structural"
+    },
+    {
+      "question_id": "M6Q-S06",
+      "question_text": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [],
+        "poor_or_empty_full_result": false
+      },
+      "parity": {
+        "question_id": "M6Q-S06",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "transitive_dependencies",
+        "n_seeds": 1,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "What are all transitive BOM parents of stainless aluminium billet (EITM-0001) within the full BOM depth?",
+          "semantic_subquery": "Find all transitive BOM parents of stainless aluminium billet (EITM-0001) across the full bill of materials hierarchy.",
+          "requested_seed_type": "Item",
+          "structural_operation": "transitive_dependencies",
+          "filters": {
+            "item": "stainless aluminium billet (EITM-0001)"
+          },
+          "constraints": [
+            "full BOM depth"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "The question asks for transitive BOM parents of the specified item; the item entity itself is the relevant anchor candidate.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Item:EITM-0001"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0001",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Item:EITM-0001"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "n_matched_assertions": 0,
+        "n_excluded_claims": 0
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 1,
+        "seed_ids": [
+          "Item:EITM-0001"
+        ],
+        "n_matched_assertions": 0,
+        "n_excluded_claims": 0,
+        "local_entity_ids": [
+          "EITM-0001",
+          "EITM-0003",
+          "EITM-0007",
+          "EITM-0132"
+        ],
+        "local_fact_ids": [
+          "FACT-EITM-0001-EITM-0003-USED_IN",
+          "FACT-EITM-0001-EITM-0007-USED_IN",
+          "FACT-EITM-0001-EITM-0132-USED_IN"
+        ],
+        "n_local_facts": 3,
+        "n_evidence": 3,
+        "n_non_accepted": 0,
+        "n_alternate": 0,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [
+          "FACT-EITM-0001-EITM-0003-USED_IN",
+          "FACT-EITM-0001-EITM-0007-USED_IN",
+          "FACT-EITM-0003-EITM-0021-USED_IN",
+          "FACT-EITM-0007-EITM-0010-USED_IN",
+          "FACT-EITM-0010-EITM-0012-USED_IN",
+          "FACT-EITM-0021-EITM-0025-USED_IN",
+          "FACT-EITM-0021-EITM-0028-USED_IN",
+          "FACT-EITM-0021-EITM-0029-USED_IN",
+          "FACT-EITM-0029-EITM-0030-USED_IN",
+          "FACT-EITM-0030-EITM-0034-USED_IN"
+        ],
+        "n_facts": 10,
+        "n_paths": 10,
+        "n_evidence": 20,
+        "computed_ids": [
+          "EITM-0003",
+          "EITM-0007",
+          "EITM-0010",
+          "EITM-0012",
+          "EITM-0021",
+          "EITM-0025",
+          "EITM-0028",
+          "EITM-0029",
+          "EITM-0030",
+          "EITM-0034",
+          "EITM-0035",
+          "EITM-0036",
+          "EITM-0039",
+          "EITM-0041",
+          "EITM-0078",
+          "EITM-0083",
+          "EITM-0087",
+          "EITM-0090",
+          "EITM-0098",
+          "EITM-0101",
+          "EITM-0132",
+          "EITM-0137",
+          "EITM-0143",
+          "EITM-0197",
+          "EITM-0198"
+        ],
+        "aggregated_keys": [
+          "distinct_dependent_ids",
+          "operation",
+          "per_seed"
+        ],
+        "assembled_bytes": 14055,
+        "assembled_tokens_estimate": 3514,
+        "final_status": "answered_with_qualifications"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [
+          "FACT-EITM-0003-EITM-0021-USED_IN",
+          "FACT-EITM-0007-EITM-0010-USED_IN",
+          "FACT-EITM-0010-EITM-0012-USED_IN",
+          "FACT-EITM-0021-EITM-0025-USED_IN",
+          "FACT-EITM-0021-EITM-0028-USED_IN",
+          "FACT-EITM-0021-EITM-0029-USED_IN",
+          "FACT-EITM-0029-EITM-0030-USED_IN",
+          "FACT-EITM-0030-EITM-0034-USED_IN"
+        ],
+        "facts_only_in_seed_local": [
+          "FACT-EITM-0001-EITM-0132-USED_IN"
+        ],
+        "shared_facts": [
+          "FACT-EITM-0001-EITM-0003-USED_IN",
+          "FACT-EITM-0001-EITM-0007-USED_IN"
+        ],
+        "full_n_paths": 10,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0003",
+          "EITM-0007",
+          "EITM-0010",
+          "EITM-0012",
+          "EITM-0021",
+          "EITM-0025",
+          "EITM-0028",
+          "EITM-0029",
+          "EITM-0030",
+          "EITM-0034",
+          "EITM-0035",
+          "EITM-0036",
+          "EITM-0039",
+          "EITM-0041",
+          "EITM-0078",
+          "EITM-0083",
+          "EITM-0087",
+          "EITM-0090",
+          "EITM-0098",
+          "EITM-0101",
+          "EITM-0132",
+          "EITM-0137",
+          "EITM-0143",
+          "EITM-0197",
+          "EITM-0198"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 7028,
+        "diagnostics": {
+          "assembly_ms": 0.159,
+          "original_retrieval_result_bytes": 8460,
+          "assembled_context_bytes": 7028,
+          "n_facts_retained": 3,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 3,
+          "n_references": 13,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        },
+        "n_supporting_facts": 3,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 3
+      },
+      "full_context": {
+        "assembled_bytes": 14055,
+        "assembled_tokens_estimate": 3514,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 5,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0,
+            "supporting_evidence": 20,
+            "supporting_paths": 2
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 3076,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.011523,
+        "prompt_chars": 11145
+      },
+      "family": "structural"
+    },
+    {
+      "question_id": "M6Q-S12",
+      "question_text": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [],
+        "poor_or_empty_full_result": false
+      },
+      "parity": {
+        "question_id": "M6Q-S12",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "transitive_dependencies",
+        "n_seeds": 2,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, list BOM-reachable finished items that appear on pending orders (complete depth; structural reachability only).",
+          "semantic_subquery": "Starting from Helix Basel Campus productions affected by labor-strike incident EINC-001, find BOM-reachable finished items and identify which of those items appear on pending orders.",
+          "requested_seed_type": "any",
+          "structural_operation": "transitive_dependencies",
+          "filters": {
+            "incident_id": "EINC-001",
+            "site": "Helix Basel Campus",
+            "production_status_or_relation": "affected by labor-strike incident"
+          },
+          "constraints": [
+            "BOM-reachable",
+            "finished items",
+            "appear on pending orders",
+            "complete depth",
+            "structural reachability only"
+          ],
+          "unsupported_constraints": [
+            "appear on pending orders"
+          ],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "The request combines transitive BOM reachability with a pending-order exposure check; the latter maps to a separate implemented operation but is preserved as a constraint here."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected the Helix Basel Campus facility and the Basel disruption incident, plus production assertions needed to traverse BOM-reachable finished items from that campus.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-001101",
+            "entity:Incident:DOCINC-EDOC001-EV1",
+            "assertion:EDOC001:A1",
+            "assertion:EDOC105:A1",
+            "assertion:EDOC105:A2"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0062",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC105:A2"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-001101-EITM-0062-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC105:A2"
+            ],
+            "notes": [
+              "item_from_produces_assertion"
+            ]
+          },
+          {
+            "entity_type": "Item",
+            "entity_id": "EITM-0102",
+            "source": "assertion_mapping",
+            "matched_unit_ids": [
+              "assertion:EDOC105:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-001101-EITM-0102-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC105:A1"
+            ],
+            "notes": [
+              "item_from_produces_assertion"
+            ]
+          }
+        ],
+        "n_matched_assertions": 3,
+        "n_excluded_claims": 0
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 2,
+        "seed_ids": [
+          "Item:EITM-0062",
+          "Item:EITM-0102"
+        ],
+        "n_matched_assertions": 3,
+        "n_excluded_claims": 0,
+        "local_entity_ids": [
+          "EFAC-000401",
+          "EFAC-001101",
+          "EFAC-001401",
+          "EFAC-003202",
+          "EITM-0062",
+          "EITM-0088",
+          "EITM-0089",
+          "EITM-0095",
+          "EITM-0100",
+          "EITM-0102",
+          "EITM-0106",
+          "EORD-0007",
+          "EORD-0011",
+          "EORD-0025",
+          "EORD-0047",
+          "EORD-0050",
+          "EORD-0069",
+          "EORD-0085",
+          "EORD-0097",
+          "EORD-0119",
+          "EORD-0146",
+          "EORD-0184",
+          "EORD-0188",
+          "EORD-0214",
+          "EORD-0230",
+          "EORD-0246",
+          "EORD-0260",
+          "EORD-0283",
+          "EORD-0296",
+          "EORD-0297"
+        ],
+        "local_fact_ids": [
+          "FACT-EFAC-000401-EITM-0102-PRODUCES",
+          "FACT-EFAC-001101-EITM-0062-PRODUCES",
+          "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "FACT-EFAC-001401-EITM-0102-PRODUCES",
+          "FACT-EFAC-003202-EITM-0102-PRODUCES",
+          "FACT-EITM-0088-EITM-0102-USED_IN",
+          "FACT-EITM-0089-EITM-0102-USED_IN",
+          "FACT-EITM-0095-EITM-0102-USED_IN",
+          "FACT-EITM-0100-EITM-0102-USED_IN",
+          "FACT-EITM-0102-EITM-0106-USED_IN",
+          "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0297-REQUIRED_BY"
+        ],
+        "n_local_facts": 29,
+        "n_evidence": 38,
+        "n_non_accepted": 0,
+        "n_alternate": 0,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [
+          "FACT-EFAC-001101-EITM-0062-PRODUCES",
+          "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "FACT-EITM-0102-EITM-0106-USED_IN"
+        ],
+        "n_facts": 3,
+        "n_paths": 1,
+        "n_evidence": 8,
+        "computed_ids": [
+          "EITM-0106"
+        ],
+        "aggregated_keys": [
+          "distinct_dependent_ids",
+          "operation",
+          "per_seed"
+        ],
+        "assembled_bytes": 13466,
+        "assembled_tokens_estimate": 3367,
+        "final_status": "answered_with_qualifications"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-EFAC-000401-EITM-0102-PRODUCES",
+          "FACT-EFAC-001401-EITM-0102-PRODUCES",
+          "FACT-EFAC-003202-EITM-0102-PRODUCES",
+          "FACT-EITM-0088-EITM-0102-USED_IN",
+          "FACT-EITM-0089-EITM-0102-USED_IN",
+          "FACT-EITM-0095-EITM-0102-USED_IN",
+          "FACT-EITM-0100-EITM-0102-USED_IN",
+          "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0297-REQUIRED_BY"
+        ],
+        "shared_facts": [
+          "FACT-EFAC-001101-EITM-0062-PRODUCES",
+          "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "FACT-EITM-0102-EITM-0106-USED_IN"
+        ],
+        "full_n_paths": 1,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0106"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 17084,
+        "diagnostics": {
+          "assembly_ms": 0.956,
+          "original_retrieval_result_bytes": 51952,
+          "assembled_context_bytes": 17084,
+          "n_facts_retained": 29,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 0,
+          "n_references": 36,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 18,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0,
+            "supporting_evidence": 20
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false,
+          "budget_limitation": true
+        },
+        "n_supporting_facts": 29,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 0
+      },
+      "full_context": {
+        "assembled_bytes": 13466,
+        "assembled_tokens_estimate": 3367,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0,
+            "supporting_evidence": 4
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 6508,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.014097,
+        "prompt_chars": 24874
+      },
+      "family": "structural"
+    },
+    {
+      "question_id": "M6Q-E05",
+      "question_text": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [
+          "Captured full C3 expansion for this question is already local or 1-hop. The pair remains applicable; incremental expansion contribution may be small."
+        ],
+        "poor_or_empty_full_result": false
+      },
+      "parity": {
+        "question_id": "M6Q-E05",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "facility_production",
+        "n_seeds": 1,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+          "semantic_subquery": "Source support for whether Nordic Graz Campus produces low-noise motor stator, and to distinguish structured sourcing evidence from the conflicting documentary lead-time claim in EDOC036.",
+          "requested_seed_type": "Facility",
+          "structural_operation": "facility_production",
+          "filters": {
+            "facility": "Nordic Graz Campus",
+            "product": "low-noise motor stator"
+          },
+          "constraints": [
+            "distinguish structured sourcing from conflicting documentary lead-time claim in EDOC036"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "User asks for source support / evidence rather than a dependency traversal.",
+            "EDOC036 appears to be a documentary claim that may conflict with structured sourcing; preserve as a comparison constraint."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EDOC036:A1 is the direct structured sourcing assertion for Nordic Graz Campus producing low-noise motor stator; it also contains the conflicting 16-day lead-time claim mentioned in the question.",
+            "EFAC-000601 identifies the specific facility named in the assertion.",
+            "EITM-0148 identifies the product type low-noise motor stator.",
+            "ESUP-0006 is related as the operator of the facility, but the question centers on facility production support rather than supplier identity.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "assertion:EDOC036:A1",
+            "entity:Facility:EFAC-000601",
+            "entity:Item:EITM-0148"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Supplier:ESUP-0006"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-000601",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-000601"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 1
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 1,
+        "seed_ids": [
+          "Facility:EFAC-000601"
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 1,
+        "local_entity_ids": [
+          "EFAC-000601",
+          "EINC-034",
+          "EITM-0049",
+          "EITM-0106",
+          "EITM-0148",
+          "EITM-0159",
+          "ESUP-0006"
+        ],
+        "local_fact_ids": [
+          "FACT-EFAC-000601-EITM-0049-PRODUCES",
+          "FACT-EFAC-000601-EITM-0106-PRODUCES",
+          "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "FACT-EFAC-000601-EITM-0159-PRODUCES",
+          "FACT-EINC-034-EFAC-000601",
+          "FACT-ESUP-0006-EFAC-000601-OPERATES"
+        ],
+        "n_local_facts": 6,
+        "n_evidence": 13,
+        "n_non_accepted": 2,
+        "n_alternate": 1,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [
+          "FACT-EFAC-000601-EITM-0049-PRODUCES",
+          "FACT-EFAC-000601-EITM-0106-PRODUCES",
+          "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "FACT-EFAC-000601-EITM-0159-PRODUCES"
+        ],
+        "n_facts": 4,
+        "n_paths": 0,
+        "n_evidence": 10,
+        "computed_ids": [
+          "EITM-0049",
+          "EITM-0106",
+          "EITM-0148",
+          "EITM-0159"
+        ],
+        "aggregated_keys": [
+          "distinct_item_ids",
+          "operation",
+          "per_seed"
+        ],
+        "assembled_bytes": 12385,
+        "assembled_tokens_estimate": 3097,
+        "final_status": "answered_with_qualifications"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-EINC-034-EFAC-000601",
+          "FACT-ESUP-0006-EFAC-000601-OPERATES"
+        ],
+        "shared_facts": [
+          "FACT-EFAC-000601-EITM-0049-PRODUCES",
+          "FACT-EFAC-000601-EITM-0106-PRODUCES",
+          "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "FACT-EFAC-000601-EITM-0159-PRODUCES"
+        ],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0049",
+          "EITM-0106",
+          "EITM-0148",
+          "EITM-0159"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 14015,
+        "diagnostics": {
+          "assembly_ms": 0.61,
+          "original_retrieval_result_bytes": 24111,
+          "assembled_context_bytes": 14015,
+          "n_facts_retained": 6,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 7,
+          "n_references": 20,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 1,
+            "non_accepted_claims": 2,
+            "result_ids": 0,
+            "supporting_evidence": 6
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        },
+        "n_supporting_facts": 6,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 7
+      },
+      "full_context": {
+        "assembled_bytes": 12385,
+        "assembled_tokens_estimate": 3097,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0,
+            "supporting_evidence": 5
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 5184,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.013104000000000001,
+        "prompt_chars": 19578
+      },
+      "family": "evidence_epistemic"
+    },
+    {
+      "question_id": "M6Q-L06",
+      "question_text": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [
+          "Captured full C3 expansion for this question is already local or 1-hop. The pair remains applicable; incremental expansion contribution may be small."
+        ],
+        "poor_or_empty_full_result": false
+      },
+      "parity": {
+        "question_id": "M6Q-L06",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "facility_production",
+        "n_seeds": 1,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "Does Orbit Busan Plant manufacture compact magnesium plate, and what lead time does the supplier announcement quote?",
+          "semantic_subquery": "Whether Orbit Busan Plant manufactures compact magnesium plate, and the lead time quoted in the supplier announcement for that item.",
+          "requested_seed_type": "Facility",
+          "structural_operation": "facility_production",
+          "filters": {
+            "facility_name": "Orbit Busan Plant",
+            "product_name": "compact magnesium plate"
+          },
+          "constraints": [
+            "Determine whether Orbit Busan Plant manufactures compact magnesium plate.",
+            "If present, extract the lead time quoted in the supplier announcement."
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": true,
+          "unsupported": false,
+          "notes": [
+            "The question asks for both production status and a quoted lead time; the lead time is typically a claim/evidence extraction attached to the relevant supplier announcement."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected the Orbit Busan Plant facility, the compact magnesium plate item, and the assertion stating Orbit Busan Plant produces compact magnesium plate with a quoted lead time of 37 days.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "entity:Facility:EFAC-003502",
+            "entity:Item:EITM-0163",
+            "assertion:EDOC008:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-003502",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-003502",
+              "assertion:EDOC008:A1"
+            ],
+            "matched_fact_ids": [
+              "FACT-EFAC-003502-EITM-0163-PRODUCES"
+            ],
+            "matched_predicates": [
+              "PRODUCES"
+            ],
+            "matched_assertion_uids": [
+              "EDOC008:A1"
+            ],
+            "notes": [
+              "facility_from_produces_assertion"
+            ]
+          }
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 0
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 1,
+        "seed_ids": [
+          "Facility:EFAC-003502"
+        ],
+        "n_matched_assertions": 1,
+        "n_excluded_claims": 0,
+        "local_entity_ids": [
+          "EFAC-003502",
+          "EINC-011",
+          "EINC-014",
+          "EITM-0014",
+          "EITM-0027",
+          "EITM-0051",
+          "EITM-0061",
+          "EITM-0112",
+          "EITM-0163",
+          "EITM-0171",
+          "ESUP-0035"
+        ],
+        "local_fact_ids": [
+          "FACT-EFAC-003502-EITM-0014-PRODUCES",
+          "FACT-EFAC-003502-EITM-0027-PRODUCES",
+          "FACT-EFAC-003502-EITM-0051-PRODUCES",
+          "FACT-EFAC-003502-EITM-0061-PRODUCES",
+          "FACT-EFAC-003502-EITM-0112-PRODUCES",
+          "FACT-EFAC-003502-EITM-0163-PRODUCES",
+          "FACT-EFAC-003502-EITM-0171-PRODUCES",
+          "FACT-EINC-011-EFAC-003502",
+          "FACT-EINC-014-EFAC-003502",
+          "FACT-ESUP-0035-EFAC-003502-OPERATES"
+        ],
+        "n_local_facts": 10,
+        "n_evidence": 19,
+        "n_non_accepted": 1,
+        "n_alternate": 1,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [
+          "FACT-EFAC-003502-EITM-0014-PRODUCES",
+          "FACT-EFAC-003502-EITM-0027-PRODUCES",
+          "FACT-EFAC-003502-EITM-0051-PRODUCES",
+          "FACT-EFAC-003502-EITM-0061-PRODUCES",
+          "FACT-EFAC-003502-EITM-0112-PRODUCES",
+          "FACT-EFAC-003502-EITM-0163-PRODUCES",
+          "FACT-EFAC-003502-EITM-0171-PRODUCES"
+        ],
+        "n_facts": 7,
+        "n_paths": 0,
+        "n_evidence": 15,
+        "computed_ids": [
+          "EITM-0014",
+          "EITM-0027",
+          "EITM-0051",
+          "EITM-0061",
+          "EITM-0112",
+          "EITM-0163",
+          "EITM-0171"
+        ],
+        "aggregated_keys": [
+          "distinct_item_ids",
+          "operation",
+          "per_seed"
+        ],
+        "assembled_bytes": 12613,
+        "assembled_tokens_estimate": 3154,
+        "final_status": "answered_with_qualifications"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-EINC-011-EFAC-003502",
+          "FACT-EINC-014-EFAC-003502",
+          "FACT-ESUP-0035-EFAC-003502-OPERATES"
+        ],
+        "shared_facts": [
+          "FACT-EFAC-003502-EITM-0014-PRODUCES",
+          "FACT-EFAC-003502-EITM-0027-PRODUCES",
+          "FACT-EFAC-003502-EITM-0051-PRODUCES",
+          "FACT-EFAC-003502-EITM-0061-PRODUCES",
+          "FACT-EFAC-003502-EITM-0112-PRODUCES",
+          "FACT-EFAC-003502-EITM-0163-PRODUCES",
+          "FACT-EFAC-003502-EITM-0171-PRODUCES"
+        ],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0014",
+          "EITM-0027",
+          "EITM-0051",
+          "EITM-0061",
+          "EITM-0112",
+          "EITM-0163",
+          "EITM-0171"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 13433,
+        "diagnostics": {
+          "assembly_ms": 0.736,
+          "original_retrieval_result_bytes": 29560,
+          "assembled_context_bytes": 13433,
+          "n_facts_retained": 10,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 5,
+          "n_references": 22,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 1,
+            "non_accepted_claims": 1,
+            "result_ids": 0,
+            "supporting_evidence": 14
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        },
+        "n_supporting_facts": 10,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 5
+      },
+      "full_context": {
+        "assembled_bytes": 12613,
+        "assembled_tokens_estimate": 3154,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0,
+            "supporting_evidence": 11
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 5070,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.0130185,
+        "prompt_chars": 19123
+      },
+      "family": "lookup"
+    },
+    {
+      "question_id": "M6Q-M08",
+      "question_text": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+      "applicability": {
+        "applicable": true,
+        "non_applicability_reasons": [],
+        "limitations": [
+          "Captured full C3 had no positive canonical seeds after epistemic filtering. The empty-seed outcome is retained as an applicable poor/empty result, not dropped."
+        ],
+        "poor_or_empty_full_result": true
+      },
+      "parity": {
+        "question_id": "M6Q-M08",
+        "upstream_match": true,
+        "mismatched_fields": [],
+        "unsupported_interpretation": false,
+        "structural_operation": "fact_evidence",
+        "n_seeds": 0,
+        "full_config_hash": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+        "captured_full_available": true
+      },
+      "leakage": {
+        "forbidden_computed_keys_present": [],
+        "n_supporting_paths": 0,
+        "n_paths_longer_than_one_hop": 0,
+        "per_seed_expansion_payload_present": false,
+        "aggregated_seed_local": true,
+        "extended_expansion_flag": false,
+        "ok": true
+      },
+      "upstream": {
+        "interpretation": {
+          "original_question": "Which supplier documents published between 23 February and 30 April 2026 discuss Orbit Busan Plant's production footprint or production-line claims?",
+          "semantic_subquery": "supplier documents discussing Orbit Busan Plant's production footprint or production-line claims",
+          "requested_seed_type": "any",
+          "structural_operation": "fact_evidence",
+          "filters": {
+            "document publication date": "between 23 February 2026 and 30 April 2026",
+            "supplier document subject": "Orbit Busan Plant"
+          },
+          "constraints": [
+            "documents must be published between 23 February 2026 and 30 April 2026",
+            "documents must discuss Orbit Busan Plant's production footprint or production-line claims"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "User is asking for supplier documents, not parts or facilities.",
+            "No specific supplier names were provided, so retrieval should search across supplier documents matching the topic and date range."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "Selected supplier-document assertions about Orbit Busan Plant's production footprint/production-line claims within the date range context.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "assertion:EDOC078:A1",
+            "assertion:EDOC010:A1",
+            "assertion:EDOC082:A1",
+            "assertion:EDOC008:A1"
+          ],
+          "ambiguous_unit_ids": []
+        },
+        "seeds": [],
+        "n_matched_assertions": 4,
+        "n_excluded_claims": 2
+      },
+      "seed_local_knowledge": {
+        "n_seeds": 0,
+        "seed_ids": [],
+        "n_matched_assertions": 4,
+        "n_excluded_claims": 2,
+        "local_entity_ids": [],
+        "local_fact_ids": [],
+        "n_local_facts": 0,
+        "n_evidence": 4,
+        "n_non_accepted": 2,
+        "n_alternate": 0,
+        "omitted_local_facts": 0,
+        "missing_entities": [],
+        "paths": 0
+      },
+      "full_knowledge": {
+        "fact_ids": [],
+        "n_facts": 0,
+        "n_paths": 0,
+        "n_evidence": 0,
+        "computed_ids": [],
+        "aggregated_keys": [
+          "empty_seeds",
+          "note",
+          "operation"
+        ],
+        "assembled_bytes": 7620,
+        "assembled_tokens_estimate": 1905,
+        "final_status": "empty_result"
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [],
+        "shared_facts": [],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "seed_local_context": {
+        "assembled_bytes": 12647,
+        "diagnostics": {
+          "assembly_ms": 0.163,
+          "original_retrieval_result_bytes": 13598,
+          "assembled_context_bytes": 12647,
+          "n_facts_retained": 0,
+          "n_paths_retained": 0,
+          "n_evidence_retained": 4,
+          "n_references": 13,
+          "policy_version": "m5.4-context-assemble-v1"
+        },
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        },
+        "n_supporting_facts": 0,
+        "n_supporting_paths": 0,
+        "n_supporting_evidence": 4
+      },
+      "full_context": {
+        "assembled_bytes": 7620,
+        "assembled_tokens_estimate": 1905,
+        "truncation": {
+          "result_ids_truncated": false,
+          "omitted_result_id_count": 0,
+          "omitted_units": {
+            "facts": 0,
+            "paths": 0,
+            "evidence": 0,
+            "alternate_claims": 0,
+            "non_accepted_claims": 0,
+            "result_ids": 0
+          },
+          "paths_exhaustive": null,
+          "context_truncated_flag": false,
+          "result_truncated_flag": false
+        }
+      },
+      "conservative_generation_cost": {
+        "estimated_input_tokens": 4498,
+        "max_output_tokens": 2048,
+        "conservative_estimated_cost_usd": 0.0125895,
+        "prompt_chars": 16833
+      },
+      "family": "semantic"
+    }
+  ],
+  "stop_before_paid": false
+}

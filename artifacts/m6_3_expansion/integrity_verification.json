@@ -1,0 +1,71 @@
+{
+  "m6_world": {
+    "freeze_aggregate": "6bd60a447f37ca0b5311ed46a27a541538cc9edb1986ca837b246b949b02ceb2",
+    "ok": true,
+    "n_mismatches": 0,
+    "n_missing": 0
+  },
+  "m5_world": {
+    "freeze_aggregate": "fbbdbf11cfa80c15d96abb109c61d91623182b794bbb0facbc5a1811c0acecc5",
+    "ok": true,
+    "n_mismatches": 0,
+    "n_missing": 0
+  },
+  "benchmark": {
+    "ok": true,
+    "subset_ids": [
+      "M6Q-M01",
+      "M6Q-M02",
+      "M6Q-M07",
+      "M6Q-S01",
+      "M6Q-S02",
+      "M6Q-S06",
+      "M6Q-S12",
+      "M6Q-E05",
+      "M6Q-L06",
+      "M6Q-M08"
+    ],
+    "subset_matches_approved": true,
+    "n_mismatches": 0
+  },
+  "c_configuration_ok": true,
+  "primary_c3_hashes": {
+    "M6Q-M01": "ce5fd7962b5e80b54b9319fab47458cb5193e0df3c7bf9ea6caebb25de008ad6",
+    "M6Q-M02": "ed364e2e19bf0e059da2a43a528956454fbf2fbcdd53e1a8b05d05457f663e37",
+    "M6Q-M07": "dbf6fe26c597eb46ab117483e05543136bc32245c5b88e14625fc6ae84bcfdc1",
+    "M6Q-S01": "8696daa5d5aa887c95b519762949d7364767ac5a46a8fb820fe073db105cfa40",
+    "M6Q-S02": "4b164de2eb86fb2855040422251a954fb65ac7a5a16035dcfa48a37e4897af9a",
+    "M6Q-S06": "f85e5d1adda4f3ca3017cb3f51af21fead82a82064ca6675d169637db3074307",
+    "M6Q-S12": "0d7cef67f6155424a769e8ffdaccfe714276d26bb9da6b243dff40fc6589edc3",
+    "M6Q-E05": "1e4cd056ac32b4e69dbe9bd32cba46d5ecb02e1f73d95a27050c31522402742d",
+    "M6Q-L06": "bf58c71423d42de9e30ec7f1a11f345508146a7a7a2546c2613a17a1a33f1dca",
+    "M6Q-M08": "a26231a3d60e183d20ce041725107f35d9d1d0fa90656fbddfdf9113e6311419"
+  },
+  "graph": {
+    "uri": "bolt://127.0.0.1:7688",
+    "isolated_port": true,
+    "dev_uri_rejected": true,
+    "t2c_live_gate_default": true,
+    "read_ok": true,
+    "live_nodes": 5533,
+    "live_rels": 5957,
+    "label_counts": {
+      "ProvSourceRecord": 1572,
+      "CanonicalFact": 1607,
+      "ProvDecision": 146,
+      "Supplier": 40,
+      "Facility": 60,
+      "Item": 200,
+      "Customer": 40,
+      "Order": 350,
+      "Incident": 37,
+      "ProvDocument": 103,
+      "ProvAssertion": 146,
+      "AttributeFact": 1232
+    },
+    "matches_m6_2_integrity_record": true,
+    "ok": true
+  },
+  "openai_api_key_present": true,
+  "ok": true
+}

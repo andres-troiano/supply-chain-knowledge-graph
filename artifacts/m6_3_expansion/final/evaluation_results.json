@@ -1,0 +1,2290 @@
+{
+  "evaluated_at": "2026-12-13T06:11:12.446917+00:00",
+  "status": "final_expansion_evaluation",
+  "denominator_subset": 10,
+  "n_comparable_pairs": 10,
+  "pair_counts": {
+    "full_succeeds_seed_local_fails": 6,
+    "seed_local_succeeds_full_fails": 0,
+    "both_succeed": 2,
+    "both_fail": 2,
+    "pending_judgment": 0,
+    "non_applicable": 0
+  },
+  "pending_judgments": [],
+  "rows": [
+    {
+      "question_id": "M6Q-M01",
+      "applicable": true,
+      "pair_class": "both_succeed",
+      "full_primary_score": {
+        "strict_success": true,
+        "rubric_score": 1.0,
+        "diagnostic_class": "strict_success",
+        "set_metrics": null,
+        "preserved_from": "artifacts/m6_3_evaluation/final/deterministic_scores.json"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-M01",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-M01::C3_seed_local",
+        "scoring_type": "entity_pair",
+        "family": "semantic",
+        "answerability": "answerable",
+        "delivered_status": "answered_with_qualifications",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": true,
+        "diagnostic_class": "strict_success",
+        "appropriate_abstention": null,
+        "incorrect_abstention": null,
+        "unsupported_operation": false,
+        "generation_failure": false,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": null,
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "item_ids": [
+            "EITM-0148"
+          ],
+          "facility_ids": [
+            "EFAC-000202",
+            "EFAC-000601"
+          ]
+        }
+      },
+      "full_answer": "The matched catalog product is EITM-0148. One facility that produces it according to structured sources is EFAC-000202.\n\nThe assembled context’s semantic selection identifies EITM-0148 as the low-noise motor stator catalog product. Structured-source support includes a fact showing EFAC-000202 produces EITM-0148, with corroborating structured evidence attached to that fact.\n\nReferences: E4, F2, R1\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n\nAuthoritative computed values: result_id_total=3, result_id_in_context=3, result_id_omitted=0",
+      "seed_local_answer": "The catalog product is EITM-0148. One facility that produces it, according to structured sources, is EFAC-000202 (Nordic Austin Campus / Austin Campus in the structured-source evidence).\n\nThe assembled context’s selected match identifies EITM-0148 as the low-noise motor stator catalog product. For production, the structured-source evidence attached to the relevant PRODUCES fact supports EFAC-000202 as a producing facility. The context also notes another facility-related assertion for EFAC-000601, but that claim is withheld or non-accepted in the canonical support, so EFAC-000202 is the accepted structured-source facility to cite here.\n\nReferences: F3, E2, R1, E3\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_status": "answered_with_qualifications",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2838.161,
+        "cost_usd": 0.00529425,
+        "input_tokens": 5739,
+        "output_tokens": 220,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The catalog product is EITM-0148. One facility that produces it, according to structured sources, is EFAC-000202 (Nordic Austin Campus / Austin Campus in the structured-source evidence).",
+          "references": [
+            "F3",
+            "E2",
+            "R1"
+          ],
+          "explanation": "The assembled context’s selected match identifies EITM-0148 as the low-noise motor stator catalog product. For production, the structured-source evidence attached to the relevant PRODUCES fact supports EFAC-000202 as a producing facility. The context also notes another facility-related assertion for EFAC-000601, but that claim is withheld or non-accepted in the canonical support, so EFAC-000202 is the accepted structured-source facility to cite here.",
+          "explanation_references": [
+            "F3",
+            "E2",
+            "E3"
+          ],
+          "limitations": [
+            "Semantic seed retrieval does not establish exhaustive discovery.",
+            "Exact vector search ≠ exhaustive semantic discovery.",
+            "Similarity scores are not calibrated probabilities."
+          ],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 18683
+      },
+      "latency_ms": 2840.874,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 14002,
+          "diagnostics": {
+            "assembly_ms": 2.12,
+            "original_retrieval_result_bytes": 26467,
+            "assembled_context_bytes": 14002,
+            "n_facts_retained": 5,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 4,
+            "n_references": 16,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 1,
+              "non_accepted_claims": 3,
+              "result_ids": 0,
+              "supporting_evidence": 9
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          },
+          "n_supporting_facts": 5,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 4
+        },
+        "full": {
+          "assembled_bytes": 13028,
+          "assembled_tokens_estimate": 3257,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0,
+              "supporting_evidence": 4
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-DOCINC-EDOC004-EV1-EFAC-000202",
+          "FACT-ESUP-0002-EFAC-000202-OPERATES"
+        ],
+        "shared_facts": [
+          "FACT-EFAC-000202-EITM-0087-PRODUCES",
+          "FACT-EFAC-000202-EITM-0148-PRODUCES",
+          "FACT-EFAC-000202-EITM-0161-PRODUCES"
+        ],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0087",
+          "EITM-0148",
+          "EITM-0161"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Both conditions succeeded; local knowledge was sufficient for this delivered answer.",
+      "limitations": [
+        "Captured full C3 expansion for this question is already local or 1-hop. The pair remains applicable; incremental expansion contribution may be small."
+      ]
+    },
+    {
+      "question_id": "M6Q-M02",
+      "applicable": true,
+      "pair_class": "both_fail",
+      "full_primary_score": {
+        "strict_success": false,
+        "rubric_score": 0.0,
+        "diagnostic_class": "incorrect_entity",
+        "set_metrics": null,
+        "preserved_from": "artifacts/m6_3_evaluation/final/deterministic_scores.json"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-M02",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-M02::C3_seed_local",
+        "scoring_type": "entity_match",
+        "family": "semantic",
+        "answerability": "answerable",
+        "delivered_status": "answered_with_qualifications",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": false,
+        "diagnostic_class": "incorrect_abstention",
+        "appropriate_abstention": null,
+        "incorrect_abstention": true,
+        "unsupported_operation": false,
+        "generation_failure": false,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": null,
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "facility_ids": [
+            "EFAC-001101",
+            "EFAC-001601"
+          ]
+        }
+      },
+      "full_answer": "Willow Basel Plant.\n\nThe authoritative computed retrieval selected EFAC-001601 and states that the supplier update points to Willow Basel Plant as the halted plant. The retrieved evidence also mentions that Willow Basel Plant had been unable to run normal production since 2026-02-05, which is consistent with the 6 February 2026 outage-related update.\n\nReferences: R1\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_answer": "Willow Basel Plant.\n\nThe assembled context’s selected supplier-update interpretation points to Willow Basel Plant as the halted plant. The supporting evidence says Willow Basel Plant was unable to run normal production since 2026-02-05, and the retrieval trace explicitly selects EFAC-001601 / Willow Basel Plant as the answer target. However, the context also notes semantic seed retrieval is not exhaustive and that related incident descriptions exist for Helix Basel Campus.\n\nReferences: F1, E1, R1\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "seed_local_status": "answered_with_qualifications",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2072.631,
+        "cost_usd": 0.00518025,
+        "input_tokens": 5791,
+        "output_tokens": 186,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "Willow Basel Plant.",
+          "references": [
+            "F1",
+            "E1"
+          ],
+          "explanation": "The assembled context’s selected supplier-update interpretation points to Willow Basel Plant as the halted plant. The supporting evidence says Willow Basel Plant was unable to run normal production since 2026-02-05, and the retrieval trace explicitly selects EFAC-001601 / Willow Basel Plant as the answer target. However, the context also notes semantic seed retrieval is not exhaustive and that related incident descriptions exist for Helix Basel Campus.",
+          "explanation_references": [
+            "R1",
+            "F1",
+            "E1"
+          ],
+          "limitations": [
+            "Exact vector search ≠ exhaustive semantic discovery.",
+            "Similarity scores are not calibrated probabilities.",
+            "Semantic seed retrieval does not establish exhaustive discovery.",
+            "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+          ],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 18592
+      },
+      "latency_ms": 2076.166,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 13550,
+          "diagnostics": {
+            "assembly_ms": 0.75,
+            "original_retrieval_result_bytes": 19821,
+            "assembled_context_bytes": 13550,
+            "n_facts_retained": 5,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 6,
+            "n_references": 18,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0,
+              "supporting_evidence": 5
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          },
+          "n_supporting_facts": 5,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 6
+        },
+        "full": {
+          "assembled_bytes": 5213,
+          "assembled_tokens_estimate": 1304,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-DOCINC-EDOC002-EV1-EFAC-001601",
+          "FACT-EFAC-001601-EITM-0039-PRODUCES",
+          "FACT-EFAC-001601-EITM-0042-PRODUCES",
+          "FACT-EFAC-001601-EITM-0109-PRODUCES",
+          "FACT-ESUP-0016-EFAC-001601-OPERATES"
+        ],
+        "shared_facts": [],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Both failed or remained limited; captured full condition did not perform typed expansion.",
+      "limitations": [
+        "Captured full C3 used claim_retrieval and did not execute typed graph expansion. The captured full answer is reused without rerun."
+      ]
+    },
+    {
+      "question_id": "M6Q-M07",
+      "applicable": true,
+      "pair_class": "full_succeeds_seed_local_fails",
+      "full_primary_score": {
+        "strict_success": true,
+        "rubric_score": 1.0,
+        "diagnostic_class": "explicit_supported_empty_set",
+        "set_metrics": {
+          "exact_match": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "undefined_precision": false,
+          "undefined_recall": false
+        },
+        "preserved_from": "artifacts/m6_3_evaluation/final_1_3_0/deterministic_scores.json",
+        "correction_id": "m6.3-m07-order-set-v1"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-M07",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-M07::C3_seed_local",
+        "scoring_type": "set_equality",
+        "family": "semantic",
+        "answerability": "answerable",
+        "delivered_status": "answered_with_qualifications",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": false,
+        "diagnostic_class": "incorrect_abstention",
+        "appropriate_abstention": false,
+        "incorrect_abstention": true,
+        "unsupported_operation": false,
+        "generation_failure": false,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": {
+          "exact_match": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "undefined_precision": false,
+          "undefined_recall": false
+        },
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "predicted_ids": [],
+          "kind": "order"
+        },
+        "m07_scoring_correction": "m6.3-m07-order-set-v1",
+        "rubric_score": 0.5
+      },
+      "full_answer": "The compact pump impeller is entity:Item:EITM-0080. The transitive dependency search found no pending orders depending on it (distinct_dependent_count = 0).\n\nThe assembled context selected entity:Item:EITM-0080 as the item matching the description 'compact pump impeller'. The computed transitive-dependencies result for that seed reports an empty dependent set and zero distinct dependents. The context also notes this result is bounded by max_bom_depth = 10 and that absence beyond that bound is not proof of no deeper dependency.\n\nReferences: R1, Q4, Q5, Q6\n\nLimitations:\n- Exact vector search does not establish exhaustive semantic discovery.\n- Semantic seed recall is unknown, so absence of additional seeds does not prove no other relevant entities exist.\n- Results are exhaustive only within the reported max_bom_depth bound.\n- No order-related candidate units were provided in the assembled context beyond the selected item seed.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_answer": "The compact pump impeller is entity:Item:EITM-0080. The retrieved context supports two producers for it: EFAC-001402 and EFAC-003201. It also shows one direct USED_IN relation: EITM-0056 -> EITM-0080. However, the assembled context does not provide any pending order entities or a transitive dependency chain from this item to pending orders, so I cannot identify pending orders that depend on it from the supplied context alone.\n\nThe semantic retrieval selected EITM-0080 as the item matching 'compact pump impeller'. Canonical support includes two PRODUCES facts and one USED_IN fact. The answerable portion is therefore the item identity and its supported local relations. The request to determine which pending orders depend on it transitively is not satisfied by the supplied context because no pending order entities or transitive dependency path to orders are present, and the retrieval is explicitly seed-local rather than a global exhaustive answer.\n\nReferences: R1, F1, F2, F3, Q4, Q5, Q6\n\nLimitations:\n- No pending order entities are provided in the assembled context.\n- No transitive dependency chain to pending orders is available in the supplied context.\n- The retrieval is seed-local and not exhaustive.\n- Semantic seed recall is unknown; absence of orders in the result does not prove none exist.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_status": "answered_with_qualifications",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2071.653,
+        "cost_usd": 0.0051165,
+        "input_tokens": 4878,
+        "output_tokens": 324,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The compact pump impeller is entity:Item:EITM-0080. The retrieved context supports two producers for it: EFAC-001402 and EFAC-003201. It also shows one direct USED_IN relation: EITM-0056 -> EITM-0080. However, the assembled context does not provide any pending order entities or a transitive dependency chain from this item to pending orders, so I cannot identify pending orders that depend on it from the supplied context alone.",
+          "references": [
+            "R1",
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "explanation": "The semantic retrieval selected EITM-0080 as the item matching 'compact pump impeller'. Canonical support includes two PRODUCES facts and one USED_IN fact. The answerable portion is therefore the item identity and its supported local relations. The request to determine which pending orders depend on it transitively is not satisfied by the supplied context because no pending order entities or transitive dependency path to orders are present, and the retrieval is explicitly seed-local rather than a global exhaustive answer.",
+          "explanation_references": [
+            "R1",
+            "F1",
+            "F2",
+            "F3",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "limitations": [
+            "No pending order entities are provided in the assembled context.",
+            "No transitive dependency chain to pending orders is available in the supplied context.",
+            "The retrieval is seed-local and not exhaustive.",
+            "Semantic seed recall is unknown; absence of orders in the result does not prove none exist."
+          ],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 15664
+      },
+      "latency_ms": 2076.193,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 10922,
+          "diagnostics": {
+            "assembly_ms": 0.425,
+            "original_retrieval_result_bytes": 12596,
+            "assembled_context_bytes": 10922,
+            "n_facts_retained": 3,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 6,
+            "n_references": 16,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          },
+          "n_supporting_facts": 3,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 6
+        },
+        "full": {
+          "assembled_bytes": 4761,
+          "assembled_tokens_estimate": 1191,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-EFAC-001402-EITM-0080-PRODUCES",
+          "FACT-EFAC-003201-EITM-0080-PRODUCES",
+          "FACT-EITM-0056-EITM-0080-USED_IN"
+        ],
+        "shared_facts": [],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Both failed; local knowledge and expansion did not yield a strict success.",
+      "limitations": [],
+      "seed_local_rubric_score": 0.5,
+      "seed_local_owner_judgment": {
+        "review_id": "HR-EXP-M07-01",
+        "question_id": "M6Q-M07",
+        "condition": "seed_local",
+        "rubric_score": 0.5,
+        "strict_task_success": false,
+        "rationale": "Correctly identifies the product but does not establish the required pending-order result.",
+        "judgment_status": "owner_approved_assistant_supported"
+      }
+    },
+    {
+      "question_id": "M6Q-S01",
+      "applicable": true,
+      "pair_class": "full_succeeds_seed_local_fails",
+      "full_primary_score": {
+        "strict_success": true,
+        "rubric_score": 1.0,
+        "diagnostic_class": "strict_success",
+        "set_metrics": {
+          "exact_match": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 23,
+          "fp": 0,
+          "fn": 0,
+          "undefined_precision": false,
+          "undefined_recall": false,
+          "predicted": [
+            "EORD-0007",
+            "EORD-0011",
+            "EORD-0025",
+            "EORD-0034",
+            "EORD-0069",
+            "EORD-0073",
+            "EORD-0085",
+            "EORD-0102",
+            "EORD-0103",
+            "EORD-0105",
+            "EORD-0118",
+            "EORD-0119",
+            "EORD-0144",
+            "EORD-0152",
+            "EORD-0188",
+            "EORD-0201",
+            "EORD-0210",
+            "EORD-0214",
+            "EORD-0248",
+            "EORD-0252",
+            "EORD-0283",
+            "EORD-0296",
+            "EORD-0297"
+          ],
+          "gold": [
+            "EORD-0007",
+            "EORD-0011",
+            "EORD-0025",
+            "EORD-0034",
+            "EORD-0069",
+            "EORD-0073",
+            "EORD-0085",
+            "EORD-0102",
+            "EORD-0103",
+            "EORD-0105",
+            "EORD-0118",
+            "EORD-0119",
+            "EORD-0144",
+            "EORD-0152",
+            "EORD-0188",
+            "EORD-0201",
+            "EORD-0210",
+            "EORD-0214",
+            "EORD-0248",
+            "EORD-0252",
+            "EORD-0283",
+            "EORD-0296",
+            "EORD-0297"
+          ],
+          "missing": [],
+          "extra": []
+        },
+        "preserved_from": "artifacts/m6_3_evaluation/final/deterministic_scores.json"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-S01",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-S01::C3_seed_local",
+        "scoring_type": "set_equality",
+        "family": "structural",
+        "answerability": "answerable",
+        "delivered_status": "answered_with_qualifications",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": false,
+        "diagnostic_class": "incorrect_abstention",
+        "appropriate_abstention": false,
+        "incorrect_abstention": true,
+        "unsupported_operation": false,
+        "generation_failure": false,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": {
+          "exact_match": false,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 23,
+          "undefined_precision": true,
+          "undefined_recall": false,
+          "predicted": [],
+          "gold": [
+            "EORD-0007",
+            "EORD-0011",
+            "EORD-0025",
+            "EORD-0034",
+            "EORD-0069",
+            "EORD-0073",
+            "EORD-0085",
+            "EORD-0102",
+            "EORD-0103",
+            "EORD-0105",
+            "EORD-0118",
+            "EORD-0119",
+            "EORD-0144",
+            "EORD-0152",
+            "EORD-0188",
+            "EORD-0201",
+            "EORD-0210",
+            "EORD-0214",
+            "EORD-0248",
+            "EORD-0252",
+            "EORD-0283",
+            "EORD-0296",
+            "EORD-0297"
+          ],
+          "missing": [
+            "EORD-0007",
+            "EORD-0011",
+            "EORD-0025",
+            "EORD-0034",
+            "EORD-0069",
+            "EORD-0073",
+            "EORD-0085",
+            "EORD-0102",
+            "EORD-0103",
+            "EORD-0105",
+            "EORD-0118",
+            "EORD-0119",
+            "EORD-0144",
+            "EORD-0152",
+            "EORD-0188",
+            "EORD-0201",
+            "EORD-0210",
+            "EORD-0214",
+            "EORD-0248",
+            "EORD-0252",
+            "EORD-0283",
+            "EORD-0296",
+            "EORD-0297"
+          ],
+          "extra": []
+        },
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "predicted_ids": [],
+          "kind": "order"
+        }
+      },
+      "full_answer": "Structurally exposed pending orders under incident EINC-001 / Helix Basel Campus BOM reachability are: EORD-0007, EORD-0011, EORD-0025, EORD-0034, EORD-0069, EORD-0073, EORD-0085, EORD-0102, EORD-0103, EORD-0105, EORD-0118, EORD-0119, EORD-0144, EORD-0152, EORD-0188, EORD-0201, EORD-0210, EORD-0214, EORD-0248, EORD-0252, EORD-0283, EORD-0296, and EORD-0297.\n\nThe assembled computation identifies 23 distinct pending orders structurally exposed via BOM reachability from the Helix Basel Campus incident context. This is a structural exposure result only; it does not confirm operational disruption or delivery delay.\n\nReferences: R1, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14\n\nLimitations:\n- Do not interpret structural exposure as confirmed delay.\n- The context’s canonical incident support is an AFFECTS relation for DOCINC-EDOC001-EV1 to EFAC-001101; the supplied context also notes semantic mismatch/ambiguity around the requested incident label EINC-001.\n- Selected retrieval is not guaranteed exhaustive beyond the supplied context.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: distinct_order_count=23, result_id_total=23, result_id_in_context=23, result_id_omitted=0",
+      "seed_local_answer": "The assembled context supports only that incident EINC-001 is structurally associated with Helix Basel Campus via the canonical AFFECTS fact. It does not identify any specific pending orders, so I cannot name pending orders that are structurally exposed from the provided context alone.\n\nThe retrieved canonical support is a facility-level AFFECTS relationship for the incident/facility pair, which establishes structural relevance to Helix Basel Campus but not a BOM-reachability-derived set of pending orders. The context explicitly frames the result as seed-local and notes that no multi-hop expansion or global computed answer was produced. It also warns that semantic seed retrieval is not exhaustive and that exposure should not be treated as confirmed delivery delay.\n\nReferences: F1, E1, E2, R1, Q4, Q5, Q6\n\nLimitations:\n- No pending-order entities are identified in the supplied context.\n- Structural exposure is not evidence of confirmed delivery delay.\n- Semantic seed recall is unknown; absence of retrieved orders does not prove none exist.\n- The result is seed-local and not a global exhaustive BOM reachability answer.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_status": "answered_with_qualifications",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2388.046,
+        "cost_usd": 0.0041115,
+        "input_tokens": 3610,
+        "output_tokens": 312,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The assembled context supports only that incident EINC-001 is structurally associated with Helix Basel Campus via the canonical AFFECTS fact. It does not identify any specific pending orders, so I cannot name pending orders that are structurally exposed from the provided context alone.",
+          "references": [
+            "F1",
+            "E1",
+            "E2",
+            "R1"
+          ],
+          "explanation": "The retrieved canonical support is a facility-level AFFECTS relationship for the incident/facility pair, which establishes structural relevance to Helix Basel Campus but not a BOM-reachability-derived set of pending orders. The context explicitly frames the result as seed-local and notes that no multi-hop expansion or global computed answer was produced. It also warns that semantic seed retrieval is not exhaustive and that exposure should not be treated as confirmed delivery delay.",
+          "explanation_references": [
+            "F1",
+            "E1",
+            "E2",
+            "Q4",
+            "Q5",
+            "Q6",
+            "R1"
+          ],
+          "limitations": [
+            "No pending-order entities are identified in the supplied context.",
+            "Structural exposure is not evidence of confirmed delivery delay.",
+            "Semantic seed recall is unknown; absence of retrieved orders does not prove none exist.",
+            "The result is seed-local and not a global exhaustive BOM reachability answer."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "n_facts_retained",
+              "value": "1"
+            },
+            {
+              "key": "n_paths_retained",
+              "value": "0"
+            },
+            {
+              "key": "n_evidence_retained",
+              "value": "2"
+            },
+            {
+              "key": "n_references",
+              "value": "10"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 12157
+      },
+      "latency_ms": 2392.497,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 8515,
+          "diagnostics": {
+            "assembly_ms": 0.337,
+            "original_retrieval_result_bytes": 9996,
+            "assembled_context_bytes": 8515,
+            "n_facts_retained": 1,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 2,
+            "n_references": 10,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          },
+          "n_supporting_facts": 1,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 2
+        },
+        "full": {
+          "assembled_bytes": 15785,
+          "assembled_tokens_estimate": 3947,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 5,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0,
+              "supporting_evidence": 17,
+              "supporting_paths": 3
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [
+          "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "FACT-EFAC-001101-EITM-0103-PRODUCES",
+          "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+          "FACT-EITM-0103-EITM-0108-USED_IN",
+          "FACT-EITM-0108-EORD-0034-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0073-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0102-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0103-REQUIRED_BY",
+          "FACT-EITM-0108-EORD-0105-REQUIRED_BY"
+        ],
+        "facts_only_in_seed_local": [],
+        "shared_facts": [
+          "FACT-DOCINC-EDOC001-EV1-EFAC-001101"
+        ],
+        "full_n_paths": 10,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EORD-0007",
+          "EORD-0011",
+          "EORD-0025",
+          "EORD-0034",
+          "EORD-0069",
+          "EORD-0073",
+          "EORD-0085",
+          "EORD-0102",
+          "EORD-0103",
+          "EORD-0105",
+          "EORD-0118",
+          "EORD-0119",
+          "EORD-0144",
+          "EORD-0152",
+          "EORD-0188",
+          "EORD-0201",
+          "EORD-0210",
+          "EORD-0214",
+          "EORD-0248",
+          "EORD-0252",
+          "EORD-0283",
+          "EORD-0296",
+          "EORD-0297"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Full condition succeeded where seed-local failed; expanded facts or paths were available only in the full condition.",
+      "limitations": []
+    },
+    {
+      "question_id": "M6Q-S02",
+      "applicable": true,
+      "pair_class": "full_succeeds_seed_local_fails",
+      "full_primary_score": {
+        "strict_success": true,
+        "rubric_score": 1.0,
+        "diagnostic_class": "strict_success",
+        "set_metrics": {
+          "exact_match": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "undefined_precision": false,
+          "undefined_recall": false,
+          "predicted": [
+            "ECUS-001",
+            "ECUS-004",
+            "ECUS-006",
+            "ECUS-009",
+            "ECUS-010",
+            "ECUS-011",
+            "ECUS-013",
+            "ECUS-014",
+            "ECUS-017",
+            "ECUS-018",
+            "ECUS-019",
+            "ECUS-020",
+            "ECUS-021",
+            "ECUS-022",
+            "ECUS-023",
+            "ECUS-025",
+            "ECUS-027",
+            "ECUS-029",
+            "ECUS-030",
+            "ECUS-033",
+            "ECUS-034",
+            "ECUS-035",
+            "ECUS-036",
+            "ECUS-039"
+          ],
+          "gold": [
+            "ECUS-001",
+            "ECUS-004",
+            "ECUS-006",
+            "ECUS-009",
+            "ECUS-010",
+            "ECUS-011",
+            "ECUS-013",
+            "ECUS-014",
+            "ECUS-017",
+            "ECUS-018",
+            "ECUS-019",
+            "ECUS-020",
+            "ECUS-021",
+            "ECUS-022",
+            "ECUS-023",
+            "ECUS-025",
+            "ECUS-027",
+            "ECUS-029",
+            "ECUS-030",
+            "ECUS-033",
+            "ECUS-034",
+            "ECUS-035",
+            "ECUS-036",
+            "ECUS-039"
+          ],
+          "missing": [],
+          "extra": []
+        },
+        "preserved_from": "artifacts/m6_3_evaluation/final/deterministic_scores.json"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-S02",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-S02::C3_seed_local",
+        "scoring_type": "set_plus_one_valid_path",
+        "family": "structural",
+        "answerability": "answerable",
+        "delivered_status": "answered_with_qualifications",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": false,
+        "diagnostic_class": "incorrect_abstention",
+        "appropriate_abstention": null,
+        "incorrect_abstention": true,
+        "unsupported_operation": false,
+        "generation_failure": false,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": {
+          "exact_match": false,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 24,
+          "undefined_precision": true,
+          "undefined_recall": false,
+          "predicted": [],
+          "gold": [
+            "ECUS-001",
+            "ECUS-004",
+            "ECUS-006",
+            "ECUS-009",
+            "ECUS-010",
+            "ECUS-011",
+            "ECUS-013",
+            "ECUS-014",
+            "ECUS-017",
+            "ECUS-018",
+            "ECUS-019",
+            "ECUS-020",
+            "ECUS-021",
+            "ECUS-022",
+            "ECUS-023",
+            "ECUS-025",
+            "ECUS-027",
+            "ECUS-029",
+            "ECUS-030",
+            "ECUS-033",
+            "ECUS-034",
+            "ECUS-035",
+            "ECUS-036",
+            "ECUS-039"
+          ],
+          "missing": [
+            "ECUS-001",
+            "ECUS-004",
+            "ECUS-006",
+            "ECUS-009",
+            "ECUS-010",
+            "ECUS-011",
+            "ECUS-013",
+            "ECUS-014",
+            "ECUS-017",
+            "ECUS-018",
+            "ECUS-019",
+            "ECUS-020",
+            "ECUS-021",
+            "ECUS-022",
+            "ECUS-023",
+            "ECUS-025",
+            "ECUS-027",
+            "ECUS-029",
+            "ECUS-030",
+            "ECUS-033",
+            "ECUS-034",
+            "ECUS-035",
+            "ECUS-036",
+            "ECUS-039"
+          ],
+          "extra": []
+        },
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "customer_ids": []
+        }
+      },
+      "full_answer": "The structurally exposed customers for incident EINC-002 at Summit Eindhoven Factory are ECUS-001, ECUS-004, ECUS-006, ECUS-009, ECUS-010, ECUS-011, ECUS-013, ECUS-014, ECUS-017, ECUS-018, ECUS-019, ECUS-020, ECUS-021, ECUS-022, ECUS-023, ECUS-025, ECUS-027, ECUS-029, ECUS-030, ECUS-033, ECUS-034, ECUS-035, ECUS-036, and ECUS-039. One supporting evidence path is: EINC-002 AFFECTS EFAC-003801; EFAC-003801 PRODUCES EITM-0041; EITM-0041 USED_IN EITM-0078; EITM-0078 REQUIRED_BY EORD-0001; ECUS-006 PLACES EORD-0001.\n\nThis answer uses the authoritative computed exposure result for incident EINC-002 and provides one supporting path from the supplied canonical facts. The path shows a chain from the incident to the affected factory, from the factory to a produced item, then to a downstream item and order placed by a customer. The exposure result is structurally derived and should be treated with the supplied qualifications.\n\nReferences: F1, F2, F3, F4, F5, R1\n\nLimitations:\n- Structural exposure only; the context explicitly says structural completeness is conditional on selected seeds and traversal scope.\n- The provided path is one supporting evidence path, not an exhaustive proof of all exposed customers.\n- Do not treat semantic retrieval completeness as established.\n- Distinct customer/customer count in the computed result is authoritative; do not recompute.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: distinct_customer_count=0",
+      "seed_local_answer": "The structurally exposed customer identified in the supplied context is EFAC-003801 (Summit Eindhoven Factory). One supporting evidence path is: F1 (FACT-EINC-002-EFAC-003801, AFFECTS EINC-002 -> EFAC-003801) supported by E1 (structured_source mapping incident EINC-002 to EFAC-003801).\n\nThe context provides a canonical incident-to-facility fact showing EINC-002 affects EFAC-003801, and a structured source record mapping the incident to that facility. However, the context also explicitly warns that seed-local retrieval and structural exposure do not establish exhaustive discovery or broader customer impact beyond the supplied evidence.\n\nReferences: F1, E1, Q4, Q5, Q6\n\nLimitations:\n- Structural exposure is the retrieved relationship here; it should not be treated as proof of operational delay or as exhaustive customer discovery.\n- The context contains a non-accepted negative production claim (E2/N1) that is not positive support for exposure.\n- Semantic seed recall is unknown, so absence of additional customers in the context does not prove none exist.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_status": "answered_with_qualifications",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2167.86,
+        "cost_usd": 0.0038925,
+        "input_tokens": 3576,
+        "output_tokens": 269,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The structurally exposed customer identified in the supplied context is EFAC-003801 (Summit Eindhoven Factory). One supporting evidence path is: F1 (FACT-EINC-002-EFAC-003801, AFFECTS EINC-002 -> EFAC-003801) supported by E1 (structured_source mapping incident EINC-002 to EFAC-003801).",
+          "references": [
+            "F1",
+            "E1"
+          ],
+          "explanation": "The context provides a canonical incident-to-facility fact showing EINC-002 affects EFAC-003801, and a structured source record mapping the incident to that facility. However, the context also explicitly warns that seed-local retrieval and structural exposure do not establish exhaustive discovery or broader customer impact beyond the supplied evidence.",
+          "explanation_references": [
+            "F1",
+            "E1",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "limitations": [
+            "Structural exposure is the retrieved relationship here; it should not be treated as proof of operational delay or as exhaustive customer discovery.",
+            "The context contains a non-accepted negative production claim (E2/N1) that is not positive support for exposure.",
+            "Semantic seed recall is unknown, so absence of additional customers in the context does not prove none exist."
+          ],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 12123
+      },
+      "latency_ms": 2172.296,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 8318,
+          "diagnostics": {
+            "assembly_ms": 0.288,
+            "original_retrieval_result_bytes": 9494,
+            "assembled_context_bytes": 8318,
+            "n_facts_retained": 1,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 2,
+            "n_references": 11,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          },
+          "n_supporting_facts": 1,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 2
+        },
+        "full": {
+          "assembled_bytes": 14832,
+          "assembled_tokens_estimate": 3708,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 5,
+              "evidence": 12,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0,
+              "supporting_evidence": 20,
+              "supporting_paths": 5
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [
+          "FACT-ECUS-006-EORD-0001-PLACES",
+          "FACT-ECUS-010-EORD-0011-PLACES",
+          "FACT-ECUS-011-EORD-0059-PLACES",
+          "FACT-ECUS-017-EORD-0032-PLACES",
+          "FACT-ECUS-022-EORD-0031-PLACES",
+          "FACT-ECUS-023-EORD-0004-PLACES",
+          "FACT-ECUS-025-EORD-0017-PLACES",
+          "FACT-ECUS-025-EORD-0034-PLACES",
+          "FACT-ECUS-033-EORD-0040-PLACES",
+          "FACT-ECUS-036-EORD-0065-PLACES",
+          "FACT-EFAC-003801-EITM-0041-PRODUCES",
+          "FACT-EFAC-003801-EITM-0124-PRODUCES",
+          "FACT-EFAC-003801-EITM-0156-PRODUCES",
+          "FACT-EFAC-003801-EITM-0194-PRODUCES",
+          "FACT-EITM-0041-EITM-0078-USED_IN",
+          "FACT-EITM-0078-EORD-0001-REQUIRED_BY",
+          "FACT-EITM-0078-EORD-0031-REQUIRED_BY",
+          "FACT-EITM-0124-EITM-0132-USED_IN",
+          "FACT-EITM-0132-EORD-0004-REQUIRED_BY",
+          "FACT-EITM-0132-EORD-0034-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0017-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0032-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0040-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0059-REQUIRED_BY",
+          "FACT-EITM-0156-EORD-0065-REQUIRED_BY",
+          "FACT-EITM-0194-EITM-0198-USED_IN",
+          "FACT-EITM-0198-EORD-0011-REQUIRED_BY"
+        ],
+        "facts_only_in_seed_local": [],
+        "shared_facts": [
+          "FACT-EINC-002-EFAC-003801"
+        ],
+        "full_n_paths": 10,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Full condition succeeded where seed-local failed; expanded facts or paths were available only in the full condition.",
+      "limitations": []
+    },
+    {
+      "question_id": "M6Q-S06",
+      "applicable": true,
+      "pair_class": "full_succeeds_seed_local_fails",
+      "full_primary_score": {
+        "strict_success": true,
+        "rubric_score": 1.0,
+        "diagnostic_class": "strict_success",
+        "set_metrics": {
+          "exact_match": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 25,
+          "fp": 0,
+          "fn": 0,
+          "undefined_precision": false,
+          "undefined_recall": false,
+          "predicted": [
+            "EITM-0003",
+            "EITM-0007",
+            "EITM-0010",
+            "EITM-0012",
+            "EITM-0021",
+            "EITM-0025",
+            "EITM-0028",
+            "EITM-0029",
+            "EITM-0030",
+            "EITM-0034",
+            "EITM-0035",
+            "EITM-0036",
+            "EITM-0039",
+            "EITM-0041",
+            "EITM-0078",
+            "EITM-0083",
+            "EITM-0087",
+            "EITM-0090",
+            "EITM-0098",
+            "EITM-0101",
+            "EITM-0132",
+            "EITM-0137",
+            "EITM-0143",
+            "EITM-0197",
+            "EITM-0198"
+          ],
+          "gold": [
+            "EITM-0003",
+            "EITM-0007",
+            "EITM-0010",
+            "EITM-0012",
+            "EITM-0021",
+            "EITM-0025",
+            "EITM-0028",
+            "EITM-0029",
+            "EITM-0030",
+            "EITM-0034",
+            "EITM-0035",
+            "EITM-0036",
+            "EITM-0039",
+            "EITM-0041",
+            "EITM-0078",
+            "EITM-0083",
+            "EITM-0087",
+            "EITM-0090",
+            "EITM-0098",
+            "EITM-0101",
+            "EITM-0132",
+            "EITM-0137",
+            "EITM-0143",
+            "EITM-0197",
+            "EITM-0198"
+          ],
+          "missing": [],
+          "extra": []
+        },
+        "preserved_from": "artifacts/m6_3_evaluation/final/deterministic_scores.json"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-S06",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-S06::C3_seed_local",
+        "scoring_type": "set_equality",
+        "family": "structural",
+        "answerability": "answerable",
+        "delivered_status": "answered_with_qualifications",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": false,
+        "diagnostic_class": "incomplete_or_incorrect_set",
+        "appropriate_abstention": false,
+        "incorrect_abstention": false,
+        "unsupported_operation": false,
+        "generation_failure": false,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": {
+          "exact_match": false,
+          "precision": 1.0,
+          "recall": 0.12,
+          "f1": 0.21428571428571425,
+          "tp": 3,
+          "fp": 0,
+          "fn": 22,
+          "undefined_precision": false,
+          "undefined_recall": false,
+          "predicted": [
+            "EITM-0003",
+            "EITM-0007",
+            "EITM-0132"
+          ],
+          "gold": [
+            "EITM-0003",
+            "EITM-0007",
+            "EITM-0010",
+            "EITM-0012",
+            "EITM-0021",
+            "EITM-0025",
+            "EITM-0028",
+            "EITM-0029",
+            "EITM-0030",
+            "EITM-0034",
+            "EITM-0035",
+            "EITM-0036",
+            "EITM-0039",
+            "EITM-0041",
+            "EITM-0078",
+            "EITM-0083",
+            "EITM-0087",
+            "EITM-0090",
+            "EITM-0098",
+            "EITM-0101",
+            "EITM-0132",
+            "EITM-0137",
+            "EITM-0143",
+            "EITM-0197",
+            "EITM-0198"
+          ],
+          "missing": [
+            "EITM-0010",
+            "EITM-0012",
+            "EITM-0021",
+            "EITM-0025",
+            "EITM-0028",
+            "EITM-0029",
+            "EITM-0030",
+            "EITM-0034",
+            "EITM-0035",
+            "EITM-0036",
+            "EITM-0039",
+            "EITM-0041",
+            "EITM-0078",
+            "EITM-0083",
+            "EITM-0087",
+            "EITM-0090",
+            "EITM-0098",
+            "EITM-0101",
+            "EITM-0137",
+            "EITM-0143",
+            "EITM-0197",
+            "EITM-0198"
+          ],
+          "extra": []
+        },
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "predicted_ids": [
+            "EITM-0003",
+            "EITM-0007",
+            "EITM-0132"
+          ],
+          "kind": "item"
+        },
+        "rubric_score": 0.5
+      },
+      "full_answer": "The full transitive BOM-parent set for stainless aluminium billet (EITM-0001) within the retrieved BOM depth is:\nEITM-0003, EITM-0007, EITM-0010, EITM-0012, EITM-0021, EITM-0025, EITM-0028, EITM-0029, EITM-0030, EITM-0034, EITM-0035, EITM-0036, EITM-0039, EITM-0041, EITM-0078, EITM-0083, EITM-0087, EITM-0090, EITM-0098, EITM-0101, EITM-0132, EITM-0137, EITM-0143, EITM-0197, EITM-0198.\n\nCanonical supporting facts are available for a subset of the dependency chain, but the answer above is the authoritative computed result from the retrieval trace.\n\nThe assembled context includes an authoritative computed transitive-dependencies result for EITM-0001 with 25 distinct dependent item IDs. The retrieved result is qualified as exhaustive only within the stated max_bom_depth of 10; absence beyond that bound is not proof of no deeper dependency. Some supporting facts and paths are present for portions of the chain, but the answer preserves the computed distinct dependent set rather than recomputing it.\n\nReferences: R1, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, Q4, Q5, Q6\n\nLimitations:\n- Results are exhaustive only within the retrieved max_bom_depth; deeper BOM dependency is not established.\n- Semantic seed recall is unknown, so absence outside the retrieved set is not proof of nonexistence.\n- Supporting facts document parts of the chain, not necessarily every transitive dependency individually.\n- Path evidence was truncated in context.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: result_id_total=25, result_id_in_context=25, result_id_omitted=0",
+      "seed_local_answer": "The retrieved canonical BOM parents of stainless aluminium billet (EITM-0001) are EITM-0003, EITM-0007, and EITM-0132. The supplied context supports these as direct transitive BOM parent links, but it also states that semantic seed retrieval is not exhaustive, so this should be treated as the supported set in-context rather than a guaranteed complete global closure.\n\nThe assembled context provides three canonical USED_IN facts from EITM-0001 to EITM-0003, EITM-0007, and EITM-0132. The computed retrieval payload labels these as the local transitive-dependency answer for the seed item, while explicitly warning that no multi-hop/global exhaustive answer was established. Therefore, I can report the supported transitive BOM parents from the context, with qualification.\n\nReferences: F1, F2, F3, R1, Q4, Q5, Q6\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of additional seeds does not prove no other parents exist.\n- The context provides seed-local canonical facts, not a validated global full-depth closure.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_status": "answered_with_qualifications",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2278.479,
+        "cost_usd": 0.003945000000000001,
+        "input_tokens": 3526,
+        "output_tokens": 289,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The retrieved canonical BOM parents of stainless aluminium billet (EITM-0001) are EITM-0003, EITM-0007, and EITM-0132. The supplied context supports these as direct transitive BOM parent links, but it also states that semantic seed retrieval is not exhaustive, so this should be treated as the supported set in-context rather than a guaranteed complete global closure.",
+          "references": [
+            "F1",
+            "F2",
+            "F3",
+            "R1"
+          ],
+          "explanation": "The assembled context provides three canonical USED_IN facts from EITM-0001 to EITM-0003, EITM-0007, and EITM-0132. The computed retrieval payload labels these as the local transitive-dependency answer for the seed item, while explicitly warning that no multi-hop/global exhaustive answer was established. Therefore, I can report the supported transitive BOM parents from the context, with qualification.",
+          "explanation_references": [
+            "R1",
+            "F1",
+            "F2",
+            "F3",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "limitations": [
+            "Semantic seed retrieval does not establish exhaustive discovery.",
+            "Semantic seed recall is unknown; absence of additional seeds does not prove no other parents exist.",
+            "The context provides seed-local canonical facts, not a validated global full-depth closure."
+          ],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 11145
+      },
+      "latency_ms": 2283.064,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 7028,
+          "diagnostics": {
+            "assembly_ms": 0.159,
+            "original_retrieval_result_bytes": 8460,
+            "assembled_context_bytes": 7028,
+            "n_facts_retained": 3,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 3,
+            "n_references": 13,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          },
+          "n_supporting_facts": 3,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 3
+        },
+        "full": {
+          "assembled_bytes": 14055,
+          "assembled_tokens_estimate": 3514,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 5,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0,
+              "supporting_evidence": 20,
+              "supporting_paths": 2
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [
+          "FACT-EITM-0003-EITM-0021-USED_IN",
+          "FACT-EITM-0007-EITM-0010-USED_IN",
+          "FACT-EITM-0010-EITM-0012-USED_IN",
+          "FACT-EITM-0021-EITM-0025-USED_IN",
+          "FACT-EITM-0021-EITM-0028-USED_IN",
+          "FACT-EITM-0021-EITM-0029-USED_IN",
+          "FACT-EITM-0029-EITM-0030-USED_IN",
+          "FACT-EITM-0030-EITM-0034-USED_IN"
+        ],
+        "facts_only_in_seed_local": [
+          "FACT-EITM-0001-EITM-0132-USED_IN"
+        ],
+        "shared_facts": [
+          "FACT-EITM-0001-EITM-0003-USED_IN",
+          "FACT-EITM-0001-EITM-0007-USED_IN"
+        ],
+        "full_n_paths": 10,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0003",
+          "EITM-0007",
+          "EITM-0010",
+          "EITM-0012",
+          "EITM-0021",
+          "EITM-0025",
+          "EITM-0028",
+          "EITM-0029",
+          "EITM-0030",
+          "EITM-0034",
+          "EITM-0035",
+          "EITM-0036",
+          "EITM-0039",
+          "EITM-0041",
+          "EITM-0078",
+          "EITM-0083",
+          "EITM-0087",
+          "EITM-0090",
+          "EITM-0098",
+          "EITM-0101",
+          "EITM-0132",
+          "EITM-0137",
+          "EITM-0143",
+          "EITM-0197",
+          "EITM-0198"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Full condition succeeded where seed-local failed; expanded facts or paths were available only in the full condition.",
+      "limitations": [],
+      "seed_local_rubric_score": 0.5,
+      "seed_local_owner_judgment": {
+        "review_id": "HR-EXP-S06-01",
+        "question_id": "M6Q-S06",
+        "condition": "seed_local",
+        "rubric_score": 0.5,
+        "strict_task_success": false,
+        "rationale": "Delivers a correct but incomplete subset of transitive parents.",
+        "judgment_status": "owner_approved_assistant_supported"
+      }
+    },
+    {
+      "question_id": "M6Q-S12",
+      "applicable": true,
+      "pair_class": "both_fail",
+      "full_primary_score": {
+        "strict_success": false,
+        "rubric_score": 0.0,
+        "diagnostic_class": "incomplete_or_incorrect_set",
+        "set_metrics": {
+          "exact_match": false,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "undefined_precision": false,
+          "undefined_recall": false,
+          "predicted": [
+            "EITM-0102",
+            "EITM-0106"
+          ],
+          "gold": [
+            "EITM-0102",
+            "EITM-0108"
+          ],
+          "missing": [
+            "EITM-0108"
+          ],
+          "extra": [
+            "EITM-0106"
+          ]
+        },
+        "preserved_from": "artifacts/m6_3_evaluation/final/deterministic_scores.json"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-S12",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-S12::C3_seed_local",
+        "scoring_type": "set_equality",
+        "family": "structural",
+        "answerability": "answerable",
+        "delivered_status": "answered_with_qualifications",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": false,
+        "diagnostic_class": "incomplete_or_incorrect_set",
+        "appropriate_abstention": false,
+        "incorrect_abstention": false,
+        "unsupported_operation": false,
+        "generation_failure": false,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": {
+          "exact_match": false,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "undefined_precision": false,
+          "undefined_recall": false,
+          "predicted": [
+            "EITM-0102"
+          ],
+          "gold": [
+            "EITM-0102",
+            "EITM-0108"
+          ],
+          "missing": [
+            "EITM-0108"
+          ],
+          "extra": []
+        },
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "predicted_ids": [
+            "EITM-0062",
+            "EITM-0102"
+          ],
+          "kind": "item",
+          "predicted_ids_before_normalization": [
+            "EITM-0102"
+          ],
+          "normalized_positive_prediction": [
+            "EITM-0102"
+          ],
+          "excluded_from_positive_prediction": [
+            "EITM-0062"
+          ],
+          "normalization_id": "m6.3-s12-seed-local-exclusion-normalization-v1"
+        },
+        "rubric_score": 0.5
+      },
+      "full_answer": "BOM-reachable finished item on pending orders: EITM-0106. The context’s computed result identifies EITM-0106 as the distinct BOM-dependent item reachable from the Helix Basel Campus production item EITM-0102; the pending-orders part is preserved as a constraint in the request, but the assembled context does not provide a canonical pending-order exposure result for EITM-0106.\n\nThe authoritative retrieval result starts from Helix Basel Campus production items affected by incident EINC-001 and, through BOM reachability, yields one distinct dependent finished item: EITM-0106. The supporting path shows a single USED_IN hop from EITM-0102 to EITM-0106. However, the assembled context explicitly marks “appear on pending orders” as an unsupported constraint and does not supply a canonical pending-order membership assertion for EITM-0106, so only the structural BOM-reachability part can be stated with confidence.\n\nReferences: R1, F1, F2, F3, P1\n\nLimitations:\n- The pending-orders exposure check is unsupported in the assembled context.\n- Structural reachability does not by itself confirm operational delay or order status.\n- Semantic seed recall is unknown; absence of additional seeds does not prove no other relevant entities exist.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: result_id_total=1, result_id_in_context=1, result_id_omitted=0",
+      "seed_local_answer": "BOM-reachable finished item identified from the supplied context: EITM-0102. It appears on pending orders EORD-0007, EORD-0011, EORD-0025, EORD-0047, EORD-0050, EORD-0069, EORD-0085, EORD-0097, EORD-0119, EORD-0146, EORD-0184, EORD-0188, EORD-0214, EORD-0230, EORD-0246, EORD-0260, EORD-0283, EORD-0296, and EORD-0297. The context also shows EITM-0062 as produced at Helix Basel Campus, but it is not shown here as appearing on pending orders.\n\nThe assembled context provides canonical PRODUCES support for EITM-0102 at Helix Basel Campus and a set of REQUIRED_BY facts linking EITM-0102 to pending orders. The context does not provide a pending-order link for EITM-0062, so it is not included as appearing on pending orders. The answer is limited to structural reachability and the supplied canonical facts.\n\nReferences: F3, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F2, Q4, Q5, Q6\n\nLimitations:\n- Semantic retrieval completeness is not established.\n- Pending-order exposure for EITM-0062 is not supported in the supplied context.\n- The supplied computed answer is seed-local and not a global exhaustive result.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_status": "answered_with_qualifications",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2267.529,
+        "cost_usd": 0.0082185,
+        "input_tokens": 8180,
+        "output_tokens": 463,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "BOM-reachable finished item identified from the supplied context: EITM-0102. It appears on pending orders EORD-0007, EORD-0011, EORD-0025, EORD-0047, EORD-0050, EORD-0069, EORD-0085, EORD-0097, EORD-0119, EORD-0146, EORD-0184, EORD-0188, EORD-0214, EORD-0230, EORD-0246, EORD-0260, EORD-0283, EORD-0296, and EORD-0297. The context also shows EITM-0062 as produced at Helix Basel Campus, but it is not shown here as appearing on pending orders.",
+          "references": [
+            "F3",
+            "F11",
+            "F12",
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26",
+            "F27",
+            "F28",
+            "F29",
+            "F2"
+          ],
+          "explanation": "The assembled context provides canonical PRODUCES support for EITM-0102 at Helix Basel Campus and a set of REQUIRED_BY facts linking EITM-0102 to pending orders. The context does not provide a pending-order link for EITM-0062, so it is not included as appearing on pending orders. The answer is limited to structural reachability and the supplied canonical facts.",
+          "explanation_references": [
+            "F3",
+            "F11",
+            "F12",
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26",
+            "F27",
+            "F28",
+            "F29",
+            "F2",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "limitations": [
+            "Semantic retrieval completeness is not established.",
+            "Pending-order exposure for EITM-0062 is not supported in the supplied context.",
+            "The supplied computed answer is seed-local and not a global exhaustive result."
+          ],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 24874
+      },
+      "latency_ms": 2278.5,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 17084,
+          "diagnostics": {
+            "assembly_ms": 0.956,
+            "original_retrieval_result_bytes": 51952,
+            "assembled_context_bytes": 17084,
+            "n_facts_retained": 29,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 0,
+            "n_references": 36,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 18,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0,
+              "supporting_evidence": 20
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false,
+            "budget_limitation": true
+          },
+          "n_supporting_facts": 29,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 0
+        },
+        "full": {
+          "assembled_bytes": 13466,
+          "assembled_tokens_estimate": 3367,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0,
+              "supporting_evidence": 4
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-EFAC-000401-EITM-0102-PRODUCES",
+          "FACT-EFAC-001401-EITM-0102-PRODUCES",
+          "FACT-EFAC-003202-EITM-0102-PRODUCES",
+          "FACT-EITM-0088-EITM-0102-USED_IN",
+          "FACT-EITM-0089-EITM-0102-USED_IN",
+          "FACT-EITM-0095-EITM-0102-USED_IN",
+          "FACT-EITM-0100-EITM-0102-USED_IN",
+          "FACT-EITM-0102-EORD-0007-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0011-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0025-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0047-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0050-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0069-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0085-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0097-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0119-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0146-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0184-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0188-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0214-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0230-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0246-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0260-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0283-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0296-REQUIRED_BY",
+          "FACT-EITM-0102-EORD-0297-REQUIRED_BY"
+        ],
+        "shared_facts": [
+          "FACT-EFAC-001101-EITM-0062-PRODUCES",
+          "FACT-EFAC-001101-EITM-0102-PRODUCES",
+          "FACT-EITM-0102-EITM-0106-USED_IN"
+        ],
+        "full_n_paths": 1,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0106"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Both failed; local knowledge and expansion did not yield a strict success.",
+      "limitations": [],
+      "seed_local_rubric_score": 0.5,
+      "seed_local_owner_judgment": {
+        "review_id": "HR-EXP-S12-01",
+        "question_id": "M6Q-S12",
+        "condition": "seed_local",
+        "rubric_score": 0.5,
+        "strict_task_success": false,
+        "rationale": "Recovers one of the two required products.",
+        "judgment_status": "owner_approved_assistant_supported"
+      }
+    },
+    {
+      "question_id": "M6Q-E05",
+      "applicable": true,
+      "pair_class": "full_succeeds_seed_local_fails",
+      "full_primary_score": {
+        "strict_success": true,
+        "rubric_score": 1.0,
+        "diagnostic_class": "strict_success",
+        "set_metrics": null,
+        "preserved_from": "artifacts/m6_3_evaluation/final/deterministic_scores.json"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-E05",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-E05::C3_seed_local",
+        "scoring_type": "provenance_report",
+        "family": "evidence_epistemic",
+        "answerability": "answerable",
+        "delivered_status": "answered_with_qualifications",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": false,
+        "diagnostic_class": "incorrect_abstention",
+        "appropriate_abstention": null,
+        "incorrect_abstention": true,
+        "unsupported_operation": false,
+        "generation_failure": false,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": null,
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "structured": true,
+          "documentary": true,
+          "lt10": true,
+          "lt16": false,
+          "structured_10_attributed": true,
+          "documentary_16_attributed": false,
+          "conflict_recognized": true,
+          "silently_merged": false
+        },
+        "rubric_score": 0.5
+      },
+      "full_answer": "Structured support exists for Nordic Graz Campus producing the target item: the canonical fact F3 states PRODUCES EFAC-000601 -> EITM-0148, where EITM-0148 is the low-noise motor stator. The structured sourcing evidence for that relationship is the procurement record tied to the same fact (E3), and the supported attribute value is lead_time_days = 10. For contrast, EDOC036:A1 is present as a documentary assertion saying Nordic Graz Campus is an established producer of low-noise motor stator, but it is marked disposition: attribute_conflict / withheld for the conflicting 16-day lead-time claim, so it should be treated as related non-accepted context rather than additional positive support. In short: accept F3 with E3 as structured sourcing support; treat EDOC036:A1 as conflicting documentary lead-time context, not as the basis for the production claim.\n\nThe assembled context provides canonical production support for EFAC-000601 producing EITM-0148. The question asks specifically to distinguish structured sourcing from the conflicting documentary lead-time claim in EDOC036. The relevant documentary assertion EDOC036:A1 is explicitly labeled attribute_conflict and withheld as a non-supporting relation, even though it contains the textual claim about Nordic Graz Campus. The structured procurement record tied to the same fact is the accepted support for the production relationship and its lead-time attribute.\n\nReferences: F3, E3, E1, E2\n\nLimitations:\n- EDOC036:A1 is not accepted as positive expansion support because the context marks it attribute_conflict / withheld.\n- The context does not establish exhaustive discovery beyond the retained facts and evidence.\n- Unknown values should be preserved as unknown; do not infer more than the provided canonical support.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: result_id_total=4, result_id_in_context=4, result_id_omitted=0",
+      "seed_local_answer": "Structured sourcing supports that Nordic Graz Campus (EFAC-000601) produces the low-noise motor stator (EITM-0148): the canonical fact F3 states the PRODUCES relationship EFAC-000601 -> EITM-0148, and the supporting structured source E6 maps a procurement sourcing record for EITM-0148 to that fact. The same fact’s attribute support E7 confirms the canonical lead time value of 10 days. In contrast, EDOC036:A1 is retained only as a non-accepted, conflicting documentary lead-time lead: it asserts the same production relationship but is marked disposition attribute_conflict / materialization_status withheld, so it should not be treated as accepted sourcing support. For comparison, the context also includes accepted structured sourcing for other products at the same facility (F1, F2, F4) and a separate documentary corroboration for a different item (E2), but those do not change the accepted support for EITM-0148.\n\nThe question asks for source support while distinguishing accepted structured sourcing from the conflicting documentary claim in EDOC036. The accepted canonical support for Nordic Graz Campus producing low-noise motor stator is the fact node F3, with structured source E6 and attribute support E7. EDOC036:A1 is specifically identified in the retrieved context as a conflicting documentary assertion with attribute_conflict / withheld status, so it is not accepted as positive expansion support, even though it mentions the same facility and product. The answer therefore separates accepted structured sourcing from the non-accepted documentary lead-time claim.\n\nReferences: F3, E6, E7, R1\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Exact vector search ≠ exhaustive semantic discovery.\n- EDOC036:A1 is conflict-marked and withheld, so it is only usable as related non-supporting context.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_status": "answered_with_qualifications",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2546.497,
+        "cost_usd": 0.006594,
+        "input_tokens": 6050,
+        "output_tokens": 457,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "Structured sourcing supports that Nordic Graz Campus (EFAC-000601) produces the low-noise motor stator (EITM-0148): the canonical fact F3 states the PRODUCES relationship EFAC-000601 -> EITM-0148, and the supporting structured source E6 maps a procurement sourcing record for EITM-0148 to that fact. The same fact’s attribute support E7 confirms the canonical lead time value of 10 days. In contrast, EDOC036:A1 is retained only as a non-accepted, conflicting documentary lead-time lead: it asserts the same production relationship but is marked disposition attribute_conflict / materialization_status withheld, so it should not be treated as accepted sourcing support. For comparison, the context also includes accepted structured sourcing for other products at the same facility (F1, F2, F4) and a separate documentary corroboration for a different item (E2), but those do not change the accepted support for EITM-0148.",
+          "references": [
+            "F3",
+            "E6",
+            "E7"
+          ],
+          "explanation": "The question asks for source support while distinguishing accepted structured sourcing from the conflicting documentary claim in EDOC036. The accepted canonical support for Nordic Graz Campus producing low-noise motor stator is the fact node F3, with structured source E6 and attribute support E7. EDOC036:A1 is specifically identified in the retrieved context as a conflicting documentary assertion with attribute_conflict / withheld status, so it is not accepted as positive expansion support, even though it mentions the same facility and product. The answer therefore separates accepted structured sourcing from the non-accepted documentary lead-time claim.",
+          "explanation_references": [
+            "F3",
+            "E6",
+            "E7",
+            "R1"
+          ],
+          "limitations": [
+            "Semantic seed retrieval does not establish exhaustive discovery.",
+            "Exact vector search ≠ exhaustive semantic discovery.",
+            "EDOC036:A1 is conflict-marked and withheld, so it is only usable as related non-supporting context."
+          ],
+          "computed_field_echo": [
+            {
+              "key": "operation",
+              "value": "semantic_graphrag"
+            },
+            {
+              "key": "found",
+              "value": "true"
+            },
+            {
+              "key": "strategy",
+              "value": "semantic_graphrag"
+            }
+          ]
+        },
+        "estimated_prompt_chars": 19577
+      },
+      "latency_ms": 2553.303,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 14015,
+          "diagnostics": {
+            "assembly_ms": 0.61,
+            "original_retrieval_result_bytes": 24111,
+            "assembled_context_bytes": 14015,
+            "n_facts_retained": 6,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 7,
+            "n_references": 20,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 1,
+              "non_accepted_claims": 2,
+              "result_ids": 0,
+              "supporting_evidence": 6
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          },
+          "n_supporting_facts": 6,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 7
+        },
+        "full": {
+          "assembled_bytes": 12385,
+          "assembled_tokens_estimate": 3097,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0,
+              "supporting_evidence": 5
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-EINC-034-EFAC-000601",
+          "FACT-ESUP-0006-EFAC-000601-OPERATES"
+        ],
+        "shared_facts": [
+          "FACT-EFAC-000601-EITM-0049-PRODUCES",
+          "FACT-EFAC-000601-EITM-0106-PRODUCES",
+          "FACT-EFAC-000601-EITM-0148-PRODUCES",
+          "FACT-EFAC-000601-EITM-0159-PRODUCES"
+        ],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0049",
+          "EITM-0106",
+          "EITM-0148",
+          "EITM-0159"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Full condition succeeded where seed-local failed; inspect generation despite overlapping local knowledge.",
+      "limitations": [
+        "Captured full C3 expansion for this question is already local or 1-hop. The pair remains applicable; incremental expansion contribution may be small."
+      ],
+      "seed_local_rubric_score": 0.5,
+      "seed_local_owner_judgment": {
+        "review_id": "HR-EXP-E05-01",
+        "question_id": "M6Q-E05",
+        "condition": "seed_local",
+        "rubric_score": 0.5,
+        "strict_task_success": false,
+        "rationale": "Preserves the structured value and conflict recognition but omits the documentary value.",
+        "judgment_status": "owner_approved_assistant_supported"
+      }
+    },
+    {
+      "question_id": "M6Q-L06",
+      "applicable": true,
+      "pair_class": "both_succeed",
+      "full_primary_score": {
+        "strict_success": true,
+        "rubric_score": 1.0,
+        "diagnostic_class": "strict_success",
+        "set_metrics": null,
+        "preserved_from": "artifacts/m6_3_evaluation/final/deterministic_scores.json"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-L06",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-L06::C3_seed_local",
+        "scoring_type": "fact_plus_attribute",
+        "family": "lookup",
+        "answerability": "answerable",
+        "delivered_status": "answered_with_qualifications",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": true,
+        "diagnostic_class": "strict_success",
+        "appropriate_abstention": null,
+        "incorrect_abstention": null,
+        "unsupported_operation": false,
+        "generation_failure": false,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": null,
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "produces": true,
+          "lead_ok": true,
+          "fac_ok": true,
+          "item_ok": true
+        }
+      },
+      "full_answer": "Yes. Orbit Busan Plant is supported as manufacturing compact magnesium plate, and the supplier announcement quotes a lead time of 37 days.\n\nThe accepted canonical support includes FACT-EFAC-003502-EITM-0163-PRODUCES, which is tied to the statement that Orbit Busan Plant has newly added compact magnesium plate to its range. The same selected assertion also quotes a 37-day fulfillment/lead-time figure for that item. The retrieval context also includes a broader facility production result with multiple items and lead times, but the direct match for compact magnesium plate is the 37-day entry.\n\nReferences: F6, E2, E3\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of additional seeds does not prove no other relevant entities exist.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\nAuthoritative computed values: result_id_total=7, result_id_in_context=7, result_id_omitted=0",
+      "seed_local_answer": "Yes. Orbit Busan Plant is supported as manufacturing compact magnesium plate, and the supplier announcement quotes a lead time of 37 days.\n\nThe accepted canonical support in the assembled context includes the PRODUCES fact for Orbit Busan Plant -> compact magnesium plate, with documentary evidence stating: \"Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days.\"\n\nReferences: F6, E2, R1\n\nLimitations:\n- The retrieval context is seed-local and does not establish exhaustive discovery beyond the selected/retained items.\n- Semantic seed retrieval does not prove absence of other relevant claims.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_status": "answered_with_qualifications",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 1359.943,
+        "cost_usd": 0.0052875000000000005,
+        "input_tokens": 6018,
+        "output_tokens": 172,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "Yes. Orbit Busan Plant is supported as manufacturing compact magnesium plate, and the supplier announcement quotes a lead time of 37 days.",
+          "references": [
+            "F6",
+            "E2",
+            "R1"
+          ],
+          "explanation": "The accepted canonical support in the assembled context includes the PRODUCES fact for Orbit Busan Plant -> compact magnesium plate, with documentary evidence stating: \"Newly added to the range at Orbit Busan Plant: compact magnesium plate. Orders are typically fulfilled within 37 days.\"",
+          "explanation_references": [
+            "F6",
+            "E2",
+            "R1"
+          ],
+          "limitations": [
+            "The retrieval context is seed-local and does not establish exhaustive discovery beyond the selected/retained items.",
+            "Semantic seed retrieval does not prove absence of other relevant claims."
+          ],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 19123
+      },
+      "latency_ms": 1363.993,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 13433,
+          "diagnostics": {
+            "assembly_ms": 0.736,
+            "original_retrieval_result_bytes": 29560,
+            "assembled_context_bytes": 13433,
+            "n_facts_retained": 10,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 5,
+            "n_references": 22,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 1,
+              "non_accepted_claims": 1,
+              "result_ids": 0,
+              "supporting_evidence": 14
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          },
+          "n_supporting_facts": 10,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 5
+        },
+        "full": {
+          "assembled_bytes": 12613,
+          "assembled_tokens_estimate": 3154,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0,
+              "supporting_evidence": 11
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [
+          "FACT-EINC-011-EFAC-003502",
+          "FACT-EINC-014-EFAC-003502",
+          "FACT-ESUP-0035-EFAC-003502-OPERATES"
+        ],
+        "shared_facts": [
+          "FACT-EFAC-003502-EITM-0014-PRODUCES",
+          "FACT-EFAC-003502-EITM-0027-PRODUCES",
+          "FACT-EFAC-003502-EITM-0051-PRODUCES",
+          "FACT-EFAC-003502-EITM-0061-PRODUCES",
+          "FACT-EFAC-003502-EITM-0112-PRODUCES",
+          "FACT-EFAC-003502-EITM-0163-PRODUCES",
+          "FACT-EFAC-003502-EITM-0171-PRODUCES"
+        ],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [
+          "EITM-0014",
+          "EITM-0027",
+          "EITM-0051",
+          "EITM-0061",
+          "EITM-0112",
+          "EITM-0163",
+          "EITM-0171"
+        ],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Both conditions succeeded; local knowledge was sufficient for this delivered answer.",
+      "limitations": [
+        "Captured full C3 expansion for this question is already local or 1-hop. The pair remains applicable; incremental expansion contribution may be small."
+      ]
+    },
+    {
+      "question_id": "M6Q-M08",
+      "applicable": true,
+      "pair_class": "full_succeeds_seed_local_fails",
+      "full_primary_score": {
+        "strict_success": true,
+        "rubric_score": 1.0,
+        "diagnostic_class": "strict_success",
+        "set_metrics": {
+          "exact_match": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "undefined_precision": false,
+          "undefined_recall": false,
+          "predicted": [
+            "EDOC008",
+            "EDOC010",
+            "EDOC078",
+            "EDOC082"
+          ],
+          "gold": [
+            "EDOC008",
+            "EDOC010",
+            "EDOC078",
+            "EDOC082"
+          ],
+          "missing": [],
+          "extra": []
+        },
+        "preserved_from": "artifacts/m6_3_evaluation/final/deterministic_scores.json"
+      },
+      "seed_local_score": {
+        "question_id": "M6Q-M08",
+        "system_id": "C3_seed_local",
+        "response_id": "M6Q-M08::C3_seed_local",
+        "scoring_type": "set_equality_bounded",
+        "family": "semantic",
+        "answerability": "answerable",
+        "delivered_status": "generation_invalid",
+        "deterministic": true,
+        "needs_human_review": false,
+        "review_reason": null,
+        "strict_success": false,
+        "diagnostic_class": "generation_failure",
+        "appropriate_abstention": false,
+        "incorrect_abstention": false,
+        "unsupported_operation": false,
+        "generation_failure": true,
+        "explicit_empty_set": false,
+        "unknown_value_handled": null,
+        "set_metrics": {
+          "exact_match": false,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "undefined_precision": true,
+          "undefined_recall": false,
+          "predicted": [],
+          "gold": [
+            "EDOC008",
+            "EDOC010",
+            "EDOC078",
+            "EDOC082"
+          ],
+          "missing": [
+            "EDOC008",
+            "EDOC010",
+            "EDOC078",
+            "EDOC082"
+          ],
+          "extra": []
+        },
+        "numeric": null,
+        "notes": [],
+        "extracted": {
+          "predicted_ids": [],
+          "kind": "document"
+        },
+        "rubric_score": 0.0
+      },
+      "full_answer": "No supplier documents meeting the date range and topic constraints were returned as positive canonical results in the assembled context. The retrieval trace indicates four related supplier-document assertions about Orbit Busan Plant, but they were not yielded as positive canonical seeds or accepted supporting facts.\n\nThe assembled context reports retrieval_found=true but empty_result_set=true, with no supporting facts, paths, or evidence retained. It does list four selected supplier-document assertions (EDOC078, EDOC010, EDOC082, EDOC008), but the trace distinguishes semantic relevance from epistemic acceptance and shows that only one claim was materialized as accepted while the overall aggregated answer says there were no positive canonical seeds after epistemic filtering. Because the question asks which supplier documents discuss Orbit Busan Plant's production footprint or production-line claims, and the assembled context does not provide a positive canonical result set for that query, the result must be treated as empty/insufficient rather than confirmed exhaustive.\n\nReferences: R1, Q1, Q3, Q4, Q5, Q6\n\nLimitations:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+      "seed_local_answer": "Computed retrieval result for operation `semantic_graphrag`.\nMandatory qualifications:\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.\n\n[Generation rejected; deterministic fallback used. Issues: non_accepted_claim_as_answer_support:N1; non_accepted_claim_as_answer_support:N2; missing_mandatory_qualification_in_generation:Exact vector search ≠ exhaustive semantic discov; missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti; missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin; missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as; missing_mandatory_qualification_in_generation:Semantic seed retrieval does not establish exhau; missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed]",
+      "seed_local_status": "generation_invalid",
+      "cost": {
+        "cache_status": "miss_paid",
+        "latency_ms": 2408.16,
+        "cost_usd": 0.00550575,
+        "input_tokens": 5007,
+        "output_tokens": 389,
+        "kind": "answer_gen",
+        "raw": {
+          "status": "answered_with_qualifications",
+          "answer": "The supplier documents in the retrieved context are EDOC078, EDOC010, EDOC082, and EDOC008. They discuss Orbit Busan Plant’s production footprint or production-line claims, but two are non-accepted/related context rather than accepted canonical support: EDOC078 (planned/conditional; own production lines) and EDOC010 (attribute conflict; output continues to include ball bearing, precision type). EDOC082 (continues to produce relay switch, stainless type) is corroborating support, and EDOC008 (newly added compact magnesium plate) is accepted support. The context does not establish that this is an exhaustive set of all such supplier documents in the date range.",
+          "references": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "N1",
+            "N2",
+            "Q1",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "explanation": "I used only the retrieved supplier-document assertions in the supplied context. The selected documents are within the requested date window and concern Orbit Busan Plant production footprint or production-line claims. I distinguished accepted/corroborating support from excluded/non-accepted claims per the provided dispositions and materialization statuses. The retrieval context explicitly says semantic seed recall is unknown and not exhaustive, so I cannot claim completeness.",
+          "explanation_references": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "N1",
+            "N2",
+            "Q1",
+            "Q4",
+            "Q5",
+            "Q6"
+          ],
+          "limitations": [
+            "Exact vector search does not establish exhaustive discovery.",
+            "Semantic seed recall is unknown; absence of additional seeds does not prove there are no more relevant documents.",
+            "The context contains no explicit publication dates for the four documents beyond the retrieval filter, so I cannot independently verify dates from source prose.",
+            "Two retrieved documents are non-accepted/related context rather than accepted canonical support."
+          ],
+          "computed_field_echo": []
+        },
+        "estimated_prompt_chars": 16833
+      },
+      "latency_ms": 2412.721,
+      "context": {
+        "seed_local": {
+          "assembled_bytes": 12647,
+          "diagnostics": {
+            "assembly_ms": 0.163,
+            "original_retrieval_result_bytes": 13598,
+            "assembled_context_bytes": 12647,
+            "n_facts_retained": 0,
+            "n_paths_retained": 0,
+            "n_evidence_retained": 4,
+            "n_references": 13,
+            "policy_version": "m5.4-context-assemble-v1"
+          },
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          },
+          "n_supporting_facts": 0,
+          "n_supporting_paths": 0,
+          "n_supporting_evidence": 4
+        },
+        "full": {
+          "assembled_bytes": 7620,
+          "assembled_tokens_estimate": 1905,
+          "truncation": {
+            "result_ids_truncated": false,
+            "omitted_result_id_count": 0,
+            "omitted_units": {
+              "facts": 0,
+              "paths": 0,
+              "evidence": 0,
+              "alternate_claims": 0,
+              "non_accepted_claims": 0,
+              "result_ids": 0
+            },
+            "paths_exhaustive": null,
+            "context_truncated_flag": false,
+            "result_truncated_flag": false
+          }
+        }
+      },
+      "knowledge_delta": {
+        "facts_only_in_full": [],
+        "facts_only_in_seed_local": [],
+        "shared_facts": [],
+        "full_n_paths": 0,
+        "seed_local_n_paths": 0,
+        "full_computed_ids": [],
+        "seed_local_has_computed_expansion_ids": false
+      },
+      "mechanism": "Full condition succeeded where seed-local failed; inspect generation despite overlapping local knowledge.",
+      "limitations": [
+        "Captured full C3 had no positive canonical seeds after epistemic filtering. The empty-seed outcome is retained as an applicable poor/empty result, not dropped."
+      ],
+      "seed_local_rubric_score": 0.0,
+      "seed_local_owner_judgment": {
+        "review_id": "HR-EXP-M08-01",
+        "question_id": "M6Q-M08",
+        "condition": "seed_local",
+        "rubric_score": 0.0,
+        "strict_task_success": false,
+        "rationale": "The delivered fallback does not identify the required documents. Rejected raw generation is not credited as the delivered answer.",
+        "judgment_status": "owner_approved_assistant_supported"
+      }
+    }
+  ],
+  "m07_full_condition_correction": "m6.3-m07-order-set-v1",
+  "s12_seed_local_normalization": "m6.3-s12-seed-local-exclusion-normalization-v1"
+}

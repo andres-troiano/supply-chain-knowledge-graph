@@ -1,0 +1,794 @@
+{
+  "schema_version": "m6.3-expansion-seed-local-1.0.0",
+  "question_id": "M6Q-E05",
+  "condition": "seed_local",
+  "question_text": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+      "semantic_subquery": "Source support for whether Nordic Graz Campus produces low-noise motor stator, and to distinguish structured sourcing evidence from the conflicting documentary lead-time claim in EDOC036.",
+      "requested_seed_type": "Facility",
+      "structural_operation": "facility_production",
+      "filters": {
+        "facility": "Nordic Graz Campus",
+        "product": "low-noise motor stator"
+      },
+      "constraints": [
+        "distinguish structured sourcing from conflicting documentary lead-time claim in EDOC036"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [
+        "User asks for source support / evidence rather than a dependency traversal.",
+        "EDOC036 appears to be a documentary claim that may conflict with structured sourcing; preserve as a comparison constraint."
+      ],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "EDOC036:A1 is the direct structured sourcing assertion for Nordic Graz Campus producing low-noise motor stator; it also contains the conflicting 16-day lead-time claim mentioned in the question.",
+        "EFAC-000601 identifies the specific facility named in the assertion.",
+        "EITM-0148 identifies the product type low-noise motor stator.",
+        "ESUP-0006 is related as the operator of the facility, but the question centers on facility production support rather than supplier identity.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "assertion:EDOC036:A1",
+        "entity:Facility:EFAC-000601",
+        "entity:Item:EITM-0148"
+      ],
+      "ambiguous_unit_ids": [
+        "entity:Supplier:ESUP-0006"
+      ]
+    },
+    "seeds": [
+      {
+        "entity_type": "Facility",
+        "entity_id": "EFAC-000601",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Facility:EFAC-000601"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 1
+  },
+  "knowledge": {
+    "n_seeds": 1,
+    "seed_ids": [
+      "Facility:EFAC-000601"
+    ],
+    "n_matched_assertions": 1,
+    "n_excluded_claims": 1,
+    "local_entity_ids": [
+      "EFAC-000601",
+      "EINC-034",
+      "EITM-0049",
+      "EITM-0106",
+      "EITM-0148",
+      "EITM-0159",
+      "ESUP-0006"
+    ],
+    "local_fact_ids": [
+      "FACT-EFAC-000601-EITM-0049-PRODUCES",
+      "FACT-EFAC-000601-EITM-0106-PRODUCES",
+      "FACT-EFAC-000601-EITM-0148-PRODUCES",
+      "FACT-EFAC-000601-EITM-0159-PRODUCES",
+      "FACT-EINC-034-EFAC-000601",
+      "FACT-ESUP-0006-EFAC-000601-OPERATES"
+    ],
+    "n_local_facts": 6,
+    "n_evidence": 13,
+    "n_non_accepted": 2,
+    "n_alternate": 1,
+    "omitted_local_facts": 0,
+    "missing_entities": [],
+    "paths": 0
+  },
+  "assembled_generation_context": {
+    "policy_version": "m5.4-context-assemble-v1",
+    "strategy": "semantic_graphrag",
+    "question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+    "computed_results": {
+      "operation": "semantic_graphrag",
+      "found": true,
+      "strategy": "semantic_graphrag",
+      "payload": {
+        "strategy": "semantic_graphrag",
+        "interpretation": {
+          "original_question": "Provide source support for Nordic Graz Campus producing low-noise motor stator, distinguishing structured sourcing from the conflicting documentary lead-time claim in EDOC036.",
+          "semantic_subquery": "Source support for whether Nordic Graz Campus produces low-noise motor stator, and to distinguish structured sourcing evidence from the conflicting documentary lead-time claim in EDOC036.",
+          "requested_seed_type": "Facility",
+          "structural_operation": "facility_production",
+          "filters": {
+            "facility": "Nordic Graz Campus",
+            "product": "low-noise motor stator"
+          },
+          "constraints": [
+            "distinguish structured sourcing from conflicting documentary lead-time claim in EDOC036"
+          ],
+          "unsupported_constraints": [],
+          "max_bom_depth": null,
+          "top_k_entities": null,
+          "top_k_assertions": null,
+          "ambiguous": false,
+          "unresolved": false,
+          "unsupported": false,
+          "notes": [
+            "User asks for source support / evidence rather than a dependency traversal.",
+            "EDOC036 appears to be a documentary claim that may conflict with structured sourcing; preserve as a comparison constraint."
+          ],
+          "source": "llm"
+        },
+        "selection": {
+          "mode": "llm_relevance",
+          "status": "selected",
+          "notes": [
+            "EDOC036:A1 is the direct structured sourcing assertion for Nordic Graz Campus producing low-noise motor stator; it also contains the conflicting 16-day lead-time claim mentioned in the question.",
+            "EFAC-000601 identifies the specific facility named in the assertion.",
+            "EITM-0148 identifies the product type low-noise motor stator.",
+            "ESUP-0006 is related as the operator of the facility, but the question centers on facility production support rather than supplier identity.",
+            "Relevance selection cannot modify canonical identities or construction decisions.",
+            "Semantic relevance is distinct from epistemic acceptance."
+          ],
+          "invented_rejected": [],
+          "selected_unit_ids": [
+            "assertion:EDOC036:A1",
+            "entity:Facility:EFAC-000601",
+            "entity:Item:EITM-0148"
+          ],
+          "ambiguous_unit_ids": [
+            "entity:Supplier:ESUP-0006"
+          ]
+        },
+        "seeds": [
+          {
+            "entity_type": "Facility",
+            "entity_id": "EFAC-000601",
+            "source": "entity_hit",
+            "matched_unit_ids": [
+              "entity:Facility:EFAC-000601"
+            ],
+            "matched_fact_ids": [],
+            "matched_predicates": [],
+            "matched_assertion_uids": [],
+            "notes": []
+          }
+        ],
+        "matched_assertions": [
+          {
+            "assertion_uid": "EDOC036:A1",
+            "document_id": "EDOC036",
+            "predicate": "PRODUCES",
+            "polarity": "positive",
+            "modality": "asserted",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_canonical_id": "EFAC-000601",
+            "object_canonical_id": "EITM-0148",
+            "unit_id": "assertion:EDOC036:A1",
+            "evidence_quotes": [
+              "Nordic Graz Campus remains an established producer of low-noise motor stator.",
+              "Lead time for this item: 16 days."
+            ]
+          }
+        ],
+        "excluded_claims": [
+          {
+            "assertion_uid": "EDOC036:A1",
+            "reason": "disposition:attribute_conflict",
+            "disposition": "attribute_conflict",
+            "support_role": "relates_non_supporting",
+            "materialization_status": "withheld",
+            "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "subject_id": "EFAC-000601",
+            "object_id": "EITM-0148",
+            "metadata": {
+              "predicate": "PRODUCES",
+              "polarity": "positive",
+              "modality": "asserted",
+              "unit_id": "assertion:EDOC036:A1",
+              "note": "Retrievable as non-accepted/related context; not a positive expansion seed."
+            }
+          }
+        ],
+        "unsupported_mapping_cases": [],
+        "seed_mapping_notes": [
+          "Semantic relevance ≠ epistemic acceptance.",
+          "Positive expansion requires support_role=supports and materialization_status in {accepted, corroboration_only}.",
+          "entity_hit_filtered_by_seed_type:Item:EITM-0148"
+        ],
+        "aggregated_answer": {
+          "operation": "facility_production",
+          "seed_local": true,
+          "extended_expansion": false,
+          "local_entity_ids": [
+            "EFAC-000601",
+            "EINC-034",
+            "EITM-0049",
+            "EITM-0106",
+            "EITM-0148",
+            "EITM-0159",
+            "ESUP-0006"
+          ],
+          "local_fact_ids": [
+            "FACT-EFAC-000601-EITM-0049-PRODUCES",
+            "FACT-EFAC-000601-EITM-0106-PRODUCES",
+            "FACT-EFAC-000601-EITM-0148-PRODUCES",
+            "FACT-EFAC-000601-EITM-0159-PRODUCES",
+            "FACT-EINC-034-EFAC-000601",
+            "FACT-ESUP-0006-EFAC-000601-OPERATES"
+          ],
+          "note": "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+        }
+      },
+      "counts": {}
+    },
+    "supporting_facts": [
+      {
+        "ref_id": "F1",
+        "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000601",
+        "object_id": "EITM-0049",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 9
+        }
+      },
+      {
+        "ref_id": "F2",
+        "fact_id": "FACT-EFAC-000601-EITM-0106-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000601",
+        "object_id": "EITM-0106",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 10
+        }
+      },
+      {
+        "ref_id": "F3",
+        "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000601",
+        "object_id": "EITM-0148",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 10
+        }
+      },
+      {
+        "ref_id": "F4",
+        "fact_id": "FACT-EFAC-000601-EITM-0159-PRODUCES",
+        "predicate": "PRODUCES",
+        "subject_id": "EFAC-000601",
+        "object_id": "EITM-0159",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {
+          "lead_time_days": 37
+        }
+      },
+      {
+        "ref_id": "F5",
+        "fact_id": "FACT-EINC-034-EFAC-000601",
+        "predicate": "AFFECTS",
+        "subject_id": "EINC-034",
+        "object_id": "EFAC-000601",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      },
+      {
+        "ref_id": "F6",
+        "fact_id": "FACT-ESUP-0006-EFAC-000601-OPERATES",
+        "predicate": "OPERATES",
+        "subject_id": "ESUP-0006",
+        "object_id": "EFAC-000601",
+        "relationship_exists": true,
+        "canonical_fact_node_exists": true,
+        "relationship_attributes": {}
+      }
+    ],
+    "supporting_paths": [],
+    "supporting_evidence": [
+      {
+        "ref_id": "E1",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-459695:EITM-0049",
+          "content_json": "{\"item_code\": \"EITM-0049\", \"production_lead_time_days\": 9, \"site_id\": \"PS-459695\"}",
+          "mapping_canonical_id": "EITM-0049",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E2",
+        "evidence_id": "asrt:EDOC059:A1",
+        "kind": "documentary_assertion",
+        "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "decision_uid": "DEC-EDOC059:A1",
+          "disposition": "eligible_relationship_corroboration",
+          "reason_codes_json": "[\"relationship_corroboration\"]",
+          "policy_version": "m4.1-promotion-1.0.0",
+          "assertion_uid": "EDOC059:A1",
+          "predicate": "PRODUCES",
+          "polarity": "positive",
+          "modality": "asserted",
+          "temporal_scope": "current_at_publication",
+          "source_stance": "endorsed",
+          "evidence_spans_json": "[{\"end\": 117, \"quote\": \"Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.\", \"start\": 34}]",
+          "document_id": "EDOC059",
+          "content_hash": "89579530d19d81918d265338fd70208a4e2fc796398a81b316eae371f7d41dad",
+          "title": "Operations and sourcing update",
+          "resolved_evidence_spans": [
+            {
+              "quote": "Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.",
+              "start": 34,
+              "end": 117,
+              "resolution": "span_resolved"
+            }
+          ],
+          "evidence_spans": [
+            {
+              "end": 117,
+              "quote": "Supply of silicone sheet, stainless type continues to come from Nordic Graz Campus.",
+              "start": 34
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E3",
+        "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0049-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-000601-EITM-0049-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 9,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0049-PRODUCES-lead_time_days-9",
+          "value": "9",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0049\", \"production_lead_time_days\": 9, \"site_id\": \"PS-459695\"}",
+              "record_key": "PS-459695:EITM-0049",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0049",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E4",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-000601-EITM-0106-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-459695:EITM-0106",
+          "content_json": "{\"item_code\": \"EITM-0106\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+          "mapping_canonical_id": "EITM-0106",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E5",
+        "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0106-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-000601-EITM-0106-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 10,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0106-PRODUCES-lead_time_days-10",
+          "value": "10",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0106\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+              "record_key": "PS-459695:EITM-0106",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0106",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      },
+      {
+        "ref_id": "E6",
+        "evidence_id": "src:SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148",
+        "kind": "structured_source",
+        "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+        "attribute_name": null,
+        "supports_canonical_attribute": null,
+        "payload": {
+          "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148",
+          "source_system": "procurement",
+          "record_type": "sourcing",
+          "record_key": "PS-459695:EITM-0148",
+          "content_json": "{\"item_code\": \"EITM-0148\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+          "mapping_canonical_id": "EITM-0148",
+          "mapping_method": null,
+          "mapping_reason": null
+        }
+      },
+      {
+        "ref_id": "E7",
+        "evidence_id": "attr-support:FACT-EFAC-000601-EITM-0148-PRODUCES:lead_time_days:None",
+        "kind": "attribute_support",
+        "fact_id": "FACT-EFAC-000601-EITM-0148-PRODUCES",
+        "attribute_name": "lead_time_days",
+        "supports_canonical_attribute": true,
+        "payload": {
+          "canonical_value": 10,
+          "attr_fact_id": "ATTR-fact-FACT-EFAC-000601-EITM-0148-PRODUCES-lead_time_days-10",
+          "value": "10",
+          "value_type": "int",
+          "matches_canonical": true,
+          "decision_evidence": [],
+          "structured_evidence": [
+            {
+              "content_json": "{\"item_code\": \"EITM-0148\", \"production_lead_time_days\": 10, \"site_id\": \"PS-459695\"}",
+              "record_key": "PS-459695:EITM-0148",
+              "record_uid": "SRC-m6_development-procurement-sourcing-PS-459695:EITM-0148",
+              "kind": "source_record",
+              "source_system": "procurement"
+            }
+          ]
+        }
+      }
+    ],
+    "alternate_claims": [],
+    "non_accepted_claims": [],
+    "qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer."
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 1,
+        "non_accepted_claims": 2,
+        "result_ids": 0,
+        "supporting_evidence": 6
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "included_result_ids": [],
+    "omitted_result_ids": [],
+    "omitted_units": {
+      "facts": 0,
+      "paths": 0,
+      "evidence": 0,
+      "alternate_claims": 1,
+      "non_accepted_claims": 2,
+      "result_ids": 0,
+      "supporting_evidence": 6
+    },
+    "budget": {
+      "max_context_tokens": 3500,
+      "estimated_context_tokens": 3126,
+      "token_estimator": "chars_div_4",
+      "token_estimator_limitation": "chars/4 approximation; excludes system prompt, schema, and provider framing.",
+      "notes": [
+        "budget_trimmed:alternate_claims:removed=1",
+        "budget_trimmed:non_accepted_claims:removed=1",
+        "budget_trimmed:non_accepted_claims:removed=1",
+        "budget_trimmed:supporting_evidence:removed=6"
+      ]
+    },
+    "answerability": {
+      "retrieval_found": true,
+      "empty_result_set": false,
+      "execution_outcome": null,
+      "validation_outcome": null,
+      "generation_status": "llm",
+      "global_semantic_completeness": "not_established",
+      "semantic_seed_recall": "unknown",
+      "provenance_availability": "full",
+      "context_truncated": false,
+      "result_truncated": false
+    },
+    "diagnostics": {
+      "assembly_ms": 1.9,
+      "original_retrieval_result_bytes": 24111,
+      "assembled_context_bytes": 14015,
+      "n_facts_retained": 6,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 7,
+      "n_references": 20,
+      "policy_version": "m5.4-context-assemble-v1"
+    }
+  },
+  "raw_generation": {
+    "status": "answered_with_qualifications",
+    "answer": "Structured sourcing supports that Nordic Graz Campus (EFAC-000601) produces the low-noise motor stator (EITM-0148): the canonical fact F3 states the PRODUCES relationship EFAC-000601 -> EITM-0148, and the supporting structured source E6 maps a procurement sourcing record for EITM-0148 to that fact. The same fact’s attribute support E7 confirms the canonical lead time value of 10 days. In contrast, EDOC036:A1 is retained only as a non-accepted, conflicting documentary lead-time lead: it asserts the same production relationship but is marked disposition attribute_conflict / materialization_status withheld, so it should not be treated as accepted sourcing support. For comparison, the context also includes accepted structured sourcing for other products at the same facility (F1, F2, F4) and a separate documentary corroboration for a different item (E2), but those do not change the accepted support for EITM-0148.",
+    "references": [
+      "F3",
+      "E6",
+      "E7"
+    ],
+    "explanation": "The question asks for source support while distinguishing accepted structured sourcing from the conflicting documentary claim in EDOC036. The accepted canonical support for Nordic Graz Campus producing low-noise motor stator is the fact node F3, with structured source E6 and attribute support E7. EDOC036:A1 is specifically identified in the retrieved context as a conflicting documentary assertion with attribute_conflict / withheld status, so it is not accepted as positive expansion support, even though it mentions the same facility and product. The answer therefore separates accepted structured sourcing from the non-accepted documentary lead-time claim.",
+    "explanation_references": [
+      "F3",
+      "E6",
+      "E7",
+      "R1"
+    ],
+    "limitations": [
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "EDOC036:A1 is conflict-marked and withheld, so it is only usable as related non-supporting context."
+    ],
+    "computed_field_echo": {
+      "operation": "semantic_graphrag",
+      "found": "true",
+      "strategy": "semantic_graphrag"
+    },
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "Structured sourcing supports that Nordic Graz Campus (EFAC-000601) produces the low-noise motor stator (EITM-0148): the canonical fact F3 states the PRODUCES relationship EFAC-000601 -> EITM-0148, and the supporting structured source E6 maps a procurement sourcing record for EITM-0148 to that fact. The same fact’s attribute support E7 confirms the canonical lead time value of 10 days. In contrast, EDOC036:A1 is retained only as a non-accepted, conflicting documentary lead-time lead: it asserts the same production relationship but is marked disposition attribute_conflict / materialization_status withheld, so it should not be treated as accepted sourcing support. For comparison, the context also includes accepted structured sourcing for other products at the same facility (F1, F2, F4) and a separate documentary corroboration for a different item (E2), but those do not change the accepted support for EITM-0148.",
+      "references": [
+        "F3",
+        "E6",
+        "E7"
+      ],
+      "explanation": "The question asks for source support while distinguishing accepted structured sourcing from the conflicting documentary claim in EDOC036. The accepted canonical support for Nordic Graz Campus producing low-noise motor stator is the fact node F3, with structured source E6 and attribute support E7. EDOC036:A1 is specifically identified in the retrieved context as a conflicting documentary assertion with attribute_conflict / withheld status, so it is not accepted as positive expansion support, even though it mentions the same facility and product. The answer therefore separates accepted structured sourcing from the non-accepted documentary lead-time claim.",
+      "explanation_references": [
+        "F3",
+        "E6",
+        "E7",
+        "R1"
+      ],
+      "limitations": [
+        "Semantic seed retrieval does not establish exhaustive discovery.",
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "EDOC036:A1 is conflict-marked and withheld, so it is only usable as related non-supporting context."
+      ],
+      "computed_field_echo": [
+        {
+          "key": "operation",
+          "value": "semantic_graphrag"
+        },
+        {
+          "key": "found",
+          "value": "true"
+        },
+        {
+          "key": "strategy",
+          "value": "semantic_graphrag"
+        }
+      ]
+    },
+    "source": "llm",
+    "prompt_version": "m5.4-answer-gen-v1"
+  },
+  "validation": {
+    "schema_valid": true,
+    "references_valid": true,
+    "computed_fields_consistent": true,
+    "mandatory_qualifications_preserved": false,
+    "status_consistent_with_retrieval": true,
+    "truncation_disclosed": true,
+    "used_generated_answer": true,
+    "used_deterministic_fallback": false,
+    "semantic_entailment": "not_assessed",
+    "issues": [
+      "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+      "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+      "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+      "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+    ],
+    "notes": [
+      "Validation checks schema/references/computed echoes/mandatory quals.",
+      "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+      "validation_ms=0.038"
+    ]
+  },
+  "final_answer_text": "Structured sourcing supports that Nordic Graz Campus (EFAC-000601) produces the low-noise motor stator (EITM-0148): the canonical fact F3 states the PRODUCES relationship EFAC-000601 -> EITM-0148, and the supporting structured source E6 maps a procurement sourcing record for EITM-0148 to that fact. The same fact’s attribute support E7 confirms the canonical lead time value of 10 days. In contrast, EDOC036:A1 is retained only as a non-accepted, conflicting documentary lead-time lead: it asserts the same production relationship but is marked disposition attribute_conflict / materialization_status withheld, so it should not be treated as accepted sourcing support. For comparison, the context also includes accepted structured sourcing for other products at the same facility (F1, F2, F4) and a separate documentary corroboration for a different item (E2), but those do not change the accepted support for EITM-0148.\n\nThe question asks for source support while distinguishing accepted structured sourcing from the conflicting documentary claim in EDOC036. The accepted canonical support for Nordic Graz Campus producing low-noise motor stator is the fact node F3, with structured source E6 and attribute support E7. EDOC036:A1 is specifically identified in the retrieved context as a conflicting documentary assertion with attribute_conflict / withheld status, so it is not accepted as positive expansion support, even though it mentions the same facility and product. The answer therefore separates accepted structured sourcing from the non-accepted documentary lead-time claim.\n\nReferences: F3, E6, E7, R1\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Exact vector search ≠ exhaustive semantic discovery.\n- EDOC036:A1 is conflict-marked and withheld, so it is only usable as related non-supporting context.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "rendered": {
+    "text": "Structured sourcing supports that Nordic Graz Campus (EFAC-000601) produces the low-noise motor stator (EITM-0148): the canonical fact F3 states the PRODUCES relationship EFAC-000601 -> EITM-0148, and the supporting structured source E6 maps a procurement sourcing record for EITM-0148 to that fact. The same fact’s attribute support E7 confirms the canonical lead time value of 10 days. In contrast, EDOC036:A1 is retained only as a non-accepted, conflicting documentary lead-time lead: it asserts the same production relationship but is marked disposition attribute_conflict / materialization_status withheld, so it should not be treated as accepted sourcing support. For comparison, the context also includes accepted structured sourcing for other products at the same facility (F1, F2, F4) and a separate documentary corroboration for a different item (E2), but those do not change the accepted support for EITM-0148.\n\nThe question asks for source support while distinguishing accepted structured sourcing from the conflicting documentary claim in EDOC036. The accepted canonical support for Nordic Graz Campus producing low-noise motor stator is the fact node F3, with structured source E6 and attribute support E7. EDOC036:A1 is specifically identified in the retrieved context as a conflicting documentary assertion with attribute_conflict / withheld status, so it is not accepted as positive expansion support, even though it mentions the same facility and product. The answer therefore separates accepted structured sourcing from the non-accepted documentary lead-time claim.\n\nReferences: F3, E6, E7, R1\n\nLimitations:\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Exact vector search ≠ exhaustive semantic discovery.\n- EDOC036:A1 is conflict-marked and withheld, so it is only usable as related non-supporting context.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+    "status": "answered_with_qualifications",
+    "references_cited": [
+      "F3",
+      "E6",
+      "E7",
+      "R1"
+    ],
+    "mandatory_qualifications": [
+      "Exact vector search ≠ exhaustive semantic discovery.",
+      "Similarity scores are not calibrated probabilities.",
+      "Excluded claims remain available without creating positive expansion seeds.",
+      "Seed-local condition: selected seeds, matched assertions, entity cards, directly incident canonical facts, and associated evidence. No multi-hop expansion or global computed answer.",
+      "Semantic seed retrieval does not establish exhaustive discovery.",
+      "Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+    ],
+    "computed_values_injected": {},
+    "presentation": "generated"
+  },
+  "diagnostics": {
+    "assembly": {
+      "assembly_ms": 1.9,
+      "original_retrieval_result_bytes": 24111,
+      "assembled_context_bytes": 14015,
+      "n_facts_retained": 6,
+      "n_paths_retained": 0,
+      "n_evidence_retained": 7,
+      "n_references": 20,
+      "policy_version": "m5.4-context-assemble-v1"
+    },
+    "generation": {
+      "cache_status": "miss_paid",
+      "latency_ms": 2546.497,
+      "cost_usd": 0.006594,
+      "input_tokens": 6050,
+      "output_tokens": 457,
+      "kind": "answer_gen",
+      "raw": {
+        "status": "answered_with_qualifications",
+        "answer": "Structured sourcing supports that Nordic Graz Campus (EFAC-000601) produces the low-noise motor stator (EITM-0148): the canonical fact F3 states the PRODUCES relationship EFAC-000601 -> EITM-0148, and the supporting structured source E6 maps a procurement sourcing record for EITM-0148 to that fact. The same fact’s attribute support E7 confirms the canonical lead time value of 10 days. In contrast, EDOC036:A1 is retained only as a non-accepted, conflicting documentary lead-time lead: it asserts the same production relationship but is marked disposition attribute_conflict / materialization_status withheld, so it should not be treated as accepted sourcing support. For comparison, the context also includes accepted structured sourcing for other products at the same facility (F1, F2, F4) and a separate documentary corroboration for a different item (E2), but those do not change the accepted support for EITM-0148.",
+        "references": [
+          "F3",
+          "E6",
+          "E7"
+        ],
+        "explanation": "The question asks for source support while distinguishing accepted structured sourcing from the conflicting documentary claim in EDOC036. The accepted canonical support for Nordic Graz Campus producing low-noise motor stator is the fact node F3, with structured source E6 and attribute support E7. EDOC036:A1 is specifically identified in the retrieved context as a conflicting documentary assertion with attribute_conflict / withheld status, so it is not accepted as positive expansion support, even though it mentions the same facility and product. The answer therefore separates accepted structured sourcing from the non-accepted documentary lead-time claim.",
+        "explanation_references": [
+          "F3",
+          "E6",
+          "E7",
+          "R1"
+        ],
+        "limitations": [
+          "Semantic seed retrieval does not establish exhaustive discovery.",
+          "Exact vector search ≠ exhaustive semantic discovery.",
+          "EDOC036:A1 is conflict-marked and withheld, so it is only usable as related non-supporting context."
+        ],
+        "computed_field_echo": [
+          {
+            "key": "operation",
+            "value": "semantic_graphrag"
+          },
+          {
+            "key": "found",
+            "value": "true"
+          },
+          {
+            "key": "strategy",
+            "value": "semantic_graphrag"
+          }
+        ]
+      },
+      "estimated_prompt_chars": 19577
+    },
+    "validation": {
+      "schema_valid": true,
+      "references_valid": true,
+      "computed_fields_consistent": true,
+      "mandatory_qualifications_preserved": false,
+      "status_consistent_with_retrieval": true,
+      "truncation_disclosed": true,
+      "used_generated_answer": true,
+      "used_deterministic_fallback": false,
+      "semantic_entailment": "not_assessed",
+      "issues": [
+        "missing_mandatory_qualification_in_generation:Similarity scores are not calibrated probabiliti",
+        "missing_mandatory_qualification_in_generation:Excluded claims remain available without creatin",
+        "missing_mandatory_qualification_in_generation:Seed-local condition: selected seeds, matched as",
+        "missing_mandatory_qualification_in_generation:Semantic seed recall is unknown; absence of seed"
+      ],
+      "notes": [
+        "Validation checks schema/references/computed echoes/mandatory quals.",
+        "semantic_entailment=not_assessed: valid references do not prove NL statements are supported.",
+        "validation_ms=0.038"
+      ]
+    },
+    "serialized_qa_result_bytes_estimate": 52
+  },
+  "latency_ms": 2553.303,
+  "generation_diag": {
+    "cache_status": "miss_paid",
+    "latency_ms": 2546.497,
+    "cost_usd": 0.006594,
+    "input_tokens": 6050,
+    "output_tokens": 457,
+    "kind": "answer_gen",
+    "raw": {
+      "status": "answered_with_qualifications",
+      "answer": "Structured sourcing supports that Nordic Graz Campus (EFAC-000601) produces the low-noise motor stator (EITM-0148): the canonical fact F3 states the PRODUCES relationship EFAC-000601 -> EITM-0148, and the supporting structured source E6 maps a procurement sourcing record for EITM-0148 to that fact. The same fact’s attribute support E7 confirms the canonical lead time value of 10 days. In contrast, EDOC036:A1 is retained only as a non-accepted, conflicting documentary lead-time lead: it asserts the same production relationship but is marked disposition attribute_conflict / materialization_status withheld, so it should not be treated as accepted sourcing support. For comparison, the context also includes accepted structured sourcing for other products at the same facility (F1, F2, F4) and a separate documentary corroboration for a different item (E2), but those do not change the accepted support for EITM-0148.",
+      "references": [
+        "F3",
+        "E6",
+        "E7"
+      ],
+      "explanation": "The question asks for source support while distinguishing accepted structured sourcing from the conflicting documentary claim in EDOC036. The accepted canonical support for Nordic Graz Campus producing low-noise motor stator is the fact node F3, with structured source E6 and attribute support E7. EDOC036:A1 is specifically identified in the retrieved context as a conflicting documentary assertion with attribute_conflict / withheld status, so it is not accepted as positive expansion support, even though it mentions the same facility and product. The answer therefore separates accepted structured sourcing from the non-accepted documentary lead-time claim.",
+      "explanation_references": [
+        "F3",
+        "E6",
+        "E7",
+        "R1"
+      ],
+      "limitations": [
+        "Semantic seed retrieval does not establish exhaustive discovery.",
+        "Exact vector search ≠ exhaustive semantic discovery.",
+        "EDOC036:A1 is conflict-marked and withheld, so it is only usable as related non-supporting context."
+      ],
+      "computed_field_echo": [
+        {
+          "key": "operation",
+          "value": "semantic_graphrag"
+        },
+        {
+          "key": "found",
+          "value": "true"
+        },
+        {
+          "key": "strategy",
+          "value": "semantic_graphrag"
+        }
+      ]
+    },
+    "estimated_prompt_chars": 19577
+  },
+  "ledger_spend_usd_after": 0.0423525
+}

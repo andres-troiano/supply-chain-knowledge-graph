@@ -1,0 +1,143 @@
+{
+  "question_id": "M6Q-M07",
+  "source_outcome": "artifacts/m6_2_run/outcomes/C3/M6Q-M07.json",
+  "configuration_sha256": "112614ddedc27c3680b8667f5d9d5bf151511f19450bd44d6f9e703a25c698a0",
+  "upstream": {
+    "interpretation": {
+      "original_question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+      "semantic_subquery": "Identify the compact pump impeller component and find pending orders that depend on it through any transitive dependency chain.",
+      "requested_seed_type": "any",
+      "structural_operation": "transitive_dependencies",
+      "filters": {
+        "description": "compact pump impeller"
+      },
+      "constraints": [
+        "find pending orders",
+        "depend on it transitively"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected the item matching 'compact pump impeller'. No order-related candidate units were provided, only item and production assertions.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:EITM-0080"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Item",
+        "entity_id": "EITM-0080",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Item:EITM-0080"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "n_matched_assertions": 0,
+    "n_excluded_claims": 0
+  },
+  "full_knowledge": {
+    "interpretation": {
+      "original_question": "Identify compact pump impeller by description and determine which pending orders depend on it transitively.",
+      "semantic_subquery": "Identify the compact pump impeller component and find pending orders that depend on it through any transitive dependency chain.",
+      "requested_seed_type": "any",
+      "structural_operation": "transitive_dependencies",
+      "filters": {
+        "description": "compact pump impeller"
+      },
+      "constraints": [
+        "find pending orders",
+        "depend on it transitively"
+      ],
+      "unsupported_constraints": [],
+      "max_bom_depth": null,
+      "top_k_entities": null,
+      "top_k_assertions": null,
+      "ambiguous": false,
+      "unresolved": false,
+      "unsupported": false,
+      "notes": [],
+      "source": "llm"
+    },
+    "selection": {
+      "mode": "llm_relevance",
+      "status": "selected",
+      "notes": [
+        "Selected the item matching 'compact pump impeller'. No order-related candidate units were provided, only item and production assertions.",
+        "Relevance selection cannot modify canonical identities or construction decisions.",
+        "Semantic relevance is distinct from epistemic acceptance."
+      ],
+      "invented_rejected": [],
+      "selected_unit_ids": [
+        "entity:Item:EITM-0080"
+      ],
+      "ambiguous_unit_ids": []
+    },
+    "seeds": [
+      {
+        "entity_type": "Item",
+        "entity_id": "EITM-0080",
+        "source": "entity_hit",
+        "matched_unit_ids": [
+          "entity:Item:EITM-0080"
+        ],
+        "matched_fact_ids": [],
+        "matched_predicates": [],
+        "matched_assertion_uids": [],
+        "notes": []
+      }
+    ],
+    "fact_ids": [],
+    "n_facts": 0,
+    "n_paths": 0,
+    "n_evidence": 0,
+    "computed_ids": [],
+    "aggregated_keys": [
+      "distinct_dependent_ids",
+      "operation",
+      "per_seed"
+    ],
+    "assembled_bytes": 4761,
+    "assembled_tokens_estimate": 1191,
+    "truncation": {
+      "result_ids_truncated": false,
+      "omitted_result_id_count": 0,
+      "omitted_units": {
+        "facts": 0,
+        "paths": 0,
+        "evidence": 0,
+        "alternate_claims": 0,
+        "non_accepted_claims": 0,
+        "result_ids": 0
+      },
+      "paths_exhaustive": null,
+      "context_truncated_flag": false,
+      "result_truncated_flag": false
+    },
+    "final_status": "answered_with_qualifications",
+    "final_answer_text": "The compact pump impeller is entity:Item:EITM-0080. The transitive dependency search found no pending orders depending on it (distinct_dependent_count = 0).\n\nThe assembled context selected entity:Item:EITM-0080 as the item matching the description 'compact pump impeller'. The computed transitive-dependencies result for that seed reports an empty dependent set and zero distinct dependents. The context also notes this result is bounded by max_bom_depth = 10 and that absence beyond that bound is not proof of no deeper dependency.\n\nReferences: R1, Q4, Q5, Q6\n\nLimitations:\n- Exact vector search does not establish exhaustive semantic discovery.\n- Semantic seed recall is unknown, so absence of additional seeds does not prove no other relevant entities exist.\n- Results are exhaustive only within the reported max_bom_depth bound.\n- No order-related candidate units were provided in the assembled context beyond the selected item seed.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist."
+  },
+  "final_answer_text": "The compact pump impeller is entity:Item:EITM-0080. The transitive dependency search found no pending orders depending on it (distinct_dependent_count = 0).\n\nThe assembled context selected entity:Item:EITM-0080 as the item matching the description 'compact pump impeller'. The computed transitive-dependencies result for that seed reports an empty dependent set and zero distinct dependents. The context also notes this result is bounded by max_bom_depth = 10 and that absence beyond that bound is not proof of no deeper dependency.\n\nReferences: R1, Q4, Q5, Q6\n\nLimitations:\n- Exact vector search does not establish exhaustive semantic discovery.\n- Semantic seed recall is unknown, so absence of additional seeds does not prove no other relevant entities exist.\n- Results are exhaustive only within the reported max_bom_depth bound.\n- No order-related candidate units were provided in the assembled context beyond the selected item seed.\n- Exact vector search ≠ exhaustive semantic discovery.\n- Similarity scores are not calibrated probabilities.\n- Excluded claims remain available without creating positive expansion seeds.\n- Structural completeness is conditional on selected seeds and traversal scope.\n- Semantic seed retrieval does not establish exhaustive discovery.\n- Semantic seed recall is unknown; absence of seeds does not prove no relevant entities exist.",
+  "final_status": "answered_with_qualifications",
+  "note": "Captured primary C3 outcome reused as the full expansion condition. Not regenerated."
+}
