@@ -1,336 +1,105 @@
-# Supply Chain Knowledge Graph — Enterprise Dependency Intelligence
+# Supply Chain Knowledge Graph
 
-Deterministic knowledge graph for multi-level supply-chain dependency analysis and disruption exposure, built with Neo4j and Cypher. Milestone 2 adds heterogeneous structured-source integration and entity resolution. Milestone 3.1 freezes the document corpus and assertion model. Milestone 3.2 adds rule/LLM/oracle knowledge extraction and document-local evaluation (**no document-derived graph writes yet**).
+*An experimental study of knowledge construction, provenance, graph-based retrieval, and question answering over heterogeneous supply-chain data.*
 
-## Motivation
+This repository investigates when explicit knowledge representation and structural computation improve question answering. It does not assume that graph-based architectures are universally superior. The implementation is a research system evaluated on synthetic worlds, not a production deployment.
 
-Enterprise supply networks are multi-hop dependency structures. Relational joins struggle to express variable-depth BOM traversal and evidence paths clearly. This project builds an independently useful labeled property graph that can answer dependency and exposure questions with auditable graph traversal, then support richer integration, extraction, provenance, and GraphRAG evaluation.
+## 1. Overview and research objectives
 
-## Business problem
+Supply-chain information is distributed across structured records, narrative documents, and product catalogs. The same supplier, facility, or incident may appear under different identifiers and formulations. Documentary claims may be asserted, conditional, negative, historical, or incomplete. Downstream questions often require multi-hop structure: which pending orders are exposed by a facility disruption, which customers are reachable through bill-of-materials dependencies, and which claims remain uncertain.
 
-When a production facility is disrupted, which products, pending customer orders, and customers are **potentially structurally exposed**, and through which dependency paths? Which items have known alternative production sources that are unaffected by the same incident?
+The project studies four related questions:
 
-**M2 research question:** How do different entity resolution strategies affect the correctness and operational usefulness of an integrated enterprise knowledge graph?
+1. How should heterogeneous structured sources and documentary claims be represented without collapsing source claims into accepted facts?
+2. When does knowledge construction improve question answering, and when does it lose information that raw documents retain?
+3. When do structured retrieval, validated Text-to-Cypher, or semantic retrieval with graph expansion outperform text retrieval of constructed knowledge?
+4. Which failures arise in construction, retrieval, computation, generation, or validation?
 
-## Current milestone scope
+The work is diagnostic. Negative results are treated as valid outcomes.
 
-### M1 — Knowledge Graph Foundation (complete)
+## 2. System architecture
 
-- Domain model, synthetic dataset, Pydantic + dataset validation
-- Neo4j ingestion (idempotent upsert) and competency queries Q1–Q7
-- SQLite relational baseline for pending-order exposure
-- Isolated Neo4j integration tests with fail-closed destructive guards
+The implemented system is a labeled property graph with a provenance overlay, several retrieval strategies, and a shared grounded generation pipeline.
 
-### M2 — Data Integration & Entity Resolution (implemented)
+```mermaid
+flowchart TD
+  sources[Heterogeneous structured sources]
+  docs[Narrative documents and catalog]
+  er[Entity resolution and canonical reconstruction]
+  extract[Document extraction and grounding]
+  construct[Controlled construction and promotion]
+  graph[Canonical graph plus provenance overlay]
+  ragA[Raw-source RAG]
+  ragB[Canonical-knowledge RAG]
+  c1[Structured graph retrieval]
+  c2[Validated Text-to-Cypher]
+  c3[Semantic retrieval and typed expansion]
+  qa[Grounded generation, validation, and rendering]
 
-- Three complementary structured sources: ERP (master), Procurement, Risk
-- Schema mapping adapters and opaque external identifiers
-- Entity linking for Supplier and Facility (exact, fuzzy, multi-attribute, relationship-aware + oracle control)
-- Explicit `accepted` / `ambiguous` / `unresolved` decisions with evidence
-- Canonical reconstruction into the existing M1 domain model (quarantine on conflicts / unresolved endpoints)
-- Reproducible synthetic benchmark with development / held-out partitions
-- Three-level evaluation: entity resolution, graph reconstruction, downstream queries
-- Isolated Neo4j experimental evaluation; development DB preserved
+  sources --> er
+  sources --> ragA
+  docs --> extract
+  docs --> ragA
+  er --> construct
+  extract --> construct
+  construct --> graph
+  graph --> ragB
+  graph --> c1
+  graph --> c2
+  graph --> c3
+  ragA --> qa
+  ragB --> qa
+  c1 --> qa
+  c2 --> qa
+  c3 --> qa
+```
 
-### M3.1 — Document Corpus & Assertion Model (v1.1 frozen)
+Neo4j Community stores the graph. The Python application is packaged with `uv`. Comparative evaluation used five architectures:
 
-- Typed document, mention, incident-event, assertion, and evidence models
-- Polarity / modality / temporal scope / **source stance** as separate dimensions
-- Typed PRODUCES attributes; cessation and corroboration policies documented
-- Fixture, development, and held-out partitions with gold annotations
-- Base vs expected-final graphs; integrity hashes; **FREEZE.json** overwrite protection
-- Corpus validation, statistics, and inspection CLI
-
-### M3.2 — Knowledge Extraction (implemented; frozen L2)
-
-- Raw → grounded extraction contracts with deterministic evidence alignment
-- X0 oracle (evaluation-only), X1 rule baseline, X2 OpenAI structured extraction
-- Versioned L1 zero-shot and L2 few-shot prompts; local cache + USD spend ledger
-- Document-local mention/event/assertion evaluation (raw vs grounded)
-- CLI: `supply-chain-kg-extract` (fixture/development only; held-out refused)
-- See [`docs/knowledge_extraction.md`](docs/knowledge_extraction.md)
-
-### M3.3 — Knowledge Construction (implemented)
-
-- Document-local grouping, M2-based Supplier/Facility linking, deterministic Item linking
-- Canonical incident identities, validation, batch conflicts, promotion policy
-- Accepted dataset deltas + M1 validation; optional isolated test Neo4j materialization
-- CLI: `supply-chain-kg-construct` (X0–X4; held-out refused)
-- See [`docs/knowledge_construction.md`](docs/knowledge_construction.md)
-
-### M3.4 — End-to-End Evaluation (complete)
-
-- Frozen protocol: `configs/m3.4_evaluation_protocol.json` (immutable SHA preserved)
-- Phase B authorization: `configs/m3.4_phase_b_authorization.json` (separate from experimental settings)
-- Matrix B0/X0–X4, dual references A/B, Q4–Q7, ablations, domain counterfactuals, Neo4j parity
-- CLI: `supply-chain-kg-e2e`
-- See [`docs/m3_end_to_end_evaluation.md`](docs/m3_end_to_end_evaluation.md)
-
-### M3.5a — Independent Audit & Remediation (complete; documented limitations)
-
-- Audit verdict: **PASS WITH DOCUMENTED LIMITATIONS** (`m3_5a_audit/report/`)
-- Bounded remediations (F7 construction 1.2.0 post-hoc, F1/F9/F2/F8/F11); original M3.4 results remain primary
-- Human semantic review **deferred** (14-claim sample + supplemental pack prepared; no owner labels)
-- See `m3_5a_remediation/M3_5a_REMEDIATION_CLOSURE_REPORT.md`
-
-### M3.5b — Architecture Retrospective (complete)
-
-- Owner design conclusions and reduced M4 scope: [`docs/architecture_retrospective_m3.md`](docs/architecture_retrospective_m3.md)
-
-### M4.1 — Partial Knowledge (complete; pending owner review)
-
-- Optional canonical `Incident.type` / `start_date` / `status` and `PRODUCES.lead_time_days`
-- Descriptive incompleteness separated from semantic acceptance; no fabricated defaults
-- Original extracted event descriptions preserved on document-derived incidents
-- Closure: [`docs/m4_1_closure_report.md`](docs/m4_1_closure_report.md)
-
-### M4.2 — Persistent Assertions & Provenance (complete; pending owner review)
-
-- Hybrid Neo4j layer: direct canonical relationships + selectively reified `CanonicalFact` / `AttributeFact`
-- Documentary assertions, construction decisions, and structured M2 source-record lineage
-- Attribute-level vs relationship-level evidence; atomic idempotent ingest
-- Retrieval helpers for future GraphRAG (no answer generation in M4.2)
-- Architecture: [`docs/provenance.md`](docs/provenance.md) · Closure: [`docs/m4_2_closure_report.md`](docs/m4_2_closure_report.md)
-
-### M4.3 — Basic Update & Verification (complete; pending owner review)
-
-- Authorized `update_incident_status` for enrichment (unknown→known) and revision (known→known)
-- Explicit identity, evidence, authorization, and expected-status precondition
-- Ordinary ingest rejects incompatible known→known status overwrites
-- Prior AttributeFacts retained; current support is value-specific
-- Closure: [`docs/m4_3_closure_report.md`](docs/m4_3_closure_report.md)
-
-### M5.0 — Unified GraphRAG Dataset (complete)
-
-- Shared development world (`G*` identities) combining M2 structured sources and M3-style documents
-- Source complementarity, topology enrichment for converging paths, 110 deterministic documents
-- Full L2 extraction (`X2:L2-few-shot-v1:gpt-5.4-mini-2026-03-17`), non-oracle construction, combined provenance
-- Frozen offline L2 archive under `data/m5_world/archives/l2_extraction/`
-- Dataset root: `data/m5_world/` · Docs: [`docs/m5_0_dataset.md`](docs/m5_0_dataset.md) · Closure: [`docs/m5_0_closure_report.md`](docs/m5_0_closure_report.md)
-- Offline rematerialization: [`docs/m5_0_offline_materialization.md`](docs/m5_0_offline_materialization.md)
-- **Does not implement GraphRAG** (retrieval / generation deferred to M5)
-
-### M5.1 — Graph Retrieval Foundation (complete; pending owner review)
-
-- Deterministic structured retrieval over the frozen M5.0 graph (entity-by-ID + Q1–Q7)
-- Typed `RetrievalResult` contract: request / answer / context / coverage
-- Answer computation independent of explanatory context limits
-- Bounded multi-source BOM BFS for explanatory paths; provenance enrichment reused from M4.2
-- Docs: [`docs/m5_1_graph_retrieval.md`](docs/m5_1_graph_retrieval.md) · Closure: [`docs/m5_1_closure_report.md`](docs/m5_1_closure_report.md)
-- **Does not implement** NL query interpretation, embeddings, Text-to-Cypher, or LLM generation
-
-### M5.2 — Controlled Text-to-Cypher (complete; pending owner review)
-
-- Dynamic Cypher generation with structured abstention; restricted-subset validation; EXPLAIN read-only checks
-- Known-entity + lexical candidate modes; M5.1 `RetrievalResult` integration; ≤1 repair
-- Server-side read-only verified on disposable test Neo4j; authorized 14-question real-model pilot executed
-- Docs: [`docs/m5_2_text_to_cypher.md`](docs/m5_2_text_to_cypher.md) · Closure: [`docs/m5_2_closure_report.md`](docs/m5_2_closure_report.md) · Pilot: [`docs/m5_2_pilot_proposal.md`](docs/m5_2_pilot_proposal.md)
-
-### M5.3 — Semantic GraphRAG (complete; pending owner review)
-
-- Entity (341) + assertion (139) indexing; exact cosine (NumPy); controlled + real (`text-embedding-3-small`) indexes
-- Epistemic seed mapping; multi-seed M5.1 expansion; `RetrievalResult` strategy `semantic_graphrag`
-- Bounded real-embedding/LLM pilot executed (12 questions; offline replay artifacts)
-- Docs: [`docs/m5_3_semantic_graphrag.md`](docs/m5_3_semantic_graphrag.md) · Closure: [`docs/m5_3_closure_report.md`](docs/m5_3_closure_report.md) · Artifacts: `artifacts/m5_3_pilot/`
-
-### M5.4 — Question Answering (complete; pending owner review)
-
-- Explicit-strategy QA over structured / Text-to-Cypher / semantic GraphRAG
-- NL selection of predefined M5.1 operations; deterministic context assembly + references
-- Shared grounded answer generation; deterministic validation/rendering; authorized real-model pilot executed
-- Docs: [`docs/m5_4_question_answering.md`](docs/m5_4_question_answering.md) · Closure: [`docs/m5_4_closure_report.md`](docs/m5_4_closure_report.md) · Artifacts: `artifacts/m5_4_pilot/`
-
-### Next milestones (reduced scope)
-
-| Milestone | Objective | Status |
+| Architecture | Knowledge available at runtime | Retrieval and computation |
 |---|---|---|
-| **M4.1** | Partial Knowledge (optional descriptive attrs where appropriate) | Complete (pending owner review) |
-| **M4.2** | Persistent Assertions & Provenance | Complete (pending owner review) |
-| **M4.3** | Basic Update & Verification (narrow controlled update) | Complete (pending owner review) |
-| **M5.0** | Unified GraphRAG dataset (compatibility, scale, depth, diversity) | **Complete** |
-| **M5.1** | Graph retrieval foundation (deterministic structured retrieval) | **Complete** (pending owner review) |
-| **M5.2** | Controlled Text-to-Cypher | **Complete** (pending owner review) |
-| **M5.3** | Semantic retrieval + typed graph expansion | **Complete** (pending owner review) |
-| **M5.4** | NL integration + grounded answer generation | **Complete** (pending owner review) |
-| **M6** | Comparative evaluation of GraphRAG vs simpler baselines | **Complete** (pending owner review) |
-| **M7** | Bounded semantic-ontology learning (RDF/RDFS/OWL/SPARQL/SHACL/PROV-O subset) | Next planned milestone |
+| Raw-source RAG | Original records, documents, and catalog | Single-stage text retrieval |
+| Canonical-knowledge RAG | Constructed entities, facts, assertions, and provenance | The same text-retrieval policy |
+| Structured GraphRAG | Constructed knowledge graph | Allowlisted typed operations |
+| Text-to-Cypher | Constructed knowledge graph | Validated read-only dynamic queries |
+| Semantic GraphRAG | Constructed graph and semantic index | Semantic seed retrieval, epistemic filtering, and typed expansion |
 
-**M4 required vs deferred:** see the retrospective §4–§6. M4 is **not** a general knowledge-management, event-sourcing, or authority-engine rewrite.
+Retrieval strategy is explicit. The system does not automatically route questions across strategies or fall back from one strategy to another.
 
-## Architecture overview
+## 3. Knowledge representation and construction
 
-```text
-Heterogeneous structured sources (ERP / Procurement / Risk)
-    → Source adapters + schema mapping
-    → Entity linking (Supplier, Facility) → resolution decisions
-    → Canonical relationship construction (+ quarantine)
-    → M1 Dataset validation
-    → Neo4j upsert (constraints + single write transaction)
-    → Parameterized Cypher competency queries (Q1–Q7)
+The canonical model represents suppliers, facilities, items, customers, orders, incidents, production relationships, bill-of-materials dependencies, and structural exposure. Competency queries include identity and attribute lookup, transitive dependencies, alternative producers, and pending-order or customer exposure. Structural exposure is not treated as confirmed delay.
 
-M3.2: documents → rule/LLM/oracle extraction → grounded assertions → extraction metrics
-M3.3: grounded assertions → linking / promotion → validated canonical delta
-       → optional test-DB Neo4j materialization (dev graph untouched)
-M4.2: ProvenanceBundle → atomic Neo4j write with Dataset
-       → ProvDocument / ProvAssertion / ProvDecision / CanonicalFact / AttributeFact / ProvSourceRecord
-       → retrieval helpers (relationship / attribute / non-accepted / path)
-M4.3: update_incident_status → authorized enrichment/revision of Incident.status
-       → expected-status precondition; AttributeFact + update decision metadata
-Parallel: SQLite recursive CTE baseline for Q4 comparison
-M2 benchmark: generator → frozen configs → ER / graph / downstream metrics
-```
+Construction proceeds in layers:
 
-Neo4j runs in Docker. The Python application runs locally via `uv`.
+- **Structured integration.** ERP, procurement, and risk records are mapped to a common schema. Opaque external identifiers are retained. Supplier and facility identities are resolved with exact, fuzzy, multi-attribute, and relationship-aware matchers. Ambiguous or conflicting records are quarantined rather than silently merged.
+- **Documentary extraction.** Documents are extracted into grounded mentions, events, and assertions. An extracted assertion is a document proposition, not a graph fact. Evidence quotes are aligned to document text; invalid components are rejected and preserved for inspection.
+- **Assertion semantics.** Polarity, modality, temporal scope, and source stance are separate dimensions. Conditional, negative, historical, rejected, and alternate claims are not automatically promoted to positive canonical edges.
+- **Controlled promotion.** Accepted canonical facts are created only after identity resolution and promotion checks. Partial knowledge is represented without fabricating missing descriptive values. Unknown is not zero.
+- **Provenance.** Direct relationships remain the traversal surface. Selectively reified facts, attribute facts, documentary assertions, construction decisions, and structured source records preserve evidence, conflicts, and non-accepted claims.
+- **Authorized updates.** A narrow incident-status update supports enrichment and revision under explicit identity, evidence, authorization, and expected-status preconditions. Ordinary ingest rejects incompatible known-to-known overwrites.
 
-## Technology stack
+The canonical graph is the currently accepted interpretation under explicit policies. It is not independent evidence for the assertions that produced it. The system does not implement a formal RDF/OWL ontology or general-purpose logical inference.
 
-| Component | Choice |
-|---|---|
-| Python | 3.12 (pinned in `.python-version`) |
-| Packaging | `uv` + `pyproject.toml` + `uv.lock` |
-| Graph DB | Neo4j Community `5.26.4` (Docker Compose) |
-| Driver | Official `neo4j` Python driver |
-| Validation | Pydantic v2 |
-| Fuzzy matching | RapidFuzz |
-| LLM extraction | Official OpenAI Python SDK (Responses API) |
-| Tests | Pytest |
-| Relational baseline | SQLite |
+## 4. Retrieval and question answering
 
-## Repository structure
+Three graph retrieval strategies operate over the constructed knowledge:
 
-```text
-supply-chain-knowledge-graph/
-├── data/synthetic/                 # M1 canonical CSV dataset
-├── data/heterogeneous/m1_fixture/  # M1-derived ERP/Procurement/Risk CSVs
-├── data/documents/                 # M3.1 fixture / development / held-out corpus
-├── docs/
-│   ├── domain_model.md
-│   ├── m3_design.md
-│   ├── architecture_retrospective_m3.md  # M3.5b (reduced M4 roadmap)
-│   ├── assertion_model.md
-│   ├── document_corpus.md
-│   └── ...
-├── src/supply_chain_kg/
-│   ├── knowledge_extraction/       # M3 models, grounding, rules, LLM
-│   ├── knowledge_construction/     # M3.3 linking / promotion / materialization
-│   ├── provenance/                 # M4.2 hybrid assertions & lineage
-│   ├── retrieval/                  # M5.1 structured retrieval foundation
-│   ├── text_to_cypher/             # M5.2 controlled Text-to-Cypher
-│   ├── semantic/                   # M5.3 semantic GraphRAG
-│   ├── qa/                         # M5.4 question answering
-│   ├── integration/                # M2 source schemas, adapters, reconstruction
-│   ├── entity_resolution/          # M2 matching
-│   └── evaluation/
-│       ├── document_corpus/        # M3.1 annotations, validation, build
-│       ├── extraction/             # M3.2 oracle, metrics, benchmark CLI
-│       ├── construction/           # M3.3 construction evaluation
-│       └── e2e/                    # M3.4 end-to-end evaluation
-├── configs/m3.4_evaluation_protocol.json
-├── extraction_output/              # gitignored run artifacts / cache / ledger
-├── m3_benchmark_output/            # gitignored M3.4 artifacts
-└── tests/unit/ + tests/integration/
-```
+- **Structured retrieval** executes deterministic, allowlisted operations and returns a typed retrieval result. Answer computation is independent of later context bounding.
+- **Text-to-Cypher** generates read-only Cypher, validates a restricted query subset, and can abstain when entities are unresolved or the request is unsupported.
+- **Semantic GraphRAG** indexes entities and assertions, selects seeds from natural-language questions, applies epistemic filtering, and expands selected seeds through typed graph operations.
 
-## Prerequisites
+Question answering then assembles bounded context, generates a grounded answer, and validates citations and required qualifications before rendering the delivered response. Evaluation scores the delivered answer text. Hidden computation that is omitted from that text is not credited.
 
-- [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- Docker Engine + Docker Compose
-- Ports `7474`/`7687` free for development Neo4j; `7475`/`7688` for the test instance
+Two text-retrieval baselines use the same single-stage retrieval policy. The raw-source baseline must integrate information from retrieved original records. The canonical-knowledge baseline retrieves constructed knowledge cards, including non-accepted assertions and their epistemic status.
 
-## Setup
+## 5. Experimental evaluation
 
-```bash
-uv sync --locked
-cp .env.example .env
-docker compose up -d
-docker compose ps
-uv run --locked supply-chain-kg ping
-```
+Evaluation used synthetic worlds. Entity resolution was measured on a held-out integration benchmark. Document extraction and construction were measured on a frozen held-out corpus. Comparative question answering used a separately generated evaluation world and a frozen 40-question benchmark.
 
-## M1 usage
+### Entity resolution
 
-```bash
-uv run --locked supply-chain-kg ingest
-uv run --locked supply-chain-kg query q4 --incident-id INC-001
-uv run --locked supply-chain-kg relational --incident-id INC-001
-```
-
-## M2 usage
-
-```bash
-# Ordinary integration on the M1-derived fixture (deployable matchers E1–E4 only)
-uv run --locked supply-chain-kg integrate-fixture --method E1
-
-# EVALUATION-ONLY oracle reconstruction
-uv run --locked supply-chain-kg evaluate-oracle-fixture
-
-# Materialize fixture CSVs / select frozen configs / run benchmarks
-uv run --locked supply-chain-kg-benchmark write-fixture
-uv run --locked supply-chain-kg-benchmark select
-uv run --locked supply-chain-kg-benchmark run --partition m1_fixture
-uv run --locked supply-chain-kg-benchmark run --partition heldout_test \
-  --frozen-config benchmark_output/frozen_configurations.json
-
-# Optional Cypher parity check (isolated test Neo4j; not the comparative metric source)
-uv run --locked supply-chain-kg-benchmark run --partition heldout_test \
-  --frozen-config benchmark_output/frozen_configurations.json \
-  --live-neo4j --output verification_output/heldout_parity
-
-# POST-HOC controlled E3/E4 context ablation (separate outputs)
-uv run --locked supply-chain-kg-benchmark context-ablation \
-  --output posthoc_output/context_ablation
-```
-
-Machine-readable outputs land in `benchmark_output/` (gitignored). Do not overwrite original frozen configs or original held-out artifacts when re-running diagnostics.
-
-## M3.1 usage
-
-```bash
-# Validate documents, annotations, evidence offsets, and graphs
-uv run --locked supply-chain-kg corpus validate
-
-# Corpus statistics (computed from artifacts)
-uv run --locked supply-chain-kg corpus stats
-
-# Inspect a fixture example (add --with-annotations for gold)
-uv run --locked supply-chain-kg corpus inspect \
-  --partition fixture --document-id FXDOC01 --with-annotations
-
-# Verify document + integrity hashes
-uv run --locked supply-chain-kg corpus verify-hashes
-
-# Rebuild only into a separate directory (active corpus is frozen)
-uv run --locked supply-chain-kg-corpus-build --root /tmp/m3-corpus-rebuild --no-freeze
-```
-
-Active corpus version: `m3.1-corpus-1.1.0`. Overwriting the frozen tree requires an explicit `--allow-replace-frozen` flag (backup written first).
-
-## M3.2 usage
-
-```bash
-# Integrity + offline extractors (no paid API)
-uv run --locked supply-chain-kg-extract verify-integrity
-uv run --locked supply-chain-kg-extract run --extractor oracle --partition fixture --run-name oracle_fixture
-uv run --locked supply-chain-kg-extract run --extractor rules --partition development --run-name rules_development
-uv run --locked supply-chain-kg-extract inspect --extractor rules --partition fixture --document-id FXDOC09 --with-gold
-
-# Paid-run estimate only (still no API call)
-uv run --locked supply-chain-kg-extract estimate --prompt L1-zero-shot-v1 --partition development
-
-# Authorized paid LLM runs require OPENAI_API_KEY and --allow-paid-api
-# uv run --locked supply-chain-kg-extract run --extractor llm --prompt L1-zero-shot-v1 \
-#   --partition development --allow-paid-api --mode paid
-```
-
-Held-out extraction is refused by default. Details: [`docs/knowledge_extraction.md`](docs/knowledge_extraction.md).
-
-### How Level-3 metrics are computed
-
-Published order / customer / evidence (and related) F1 scores are **Python reference traversals** over reconstructed datasets versus the canonical reference graph. Expected and predicted outcomes share the same traversal code on different data. Live Neo4j Q4–Q7 checks are a **separate parity** verification against that Python reference on the reconstructed graph—not the source of the comparative table.
-
-### Held-out comparative results (original executed Python metrics)
-
-Frozen configs selected on development only (`precision_target=0.90`). Generator `m2-generator-1.0.0`, test seed `20260399`.
+Held-out Python metrics, with matcher configurations selected on development data only:
 
 | Method | ER precision | ER recall | ER F1 | Coverage | Graph F1 | Order F1 | Customer F1 | Evidence F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -340,91 +109,209 @@ Frozen configs selected on development only (`precision_target=0.90`). Generator
 | Multi-attribute | 0.985 | 0.919 | 0.950 | 0.864 | 0.998 | 1.000 | 1.000 | 1.000 |
 | Relationship-aware | 0.989 | 0.914 | 0.950 | 0.857 | 0.998 | 0.994 | 0.990 | 0.995 |
 
-Original E3 vs E4 compares **independently optimized** pipelines (relational context **and** different `min_margin`). It is not a pure context ablation; see [`docs/m2_benchmark.md`](docs/m2_benchmark.md) for attribution, E3 masking analysis, and post-hoc diagnostics. Synthetic results do not establish production accuracy.
+The original multi-attribute and relationship-aware comparison uses independently optimized pipelines. It is not a pure context ablation. Synthetic scores do not establish production accuracy. Details: [entity-resolution benchmark](docs/m2_benchmark.md).
 
-Oracle reconstructed the in-scope graph with relationship F1 = 1.0 on fixture, development, and held-out partitions.
+### Extraction and construction
 
-## Testing
+On the held-out document corpus, the few-shot LLM extractor recovered mentions well and recovered qualified assertions less well. Grounded mention F1 was 0.942; grounded qualified-assertion F1 was 0.527. Construction of novel canonical facts was incomplete: the primary deployable pipeline recovered 16 of 37 held-out novel facts, with no false positives against the primary reference, for F1 0.604. The rule baseline promoted no novel facts. Downstream exposure queries improved relative to the structured-only baseline, but a substantial gap remained. Qualified-assertion performance also fell from development to held-out evaluation. Details: [end-to-end construction evaluation](docs/m3_end_to_end_evaluation.md) and [architecture retrospective](docs/architecture_retrospective_m3.md).
+
+### Comparative question answering
+
+The primary benchmark contains 40 deliberately selected questions: 8 lookup, 12 structural, 8 semantic, 6 evidence/epistemic, and 6 narrative or unanswerable. Each architecture produced one captured answer per question. Strict task success requires a correct and sufficiently complete delivered answer, with required qualifications and no material unsupported claims. Appropriate abstention can succeed on genuinely unanswerable questions. All 200 primary outcomes remain in the denominator.
+
+| Architecture | Strict task success |
+|---|---:|
+| Raw-source RAG | 19/40 (47.5%) |
+| Canonical-knowledge RAG | 17/40 (42.5%) |
+| Structured GraphRAG | 8/40 (20.0%) |
+| Text-to-Cypher | 17/40 (42.5%) |
+| Semantic GraphRAG | 22/40 (55.0%) |
+
+Per-family strict success:
+
+| Family | n | Raw-source RAG | Canonical RAG | Structured GraphRAG | Text-to-Cypher | Semantic GraphRAG |
+|---|---:|---:|---:|---:|---:|---:|
+| Lookup | 8 | 6 | 5 | 3 | 6 | 6 |
+| Structural | 12 | 0 | 2 | 4 | 7 | 4 |
+| Semantic | 8 | 4 | 3 | 0 | 2 | 5 |
+| Evidence / epistemic | 6 | 4 | 4 | 0 | 0 | 4 |
+| Narrative / unanswerable | 6 | 5 | 3 | 1 | 2 | 3 |
+
+Structured GraphRAG left 28 of 40 questions unsupported. Text-to-Cypher was the strongest structural system at 7/12. Semantic GraphRAG led the semantic family at 5/8 and tied both text-retrieval baselines on evidence/epistemic questions at 4/6. Semantic GraphRAG also produced a non-abstaining delivered status on 39 of 40 questions while achieving only 22 strict successes. High answer coverage is not supported correctness.
+
+These totals describe this diagnostic benchmark. They are not a universal architecture ranking, and they do not establish graph-database-engine superiority.
+
+### Controlled graph expansion
+
+A ten-question subset compared full Semantic GraphRAG with a seed-local condition that reused the same interpretation, seeds, and epistemic filtering, then supplied local entity cards, one-hop facts, and qualified claims. The seed-local condition omitted multi-hop expansion and global computed aggregates. It is not a strict subset of every full claim-retrieval context, because it adds approved one-hop facts.
+
+| Quantity | Result |
+|---|---:|
+| Seed-local strict successes | 2/10 |
+| Full Semantic GraphRAG strict successes | 8/10 |
+| Full wins | 6 |
+| Seed-local wins | 0 |
+| Both succeed | 2 |
+| Both fail | 2 |
+
+The observed difference is not a pure graph-traversal effect. Full answers are reused primary outcomes; seed-local answers are separate single generations. S01, S02, and S06 are the clearest structural-computation cases: the required order, customer, or transitive-parent information was unavailable locally and recovered by the full condition. M07 is an additional structural-computation benefit: the full condition established a correct empty pending-order set rather than abstaining. E05 and M08 differences arose from generation and validation. M01 and L06 show that local knowledge can be sufficient. The subset was deliberately selected and is not a general question population.
+
+Authoritative records: [comparative evaluation closure](docs/m6_closure_report.md), `artifacts/m6_3_evaluation/final_1_3_0/`, and `artifacts/m6_3_expansion/final/`.
+
+## 6. Key findings
+
+- **Knowledge construction can introduce both benefits and information loss.** Canonical identities and integrated facts help some lookup and identity tasks. Construction also dropped narrative detail that raw documents retained, as when the raw-source system quoted a customer-facing reassurance sentence that the canonical assertion representation no longer contained.
+- **Correctly constructed knowledge is not necessarily retrieved.** Operating-facility facts for one supplier existed in the canonical corpus and were not retrieved in the top-ranked units. The canonical-knowledge system then abstained.
+- **Correct retrieval does not guarantee correct generation.** One baseline retrieved the required Austin lead time and still answered with a different facility's value.
+- **Structural computation helps particular multi-hop information needs.** Graph computation recovered exposure sets, customer paths, and transitive parents that local text retrieval did not deliver. Large set questions can still fail completeness even when the delivered set is high-precision.
+- **Retrieval strategies have complementary strengths and failure modes.** Allowlisted structured operations fail when a question falls outside the catalog. Text-to-Cypher can compute structural answers and also abstains often. Semantic retrieval helps indirect identification and some mixed semantic-structural questions, while still producing many answered but incorrect responses.
+- **Generation faithfulness does not imply source-level correctness.** One documentary production claim was extracted with incorrect planned/future modality and then repeated faithfully by systems that consumed the constructed assertion.
+
+## 7. Limitations
+
+- Evaluation worlds are synthetic, and the comparative questions were deliberately selected.
+- Structured GraphRAG has incomplete operation coverage on this benchmark.
+- Deterministic scoring is heuristic. Semantic judgments are single-reviewer and assistant-supported. There is no LLM judge.
+- Each primary question-system pair has one captured run. Generation variability is not independently estimated.
+- Errors occur in construction, retrieval, computation, generation, and validation. A delivered answer can fail for more than one reason.
+- The expansion comparison measures the full Semantic GraphRAG condition as implemented. It does not isolate a pure causal effect of graph traversal.
+- The system is upsert-oriented, uses conservative quarantine for ownership conflicts, and treats match scores as uncalibrated.
+- Results do not establish production accuracy, operational readiness, or superiority of a graph database engine.
+
+Documented protocol deviations, scoring corrections, reference errata, and integrity checks are recorded in the [comparative evaluation closure](docs/m6_closure_report.md), [comparative execution record](docs/m6_2_comparative_execution_report.md), and [integrity remediation report](docs/m5_integrity_remediation_closure.md).
+
+## 8. Getting started and reproducibility
+
+### Prerequisites
+
+- Python 3.12
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- Docker Engine and Docker Compose
+- Ports `7474`/`7687` free for the development Neo4j instance, and `7475`/`7688` for the isolated test instance
+
+### Setup
 
 ```bash
-# Unit tests (no Neo4j)
-uv run --locked pytest tests/unit -q
+uv sync --locked
+cp .env.example .env
+docker compose up -d
+docker compose ps
+uv run --locked supply-chain-kg ping
+```
 
-# Integration tests (isolated Neo4j on port 7688)
+### Offline workflows
+
+These commands do not require a model API key.
+
+```bash
+# Canonical dataset ingest and competency queries
+uv run --locked supply-chain-kg ingest
+uv run --locked supply-chain-kg query q4 --incident-id INC-001
+uv run --locked supply-chain-kg relational --incident-id INC-001
+
+# Heterogeneous fixture integration
+uv run --locked supply-chain-kg integrate-fixture --method E1
+uv run --locked supply-chain-kg evaluate-oracle-fixture
+
+# Document corpus inspection
+uv run --locked supply-chain-kg corpus validate
+uv run --locked supply-chain-kg corpus stats
+uv run --locked supply-chain-kg corpus verify-hashes
+
+# Offline extraction checks
+uv run --locked supply-chain-kg-extract verify-integrity
+uv run --locked supply-chain-kg-extract run --extractor oracle --partition fixture --run-name oracle_fixture
+uv run --locked supply-chain-kg-extract run --extractor rules --partition development --run-name rules_development
+
+# Tests
+uv run --locked pytest tests/unit -q
 docker compose --profile test up -d neo4j-test
 uv run --locked pytest tests/integration -q
 docker compose stop neo4j-test
-
-uv run --locked pytest -q
 ```
 
-Destructive cleanup uses `supply_chain_kg.safety.clear_test_graph` (fail-closed). Do **not** run `docker compose --profile test down -v`.
+Offline reconstruction of the unified development graph from frozen extraction archives is documented in [offline materialization](docs/m5_0_offline_materialization.md):
 
-## Database safety (M2 experiments)
+```bash
+docker compose --profile test up -d neo4j-test
+uv run --locked python -m supply_chain_kg.evaluation.m5_world.closure --verify-archive-replay
+uv run --locked python -m supply_chain_kg.evaluation.m5_world.closure --all --skip-extract
+```
 
-Live Neo4j parity runs **only** against `sckg-neo4j-test` (`bolt://127.0.0.1:7688`), sequentially clearing between methods via fail-closed guards. Development graphs are fingerprinted with a deterministic **full-content** digest (nodes, properties, typed relationships, relationship properties)—not merely sample ids.
+Materialize experimental graphs only on the isolated test database. Do not clear the development database. Destructive test cleanup uses the fail-closed helper `supply_chain_kg.safety.clear_test_graph`. Do not run `docker compose --profile test down -v`.
 
-## Documentation
+### Workflows that require paid model access
 
-### Reader-facing records
+Paid extraction and generation require `OPENAI_API_KEY` and an explicit authorization flag. Held-out extraction is refused by default. Cost estimates can be computed without an API call:
 
-- M6 experimental design: [`docs/m6_experimental_design.md`](docs/m6_experimental_design.md)
-- M6 scientific closure: [`docs/m6_closure_report.md`](docs/m6_closure_report.md)
-- M6.2 primary execution: [`docs/m6_2_comparative_execution_report.md`](docs/m6_2_comparative_execution_report.md)
-- M5.4 question answering / closure: [`docs/m5_4_question_answering.md`](docs/m5_4_question_answering.md), [`docs/m5_4_closure_report.md`](docs/m5_4_closure_report.md)
+```bash
+uv run --locked supply-chain-kg-extract estimate --prompt L1-zero-shot-v1 --partition development
+```
 
-### Supplementary scientific records
+Do not re-run frozen comparative experiments merely to inspect published results. Captured outcomes and scores are stored under `artifacts/`.
 
-- M6.0 execution plan: [`docs/m6_0_execution_plan.md`](docs/m6_0_execution_plan.md)
-- M6.1 construction and benchmark freeze: [`docs/m6_1_stage_a_report.md`](docs/m6_1_stage_a_report.md), [`docs/m6_1_stage_b_report.md`](docs/m6_1_stage_b_report.md), [`docs/m6_1_benchmark_review.md`](docs/m6_1_benchmark_review.md), [`docs/m6_1_benchmark_review_delta.md`](docs/m6_1_benchmark_review_delta.md), [`docs/m6_1_closure_report.md`](docs/m6_1_closure_report.md)
-- M6.2 baseline readiness: [`docs/m6_2_baseline_readiness_report.md`](docs/m6_2_baseline_readiness_report.md)
-- Earlier milestone documentation listed below remains available at the existing paths.
+Machine-readable benchmark outputs are written to gitignored directories such as `benchmark_output/` and `extraction_output/`. Do not overwrite frozen configurations or original held-out artifacts when running diagnostics.
 
-### Milestone documentation
+## 9. Documentation
 
-- Domain model: [`docs/domain_model.md`](docs/domain_model.md)
-- M1 dataset & ground truth: [`docs/synthetic_dataset.md`](docs/synthetic_dataset.md)
-- M2 integration: [`docs/data_integration.md`](docs/data_integration.md)
-- M2 entity resolution: [`docs/entity_resolution.md`](docs/entity_resolution.md)
-- M2 benchmark: [`docs/m2_benchmark.md`](docs/m2_benchmark.md)
-- M3 architecture: [`docs/m3_design.md`](docs/m3_design.md)
-- Assertion model: [`docs/assertion_model.md`](docs/assertion_model.md)
-- Document corpus: [`docs/document_corpus.md`](docs/document_corpus.md)
-- Knowledge extraction (M3.2): [`docs/knowledge_extraction.md`](docs/knowledge_extraction.md)
-- Knowledge construction (M3.3 / M4.1): [`docs/knowledge_construction.md`](docs/knowledge_construction.md)
-- Provenance (M4.2 / M4.3): [`docs/provenance.md`](docs/provenance.md)
-- M4.1 / M4.2 / M4.3 closure: [`docs/m4_1_closure_report.md`](docs/m4_1_closure_report.md), [`docs/m4_2_closure_report.md`](docs/m4_2_closure_report.md), [`docs/m4_3_closure_report.md`](docs/m4_3_closure_report.md)
-- M5.0 dataset / offline materialization / closure: [`docs/m5_0_dataset.md`](docs/m5_0_dataset.md), [`docs/m5_0_offline_materialization.md`](docs/m5_0_offline_materialization.md), [`docs/m5_0_closure_report.md`](docs/m5_0_closure_report.md)
-- M5.1 graph retrieval / closure: [`docs/m5_1_graph_retrieval.md`](docs/m5_1_graph_retrieval.md), [`docs/m5_1_closure_report.md`](docs/m5_1_closure_report.md)
-- M5.2 Text-to-Cypher / pilot / closure: [`docs/m5_2_text_to_cypher.md`](docs/m5_2_text_to_cypher.md), [`docs/m5_2_pilot_proposal.md`](docs/m5_2_pilot_proposal.md), [`docs/m5_2_closure_report.md`](docs/m5_2_closure_report.md)
-- M5.3 semantic GraphRAG / pilot / closure: [`docs/m5_3_semantic_graphrag.md`](docs/m5_3_semantic_graphrag.md), [`docs/m5_3b_pilot_proposal.md`](docs/m5_3b_pilot_proposal.md), [`docs/m5_3_closure_report.md`](docs/m5_3_closure_report.md)
-- M5.4 question answering / pilot / closure: [`docs/m5_4_question_answering.md`](docs/m5_4_question_answering.md), [`docs/m5_4b_pilot_proposal.md`](docs/m5_4b_pilot_proposal.md), [`docs/m5_4_closure_report.md`](docs/m5_4_closure_report.md)
-- M6 design / closure: [`docs/m6_experimental_design.md`](docs/m6_experimental_design.md), [`docs/m6_closure_report.md`](docs/m6_closure_report.md)
+### Architecture and knowledge representation
 
-### M6 comparative findings
+- [Domain model](docs/domain_model.md)
+- [Synthetic evaluation dataset](docs/synthetic_dataset.md)
+- [Document and assertion architecture](docs/m3_design.md)
+- [Assertion model](docs/assertion_model.md)
+- [Document corpus](docs/document_corpus.md)
 
-M6 evaluated five architectures on a frozen 40-question primary benchmark and a separately reported ten-question expansion subset. The primary totals were A 19/40, B 17/40, C1 8/40, C2 17/40, and C3 22/40. These results do not establish a universal architecture ranking. Construction helped some identity and lookup tasks and lost some narrative detail. Graph computation helped selected structural and mixed semantic-structural questions. C1 left 28 questions unsupported. On the expansion subset, full C3 succeeded on six questions that the seed-local condition failed; S01, S02, and S06 are the clearest structural-computation cases. The expansion subset is not a general question population. M7 semantic ontologies are the next planned milestone.
+### Data integration and entity resolution
 
-## Current limitations
+- [Heterogeneous source integration](docs/data_integration.md)
+- [Entity resolution](docs/entity_resolution.md)
+- [Entity-resolution benchmark](docs/m2_benchmark.md)
 
-- Upsert-only ingestion (no deletion sync)
-- Conservative ownership conflict rejection / quarantine
-- Exhaustive candidate generation (fine at current scale)
-- Scores are not calibrated match probabilities
-- Structural exposure ≠ confirmed operational impact
-- Synthetic data only
+### Knowledge extraction and construction
 
-## Future milestones
+- [Knowledge extraction](docs/knowledge_extraction.md)
+- [Knowledge construction](docs/knowledge_construction.md)
+- [Partial knowledge representation](docs/m4_1_closure_report.md)
+- [Unified development dataset](docs/m5_0_dataset.md)
 
-Authoritative roadmap: [`docs/architecture_retrospective_m3.md`](docs/architecture_retrospective_m3.md) §7.
+### Provenance and maintenance
 
-- **M4** (reduced): M4.1 Partial Knowledge → M4.2 Persistent Assertions & Provenance → M4.3 Basic Update & Verification
-- **M5.0** — Unified GraphRAG dataset (complete)
-- **M5.1** — Deterministic graph retrieval foundation (complete; pending owner review)
-- **M5.2** — Controlled Text-to-Cypher (complete; pending owner review)
-- **M5.3** — Semantic GraphRAG (complete; pending owner review)
-- **M5.4** — Question answering (complete; pending owner review); functional M5 closed
-- **M6** — Comparative evaluation (complete; pending owner review). Design: [`docs/m6_experimental_design.md`](docs/m6_experimental_design.md). Closure: [`docs/m6_closure_report.md`](docs/m6_closure_report.md).
-- **M7** — Bounded semantic ontologies / standards exploration (next planned milestone; not wholesale migration)
+- [Provenance architecture](docs/provenance.md)
+- [Persistent assertions and provenance](docs/m4_2_closure_report.md)
+- [Authorized knowledge updates](docs/m4_3_closure_report.md)
 
-Deferred outside M4 commitment: general event resolution, full replay reconstruction, temporal maintenance engine, probabilistic truth discovery, broad longitudinal re-benchmark, owner human semantic review of frozen M3 packs.
+### Retrieval and question answering
+
+- [Structured graph retrieval](docs/m5_1_graph_retrieval.md)
+- [Validated Text-to-Cypher](docs/m5_2_text_to_cypher.md)
+- [Semantic retrieval and graph expansion](docs/m5_3_semantic_graphrag.md)
+- [Grounded question answering](docs/m5_4_question_answering.md)
+
+### Experimental methodology and results
+
+- [Comparative experimental design](docs/m6_experimental_design.md)
+- [Comparative execution record](docs/m6_2_comparative_execution_report.md)
+- [Comparative evaluation closure](docs/m6_closure_report.md)
+- [End-to-end construction evaluation](docs/m3_end_to_end_evaluation.md)
+
+### Scientific audits and methodological retrospectives
+
+- [Independent evaluation audit and remediation](m3_5a_remediation/M3_5a_REMEDIATION_CLOSURE_REPORT.md)
+- [Architecture retrospective](docs/architecture_retrospective_m3.md)
+- [Integrity remediation report](docs/m5_integrity_remediation_closure.md)
+- [Evaluation-world construction](docs/m6_1_stage_a_report.md) and [evaluation-world extraction and materialization](docs/m6_1_stage_b_report.md)
+- [Benchmark review](docs/m6_1_benchmark_review.md) and [benchmark review corrections](docs/m6_1_benchmark_review_delta.md)
+
+### Setup and reproducibility
+
+- [Offline materialization](docs/m5_0_offline_materialization.md)
+- [Development-dataset closure](docs/m5_0_closure_report.md)
+- [Structured retrieval closure](docs/m5_1_closure_report.md)
+- [Text-to-Cypher closure](docs/m5_2_closure_report.md)
+- [Semantic retrieval closure](docs/m5_3_closure_report.md)
+- [Question-answering closure](docs/m5_4_closure_report.md)
+
+## 10. Future work
+
+The next planned research direction is formal semantic modeling. That work is not implemented here. Potential topics include RDF, RDFS, OWL, SPARQL, SHACL, formal inference, and standardized provenance. The current system remains a labeled property graph with explicit assertion semantics and provenance, not a deployed ontology service.
