@@ -19,7 +19,7 @@ The work is diagnostic. Negative results are treated as valid outcomes.
 
 ## 2. System architecture
 
-The implemented system is a labeled property graph with a provenance overlay, several retrieval strategies, and a shared grounded generation pipeline.
+The implemented system is a labeled property graph with a provenance overlay and several retrieval strategies. Comparative evaluation used one generation model and a shared evaluation protocol, but two generation pipelines. The text-retrieval baselines share a conventional RAG answer pipeline. The three graph strategies share grounded graph-QA generation, citation validation, and deterministic rendering. Those pipelines do not use the same generation prompt or the same validation implementation.
 
 ```mermaid
 flowchart TD
@@ -34,7 +34,8 @@ flowchart TD
   c1[Structured graph retrieval]
   c2[Validated Text-to-Cypher]
   c3[Semantic retrieval and typed expansion]
-  qa[Grounded generation, validation, and rendering]
+  ragQa[Shared A/B RAG generation]
+  graphQa[Shared C1/C2/C3 graph QA generation and validation]
 
   sources --> er
   sources --> ragA
@@ -47,11 +48,11 @@ flowchart TD
   graph --> c1
   graph --> c2
   graph --> c3
-  ragA --> qa
-  ragB --> qa
-  c1 --> qa
-  c2 --> qa
-  c3 --> qa
+  ragA --> ragQa
+  ragB --> ragQa
+  c1 --> graphQa
+  c2 --> graphQa
+  c3 --> graphQa
 ```
 
 Neo4j Community stores the graph. The Python application is packaged with `uv`. Comparative evaluation used five architectures:
@@ -89,7 +90,7 @@ Three graph retrieval strategies operate over the constructed knowledge:
 - **Text-to-Cypher** generates read-only Cypher, validates a restricted query subset, and can abstain when entities are unresolved or the request is unsupported.
 - **Semantic GraphRAG** indexes entities and assertions, selects seeds from natural-language questions, applies epistemic filtering, and expands selected seeds through typed graph operations.
 
-Question answering then assembles bounded context, generates a grounded answer, and validates citations and required qualifications before rendering the delivered response. Evaluation scores the delivered answer text. Hidden computation that is omitted from that text is not credited.
+Graph question answering then assembles bounded context, generates a grounded answer, and validates citations and required qualifications before rendering the delivered response. The text-retrieval baselines use a separate shared RAG generation path: they generate an answer from retrieved units and record that generated text as the delivered answer. Evaluation scores the delivered answer text for all five architectures. Hidden computation that is omitted from that text is not credited.
 
 Two text-retrieval baselines use the same single-stage retrieval policy. The raw-source baseline must integrate information from retrieved original records. The canonical-knowledge baseline retrieves constructed knowledge cards, including non-accepted assertions and their epistemic status.
 
@@ -118,6 +119,8 @@ On the held-out document corpus, the few-shot LLM extractor recovered mentions w
 ### Comparative question answering
 
 The primary benchmark contains 40 deliberately selected questions: 8 lookup, 12 structural, 8 semantic, 6 evidence/epistemic, and 6 narrative or unanswerable. Each architecture produced one captured answer per question. Strict task success requires a correct and sufficiently complete delivered answer, with required qualifications and no material unsupported claims. Appropriate abstention can succeed on genuinely unanswerable questions. All 200 primary outcomes remain in the denominator.
+
+Frozen comparative controls include the same generation model, `gpt-5.4-mini-2026-03-17`, a 2048-token generation limit, and a comparable 3500-token context budget estimated as characters divided by four. All systems start from the same frozen original sources. The raw-source baseline uses prompt `m6.2-rag-answer-v1`. The three graph strategies use prompt `m5.4-answer-gen-v1` and the existing graph validation and rendering path. The text baselines share retrieval settings, including `text-embedding-3-small`, exact cosine similarity, top-k 12, and an exact-ID lexical boost. Graph strategies may compute over the full graph before context bounding. These controls make the comparison diagnostic rather than a perfectly isolated causal contrast. Configurations: `artifacts/m6_2_run/config/ab_frozen_config.json` and `artifacts/m6_2_run/config/c_systems_config.json`.
 
 | Architecture | Strict task success |
 |---|---:|
@@ -154,7 +157,7 @@ A ten-question subset compared full Semantic GraphRAG with a seed-local conditio
 | Both succeed | 2 |
 | Both fail | 2 |
 
-The observed difference is not a pure graph-traversal effect. Full answers are reused primary outcomes; seed-local answers are separate single generations. S01, S02, and S06 are the clearest structural-computation cases: the required order, customer, or transitive-parent information was unavailable locally and recovered by the full condition. M07 is an additional structural-computation benefit: the full condition established a correct empty pending-order set rather than abstaining. E05 and M08 differences arose from generation and validation. M01 and L06 show that local knowledge can be sufficient. The subset was deliberately selected and is not a general question population.
+The observed difference is not a pure graph-traversal effect. Full answers are reused primary outcomes; seed-local answers are separate single generations. The clearest structural-computation benefits were multi-hop information needs whose required orders, customers, or transitive parents were unavailable locally and recovered by the full condition. An additional structural-computation benefit was establishing a correct empty pending-order set rather than abstaining. Other full-condition wins came from generation and validation differences rather than multi-hop discovery: one answer omitted a documentary value that was already present locally, and another lost document identifiers after citation validation rejected a generation that cited non-accepted claims. Local knowledge was sufficient for indirect product-and-facility identification and for a documentary production-and-lead-time lookup. A shared upstream facility-identification error caused both conditions to fail on one narrative identification question. Detailed question identifiers and mechanism notes remain in the [comparative evaluation closure](docs/m6_closure_report.md). The subset was deliberately selected and is not a general question population.
 
 Authoritative records: [comparative evaluation closure](docs/m6_closure_report.md), `artifacts/m6_3_evaluation/final_1_3_0/`, and `artifacts/m6_3_expansion/final/`.
 
@@ -229,6 +232,8 @@ docker compose --profile test up -d neo4j-test
 uv run --locked pytest tests/integration -q
 docker compose stop neo4j-test
 ```
+
+Integration tests run against the isolated Neo4j test graph and may clear or modify that graph. A previously materialized experimental graph on the test instance should not be assumed to survive integration-test execution. Re-materialize after those tests if the experimental graph is needed again.
 
 Offline reconstruction of the unified development graph from frozen extraction archives is documented in [offline materialization](docs/m5_0_offline_materialization.md):
 
