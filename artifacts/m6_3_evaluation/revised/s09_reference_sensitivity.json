@@ -1,0 +1,151 @@
+{
+  "erratum_id": "M6Q-S09-R-source-erratum-v1",
+  "original_reference": {
+    "produced": [
+      "EITM-0036",
+      "EITM-0092"
+    ],
+    "intersection_pending": [
+      "EITM-0036"
+    ],
+    "reference_path": "data/m6_world/reference/benchmark/references/r_source/M6Q-S09.json",
+    "scoring_path_note": "Frozen scoring remains in the benchmark. This overlay is evaluation-only."
+  },
+  "corrected_reference": {
+    "facility_id": "EFAC-003201",
+    "facility_name": "Nova Manchester Factory",
+    "produced": [
+      "EITM-0036",
+      "EITM-0080",
+      "EITM-0092",
+      "EITM-0112"
+    ],
+    "intersection_pending": [
+      "EITM-0036"
+    ],
+    "excluded_from_produced": [
+      "EITM-0007"
+    ],
+    "pending_membership_semantics": "direct pending-order item membership, not transitive BOM exposure"
+  },
+  "outcomes": [
+    {
+      "response_id": "M6Q-S09::A",
+      "original_assigned_strict_success": false,
+      "original_reference_corrected_rule_strict_success": false,
+      "corrected_reference_strict_success": false,
+      "corrected_extracted": {
+        "produced_predicted": [
+          "EITM-0080",
+          "EITM-0092",
+          "EITM-0112"
+        ],
+        "intersection_claimed": [],
+        "production_set_exact": false,
+        "intersection_exact": false
+      },
+      "original_reference_extracted": {
+        "produced_predicted": [
+          "EITM-0080",
+          "EITM-0092",
+          "EITM-0112"
+        ],
+        "intersection_claimed": [],
+        "production_set_exact": false,
+        "intersection_exact": false
+      }
+    },
+    {
+      "response_id": "M6Q-S09::B",
+      "original_assigned_strict_success": false,
+      "original_reference_corrected_rule_strict_success": false,
+      "corrected_reference_strict_success": false,
+      "corrected_extracted": {
+        "produced_predicted": [
+          "EITM-0080",
+          "EITM-0092"
+        ],
+        "intersection_claimed": null,
+        "production_set_exact": false,
+        "intersection_exact": false
+      },
+      "original_reference_extracted": {
+        "produced_predicted": [
+          "EITM-0080",
+          "EITM-0092"
+        ],
+        "intersection_claimed": null,
+        "production_set_exact": false,
+        "intersection_exact": false
+      }
+    },
+    {
+      "response_id": "M6Q-S09::C1",
+      "original_assigned_strict_success": false,
+      "original_reference_corrected_rule_strict_success": false,
+      "corrected_reference_strict_success": false,
+      "corrected_extracted": {},
+      "original_reference_extracted": {}
+    },
+    {
+      "response_id": "M6Q-S09::C2",
+      "original_assigned_strict_success": false,
+      "original_reference_corrected_rule_strict_success": false,
+      "corrected_reference_strict_success": true,
+      "corrected_extracted": {
+        "produced_predicted": [
+          "EITM-0036",
+          "EITM-0080",
+          "EITM-0092",
+          "EITM-0112"
+        ],
+        "intersection_claimed": [
+          "EITM-0036"
+        ],
+        "production_set_exact": true,
+        "intersection_exact": true
+      },
+      "original_reference_extracted": {
+        "produced_predicted": [
+          "EITM-0036",
+          "EITM-0080",
+          "EITM-0092",
+          "EITM-0112"
+        ],
+        "intersection_claimed": [
+          "EITM-0036"
+        ],
+        "production_set_exact": false,
+        "intersection_exact": true
+      }
+    },
+    {
+      "response_id": "M6Q-S09::C3",
+      "original_assigned_strict_success": false,
+      "original_reference_corrected_rule_strict_success": false,
+      "corrected_reference_strict_success": false,
+      "corrected_extracted": {
+        "produced_predicted": [
+          "EITM-0036",
+          "EITM-0080",
+          "EITM-0092",
+          "EITM-0112"
+        ],
+        "intersection_claimed": null,
+        "production_set_exact": true,
+        "intersection_exact": false
+      },
+      "original_reference_extracted": {
+        "produced_predicted": [
+          "EITM-0036",
+          "EITM-0080",
+          "EITM-0092",
+          "EITM-0112"
+        ],
+        "intersection_claimed": null,
+        "production_set_exact": false,
+        "intersection_exact": false
+      }
+    }
+  ]
+}

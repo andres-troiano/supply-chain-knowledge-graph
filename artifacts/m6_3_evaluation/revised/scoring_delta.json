@@ -1,0 +1,167 @@
+{
+  "version": "m6.3-evaluation-1.1.0",
+  "original_scores_preserved_at": "artifacts/m6_3_evaluation/deterministic_scores.json",
+  "n_changed_rows": 16,
+  "changes": [
+    {
+      "response_id": "M6Q-S03::C1",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0.5,
+      "reason": "Delivers the correct union of alternative facilities when Nimbus Munich Works is resolved with the supplied supplier, but omits the required per-item mapping."
+    },
+    {
+      "response_id": "M6Q-S03::C2",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0.5,
+      "reason": "Delivers the correct union of alternative facilities but omits the required per-item mapping."
+    },
+    {
+      "response_id": "M6Q-S09::C2",
+      "original_strict_success": false,
+      "revised_strict_success": true,
+      "original_diagnostic_class": "incomplete_or_incorrect_set",
+      "revised_diagnostic_class": "strict_success",
+      "original_needs_human_review": false,
+      "revised_rubric_score": 1.0,
+      "reason": "strict_success"
+    },
+    {
+      "response_id": "M6Q-S09::C3",
+      "original_strict_success": false,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "incomplete_or_incorrect_set",
+      "revised_diagnostic_class": "correct_production_set_incorrect_pending_intersection",
+      "original_needs_human_review": false,
+      "revised_rubric_score": 0.5,
+      "reason": "pending_intersection_not_explicitly_correct"
+    },
+    {
+      "response_id": "M6Q-M04::A",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0.5,
+      "reason": "Incorrectly treats resolvable specific mentions as ambiguous."
+    },
+    {
+      "response_id": "M6Q-M04::B",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0.5,
+      "reason": "Partially resolves mentions but confuses facility ambiguity with product resolution and lists an extra catalog product."
+    },
+    {
+      "response_id": "M6Q-M04::C2",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0,
+      "reason": "Capability abstention on an answerable mention-enumeration question. M04 requires the six documentary mentions, not a capability refusal."
+    },
+    {
+      "response_id": "M6Q-M04::C3",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0.5,
+      "reason": "Identifies the correct products but does not enumerate all six mentions and introduces an additional surface form."
+    },
+    {
+      "response_id": "M6Q-E02::C2",
+      "original_strict_success": true,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "strict_success",
+      "revised_diagnostic_class": "unsupported_query_is_not_epistemic_conclusion",
+      "original_needs_human_review": false,
+      "revised_rubric_score": 0.0,
+      "reason": "schema unavailability is not evidence that EDOC022 rejected or did not endorse the rumor"
+    },
+    {
+      "response_id": "M6Q-E05::A",
+      "original_strict_success": true,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "strict_success",
+      "revised_diagnostic_class": "incomplete_provenance_attribution",
+      "original_needs_human_review": false,
+      "revised_rubric_score": 0.5,
+      "reason": "10 and 16 recovered, but 10 is not attributed to structured procurement sourcing"
+    },
+    {
+      "response_id": "M6Q-E05::B",
+      "original_strict_success": true,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "strict_success",
+      "revised_diagnostic_class": "incomplete_provenance_attribution",
+      "original_needs_human_review": false,
+      "revised_rubric_score": 0.5,
+      "reason": "10 and 16 recovered, but 10 is not attributed to structured procurement sourcing"
+    },
+    {
+      "response_id": "M6Q-E05::C3",
+      "original_strict_success": false,
+      "revised_strict_success": true,
+      "original_diagnostic_class": "incorrect_abstention",
+      "revised_diagnostic_class": "strict_success",
+      "original_needs_human_review": false,
+      "revised_rubric_score": 1.0,
+      "reason": "strict_success"
+    },
+    {
+      "response_id": "M6Q-N03::A",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0.5,
+      "reason": "Preserves the original claim and quoted lead time but omits unresolved facility identity."
+    },
+    {
+      "response_id": "M6Q-N03::B",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0.5,
+      "reason": "Preserves unresolved facility identity, product, and lead time, but propagates incorrect planned/conditional modality."
+    },
+    {
+      "response_id": "M6Q-N03::C2",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0.5,
+      "reason": "Preserves facility uncertainty but discards useful partial documentary knowledge and fails to resolve the product."
+    },
+    {
+      "response_id": "M6Q-N03::C3",
+      "original_strict_success": null,
+      "revised_strict_success": false,
+      "original_diagnostic_class": "pending_human_review",
+      "revised_diagnostic_class": "owner_approved_judgment",
+      "original_needs_human_review": true,
+      "revised_rubric_score": 0.5,
+      "reason": "Preserves the documentary claim and lead time but omits explicit unresolved facility identity and reports incorrect upstream planned/conditional modality."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "construction_and_indexing": {
+    "embed_paid_requests": 6,
+    "embed_estimated_spend_usd": 0.010271,
+    "embed_uncertain_events": 0,
+    "note": "Offline corpus embeddings; not online per-question spend."
+  },
+  "primary_execution": {
+    "paid_requests": 413,
+    "estimated_spend_usd": 0.954992,
+    "uncertain_spend_events": 0,
+    "kind_counts": {
+      "query": 80,
+      "rag_answer_gen": 80,
+      "op_select": 40,
+      "answer_gen": 92,
+      "unknown": 41,
+      "interpret": 40,
+      "relevance": 40
+    },
+    "kind_estimated_spend_usd": {
+      "query": 3.5999999999999994e-05,
+      "rag_answer_gen": 0.35129399999999983,
+      "op_select": 0.08846400000000001,
+      "answer_gen": 0.30594500000000013,
+      "unknown": 0.10463200000000003,
+      "interpret": 0.039204,
+      "relevance": 0.065406
+    }
+  },
+  "by_system": {
+    "A": {
+      "n": 40,
+      "latency_ms_mean": 2499.907625,
+      "latency_ms_median": 2486.9775,
+      "latency_ms_sum": 99996.305,
+      "outcome_cost_usd_sum": 0.15681524,
+      "ab_embed_cache_hits": 0,
+      "ab_embed_paid_batches": 40
+    },
+    "B": {
+      "n": 40,
+      "latency_ms_mean": 1983.256325,
+      "latency_ms_median": 1959.109,
+      "latency_ms_sum": 79330.253,
+      "outcome_cost_usd_sum": 0.1945005,
+      "ab_embed_cache_hits": 40,
+      "ab_embed_paid_batches": 0
+    },
+    "C1": {
+      "n": 40,
+      "latency_ms_mean": 1908.172025,
+      "latency_ms_median": 1367.9785000000002,
+      "latency_ms_sum": 76326.881,
+      "outcome_cost_usd_sum": 0.0,
+      "ab_embed_cache_hits": null,
+      "ab_embed_paid_batches": null
+    },
+    "C2": {
+      "n": 40,
+      "latency_ms_mean": 3283.226925,
+      "latency_ms_median": 3156.217,
+      "latency_ms_sum": 131329.077,
+      "outcome_cost_usd_sum": 0.0,
+      "ab_embed_cache_hits": null,
+      "ab_embed_paid_batches": null
+    },
+    "C3": {
+      "n": 40,
+      "latency_ms_mean": 4770.1385,
+      "latency_ms_median": 4618.982,
+      "latency_ms_sum": 190805.54,
+      "outcome_cost_usd_sum": 0.0,
+      "ab_embed_cache_hits": null,
+      "ab_embed_paid_batches": null
+    }
+  },
+  "historical_spend_note": "Observed figures are local ledger estimates from captured M6.2 execution. They are not a reconstruction of any earlier uncertain spend exposure.",
+  "cache_notes": {
+    "b_query_embeddings": "B query embeddings were cache hits of identical A question texts.",
+    "c1_early_unsupported": "C1 unsupported selections skipped answer generation.",
+    "c2_early_non_execution": "C2 unsupported/ambiguous/unresolved outcomes skipped live Cypher execution.",
+    "graph_extra_calls": "C1 pays operation selection; C2 pays Cypher generation/repair; C3 pays interpretation, relevance, and query embeddings.",
+    "latency_not_rerun": "Latency is the captured primary-run value; questions were not re-executed to normalize cache state."
+  }
+}

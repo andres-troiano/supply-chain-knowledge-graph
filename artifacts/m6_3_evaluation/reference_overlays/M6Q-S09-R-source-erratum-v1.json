@@ -1,0 +1,74 @@
+{
+  "erratum_id": "M6Q-S09-R-source-erratum-v1",
+  "status": "owner_approved",
+  "question_id": "M6Q-S09",
+  "does_not_modify_frozen_benchmark": true,
+  "original_benchmark_aggregate_sha256": "ae895c445da1bcd5357b971057fd81a124ea5e6a14d31902fa7f681f6544b1fe",
+  "original_question_wording": "Which items does Nova Manchester Factory produce, and which of those items appear on pending orders?",
+  "original_frozen_reference": {
+    "produced": ["EITM-0036", "EITM-0092"],
+    "intersection_pending": ["EITM-0036"],
+    "reference_path": "data/m6_world/reference/benchmark/references/r_source/M6Q-S09.json",
+    "scoring_path_note": "Frozen scoring remains in the benchmark. This overlay is evaluation-only."
+  },
+  "corrected_r_source": {
+    "facility_id": "EFAC-003201",
+    "facility_name": "Nova Manchester Factory",
+    "produced": ["EITM-0036", "EITM-0080", "EITM-0092", "EITM-0112"],
+    "intersection_pending": ["EITM-0036"],
+    "excluded_from_produced": ["EITM-0007"],
+    "pending_membership_semantics": "direct pending-order item membership, not transitive BOM exposure"
+  },
+  "defect": "The original structured-only reference incorrectly excluded admissible documentary production facts despite unrestricted question wording.",
+  "independent_source_evidence": {
+    "structured_observable": {
+      "erp_facility": "EFAC-003201 Nova Manchester Factory",
+      "procurement_site": "PS-458232 Nova, Mcr, Factory",
+      "structured_produces": [
+        {"item_id": "EITM-0092", "lead_time_days": 6, "source": "data/m6_world/structured/observable_sources/procurement/sourcing.csv"},
+        {"item_id": "EITM-0036", "lead_time_days": 28, "source": "data/m6_world/structured/observable_sources/procurement/sourcing.csv"}
+      ]
+    },
+    "admissible_documentary_produces": [
+      {
+        "document_id": "EDOC012",
+        "annotation_path": "data/m6_world/reference/annotations/EDOC012.json",
+        "disposition": "eligible_novel_fact",
+        "facility_id": "EFAC-003201",
+        "item_id": "EITM-0080",
+        "evidence": "Nova Manchester Factory has confirmed that it produces pump impeller, compact type."
+      },
+      {
+        "document_id": "EDOC025",
+        "annotation_path": "data/m6_world/reference/annotations/EDOC025.json",
+        "disposition": "eligible_novel_fact",
+        "facility_id": "EFAC-003201",
+        "item_id": "EITM-0112",
+        "evidence": "Production of sensor array, heavy-duty type (item code EITM-0112) is carried out at Nova Manchester Factory."
+      }
+    ],
+    "not_admissible": [
+      {
+        "document_id": "EDOC080",
+        "annotation_path": "data/m6_world/reference/annotations/EDOC080.json",
+        "disposition": "planned_or_conditional",
+        "item_id": "EITM-0007",
+        "reason": "Conditional claim is not a positive production fact."
+      }
+    ],
+    "pending_membership": {
+      "EITM-0036": "17 pending orders",
+      "EITM-0080": "0 pending orders",
+      "EITM-0092": "0 pending orders",
+      "EITM-0112": "0 pending orders"
+    }
+  },
+  "scoring_overlay": {
+    "type": "pair_of_sets",
+    "produced": ["EITM-0036", "EITM-0080", "EITM-0092", "EITM-0112"],
+    "intersection_pending": ["EITM-0036"],
+    "require_explicit_pending_intersection_claim": true,
+    "do_not_count_explicitly_excluded_products_as_positive_predictions": true,
+    "do_not_infer_intersection_from_production_set_membership": true
+  }
+}

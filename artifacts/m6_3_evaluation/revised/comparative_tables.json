@@ -1,0 +1,488 @@
+{
+  "denominator_policy": "All 200 primary outcomes are in the strict-success denominator. Owner judgments are included.",
+  "by_system": {
+    "A": {
+      "n_primary": 40,
+      "strict_success": 19,
+      "strict_success_denominator": 40,
+      "strict_success_rate": 0.475,
+      "rubric_mean": 0.5125,
+      "unsupported_operation": 0,
+      "generation_failure": 0,
+      "incorrect_abstention": 9,
+      "appropriate_abstention": 2,
+      "explicit_empty_set": 0,
+      "families": {
+        "evidence_epistemic": {
+          "n": 6,
+          "strict_success": 4,
+          "denominator": 6
+        },
+        "lookup": {
+          "n": 8,
+          "strict_success": 6,
+          "denominator": 8
+        },
+        "narrative_unanswerable": {
+          "n": 6,
+          "strict_success": 5,
+          "denominator": 6
+        },
+        "semantic": {
+          "n": 8,
+          "strict_success": 4,
+          "denominator": 8
+        },
+        "structural": {
+          "n": 12,
+          "strict_success": 0,
+          "denominator": 12
+        }
+      }
+    },
+    "B": {
+      "n_primary": 40,
+      "strict_success": 17,
+      "strict_success_denominator": 40,
+      "strict_success_rate": 0.425,
+      "rubric_mean": 0.4625,
+      "unsupported_operation": 0,
+      "generation_failure": 0,
+      "incorrect_abstention": 10,
+      "appropriate_abstention": 2,
+      "explicit_empty_set": 1,
+      "families": {
+        "evidence_epistemic": {
+          "n": 6,
+          "strict_success": 4,
+          "denominator": 6
+        },
+        "lookup": {
+          "n": 8,
+          "strict_success": 5,
+          "denominator": 8
+        },
+        "narrative_unanswerable": {
+          "n": 6,
+          "strict_success": 3,
+          "denominator": 6
+        },
+        "semantic": {
+          "n": 8,
+          "strict_success": 3,
+          "denominator": 8
+        },
+        "structural": {
+          "n": 12,
+          "strict_success": 2,
+          "denominator": 12
+        }
+      }
+    },
+    "C1": {
+      "n_primary": 40,
+      "strict_success": 8,
+      "strict_success_denominator": 40,
+      "strict_success_rate": 0.2,
+      "rubric_mean": 0.2125,
+      "unsupported_operation": 28,
+      "generation_failure": 0,
+      "incorrect_abstention": 1,
+      "appropriate_abstention": 0,
+      "explicit_empty_set": 0,
+      "families": {
+        "evidence_epistemic": {
+          "n": 6,
+          "strict_success": 0,
+          "denominator": 6
+        },
+        "lookup": {
+          "n": 8,
+          "strict_success": 3,
+          "denominator": 8
+        },
+        "narrative_unanswerable": {
+          "n": 6,
+          "strict_success": 1,
+          "denominator": 6
+        },
+        "semantic": {
+          "n": 8,
+          "strict_success": 0,
+          "denominator": 8
+        },
+        "structural": {
+          "n": 12,
+          "strict_success": 4,
+          "denominator": 12
+        }
+      }
+    },
+    "C2": {
+      "n_primary": 40,
+      "strict_success": 18,
+      "strict_success_denominator": 40,
+      "strict_success_rate": 0.45,
+      "rubric_mean": 0.475,
+      "unsupported_operation": 0,
+      "generation_failure": 0,
+      "incorrect_abstention": 13,
+      "appropriate_abstention": 3,
+      "explicit_empty_set": 1,
+      "families": {
+        "evidence_epistemic": {
+          "n": 6,
+          "strict_success": 1,
+          "denominator": 6
+        },
+        "lookup": {
+          "n": 8,
+          "strict_success": 6,
+          "denominator": 8
+        },
+        "narrative_unanswerable": {
+          "n": 6,
+          "strict_success": 2,
+          "denominator": 6
+        },
+        "semantic": {
+          "n": 8,
+          "strict_success": 2,
+          "denominator": 8
+        },
+        "structural": {
+          "n": 12,
+          "strict_success": 7,
+          "denominator": 12
+        }
+      }
+    },
+    "C3": {
+      "n_primary": 40,
+      "strict_success": 22,
+      "strict_success_denominator": 40,
+      "strict_success_rate": 0.55,
+      "rubric_mean": 0.5875,
+      "unsupported_operation": 0,
+      "generation_failure": 1,
+      "incorrect_abstention": 8,
+      "appropriate_abstention": 2,
+      "explicit_empty_set": 9,
+      "families": {
+        "evidence_epistemic": {
+          "n": 6,
+          "strict_success": 5,
+          "denominator": 6
+        },
+        "lookup": {
+          "n": 8,
+          "strict_success": 6,
+          "denominator": 8
+        },
+        "narrative_unanswerable": {
+          "n": 6,
+          "strict_success": 3,
+          "denominator": 6
+        },
+        "semantic": {
+          "n": 8,
+          "strict_success": 4,
+          "denominator": 8
+        },
+        "structural": {
+          "n": 12,
+          "strict_success": 4,
+          "denominator": 12
+        }
+      }
+    }
+  },
+  "set_metrics": {
+    "A": {
+      "n_set_metric_outcomes": 14,
+      "macro_f1": 0.4191403834260977,
+      "exact_match": 4,
+      "coverage_note": "Macro F1 is conditional on outcomes that produced a set metric. Unsupported operations are excluded from this diagnostic and remain in the strict-success denominator."
+    },
+    "B": {
+      "n_set_metric_outcomes": 14,
+      "macro_f1": 0.35451029726959277,
+      "exact_match": 4,
+      "coverage_note": "Macro F1 is conditional on outcomes that produced a set metric. Unsupported operations are excluded from this diagnostic and remain in the strict-success denominator."
+    },
+    "C1": {
+      "n_set_metric_outcomes": 7,
+      "macro_f1": 0.8094191522762951,
+      "exact_match": 4,
+      "coverage_note": "Macro F1 is conditional on outcomes that produced a set metric. Unsupported operations are excluded from this diagnostic and remain in the strict-success denominator."
+    },
+    "C2": {
+      "n_set_metric_outcomes": 14,
+      "macro_f1": 0.7492517006802721,
+      "exact_match": 9,
+      "coverage_note": "Macro F1 is conditional on outcomes that produced a set metric. Unsupported operations are excluded from this diagnostic and remain in the strict-success denominator."
+    },
+    "C3": {
+      "n_set_metric_outcomes": 14,
+      "macro_f1": 0.6071428571428571,
+      "exact_match": 8,
+      "coverage_note": "Macro F1 is conditional on outcomes that produced a set metric. Unsupported operations are excluded from this diagnostic and remain in the strict-success denominator."
+    }
+  },
+  "paired_strict_success_all_40": [
+    {
+      "left": "A",
+      "right": "B",
+      "n_pairs": 40,
+      "left_wins": 4,
+      "right_wins": 2,
+      "ties": 34,
+      "examples": {
+        "left_win": [
+          "M6Q-L08",
+          "M6Q-M01",
+          "M6Q-N02",
+          "M6Q-N04"
+        ],
+        "right_win": [
+          "M6Q-S05",
+          "M6Q-S11"
+        ],
+        "tie": [
+          "M6Q-L01",
+          "M6Q-L02",
+          "M6Q-L03",
+          "M6Q-L04",
+          "M6Q-L05",
+          "M6Q-L06",
+          "M6Q-L07",
+          "M6Q-S01"
+        ]
+      }
+    },
+    {
+      "left": "B",
+      "right": "C1",
+      "n_pairs": 40,
+      "left_wins": 15,
+      "right_wins": 6,
+      "ties": 19,
+      "examples": {
+        "left_win": [
+          "M6Q-L01",
+          "M6Q-L06",
+          "M6Q-L07",
+          "M6Q-S05",
+          "M6Q-S11",
+          "M6Q-M02",
+          "M6Q-M06",
+          "M6Q-M08"
+        ],
+        "right_win": [
+          "M6Q-L04",
+          "M6Q-S01",
+          "M6Q-S02",
+          "M6Q-S06",
+          "M6Q-S07",
+          "M6Q-N04"
+        ],
+        "tie": [
+          "M6Q-L02",
+          "M6Q-L03",
+          "M6Q-L05",
+          "M6Q-L08",
+          "M6Q-S03",
+          "M6Q-S04",
+          "M6Q-S08",
+          "M6Q-S09"
+        ]
+      }
+    },
+    {
+      "left": "B",
+      "right": "C2",
+      "n_pairs": 40,
+      "left_wins": 9,
+      "right_wins": 10,
+      "ties": 21,
+      "examples": {
+        "left_win": [
+          "M6Q-L06",
+          "M6Q-L07",
+          "M6Q-M02",
+          "M6Q-M06",
+          "M6Q-M08",
+          "M6Q-E02",
+          "M6Q-E04",
+          "M6Q-E06"
+        ],
+        "right_win": [
+          "M6Q-L02",
+          "M6Q-L04",
+          "M6Q-L08",
+          "M6Q-S01",
+          "M6Q-S06",
+          "M6Q-S07",
+          "M6Q-S08",
+          "M6Q-S09"
+        ],
+        "tie": [
+          "M6Q-L01",
+          "M6Q-L03",
+          "M6Q-L05",
+          "M6Q-S02",
+          "M6Q-S03",
+          "M6Q-S04",
+          "M6Q-S05",
+          "M6Q-S10"
+        ]
+      }
+    },
+    {
+      "left": "B",
+      "right": "C3",
+      "n_pairs": 40,
+      "left_wins": 5,
+      "right_wins": 10,
+      "ties": 25,
+      "examples": {
+        "left_win": [
+          "M6Q-L01",
+          "M6Q-S05",
+          "M6Q-S11",
+          "M6Q-M02",
+          "M6Q-E02"
+        ],
+        "right_win": [
+          "M6Q-L02",
+          "M6Q-L08",
+          "M6Q-S01",
+          "M6Q-S02",
+          "M6Q-S06",
+          "M6Q-S10",
+          "M6Q-M01",
+          "M6Q-M03"
+        ],
+        "tie": [
+          "M6Q-L03",
+          "M6Q-L04",
+          "M6Q-L05",
+          "M6Q-L06",
+          "M6Q-L07",
+          "M6Q-S03",
+          "M6Q-S04",
+          "M6Q-S07"
+        ]
+      }
+    },
+    {
+      "left": "C1",
+      "right": "C2",
+      "n_pairs": 40,
+      "left_wins": 2,
+      "right_wins": 12,
+      "ties": 26,
+      "examples": {
+        "left_win": [
+          "M6Q-S02",
+          "M6Q-N04"
+        ],
+        "right_win": [
+          "M6Q-L01",
+          "M6Q-L02",
+          "M6Q-L08",
+          "M6Q-S05",
+          "M6Q-S08",
+          "M6Q-S09",
+          "M6Q-S11",
+          "M6Q-M03"
+        ],
+        "tie": [
+          "M6Q-L03",
+          "M6Q-L04",
+          "M6Q-L05",
+          "M6Q-L06",
+          "M6Q-L07",
+          "M6Q-S01",
+          "M6Q-S03",
+          "M6Q-S04"
+        ]
+      }
+    },
+    {
+      "left": "C1",
+      "right": "C3",
+      "n_pairs": 40,
+      "left_wins": 3,
+      "right_wins": 17,
+      "ties": 20,
+      "examples": {
+        "left_win": [
+          "M6Q-L04",
+          "M6Q-S07",
+          "M6Q-N04"
+        ],
+        "right_win": [
+          "M6Q-L02",
+          "M6Q-L06",
+          "M6Q-L07",
+          "M6Q-L08",
+          "M6Q-S10",
+          "M6Q-M01",
+          "M6Q-M03",
+          "M6Q-M06"
+        ],
+        "tie": [
+          "M6Q-L01",
+          "M6Q-L03",
+          "M6Q-L05",
+          "M6Q-S01",
+          "M6Q-S02",
+          "M6Q-S03",
+          "M6Q-S04",
+          "M6Q-S05"
+        ]
+      }
+    },
+    {
+      "left": "C2",
+      "right": "C3",
+      "n_pairs": 40,
+      "left_wins": 8,
+      "right_wins": 12,
+      "ties": 20,
+      "examples": {
+        "left_win": [
+          "M6Q-L01",
+          "M6Q-L04",
+          "M6Q-S05",
+          "M6Q-S07",
+          "M6Q-S08",
+          "M6Q-S09",
+          "M6Q-S11",
+          "M6Q-M05"
+        ],
+        "right_win": [
+          "M6Q-L06",
+          "M6Q-L07",
+          "M6Q-S02",
+          "M6Q-S10",
+          "M6Q-M01",
+          "M6Q-M06",
+          "M6Q-M08",
+          "M6Q-E01"
+        ],
+        "tie": [
+          "M6Q-L02",
+          "M6Q-L03",
+          "M6Q-L05",
+          "M6Q-L08",
+          "M6Q-S01",
+          "M6Q-S03",
+          "M6Q-S04",
+          "M6Q-S06"
+        ]
+      }
+    }
+  ]
+}
