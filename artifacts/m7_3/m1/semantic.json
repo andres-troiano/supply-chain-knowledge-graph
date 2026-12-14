@@ -1,0 +1,679 @@
+{
+  "organizations": {
+    "expected": [
+      "CUS-001",
+      "CUS-002",
+      "CUS-003",
+      "CUS-004",
+      "CUS-005",
+      "SUP-001",
+      "SUP-002",
+      "SUP-003",
+      "SUP-004"
+    ],
+    "B": [
+      "CUS-001",
+      "CUS-002",
+      "CUS-003",
+      "CUS-004",
+      "CUS-005",
+      "SUP-001",
+      "SUP-002",
+      "SUP-003",
+      "SUP-004"
+    ],
+    "C": [
+      "CUS-001",
+      "CUS-002",
+      "CUS-003",
+      "CUS-004",
+      "CUS-005",
+      "SUP-001",
+      "SUP-002",
+      "SUP-003",
+      "SUP-004"
+    ],
+    "B_exact": true,
+    "C_exact": true
+  },
+  "producedBy": {
+    "instances": 15,
+    "B_exact": 15,
+    "C_exact": 15,
+    "B_all": true,
+    "C_all": true
+  },
+  "usedInTransitively": {
+    "instances": 15,
+    "B_exact": 15,
+    "C_exact": 15,
+    "B_all": true,
+    "C_all": true
+  },
+  "hasProductionAssociation": {
+    "instances": 4,
+    "B_exact": 4,
+    "C_exact": 4,
+    "B_all": true,
+    "C_all": true
+  },
+  "structurallyExposesOrder": {
+    "instances": 3,
+    "B_exact": 3,
+    "C_exact": 3,
+    "B_all": true,
+    "C_all": true
+  },
+  "structurallyExposesCustomer": {
+    "instances": 3,
+    "B_exact": 3,
+    "C_exact": 3,
+    "B_all": true,
+    "C_all": true
+  },
+  "details": {
+    "producedBy": {
+      "ITM-001": {
+        "expected": [
+          "FAC-001"
+        ],
+        "B": [
+          "FAC-001"
+        ],
+        "C": [
+          "FAC-001"
+        ]
+      },
+      "ITM-002": {
+        "expected": [
+          "FAC-001",
+          "FAC-002"
+        ],
+        "B": [
+          "FAC-001",
+          "FAC-002"
+        ],
+        "C": [
+          "FAC-001",
+          "FAC-002"
+        ]
+      },
+      "ITM-003": {
+        "expected": [
+          "FAC-004"
+        ],
+        "B": [
+          "FAC-004"
+        ],
+        "C": [
+          "FAC-004"
+        ]
+      },
+      "ITM-004": {
+        "expected": [
+          "FAC-005"
+        ],
+        "B": [
+          "FAC-005"
+        ],
+        "C": [
+          "FAC-005"
+        ]
+      },
+      "ITM-005": {
+        "expected": [
+          "FAC-003"
+        ],
+        "B": [
+          "FAC-003"
+        ],
+        "C": [
+          "FAC-003"
+        ]
+      },
+      "ITM-006": {
+        "expected": [
+          "FAC-003"
+        ],
+        "B": [
+          "FAC-003"
+        ],
+        "C": [
+          "FAC-003"
+        ]
+      },
+      "ITM-007": {
+        "expected": [
+          "FAC-001"
+        ],
+        "B": [
+          "FAC-001"
+        ],
+        "C": [
+          "FAC-001"
+        ]
+      },
+      "ITM-008": {
+        "expected": [
+          "FAC-005"
+        ],
+        "B": [
+          "FAC-005"
+        ],
+        "C": [
+          "FAC-005"
+        ]
+      },
+      "ITM-009": {
+        "expected": [
+          "FAC-001"
+        ],
+        "B": [
+          "FAC-001"
+        ],
+        "C": [
+          "FAC-001"
+        ]
+      },
+      "ITM-010": {
+        "expected": [
+          "FAC-003"
+        ],
+        "B": [
+          "FAC-003"
+        ],
+        "C": [
+          "FAC-003"
+        ]
+      },
+      "ITM-011": {
+        "expected": [
+          "FAC-005"
+        ],
+        "B": [
+          "FAC-005"
+        ],
+        "C": [
+          "FAC-005"
+        ]
+      },
+      "ITM-012": {
+        "expected": [
+          "FAC-003"
+        ],
+        "B": [
+          "FAC-003"
+        ],
+        "C": [
+          "FAC-003"
+        ]
+      },
+      "ITM-013": {
+        "expected": [
+          "FAC-004"
+        ],
+        "B": [
+          "FAC-004"
+        ],
+        "C": [
+          "FAC-004"
+        ]
+      },
+      "ITM-014": {
+        "expected": [
+          "FAC-003"
+        ],
+        "B": [
+          "FAC-003"
+        ],
+        "C": [
+          "FAC-003"
+        ]
+      },
+      "ITM-015": {
+        "expected": [
+          "FAC-005"
+        ],
+        "B": [
+          "FAC-005"
+        ],
+        "C": [
+          "FAC-005"
+        ]
+      }
+    },
+    "usedInTransitively": {
+      "ITM-001": {
+        "expected": [
+          "ITM-009",
+          "ITM-012"
+        ],
+        "B": [
+          "ITM-009",
+          "ITM-012"
+        ],
+        "C": [
+          "ITM-009",
+          "ITM-012"
+        ]
+      },
+      "ITM-002": {
+        "expected": [
+          "ITM-009",
+          "ITM-012"
+        ],
+        "B": [
+          "ITM-009",
+          "ITM-012"
+        ],
+        "C": [
+          "ITM-009",
+          "ITM-012"
+        ]
+      },
+      "ITM-003": {
+        "expected": [
+          "ITM-009",
+          "ITM-012"
+        ],
+        "B": [
+          "ITM-009",
+          "ITM-012"
+        ],
+        "C": [
+          "ITM-009",
+          "ITM-012"
+        ]
+      },
+      "ITM-004": {
+        "expected": [
+          "ITM-008",
+          "ITM-011",
+          "ITM-012",
+          "ITM-013",
+          "ITM-014",
+          "ITM-015"
+        ],
+        "B": [
+          "ITM-008",
+          "ITM-011",
+          "ITM-012",
+          "ITM-013",
+          "ITM-014",
+          "ITM-015"
+        ],
+        "C": [
+          "ITM-008",
+          "ITM-011",
+          "ITM-012",
+          "ITM-013",
+          "ITM-014",
+          "ITM-015"
+        ]
+      },
+      "ITM-005": {
+        "expected": [
+          "ITM-008",
+          "ITM-011",
+          "ITM-012",
+          "ITM-014",
+          "ITM-015"
+        ],
+        "B": [
+          "ITM-008",
+          "ITM-011",
+          "ITM-012",
+          "ITM-014",
+          "ITM-015"
+        ],
+        "C": [
+          "ITM-008",
+          "ITM-011",
+          "ITM-012",
+          "ITM-014",
+          "ITM-015"
+        ]
+      },
+      "ITM-006": {
+        "expected": [
+          "ITM-010",
+          "ITM-012",
+          "ITM-014"
+        ],
+        "B": [
+          "ITM-010",
+          "ITM-012",
+          "ITM-014"
+        ],
+        "C": [
+          "ITM-010",
+          "ITM-012",
+          "ITM-014"
+        ]
+      },
+      "ITM-007": {
+        "expected": [
+          "ITM-013"
+        ],
+        "B": [
+          "ITM-013"
+        ],
+        "C": [
+          "ITM-013"
+        ]
+      },
+      "ITM-008": {
+        "expected": [
+          "ITM-011",
+          "ITM-012",
+          "ITM-014"
+        ],
+        "B": [
+          "ITM-011",
+          "ITM-012",
+          "ITM-014"
+        ],
+        "C": [
+          "ITM-011",
+          "ITM-012",
+          "ITM-014"
+        ]
+      },
+      "ITM-009": {
+        "expected": [
+          "ITM-012"
+        ],
+        "B": [
+          "ITM-012"
+        ],
+        "C": [
+          "ITM-012"
+        ]
+      },
+      "ITM-010": {
+        "expected": [
+          "ITM-012"
+        ],
+        "B": [
+          "ITM-012"
+        ],
+        "C": [
+          "ITM-012"
+        ]
+      },
+      "ITM-011": {
+        "expected": [
+          "ITM-012"
+        ],
+        "B": [
+          "ITM-012"
+        ],
+        "C": [
+          "ITM-012"
+        ]
+      },
+      "ITM-012": {
+        "expected": [],
+        "B": [],
+        "C": []
+      },
+      "ITM-013": {
+        "expected": [],
+        "B": [],
+        "C": []
+      },
+      "ITM-014": {
+        "expected": [],
+        "B": [],
+        "C": []
+      },
+      "ITM-015": {
+        "expected": [],
+        "B": [],
+        "C": []
+      }
+    },
+    "hasProductionAssociation": {
+      "SUP-001": {
+        "expected": [
+          "ITM-001",
+          "ITM-002",
+          "ITM-007",
+          "ITM-009"
+        ],
+        "B": [
+          "ITM-001",
+          "ITM-002",
+          "ITM-007",
+          "ITM-009"
+        ],
+        "C": [
+          "ITM-001",
+          "ITM-002",
+          "ITM-007",
+          "ITM-009"
+        ]
+      },
+      "SUP-002": {
+        "expected": [
+          "ITM-005",
+          "ITM-006",
+          "ITM-010",
+          "ITM-012",
+          "ITM-014"
+        ],
+        "B": [
+          "ITM-005",
+          "ITM-006",
+          "ITM-010",
+          "ITM-012",
+          "ITM-014"
+        ],
+        "C": [
+          "ITM-005",
+          "ITM-006",
+          "ITM-010",
+          "ITM-012",
+          "ITM-014"
+        ]
+      },
+      "SUP-003": {
+        "expected": [
+          "ITM-003",
+          "ITM-013"
+        ],
+        "B": [
+          "ITM-003",
+          "ITM-013"
+        ],
+        "C": [
+          "ITM-003",
+          "ITM-013"
+        ]
+      },
+      "SUP-004": {
+        "expected": [
+          "ITM-004",
+          "ITM-008",
+          "ITM-011",
+          "ITM-015"
+        ],
+        "B": [
+          "ITM-004",
+          "ITM-008",
+          "ITM-011",
+          "ITM-015"
+        ],
+        "C": [
+          "ITM-004",
+          "ITM-008",
+          "ITM-011",
+          "ITM-015"
+        ]
+      }
+    },
+    "structurallyExposesOrder": {
+      "INC-001": {
+        "expected": [
+          "ORD-001",
+          "ORD-002",
+          "ORD-003",
+          "ORD-004",
+          "ORD-008",
+          "ORD-009",
+          "ORD-010"
+        ],
+        "B": [
+          "ORD-001",
+          "ORD-002",
+          "ORD-003",
+          "ORD-004",
+          "ORD-008",
+          "ORD-009",
+          "ORD-010"
+        ],
+        "C": [
+          "ORD-001",
+          "ORD-002",
+          "ORD-003",
+          "ORD-004",
+          "ORD-008",
+          "ORD-009",
+          "ORD-010"
+        ]
+      },
+      "INC-002": {
+        "expected": [
+          "ORD-001",
+          "ORD-002",
+          "ORD-003",
+          "ORD-004",
+          "ORD-005",
+          "ORD-006",
+          "ORD-008",
+          "ORD-009"
+        ],
+        "B": [
+          "ORD-001",
+          "ORD-002",
+          "ORD-003",
+          "ORD-004",
+          "ORD-005",
+          "ORD-006",
+          "ORD-008",
+          "ORD-009"
+        ],
+        "C": [
+          "ORD-001",
+          "ORD-002",
+          "ORD-003",
+          "ORD-004",
+          "ORD-005",
+          "ORD-006",
+          "ORD-008",
+          "ORD-009"
+        ]
+      },
+      "INC-003": {
+        "expected": [
+          "ORD-001",
+          "ORD-002",
+          "ORD-003",
+          "ORD-004",
+          "ORD-008",
+          "ORD-009",
+          "ORD-010"
+        ],
+        "B": [
+          "ORD-001",
+          "ORD-002",
+          "ORD-003",
+          "ORD-004",
+          "ORD-008",
+          "ORD-009",
+          "ORD-010"
+        ],
+        "C": [
+          "ORD-001",
+          "ORD-002",
+          "ORD-003",
+          "ORD-004",
+          "ORD-008",
+          "ORD-009",
+          "ORD-010"
+        ]
+      }
+    },
+    "structurallyExposesCustomer": {
+      "INC-001": {
+        "expected": [
+          "CUS-001",
+          "CUS-002",
+          "CUS-003",
+          "CUS-004",
+          "CUS-005"
+        ],
+        "B": [
+          "CUS-001",
+          "CUS-002",
+          "CUS-003",
+          "CUS-004",
+          "CUS-005"
+        ],
+        "C": [
+          "CUS-001",
+          "CUS-002",
+          "CUS-003",
+          "CUS-004",
+          "CUS-005"
+        ]
+      },
+      "INC-002": {
+        "expected": [
+          "CUS-001",
+          "CUS-002",
+          "CUS-003",
+          "CUS-004",
+          "CUS-005"
+        ],
+        "B": [
+          "CUS-001",
+          "CUS-002",
+          "CUS-003",
+          "CUS-004",
+          "CUS-005"
+        ],
+        "C": [
+          "CUS-001",
+          "CUS-002",
+          "CUS-003",
+          "CUS-004",
+          "CUS-005"
+        ]
+      },
+      "INC-003": {
+        "expected": [
+          "CUS-001",
+          "CUS-002",
+          "CUS-003",
+          "CUS-004",
+          "CUS-005"
+        ],
+        "B": [
+          "CUS-001",
+          "CUS-002",
+          "CUS-003",
+          "CUS-004",
+          "CUS-005"
+        ],
+        "C": [
+          "CUS-001",
+          "CUS-002",
+          "CUS-003",
+          "CUS-004",
+          "CUS-005"
+        ]
+      }
+    }
+  }
+}

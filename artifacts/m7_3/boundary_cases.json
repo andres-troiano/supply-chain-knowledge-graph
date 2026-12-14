@@ -1,0 +1,60 @@
+{
+  "publishable": true,
+  "bounded_q3_excludes_ITM_12": true,
+  "unbounded_includes_ITM_12": true,
+  "explicit_and_materialized_unbounded_agree": true,
+  "operational_q4_orders": [
+    "ORD-P"
+  ],
+  "semantic_orders": [
+    "ORD-C",
+    "ORD-P",
+    "ORD-X"
+  ],
+  "semantic_orders_materialized": [
+    "ORD-C",
+    "ORD-P",
+    "ORD-X"
+  ],
+  "resolved_exposure": [
+    "ORD-C",
+    "ORD-P",
+    "ORD-X"
+  ],
+  "unknown_status_exposure": [
+    "ORD-C",
+    "ORD-P",
+    "ORD-X"
+  ],
+  "empty_incident_exposure": [],
+  "zero_lead_time": 0,
+  "unknown_lead_time": null,
+  "q6_alternatives_for_ITM_00": [
+    "FAC-B",
+    "FAC-C"
+  ],
+  "q7_items": [
+    "ITM-SOLO"
+  ],
+  "q3_paths_to_ITM_02": [
+    [
+      "ITM-02",
+      [
+        "ITM-00",
+        "ITM-01",
+        "ITM-02"
+      ],
+      2
+    ],
+    [
+      "ITM-02",
+      [
+        "ITM-00",
+        "ITM-BRANCH",
+        "ITM-02"
+      ],
+      2
+    ]
+  ],
+  "explicit_unchanged_after_reasoning": true
+}

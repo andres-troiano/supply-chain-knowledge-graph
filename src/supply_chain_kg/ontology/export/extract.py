@@ -24,8 +24,8 @@ from supply_chain_kg.ontology.export.snapshot import (
 
 EXTRACTION_ASSUMPTIONS = (
     "Extraction uses allowlisted MATCH queries inside one execute_read transaction.",
-    "Neo4j Community provides a transaction-scoped consistent read, not a named database snapshot.",
-    "The source graph is assumed quiescent for the duration of the read transaction.",
+    "Neo4j default isolation is read-committed. A read transaction does not guarantee a repeatable snapshot under concurrent writes.",
+    "Extraction assumes an identified, quiescent source graph. Concurrent mutation is outside the tested guarantee.",
     "Provenance overlay nodes and PROV_* relationships are observed only as presence flags and are not exported.",
     "No retrieval APIs, APOC procedures, or generated Cypher are used.",
 )

@@ -28,7 +28,7 @@ Conceptual partitions for the semantic layer:
 4. Provenance graph
 5. Inferred knowledge graph
 
-Ontology loading, accepted-graph construction from fixtures or export, isolated reasoning, and inferred-triple separation are implemented. Assertion and provenance schemas remain deferred.
+Ontology loading, accepted-graph construction from fixtures or export, isolated reasoning, inferred-triple separation, and SPARQL evaluation over accepted graphs are implemented. Assertion and provenance schemas remain deferred.
 
 Documentary claims must remain claim resources. They must not be encoded as accepted domain predicate triples merely because their endpoints are resolved.
 
@@ -238,6 +238,7 @@ These additions do not introduce domain/range, inverse, chain, or transitivity a
 - `xsd:date` is outside the OWL 2 RL datatype list.
 - `owlrl` is a rule implementation with documented caveats; it is not a substitute for an OWL DL reasoner.
 - Competency fixtures are synthetic and independent of the operational worlds.
+- Operational SPARQL competency queries and their evaluation are documented separately.
 
 ## Implementation locations
 

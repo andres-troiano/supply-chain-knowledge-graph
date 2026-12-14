@@ -1,0 +1,306 @@
+{
+  "world": "m5-development",
+  "publishable": true,
+  "incompatible": false,
+  "families": {
+    "Organization": {
+      "expected": 80,
+      "observed": 80,
+      "true_positives": 80,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_defined": true,
+      "recall_defined": true,
+      "precision_denominator": "true_positives + false_positives",
+      "recall_denominator": "true_positives + false_negatives",
+      "exact_set_equality": true,
+      "missing": [],
+      "unexpected": [],
+      "examples": [
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/customer/GCUS-001",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "https://supply-chain-kg.invalid/ontology#Organization"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/customer/GCUS-002",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "https://supply-chain-kg.invalid/ontology#Organization"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/customer/GCUS-003",
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "https://supply-chain-kg.invalid/ontology#Organization"
+        ]
+      ]
+    },
+    "producedBy": {
+      "expected": 234,
+      "observed": 234,
+      "true_positives": 234,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_defined": true,
+      "recall_defined": true,
+      "precision_denominator": "true_positives + false_positives",
+      "recall_denominator": "true_positives + false_negatives",
+      "exact_set_equality": true,
+      "missing": [],
+      "unexpected": [],
+      "examples": [
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0004",
+          "https://supply-chain-kg.invalid/ontology#producedBy",
+          "https://supply-chain-kg.invalid/world/m5-development/facility/GFAC-000901"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0005",
+          "https://supply-chain-kg.invalid/ontology#producedBy",
+          "https://supply-chain-kg.invalid/world/m5-development/facility/GFAC-001002"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0005",
+          "https://supply-chain-kg.invalid/ontology#producedBy",
+          "https://supply-chain-kg.invalid/world/m5-development/facility/GFAC-001901"
+        ]
+      ]
+    },
+    "hasConstituent": {
+      "expected": 207,
+      "observed": 207,
+      "true_positives": 207,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_defined": true,
+      "recall_defined": true,
+      "precision_denominator": "true_positives + false_positives",
+      "recall_denominator": "true_positives + false_negatives",
+      "exact_set_equality": true,
+      "missing": [],
+      "unexpected": [],
+      "examples": [
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0005",
+          "https://supply-chain-kg.invalid/ontology#hasConstituent",
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0004"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0009",
+          "https://supply-chain-kg.invalid/ontology#hasConstituent",
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0003"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0009",
+          "https://supply-chain-kg.invalid/ontology#hasConstituent",
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0005"
+        ]
+      ]
+    },
+    "placedBy": {
+      "expected": 350,
+      "observed": 350,
+      "true_positives": 350,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_defined": true,
+      "recall_defined": true,
+      "precision_denominator": "true_positives + false_positives",
+      "recall_denominator": "true_positives + false_negatives",
+      "exact_set_equality": true,
+      "missing": [],
+      "unexpected": [],
+      "examples": [
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/order/GORD-0001",
+          "https://supply-chain-kg.invalid/ontology#placedBy",
+          "https://supply-chain-kg.invalid/world/m5-development/customer/GCUS-033"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/order/GORD-0002",
+          "https://supply-chain-kg.invalid/ontology#placedBy",
+          "https://supply-chain-kg.invalid/world/m5-development/customer/GCUS-040"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/order/GORD-0003",
+          "https://supply-chain-kg.invalid/ontology#placedBy",
+          "https://supply-chain-kg.invalid/world/m5-development/customer/GCUS-009"
+        ]
+      ]
+    },
+    "usedInTransitively": {
+      "expected": 1507,
+      "observed": 1507,
+      "true_positives": 1507,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_defined": true,
+      "recall_defined": true,
+      "precision_denominator": "true_positives + false_positives",
+      "recall_denominator": "true_positives + false_negatives",
+      "exact_set_equality": true,
+      "missing": [],
+      "unexpected": [],
+      "examples": [
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0002",
+          "https://supply-chain-kg.invalid/ontology#usedInTransitively",
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0037"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0002",
+          "https://supply-chain-kg.invalid/ontology#usedInTransitively",
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0039"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0002",
+          "https://supply-chain-kg.invalid/ontology#usedInTransitively",
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0053"
+        ]
+      ]
+    },
+    "hasProductionAssociation": {
+      "expected": 233,
+      "observed": 233,
+      "true_positives": 233,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_defined": true,
+      "recall_defined": true,
+      "precision_denominator": "true_positives + false_positives",
+      "recall_denominator": "true_positives + false_negatives",
+      "exact_set_equality": true,
+      "missing": [],
+      "unexpected": [],
+      "examples": [
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/supplier/GSUP-0001",
+          "https://supply-chain-kg.invalid/ontology#hasProductionAssociation",
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0007"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/supplier/GSUP-0001",
+          "https://supply-chain-kg.invalid/ontology#hasProductionAssociation",
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0014"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/supplier/GSUP-0001",
+          "https://supply-chain-kg.invalid/ontology#hasProductionAssociation",
+          "https://supply-chain-kg.invalid/world/m5-development/item/GITM-0031"
+        ]
+      ]
+    },
+    "structurallyExposesOrder": {
+      "expected": 4375,
+      "observed": 4375,
+      "true_positives": 4375,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_defined": true,
+      "recall_defined": true,
+      "precision_denominator": "true_positives + false_positives",
+      "recall_denominator": "true_positives + false_negatives",
+      "exact_set_equality": true,
+      "missing": [],
+      "unexpected": [],
+      "examples": [
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/incident/DOCINC-GDOC007-EV1",
+          "https://supply-chain-kg.invalid/ontology#structurallyExposesOrder",
+          "https://supply-chain-kg.invalid/world/m5-development/order/GORD-0001"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/incident/DOCINC-GDOC007-EV1",
+          "https://supply-chain-kg.invalid/ontology#structurallyExposesOrder",
+          "https://supply-chain-kg.invalid/world/m5-development/order/GORD-0002"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/incident/DOCINC-GDOC007-EV1",
+          "https://supply-chain-kg.invalid/ontology#structurallyExposesOrder",
+          "https://supply-chain-kg.invalid/world/m5-development/order/GORD-0006"
+        ]
+      ]
+    },
+    "structurallyExposesCustomer": {
+      "expected": 1171,
+      "observed": 1171,
+      "true_positives": 1171,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_defined": true,
+      "recall_defined": true,
+      "precision_denominator": "true_positives + false_positives",
+      "recall_denominator": "true_positives + false_negatives",
+      "exact_set_equality": true,
+      "missing": [],
+      "unexpected": [],
+      "examples": [
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/incident/DOCINC-GDOC007-EV1",
+          "https://supply-chain-kg.invalid/ontology#structurallyExposesCustomer",
+          "https://supply-chain-kg.invalid/world/m5-development/customer/GCUS-001"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/incident/DOCINC-GDOC007-EV1",
+          "https://supply-chain-kg.invalid/ontology#structurallyExposesCustomer",
+          "https://supply-chain-kg.invalid/world/m5-development/customer/GCUS-002"
+        ],
+        [
+          "https://supply-chain-kg.invalid/world/m5-development/incident/DOCINC-GDOC007-EV1",
+          "https://supply-chain-kg.invalid/ontology#structurallyExposesCustomer",
+          "https://supply-chain-kg.invalid/world/m5-development/customer/GCUS-003"
+        ]
+      ]
+    }
+  },
+  "total": {
+    "expected": 8157,
+    "observed": 8157,
+    "true_positives": 8157,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "precision_defined": true,
+    "recall_defined": true,
+    "precision_denominator": "true_positives + false_positives",
+    "recall_denominator": "true_positives + false_negatives",
+    "exact_set_equality": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "unexpected_categories": {},
+  "covered_axioms": [
+    "Supplier and Customer are subclasses of Organization",
+    "producedBy is the inverse of produces",
+    "hasConstituent is the inverse of usedIn",
+    "placedBy is the inverse of places",
+    "usedIn is a subproperty of usedInTransitively",
+    "usedInTransitively is transitive and not declared reflexive",
+    "operates o produces implies hasProductionAssociation",
+    "affects o produces o requiredBy implies structurallyExposesOrder",
+    "affects o produces o usedInTransitively o requiredBy implies structurallyExposesOrder",
+    "structurallyExposesOrder o placedBy implies structurallyExposesCustomer"
+  ],
+  "reference_version": "1.0.0",
+  "explicit_unchanged": true,
+  "inferred_domain_count": 8157,
+  "closure_count": 33178,
+  "explicit_count": 13659,
+  "query_materialized_count": 21816
+}

@@ -32,12 +32,24 @@ def test_known_dates_and_categories_are_preserved() -> None:
 
 
 def test_lead_time_and_quantity_are_not_facility_or_item_attributes() -> None:
-    graph = load_ontology_graph()
-    from rdflib.namespace import RDFS
+    """Lead time and quantity qualify relationships; they are not entity attributes.
 
+    The vocabulary now declares these properties for qualified relationship
+    resources. That extension does not attach them to Facility or Item.
+    """
+    from rdflib.namespace import RDF, RDFS
+
+    graph = load_ontology_graph()
     assert (SC.leadTimeDays, RDFS.domain, SC.Facility) not in graph
     assert (SC.leadTimeDays, RDFS.domain, SC.Item) not in graph
     assert (SC.quantity, RDFS.domain, SC.Facility) not in graph
     assert (SC.quantity, RDFS.domain, SC.Item) not in graph
-    assert (SC.leadTimeDays, RDFS.range, None) in graph
-    assert (SC.quantity, RDFS.range, None) in graph
+    accepted = load_fixture("partial_attributes.ttl")
+    facility = iri("facility", "FAC-A")
+    item = iri("item", "ITM-A")
+    assert (facility, SC.leadTimeDays, None) not in accepted
+    assert (item, SC.leadTimeDays, None) not in accepted
+    assert (facility, SC.quantity, None) not in accepted
+    assert (item, SC.quantity, None) not in accepted
+    assert (facility, RDF.type, SC.Facility) in accepted
+    assert (item, RDF.type, SC.Item) in accepted

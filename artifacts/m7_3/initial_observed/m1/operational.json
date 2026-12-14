@@ -1,0 +1,1078 @@
+{
+  "manifest": {
+    "max_depth": 10,
+    "q1": [
+      "FAC-001",
+      "FAC-002",
+      "FAC-003",
+      "FAC-004",
+      "FAC-005",
+      "FAC-MISSING"
+    ],
+    "q2": [
+      "ITM-001",
+      "ITM-002",
+      "ITM-003",
+      "ITM-004",
+      "ITM-005",
+      "ITM-006",
+      "ITM-007",
+      "ITM-008",
+      "ITM-009",
+      "ITM-010",
+      "ITM-011",
+      "ITM-012",
+      "ITM-013",
+      "ITM-014",
+      "ITM-015",
+      "ITM-MISSING"
+    ],
+    "q3": [
+      "ITM-001",
+      "ITM-002",
+      "ITM-003",
+      "ITM-004",
+      "ITM-005",
+      "ITM-006",
+      "ITM-007",
+      "ITM-008",
+      "ITM-009",
+      "ITM-010",
+      "ITM-011",
+      "ITM-012",
+      "ITM-013",
+      "ITM-014",
+      "ITM-015",
+      "ITM-MISSING"
+    ],
+    "q4": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-MISSING"
+    ],
+    "q5": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-MISSING"
+    ],
+    "q6": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-MISSING"
+    ],
+    "q7": [
+      "ALL"
+    ],
+    "path_evaluation": "exhaustive",
+    "sampling_policy": "none",
+    "missing_entity_cases": [
+      "FAC-MISSING",
+      "ITM-MISSING",
+      "INC-MISSING"
+    ]
+  },
+  "queries": {
+    "Q1": {
+      "instances": [
+        {
+          "instance": "FAC-001",
+          "expected_core": [
+            "ITM-001",
+            "ITM-002",
+            "ITM-007",
+            "ITM-009"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "FAC-002",
+          "expected_core": [
+            "ITM-002"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "FAC-003",
+          "expected_core": [
+            "ITM-005",
+            "ITM-006",
+            "ITM-010",
+            "ITM-012",
+            "ITM-014"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "FAC-004",
+          "expected_core": [
+            "ITM-003",
+            "ITM-013"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "FAC-005",
+          "expected_core": [
+            "ITM-004",
+            "ITM-008",
+            "ITM-011",
+            "ITM-015"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "FAC-MISSING",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        }
+      ],
+      "attempted": 6,
+      "A_exact_core": 6,
+      "B_exact_core": 6,
+      "C_exact_core": 6,
+      "A_exact_attributes": 6,
+      "B_exact_attributes": 6,
+      "C_exact_attributes": 6,
+      "A_exact_paths": 0,
+      "B_exact_paths": 0,
+      "C_exact_paths": 0,
+      "errors": []
+    },
+    "Q2": {
+      "instances": [
+        {
+          "instance": "ITM-001",
+          "expected_core": [
+            "ITM-009"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-002",
+          "expected_core": [
+            "ITM-009"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-003",
+          "expected_core": [
+            "ITM-009"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-004",
+          "expected_core": [
+            "ITM-008",
+            "ITM-013",
+            "ITM-015"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-005",
+          "expected_core": [
+            "ITM-008",
+            "ITM-011",
+            "ITM-015"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-006",
+          "expected_core": [
+            "ITM-010",
+            "ITM-014"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-007",
+          "expected_core": [
+            "ITM-013"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-008",
+          "expected_core": [
+            "ITM-011",
+            "ITM-014"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-009",
+          "expected_core": [
+            "ITM-012"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-010",
+          "expected_core": [
+            "ITM-012"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-011",
+          "expected_core": [
+            "ITM-012"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-012",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-013",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-014",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-015",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "ITM-MISSING",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        }
+      ],
+      "attempted": 16,
+      "A_exact_core": 16,
+      "B_exact_core": 16,
+      "C_exact_core": 16,
+      "A_exact_attributes": 16,
+      "B_exact_attributes": 16,
+      "C_exact_attributes": 16,
+      "A_exact_paths": 0,
+      "B_exact_paths": 0,
+      "C_exact_paths": 0,
+      "errors": []
+    },
+    "Q3": {
+      "instances": [
+        {
+          "instance": "ITM-001",
+          "expected_core": [
+            "ITM-009",
+            "ITM-012"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-002",
+          "expected_core": [
+            "ITM-009",
+            "ITM-012"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-003",
+          "expected_core": [
+            "ITM-009",
+            "ITM-012"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-004",
+          "expected_core": [
+            "ITM-008",
+            "ITM-011",
+            "ITM-012",
+            "ITM-013",
+            "ITM-014",
+            "ITM-015"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-005",
+          "expected_core": [
+            "ITM-008",
+            "ITM-011",
+            "ITM-012",
+            "ITM-014",
+            "ITM-015"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-006",
+          "expected_core": [
+            "ITM-010",
+            "ITM-012",
+            "ITM-014"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-007",
+          "expected_core": [
+            "ITM-013"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-008",
+          "expected_core": [
+            "ITM-011",
+            "ITM-012",
+            "ITM-014"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-009",
+          "expected_core": [
+            "ITM-012"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-010",
+          "expected_core": [
+            "ITM-012"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-011",
+          "expected_core": [
+            "ITM-012"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-012",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-013",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-014",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-015",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        },
+        {
+          "instance": "ITM-MISSING",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        }
+      ],
+      "attempted": 16,
+      "A_exact_core": 16,
+      "B_exact_core": 16,
+      "C_exact_core": 16,
+      "A_exact_attributes": 16,
+      "B_exact_attributes": 16,
+      "C_exact_attributes": 16,
+      "A_exact_paths": 16,
+      "B_exact_paths": 16,
+      "C_exact_paths": 16,
+      "errors": []
+    },
+    "Q4": {
+      "instances": [
+        {
+          "instance": "INC-001",
+          "expected_core": [
+            "ORD-001",
+            "ORD-002",
+            "ORD-003",
+            "ORD-008",
+            "ORD-010"
+          ],
+          "A_core_match": true,
+          "B_core_match": false,
+          "C_core_match": false,
+          "A_attribute_match": true,
+          "B_attribute_match": false,
+          "C_attribute_match": false,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "INC-002",
+          "expected_core": [
+            "ORD-001",
+            "ORD-002",
+            "ORD-003",
+            "ORD-005",
+            "ORD-006",
+            "ORD-008"
+          ],
+          "A_core_match": true,
+          "B_core_match": false,
+          "C_core_match": false,
+          "A_attribute_match": true,
+          "B_attribute_match": false,
+          "C_attribute_match": false,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "INC-003",
+          "expected_core": [
+            "ORD-001",
+            "ORD-002",
+            "ORD-003",
+            "ORD-008",
+            "ORD-010"
+          ],
+          "A_core_match": true,
+          "B_core_match": false,
+          "C_core_match": false,
+          "A_attribute_match": true,
+          "B_attribute_match": false,
+          "C_attribute_match": false,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "INC-MISSING",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        }
+      ],
+      "attempted": 4,
+      "A_exact_core": 4,
+      "B_exact_core": 1,
+      "C_exact_core": 1,
+      "A_exact_attributes": 4,
+      "B_exact_attributes": 1,
+      "C_exact_attributes": 1,
+      "A_exact_paths": 0,
+      "B_exact_paths": 0,
+      "C_exact_paths": 0,
+      "errors": []
+    },
+    "Q5": {
+      "instances": [
+        {
+          "instance": "INC-001",
+          "expected_core": [
+            "CUS-001",
+            "CUS-002",
+            "CUS-003",
+            "CUS-005"
+          ],
+          "A_core_match": true,
+          "B_core_match": false,
+          "C_core_match": false,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": false,
+          "C_path_match": false
+        },
+        {
+          "instance": "INC-002",
+          "expected_core": [
+            "CUS-001",
+            "CUS-002",
+            "CUS-003",
+            "CUS-004",
+            "CUS-005"
+          ],
+          "A_core_match": true,
+          "B_core_match": false,
+          "C_core_match": false,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": false,
+          "C_path_match": false
+        },
+        {
+          "instance": "INC-003",
+          "expected_core": [
+            "CUS-001",
+            "CUS-002",
+            "CUS-003",
+            "CUS-005"
+          ],
+          "A_core_match": true,
+          "B_core_match": false,
+          "C_core_match": false,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": false,
+          "C_path_match": false
+        },
+        {
+          "instance": "INC-MISSING",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": true,
+          "B_path_match": true,
+          "C_path_match": true
+        }
+      ],
+      "attempted": 4,
+      "A_exact_core": 4,
+      "B_exact_core": 1,
+      "C_exact_core": 1,
+      "A_exact_attributes": 4,
+      "B_exact_attributes": 4,
+      "C_exact_attributes": 4,
+      "A_exact_paths": 4,
+      "B_exact_paths": 1,
+      "C_exact_paths": 1,
+      "errors": []
+    },
+    "Q6": {
+      "instances": [
+        {
+          "instance": "INC-001",
+          "expected_core": [
+            "ITM-001",
+            "ITM-002",
+            "ITM-007",
+            "ITM-009"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "INC-002",
+          "expected_core": [
+            "ITM-004",
+            "ITM-008",
+            "ITM-011",
+            "ITM-015"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "INC-003",
+          "expected_core": [
+            "ITM-001",
+            "ITM-002",
+            "ITM-007",
+            "ITM-009"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        },
+        {
+          "instance": "INC-MISSING",
+          "expected_core": [],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        }
+      ],
+      "attempted": 4,
+      "A_exact_core": 4,
+      "B_exact_core": 4,
+      "C_exact_core": 4,
+      "A_exact_attributes": 4,
+      "B_exact_attributes": 4,
+      "C_exact_attributes": 4,
+      "A_exact_paths": 0,
+      "B_exact_paths": 0,
+      "C_exact_paths": 0,
+      "errors": []
+    },
+    "Q7": {
+      "instances": [
+        {
+          "instance": "ALL",
+          "expected_core": [
+            "ITM-001",
+            "ITM-003",
+            "ITM-004",
+            "ITM-005",
+            "ITM-006",
+            "ITM-007",
+            "ITM-008",
+            "ITM-009",
+            "ITM-010",
+            "ITM-011",
+            "ITM-012",
+            "ITM-013",
+            "ITM-014",
+            "ITM-015"
+          ],
+          "A_core_match": true,
+          "B_core_match": true,
+          "C_core_match": true,
+          "A_attribute_match": true,
+          "B_attribute_match": true,
+          "C_attribute_match": true,
+          "A_path_match": null,
+          "B_path_match": null,
+          "C_path_match": null
+        }
+      ],
+      "attempted": 1,
+      "A_exact_core": 1,
+      "B_exact_core": 1,
+      "C_exact_core": 1,
+      "A_exact_attributes": 1,
+      "B_exact_attributes": 1,
+      "C_exact_attributes": 1,
+      "A_exact_paths": 0,
+      "B_exact_paths": 0,
+      "C_exact_paths": 0,
+      "errors": []
+    }
+  },
+  "summary": {
+    "Q1": {
+      "attempted": 6,
+      "A_exact_core": 6,
+      "B_exact_core": 6,
+      "C_exact_core": 6,
+      "A_exact_attributes": 6,
+      "B_exact_attributes": 6,
+      "C_exact_attributes": 6,
+      "errors": []
+    },
+    "Q2": {
+      "attempted": 16,
+      "A_exact_core": 16,
+      "B_exact_core": 16,
+      "C_exact_core": 16,
+      "A_exact_attributes": 16,
+      "B_exact_attributes": 16,
+      "C_exact_attributes": 16,
+      "errors": []
+    },
+    "Q3": {
+      "attempted": 16,
+      "A_exact_core": 16,
+      "B_exact_core": 16,
+      "C_exact_core": 16,
+      "A_exact_attributes": 16,
+      "B_exact_attributes": 16,
+      "C_exact_attributes": 16,
+      "errors": [],
+      "A_exact_paths": 16,
+      "B_exact_paths": 16,
+      "C_exact_paths": 16
+    },
+    "Q4": {
+      "attempted": 4,
+      "A_exact_core": 4,
+      "B_exact_core": 1,
+      "C_exact_core": 1,
+      "A_exact_attributes": 4,
+      "B_exact_attributes": 1,
+      "C_exact_attributes": 1,
+      "errors": []
+    },
+    "Q5": {
+      "attempted": 4,
+      "A_exact_core": 4,
+      "B_exact_core": 1,
+      "C_exact_core": 1,
+      "A_exact_attributes": 4,
+      "B_exact_attributes": 4,
+      "C_exact_attributes": 4,
+      "errors": [],
+      "A_exact_paths": 4,
+      "B_exact_paths": 1,
+      "C_exact_paths": 1
+    },
+    "Q6": {
+      "attempted": 4,
+      "A_exact_core": 4,
+      "B_exact_core": 4,
+      "C_exact_core": 4,
+      "A_exact_attributes": 4,
+      "B_exact_attributes": 4,
+      "C_exact_attributes": 4,
+      "errors": []
+    },
+    "Q7": {
+      "attempted": 1,
+      "A_exact_core": 1,
+      "B_exact_core": 1,
+      "C_exact_core": 1,
+      "A_exact_attributes": 1,
+      "B_exact_attributes": 1,
+      "C_exact_attributes": 1,
+      "errors": []
+    }
+  },
+  "operational_reference_version": "1.0.0"
+}

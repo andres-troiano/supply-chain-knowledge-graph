@@ -31,7 +31,7 @@ Mapping is independently testable from a snapshot without a live database. There
 
 Extraction uses allowlisted `MATCH` queries inside one `execute_read` transaction. It does not use APOC, generated Cypher, retrieval convenience APIs, or automatic fallback to another database. Writes are rejected by construction of the query set. Result summaries must report a read query type.
 
-Neo4j Community provides a transaction-scoped consistent read. That is not a named database snapshot and not a stronger isolation claim. The source graph is assumed quiescent for the duration of the read. Concurrent writers during extraction are outside the tested guarantee.
+Neo4j uses read-committed isolation by default. A read transaction alone does not guarantee a repeatable snapshot if concurrent writers mutate the graph. Extraction is therefore performed against an identified, quiescent graph. Concurrent mutation is outside the tested guarantee. No stronger snapshot isolation is claimed.
 
 ## Entity mapping
 
@@ -184,7 +184,22 @@ uv run --locked python -m supply_chain_kg.ontology.export \
   --smoke
 ```
 
-The URI must be explicit. Export from the development port requires `--allow-development-read` and remains read-only. Fixture loading, when needed, uses the isolated test database and established safety checks.
+The URI must be explicit. `--world` selects the identity scope and the independent structured reference. It does not select, load, or materialize database contents. The operator must first place the intended accepted graph on the identified database.
+
+Safe M1 sequence on the isolated test database:
+
+1. Verify `bolt://127.0.0.1:7688` and Docker identity `sckg-neo4j-test`.
+2. Clear only that test graph through the established safety-checked procedure.
+3. Ingest `data/synthetic`.
+4. Export with `--world m1` and the explicit test URI.
+
+Safe M5 development sequence on the isolated test database:
+
+1. Verify the same test target.
+2. Materialize the captured combined graph and provenance bundle through the established M5 materialization procedure.
+3. Export with `--world m5-development` and the explicit test URI.
+
+Export from the development port requires `--allow-development-read` and remains read-only. Do not substitute the development database for the isolated test graph.
 
 The equivalent CLI command is `supply-chain-kg export-rdf` with the same arguments.
 
@@ -192,7 +207,7 @@ The equivalent CLI command is `supply-chain-kg export-rdf` with the same argumen
 
 - Provenance, assertions, and decisions are not exported.
 - SHACL validation is not implemented.
-- Full reasoning evaluation and SPARQL competency comparison are deferred.
+- Semantic reasoning and SPARQL competency evaluation are documented in `docs/semantic_reasoning_evaluation.md`.
 - `xsd:date` is preserved despite the OWL 2 RL datatype limitation.
-- Extraction isolation is transaction-scoped.
+- Extraction isolation is read-committed and assumes a quiescent source graph.
 - The M6 evaluation world is not used for this representation work.

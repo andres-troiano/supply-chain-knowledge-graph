@@ -1,0 +1,23 @@
+{
+  "python": "3.12.12",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "processor": "arm",
+  "cpu_count": 10,
+  "rdflib": "7.6.0",
+  "owlrl": "7.6.2",
+  "neo4j_driver": "5.28.8",
+  "ontology_version": "1.1.0",
+  "export_mapping_version": "1.0.0",
+  "reasoner": {
+    "closure_class": "OWLRL_Semantics",
+    "improved_datatypes": true,
+    "rdfs_closure": true,
+    "axiomatic_triples": false,
+    "datatype_axioms": false,
+    "profile_target": "OWL 2 RL",
+    "notes": "OWLRL_Semantics with rdfs_closure=True. Axiomatic triples are omitted to keep the closure smaller. This is not a profile-compliance proof."
+  },
+  "neo4j_image": "neo4j:5.26.4-community",
+  "test_uri": "bolt://127.0.0.1:7688",
+  "timestamp": "2026-12-14T20:55:59.957917+00:00"
+}
