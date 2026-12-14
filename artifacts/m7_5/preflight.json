@@ -1,0 +1,38 @@
+{
+  "m7_3_immutability_method": "canonical node and relationship counts",
+  "m7_4_supplementary_digest_scope": "The M7.4 digest verification establishes unchanged accepted content during that later verification run. It does not retrospectively prove that M7.3 execution itself performed content-digest comparison.",
+  "initial_m7_4_semantic_profile_observations": {
+    "available": false,
+    "reason": "artifacts/m7_4 contains the corrected evaluation artifacts only. No initial_observed directory or pre-correction semantic-profile reports were preserved. Historical observations were not reconstructed from the corrected implementation."
+  },
+  "approved_accepted_digests": {
+    "m1": "1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81",
+    "m5-development": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4"
+  },
+  "sparql_regression": {
+    "m1": {
+      "Q4": {
+        "attempted": 4,
+        "exact": 4,
+        "errors": []
+      },
+      "Q5": {
+        "attempted": 4,
+        "exact": 4,
+        "errors": []
+      }
+    },
+    "m5-development": {
+      "Q4": {
+        "attempted": 40,
+        "exact": 40,
+        "errors": []
+      },
+      "Q5": {
+        "attempted": 40,
+        "exact": 40,
+        "errors": []
+      }
+    }
+  }
+}

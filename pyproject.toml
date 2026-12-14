@@ -42,9 +42,11 @@ packages = ["src/supply_chain_kg"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "src/supply_chain_kg/ontology/vocab/supply_chain.ttl" = "supply_chain_kg/ontology/vocab/supply_chain.ttl"
+"src/supply_chain_kg/ontology/vocab/assertion_provenance.ttl" = "supply_chain_kg/ontology/vocab/assertion_provenance.ttl"
 "src/supply_chain_kg/ontology/shapes/shared.ttl" = "supply_chain_kg/ontology/shapes/shared.ttl"
 "src/supply_chain_kg/ontology/shapes/canonical_export.ttl" = "supply_chain_kg/ontology/shapes/canonical_export.ttl"
 "src/supply_chain_kg/ontology/shapes/semantic.ttl" = "supply_chain_kg/ontology/shapes/semantic.ttl"
+"src/supply_chain_kg/ontology/shapes/provenance.ttl" = "supply_chain_kg/ontology/shapes/provenance.ttl"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

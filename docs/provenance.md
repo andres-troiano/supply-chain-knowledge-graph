@@ -248,6 +248,8 @@ RETURN r.fact_id AS fact_id, fac.id AS facility_id
 - GraphRAG, embeddings, answer generation (M5)
 - Fabricated provenance for M1 synthetic baseline
 
+A complementary RDF representation of this overlay is documented in `docs/semantic_provenance.md`. That representation does not change Neo4j retrieval, promotion, or authorization behavior.
+
 **Known limitations**
 
 - Documentary construction currently materializes AFFECTS/PRODUCES facts; other predicates are not documentary construction targets today.

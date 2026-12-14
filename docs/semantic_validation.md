@@ -2,7 +2,7 @@
 
 This document evaluates declarative integrity validation of accepted RDF knowledge. Neo4j remains the operational knowledge graph. SHACL is used as an offline inspection layer. Validation does not write to Neo4j, repair graphs, promote knowledge, or resolve entities.
 
-The evaluation uses the versioned ontology `1.1.0`, export mapping `1.0.0`, and SHACL shapes `1.0.0`. It covers a tiny accepted fixture, independently specified valid and invalid cases, and the accepted M1 and M5 development graphs.
+The evaluation uses the versioned ontology `1.1.0`, export mapping `1.0.0`, and SHACL shapes `1.0.0`. It covers a tiny accepted fixture, independently specified valid and invalid cases, and the accepted M1 and M5 development graphs. A later complementary provenance profile validates assertion and provenance graphs and is documented in `docs/semantic_provenance.md`. Canonical export validation continues to target G-explicit only.
 
 ## Motivation
 

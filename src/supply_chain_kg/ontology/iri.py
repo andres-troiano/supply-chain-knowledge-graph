@@ -70,6 +70,37 @@ def relationship_iri(
     _ = (subject, obj)
 
 
+PROVENANCE_RESOURCE_KINDS: frozenset[str] = frozenset(
+    {
+        "document",
+        "assertion",
+        "decision",
+        "proposition",
+        "attribute-proposition",
+        "source-record",
+        "evidence",
+        "snapshot",
+    }
+)
+
+
+def provenance_iri(world_id: str, resource_kind: str, persistent_id: str) -> URIRef:
+    """Mint a world-scoped provenance or assertion resource IRI.
+
+    Identity uses the existing persistent source identifier. Neo4j internal
+    IDs, export timestamps, and snapshot membership are not part of stable
+    proposition or assertion identity. Snapshot resources are the exception:
+    their identifier is a snapshot identifier because they describe one
+    membership view rather than a stable proposition.
+    """
+    kind = resource_kind.strip().lower()
+    if kind not in PROVENANCE_RESOURCE_KINDS:
+        raise IriConstructionError(f"unsupported provenance resource kind: {resource_kind!r}")
+    world = encode_iri_component(world_id)
+    ident = encode_iri_component(persistent_id)
+    return URIRef(f"{INSTANCE_BASE}world/{world}/{kind}/{ident}")
+
+
 def individual_iri(world_id: str, entity_type: str, canonical_id: str) -> URIRef:
     """Mint a domain individual IRI.
 

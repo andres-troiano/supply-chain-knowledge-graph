@@ -231,6 +231,17 @@ def _extract_tx(tx: Transaction, world_id: str, snapshot_id: str, source_descrip
     )
 
 
+def extract_canonical_snapshot_tx(
+    tx: Transaction,
+    *,
+    world_id: str,
+    snapshot_id: str,
+    source_description: str,
+) -> CanonicalSnapshot:
+    """Extract accepted canonical knowledge from an existing read transaction."""
+    return _extract_tx(tx, world_id, snapshot_id, source_description)
+
+
 def extract_canonical_snapshot(
     session: Session,
     *,

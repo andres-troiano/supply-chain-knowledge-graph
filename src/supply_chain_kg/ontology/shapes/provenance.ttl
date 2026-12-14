@@ -1,0 +1,135 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ap: <https://supply-chain-kg.invalid/assertion-provenance#> .
+
+ap:DocumentShape
+    a sh:NodeShape ;
+    sh:name "PROV-DOCUMENT-ID" ;
+    sh:targetClass ap:Document ;
+    sh:property [
+        sh:path ap:documentId ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A document must retain its persistent identifier." ;
+    ] .
+
+ap:AssertionIdentityShape
+    a sh:NodeShape ;
+    sh:name "PROV-ASSERTION-ID" ;
+    sh:targetClass ap:DocumentaryAssertion ;
+    sh:property [
+        sh:path ap:assertionUid ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path ap:fromDocument ;
+        sh:minCount 1 ;
+        sh:class ap:Document ;
+        sh:name "PROV-ASSERTION-DOCUMENT" ;
+        sh:message "A documentary assertion must refer to a document." ;
+    ] ;
+    sh:property [
+        sh:path ap:polarity ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:name "PROV-POLARITY" ;
+    ] ;
+    sh:property [
+        sh:path ap:modality ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:name "PROV-MODALITY" ;
+    ] ;
+    sh:property [
+        sh:path ap:temporalScope ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:name "PROV-TEMPORAL-SCOPE" ;
+    ] ;
+    sh:property [
+        sh:path ap:sourceStance ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:name "PROV-SOURCE-STANCE" ;
+    ] .
+
+ap:DecisionShape
+    a sh:NodeShape ;
+    sh:name "PROV-DECISION-ID" ;
+    sh:targetClass ap:ConstructionDecision ;
+    sh:property [
+        sh:path ap:decisionUid ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path ap:evaluatesAssertion ;
+        sh:minCount 1 ;
+        sh:class ap:DocumentaryAssertion ;
+        sh:name "PROV-DECISION-ASSERTION" ;
+    ] ;
+    sh:property [
+        sh:path ap:disposition ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] .
+
+ap:SourceRecordShape
+    a sh:NodeShape ;
+    sh:name "PROV-SOURCE-RECORD-ID" ;
+    sh:targetClass ap:SourceRecord ;
+    sh:property [
+        sh:path ap:recordUid ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] .
+
+ap:PropositionShape
+    a sh:NodeShape ;
+    sh:name "PROV-PROPOSITION-ID" ;
+    sh:targetClass ap:CanonicalProposition ;
+    sh:property [
+        sh:path ap:canonicalFactId ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] .
+
+ap:EvidenceShape
+    a sh:NodeShape ;
+    sh:name "PROV-EVIDENCE-OFFSETS" ;
+    sh:targetClass ap:EvidenceSpan ;
+    sh:property [
+        sh:path ap:quote ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path ap:startOffset ;
+        sh:minCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+    ] ;
+    sh:property [
+        sh:path ap:endOffset ;
+        sh:minCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+    ] ;
+    sh:property [
+        sh:path ap:evidenceDocument ;
+        sh:minCount 1 ;
+        sh:class ap:Document ;
+        sh:name "PROV-EVIDENCE-DOCUMENT" ;
+    ] .
+
+ap:AttributePropositionShape
+    a sh:NodeShape ;
+    sh:name "PROV-ATTRIBUTE-ID" ;
+    sh:targetClass ap:AttributeProposition ;
+    sh:property [
+        sh:path ap:attrFactId ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] .

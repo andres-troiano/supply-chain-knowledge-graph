@@ -16,6 +16,15 @@ SC = Namespace("https://supply-chain-kg.invalid/ontology#")
 INSTANCE_BASE = "https://supply-chain-kg.invalid/"
 CLAIM_NS = Namespace("https://supply-chain-kg.invalid/claim#")
 
+AP_ONTOLOGY_IRI = URIRef("https://supply-chain-kg.invalid/assertion-provenance")
+AP_ONTOLOGY_VERSION_IRI = URIRef(
+    "https://supply-chain-kg.invalid/assertion-provenance/1.0.0"
+)
+AP_ONTOLOGY_VERSION = "1.0.0"
+AP = Namespace("https://supply-chain-kg.invalid/assertion-provenance#")
+PROV = Namespace("http://www.w3.org/ns/prov#")
+PROVENANCE_MAPPING_VERSION = "1.0.0"
+
 DOMAIN_CLASS_NAMES: tuple[str, ...] = (
     "Organization",
     "Supplier",

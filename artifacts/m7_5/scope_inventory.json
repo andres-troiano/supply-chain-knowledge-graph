@@ -1,0 +1,35 @@
+{
+  "primary_export_source": "materialized Neo4j provenance overlay associated with the accepted canonical snapshot",
+  "supplementary_reference": "captured combined_provenance_bundle.json compared by identity and relationship sets",
+  "persisted_in_neo4j": {
+    "ProvDocument": ["document_id", "content_hash", "title", "publication_date", "text", "source_type"],
+    "ProvAssertion": ["assertion_uid", "document_id", "local_assertion_id", "predicate", "polarity", "modality", "temporal_scope", "source_stance", "attributed_to", "subject_ref_json", "object_ref_json", "relationship_attributes_json", "evidence_spans_json", "stance_evidence_json", "notes"],
+    "ProvDecision": ["decision_uid", "candidate_id", "assertion_uid", "document_id", "predicate", "disposition", "reason_codes_json", "eligible_for_materialization", "materialization_status", "policy_version", "subject_canonical_id", "object_canonical_id", "subject_resolution_status", "object_resolution_status", "incident_attributes_json", "relationship_attributes_json", "evidence_refs_json", "support_role", "fact_id", "extraction_configuration_id", "update_attribute", "previous_value", "new_value", "authorization_json"],
+    "CanonicalFact": ["fact_id", "predicate", "subject_id", "object_id", "subject_label", "object_label"],
+    "AttributeFact": ["attr_fact_id", "owner_kind", "owner_id", "attribute_name", "value", "value_type"],
+    "ProvSourceRecord": ["record_uid", "source_system", "record_type", "record_key", "dataset_id", "content_json", "mapping_canonical_id", "mapping_entity_type", "mapping_method", "mapping_reason"],
+    "relationships": ["PROV_HAS_ASSERTION", "PROV_HAS_DECISION", "PROV_SUPPORTS_FACT", "PROV_RELATES_TO_FACT", "PROV_NEGATES_FACT", "PROV_SUPPORTS_ATTRIBUTE", "PROV_HAS_ATTRIBUTE"],
+    "accepted_edge_property": "fact_id"
+  },
+  "captured_artifacts_only": [
+    "construction run_id and configuration_id in bundle metadata",
+    "structured reconstruction lineage before persistence"
+  ],
+  "transient_during_extraction_or_construction": [
+    "raw extractor payloads",
+    "promotion evaluation internals beyond recorded decision fields",
+    "quote-alignment recovery attempts that were not persisted"
+  ],
+  "not_retained": [
+    "extraction activity timestamps",
+    "resolved agent identities for attributed_to or authorized_by strings",
+    "full event-sourced attribute history",
+    "mentions and events as first-class provenance nodes",
+    "world_id on Neo4j provenance nodes"
+  ],
+  "identity_notes": {
+    "evidence_spans": "No native persisted identity. RDF evidence resources are identified by owning assertion or decision, evidence role, and recorded list index.",
+    "attribute_fact_ids": "Identity encodes a space-normalized value string. Collisions from that historical convention are reported if observed; none were observed on M5 development.",
+    "world_scope": "RDF IRIs add world scope because Neo4j uniqueness is database-global rather than world-scoped."
+  }
+}

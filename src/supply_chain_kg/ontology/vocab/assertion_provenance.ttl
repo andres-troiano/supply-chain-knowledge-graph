@@ -1,0 +1,291 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+@prefix ap: <https://supply-chain-kg.invalid/assertion-provenance#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://supply-chain-kg.invalid/assertion-provenance>
+    a owl:Ontology ;
+    owl:versionIRI <https://supply-chain-kg.invalid/assertion-provenance/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "Supply-chain assertion and provenance ontology" ;
+    rdfs:comment """Complementary vocabulary for documentary assertions, construction
+decisions, structured source records, and provenance overlays. This module
+references the domain ontology. The domain ontology does not depend on this
+module. Proposition resources describe possible domain content. They do not
+assert accepted domain triples. PROV-O IRIs are referenced for alignment.
+This module does not import the PROV-O ontology and does not claim PROV
+constraint compliance.""" .
+
+#################################################################
+# Classes
+#################################################################
+
+ap:Document
+    a owl:Class ;
+    rdfs:label "Document" ;
+    rdfs:comment "Persisted documentary source identified by document_id." .
+
+ap:DocumentaryAssertion
+    a owl:Class ;
+    rdfs:label "Documentary assertion" ;
+    rdfs:comment """A document-local extracted claim. Multiple assertions may
+refer to the same proposition while remaining distinct information resources.""" .
+
+ap:CanonicalProposition
+    a owl:Class ;
+    rdfs:label "Canonical proposition" ;
+    rdfs:comment """Reified relational proposition identified by an existing
+fact_id. Presence of the proposition does not assert the corresponding domain
+relationship.""" .
+
+ap:AttributeProposition
+    a owl:Class ;
+    rdfs:label "Attribute proposition" ;
+    rdfs:comment """Value-specific attribute claim or contribution target.
+Existence of the resource is not proof that the value is currently accepted.""" .
+
+ap:ConstructionDecision
+    a owl:Class ;
+    rdfs:label "Construction decision" ;
+    rdfs:comment """Recorded promotion or update decision. The record is an
+information artifact, not the processing activity that produced it.""" .
+
+ap:AuthorizedUpdateRecord
+    a owl:Class ;
+    rdfs:subClassOf ap:ConstructionDecision ;
+    rdfs:label "Authorized update record" ;
+    rdfs:comment "Decision record for an authorized incident-status update." .
+
+ap:SourceRecord
+    a owl:Class ;
+    rdfs:label "Source record" ;
+    rdfs:comment """Structured provenance record. External record identity is
+distinct from canonical entity identity.""" .
+
+ap:EvidenceSpan
+    a owl:Class ;
+    rdfs:label "Evidence span" ;
+    rdfs:comment """Grounded quotation with character offsets against document
+text. Alignment does not establish semantic entailment.""" .
+
+ap:Snapshot
+    a owl:Class ;
+    rdfs:label "Snapshot" ;
+    rdfs:comment """Identified accepted-graph view used to scope current
+acceptance. Snapshot identity is not part of proposition identity.""" .
+
+#################################################################
+# Object properties
+#################################################################
+
+ap:fromDocument
+    a owl:ObjectProperty ;
+    rdfs:domain ap:DocumentaryAssertion ;
+    rdfs:range ap:Document ;
+    rdfs:label "from document" ;
+    rdfs:comment "Document that contains the assertion." .
+
+ap:hasEvidence
+    a owl:ObjectProperty ;
+    rdfs:range ap:EvidenceSpan ;
+    rdfs:label "has evidence" ;
+    rdfs:comment "Evidence span attached to an assertion or decision." .
+
+ap:evidenceDocument
+    a owl:ObjectProperty ;
+    rdfs:domain ap:EvidenceSpan ;
+    rdfs:range ap:Document ;
+    rdfs:label "evidence document" .
+
+ap:aboutProposition
+    a owl:ObjectProperty ;
+    rdfs:range ap:CanonicalProposition ;
+    rdfs:label "about proposition" ;
+    rdfs:comment "Association between an information resource and a proposition." .
+
+ap:hasDecision
+    a owl:ObjectProperty ;
+    rdfs:domain ap:DocumentaryAssertion ;
+    rdfs:range ap:ConstructionDecision ;
+    rdfs:label "has decision" .
+
+ap:evaluatesAssertion
+    a owl:ObjectProperty ;
+    rdfs:domain ap:ConstructionDecision ;
+    rdfs:range ap:DocumentaryAssertion ;
+    rdfs:label "evaluates assertion" .
+
+ap:supportsFact
+    a owl:ObjectProperty ;
+    rdfs:range ap:CanonicalProposition ;
+    rdfs:label "supports fact" ;
+    rdfs:comment "Accepted supporting evidence for a proposition. This is a project-specific support role, not a generic derivation claim." .
+
+ap:relatesToFact
+    a owl:ObjectProperty ;
+    rdfs:range ap:CanonicalProposition ;
+    rdfs:label "relates to fact" ;
+    rdfs:comment "Resolved non-supporting or withheld association with a proposition." .
+
+ap:negatesFact
+    a owl:ObjectProperty ;
+    rdfs:range ap:CanonicalProposition ;
+    rdfs:label "negates fact" ;
+    rdfs:comment """Negative documentary claim associated with a proposition.
+This is not an accepted negative domain fact and not an OWL negative property assertion.""" .
+
+ap:supportsAttribute
+    a owl:ObjectProperty ;
+    rdfs:range ap:AttributeProposition ;
+    rdfs:label "supports attribute" ;
+    rdfs:comment "Evidence for one exact attribute value. Relation-level support is not automatically attribute-level support." .
+
+ap:hasAttributeProposition
+    a owl:ObjectProperty ;
+    rdfs:domain ap:CanonicalProposition ;
+    rdfs:range ap:AttributeProposition ;
+    rdfs:label "has attribute proposition" .
+
+ap:ownerEntity
+    a owl:ObjectProperty ;
+    rdfs:label "owner entity" ;
+    rdfs:comment "Canonical entity that owns an entity-level attribute proposition." .
+
+ap:ownerProposition
+    a owl:ObjectProperty ;
+    rdfs:range ap:CanonicalProposition ;
+    rdfs:label "owner proposition" .
+
+ap:propositionSubject
+    a owl:ObjectProperty ;
+    rdfs:domain ap:CanonicalProposition ;
+    rdfs:label "proposition subject" ;
+    rdfs:comment "Canonical subject referenced by the proposition. This does not assert a domain relationship." .
+
+ap:propositionObject
+    a owl:ObjectProperty ;
+    rdfs:domain ap:CanonicalProposition ;
+    rdfs:label "proposition object" .
+
+ap:resolvedSubject
+    a owl:ObjectProperty ;
+    rdfs:label "resolved subject" ;
+    rdfs:comment "Canonical subject only when a resolution result is actually recorded." .
+
+ap:resolvedObject
+    a owl:ObjectProperty ;
+    rdfs:label "resolved object" .
+
+ap:reifiesProposition
+    a owl:ObjectProperty ;
+    rdfs:domain sc:AcceptedRelation ;
+    rdfs:range ap:CanonicalProposition ;
+    rdfs:label "reifies proposition" ;
+    rdfs:comment """Link from a qualified accepted relationship to the
+corresponding proposition. The link is stored in the provenance graph.""" .
+
+ap:acceptedInSnapshot
+    a owl:ObjectProperty ;
+    rdfs:domain ap:CanonicalProposition ;
+    rdfs:range ap:Snapshot ;
+    rdfs:label "accepted in snapshot" ;
+    rdfs:comment """Snapshot-scoped membership of an accepted domain relationship
+corresponding to the proposition. This is not an unqualified global accepted flag.""" .
+
+ap:mappedCanonicalEntity
+    a owl:ObjectProperty ;
+    rdfs:domain ap:SourceRecord ;
+    rdfs:label "mapped canonical entity" ;
+    rdfs:comment "Recorded mapping from a source record to a canonical entity. No owl:sameAs is asserted." .
+
+ap:updateTarget
+    a owl:ObjectProperty ;
+    rdfs:domain ap:AuthorizedUpdateRecord ;
+    rdfs:label "update target" .
+
+#################################################################
+# Datatype properties
+#################################################################
+
+ap:documentId a owl:DatatypeProperty ; rdfs:label "document id" .
+ap:documentTitle a owl:DatatypeProperty ; rdfs:label "document title" .
+ap:contentHash a owl:DatatypeProperty ; rdfs:label "content hash" .
+ap:documentText a owl:DatatypeProperty ; rdfs:label "document text" .
+ap:publicationDate a owl:DatatypeProperty ; rdfs:label "publication date" ;
+    rdfs:comment "Document publication date. This is not extraction or generation time." .
+ap:sourceType a owl:DatatypeProperty ; rdfs:label "source type" .
+ap:assertionUid a owl:DatatypeProperty ; rdfs:label "assertion uid" .
+ap:localAssertionId a owl:DatatypeProperty ; rdfs:label "local assertion id" .
+ap:assertedPredicate a owl:DatatypeProperty ; rdfs:label "asserted predicate" .
+ap:polarity a owl:DatatypeProperty ; rdfs:label "polarity" .
+ap:modality a owl:DatatypeProperty ; rdfs:label "modality" .
+ap:temporalScope a owl:DatatypeProperty ; rdfs:label "temporal scope" .
+ap:sourceStance a owl:DatatypeProperty ; rdfs:label "source stance" .
+ap:attributedTo a owl:DatatypeProperty ; rdfs:label "attributed to" ;
+    rdfs:comment "Unverified attributed-party string. It is not a resolved agent identity." .
+ap:notes a owl:DatatypeProperty ; rdfs:label "notes" .
+ap:subjectRefJson a owl:DatatypeProperty ; rdfs:label "subject reference JSON" .
+ap:objectRefJson a owl:DatatypeProperty ; rdfs:label "object reference JSON" .
+ap:relationshipAttributesJson a owl:DatatypeProperty ; rdfs:label "relationship attributes JSON" .
+ap:evidenceSpansJson a owl:DatatypeProperty ; rdfs:label "evidence spans JSON" .
+ap:stanceEvidenceJson a owl:DatatypeProperty ; rdfs:label "stance evidence JSON" .
+ap:decisionUid a owl:DatatypeProperty ; rdfs:label "decision uid" .
+ap:candidateId a owl:DatatypeProperty ; rdfs:label "candidate id" .
+ap:disposition a owl:DatatypeProperty ; rdfs:label "disposition" .
+ap:reasonCode a owl:DatatypeProperty ; rdfs:label "reason code" .
+ap:reasonCodesJson a owl:DatatypeProperty ; rdfs:label "reason codes JSON" .
+ap:eligibleForMaterialization a owl:DatatypeProperty ; rdfs:label "eligible for materialization" .
+ap:materializationStatus a owl:DatatypeProperty ; rdfs:label "materialization status" .
+ap:policyVersion a owl:DatatypeProperty ; rdfs:label "policy version" ;
+    rdfs:comment "Recorded policy identifier and version. A policy identifier is not an agent." .
+ap:subjectCanonicalId a owl:DatatypeProperty ; rdfs:label "subject canonical id" .
+ap:objectCanonicalId a owl:DatatypeProperty ; rdfs:label "object canonical id" .
+ap:subjectResolutionStatus a owl:DatatypeProperty ; rdfs:label "subject resolution status" .
+ap:objectResolutionStatus a owl:DatatypeProperty ; rdfs:label "object resolution status" .
+ap:incidentAttributesJson a owl:DatatypeProperty ; rdfs:label "incident attributes JSON" .
+ap:evidenceRefsJson a owl:DatatypeProperty ; rdfs:label "evidence refs JSON" .
+ap:supportRole a owl:DatatypeProperty ; rdfs:label "support role" .
+ap:canonicalFactId a owl:DatatypeProperty ; rdfs:label "canonical fact id" .
+ap:extractionConfigurationId a owl:DatatypeProperty ; rdfs:label "extraction configuration id" ;
+    rdfs:comment "Recorded extraction configuration identifier. It is not represented as an agent." .
+ap:propositionPredicate a owl:DatatypeProperty ; rdfs:label "proposition predicate" .
+ap:subjectLabel a owl:DatatypeProperty ; rdfs:label "subject label" .
+ap:objectLabel a owl:DatatypeProperty ; rdfs:label "object label" .
+ap:attrFactId a owl:DatatypeProperty ; rdfs:label "attribute fact id" .
+ap:ownerKind a owl:DatatypeProperty ; rdfs:label "owner kind" .
+ap:ownerId a owl:DatatypeProperty ; rdfs:label "owner id" .
+ap:attributeName a owl:DatatypeProperty ; rdfs:label "attribute name" .
+ap:attributeValue a owl:DatatypeProperty ; rdfs:label "attribute value" .
+ap:attributeValueType a owl:DatatypeProperty ; rdfs:label "attribute value type" .
+ap:recordUid a owl:DatatypeProperty ; rdfs:label "record uid" .
+ap:sourceSystem a owl:DatatypeProperty ; rdfs:label "source system" .
+ap:recordType a owl:DatatypeProperty ; rdfs:label "record type" .
+ap:recordKey a owl:DatatypeProperty ; rdfs:label "record key" .
+ap:datasetId a owl:DatatypeProperty ; rdfs:label "dataset id" .
+ap:contentJson a owl:DatatypeProperty ; rdfs:label "content JSON" .
+ap:mappingCanonicalId a owl:DatatypeProperty ; rdfs:label "mapping canonical id" .
+ap:mappingEntityType a owl:DatatypeProperty ; rdfs:label "mapping entity type" .
+ap:mappingMethod a owl:DatatypeProperty ; rdfs:label "mapping method" .
+ap:mappingReason a owl:DatatypeProperty ; rdfs:label "mapping reason" .
+ap:quote a owl:DatatypeProperty ; rdfs:label "quote" .
+ap:startOffset a owl:DatatypeProperty ; rdfs:label "start offset" .
+ap:endOffset a owl:DatatypeProperty ; rdfs:label "end offset" .
+ap:offsetConvention a owl:DatatypeProperty ; rdfs:label "offset convention" .
+ap:evidenceRole a owl:DatatypeProperty ; rdfs:label "evidence role" .
+ap:updateAttribute a owl:DatatypeProperty ; rdfs:label "update attribute" .
+ap:previousValue a owl:DatatypeProperty ; rdfs:label "previous value" .
+ap:requestedValue a owl:DatatypeProperty ; rdfs:label "requested value" .
+ap:authorizationJson a owl:DatatypeProperty ; rdfs:label "authorization JSON" .
+ap:authorizationId a owl:DatatypeProperty ; rdfs:label "authorization id" .
+ap:authorizedBy a owl:DatatypeProperty ; rdfs:label "authorized by" ;
+    rdfs:comment "Recorded authorization actor string. It is not automatically a resolved prov:Agent." .
+ap:authorizationReason a owl:DatatypeProperty ; rdfs:label "authorization reason" .
+ap:snapshotId a owl:DatatypeProperty ; rdfs:label "snapshot id" .
+ap:worldId a owl:DatatypeProperty ; rdfs:label "world id" .
+ap:offsetConventionValue a owl:DatatypeProperty ; rdfs:label "offset convention value" .
+
+ap:contributedAttributesJson a owl:DatatypeProperty ;
+    rdfs:label "contributed attributes JSON" .

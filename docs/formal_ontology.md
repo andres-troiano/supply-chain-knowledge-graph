@@ -28,7 +28,7 @@ Conceptual partitions for the semantic layer:
 4. Provenance graph
 5. Inferred knowledge graph
 
-Ontology loading, accepted-graph construction from fixtures or export, isolated reasoning, inferred-triple separation, and SPARQL evaluation over accepted graphs are implemented. Assertion and provenance schemas remain deferred.
+Ontology loading, accepted-graph construction from fixtures or export, isolated reasoning, inferred-triple separation, SPARQL evaluation over accepted graphs, and a complementary assertion and provenance representation are implemented. The assertion and provenance ontology is a separate module. Details are in `docs/semantic_provenance.md`.
 
 Documentary claims must remain claim resources. They must not be encoded as accepted domain predicate triples merely because their endpoints are resolved.
 

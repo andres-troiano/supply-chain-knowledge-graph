@@ -1,0 +1,22 @@
+{
+  "normative_reference": "W3C PROV-O Recommendation",
+  "namespace": "http://www.w3.org/ns/prov#",
+  "local_ontology_copy": null,
+  "runtime_import": false,
+  "loaded_into_domain_reasoning_input": false,
+  "constraint_compliance_claimed": false,
+  "terms": [
+    {"term": "prov:Entity", "used": true, "reason": "Documents, assertions, decisions, propositions, attribute propositions, source records, and evidence spans are information resources."},
+    {"term": "prov:Activity", "used": false, "reason": "The persisted overlay stores decision and assertion records, not identified extraction or construction executions."},
+    {"term": "prov:Agent", "used": false, "reason": "attributed_to and authorized_by are unverified strings, not resolved agent identities."},
+    {"term": "prov:wasDerivedFrom", "used": true, "reason": "A documentary assertion is derived from its document; an evidence span is derived from document text; a decision record is derived from the evaluated assertion record."},
+    {"term": "prov:wasGeneratedBy", "used": false, "reason": "No persisted generating activity identity is available."},
+    {"term": "prov:used", "used": false, "reason": "No persisted activity records are available to carry usage."},
+    {"term": "prov:wasAttributedTo", "used": false, "reason": "Attribution strings are preserved as ap:attributedTo rather than resolved agents."},
+    {"term": "prov:wasAssociatedWith", "used": false, "reason": "No persisted activity-agent association is available."},
+    {"term": "prov:generatedAtTime", "used": false, "reason": "Publication date is not generation time, and extraction timestamps are not persisted on overlay nodes."},
+    {"term": "prov:wasRevisionOf", "used": false, "reason": "Authorized updates retain previous and requested values, but the source does not establish a complete revision history."},
+    {"term": "qualified provenance", "used": false, "reason": "Project-specific support roles are represented with ap: properties rather than qualified PROV influences."}
+  ],
+  "project_extensions_retained": ["polarity", "modality", "temporal_scope", "source_stance", "disposition", "support roles", "snapshot-scoped acceptance", "reason codes", "evidence grounding", "resolution status"]
+}

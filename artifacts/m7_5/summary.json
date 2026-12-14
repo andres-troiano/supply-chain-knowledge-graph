@@ -1,0 +1,325 @@
+{
+  "worlds": {
+    "m1": {
+      "accepted_digest": "1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81",
+      "approved_digest_match": true,
+      "provenance_present": false,
+      "resource_counts": {
+        "documents": 0,
+        "assertions": 0,
+        "decisions": 0,
+        "propositions": 0,
+        "attribute_facts": 0,
+        "source_records": 0,
+        "relationships": 0
+      },
+      "isolation": {
+        "accepted_digest_before": "1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81",
+        "accepted_digest_after": "1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81",
+        "accepted_digest_unchanged": true,
+        "accepted_set_equality": true,
+        "inferred_set_equality": true,
+        "inferred_count_before": 131,
+        "inferred_count_after": 131,
+        "assertion_graph_contains_domain_produces": false,
+        "default_graph_empty": true,
+        "reload_equivalent": true
+      },
+      "canonical_validation_conforms": true,
+      "p1_missing": {
+        "found": false,
+        "fact_id": "FACT-MISSING",
+        "supporting_assertions": [],
+        "structured_records": [],
+        "related_non_supporting": [],
+        "negative_claims": []
+      },
+      "p6": [],
+      "sparql_regression": {
+        "Q4": {
+          "attempted": 4,
+          "exact": 4,
+          "errors": []
+        },
+        "Q5": {
+          "attempted": 4,
+          "exact": 4,
+          "errors": []
+        }
+      },
+      "reload_equivalent": true,
+      "partition_digests": {
+        "ontology": "831b4ff361dd1c1174a449d633a8de6c09a76c8cb8aa55b8917b291112b77b97",
+        "assertion_provenance_ontology": "664f29825d33f2c1cce7ff1e4c6f80b92792fa6509a1b469d18e61bddef1d588",
+        "accepted": "1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81",
+        "assertion": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "provenance": "1e35f37c51ba375bdaae170496e78a9a8ec5a98c0204024006a2b8830dc49e07",
+        "inferred": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dataset_digest": "051ab355f2ff4d76d015bbf6e97eae8e99b133387099ff59e5f7f35d302378ae"
+    },
+    "m5-development": {
+      "accepted_digest": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4",
+      "approved_digest_match": true,
+      "prior_counts": {
+        "canonical_entities": 731,
+        "accepted_edges": 1598,
+        "canonical_facts": 1620,
+        "unaccepted_facts": 22,
+        "accepted_fact_ids": 1598,
+        "negative_links": 9
+      },
+      "bundle_comparison": {
+        "resources": {
+          "ProvDocument": {
+            "expected": 100,
+            "observed": 100,
+            "true_positives": 100,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "precision_defined": true,
+            "recall_defined": true,
+            "precision_denominator": "true_positives + false_positives",
+            "recall_denominator": "true_positives + false_negatives",
+            "exact_set_equality": true,
+            "missing": [],
+            "unexpected": []
+          },
+          "ProvAssertion": {
+            "expected": 139,
+            "observed": 139,
+            "true_positives": 139,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "precision_defined": true,
+            "recall_defined": true,
+            "precision_denominator": "true_positives + false_positives",
+            "recall_denominator": "true_positives + false_negatives",
+            "exact_set_equality": true,
+            "missing": [],
+            "unexpected": []
+          },
+          "ProvDecision": {
+            "expected": 139,
+            "observed": 139,
+            "true_positives": 139,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "precision_defined": true,
+            "recall_defined": true,
+            "precision_denominator": "true_positives + false_positives",
+            "recall_denominator": "true_positives + false_negatives",
+            "exact_set_equality": true,
+            "missing": [],
+            "unexpected": []
+          },
+          "CanonicalFact": {
+            "expected": 1620,
+            "observed": 1620,
+            "true_positives": 1620,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "precision_defined": true,
+            "recall_defined": true,
+            "precision_denominator": "true_positives + false_positives",
+            "recall_denominator": "true_positives + false_negatives",
+            "exact_set_equality": true,
+            "missing": [],
+            "unexpected": []
+          },
+          "AttributeFact": {
+            "expected": 1243,
+            "observed": 1243,
+            "true_positives": 1243,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "precision_defined": true,
+            "recall_defined": true,
+            "precision_denominator": "true_positives + false_positives",
+            "recall_denominator": "true_positives + false_negatives",
+            "exact_set_equality": true,
+            "missing": [],
+            "unexpected": []
+          },
+          "ProvSourceRecord": {
+            "expected": 1578,
+            "observed": 1578,
+            "true_positives": 1578,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "precision_defined": true,
+            "recall_defined": true,
+            "precision_denominator": "true_positives + false_positives",
+            "recall_denominator": "true_positives + false_negatives",
+            "exact_set_equality": true,
+            "missing": [],
+            "unexpected": []
+          }
+        },
+        "relationships": {
+          "expected": 4383,
+          "observed": 4383,
+          "true_positives": 4383,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "precision_defined": true,
+          "recall_defined": true,
+          "precision_denominator": "true_positives + false_positives",
+          "recall_denominator": "true_positives + false_negatives",
+          "exact_set_equality": true,
+          "missing": [],
+          "unexpected": []
+        },
+        "exact_set_equality": true
+      },
+      "fidelity_exact": true,
+      "isolation": {
+        "accepted_digest_before": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4",
+        "accepted_digest_after": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4",
+        "accepted_digest_unchanged": true,
+        "accepted_set_equality": true,
+        "inferred_set_equality": true,
+        "inferred_count_before": 8157,
+        "inferred_count_after": 8157,
+        "assertion_graph_contains_domain_produces": false,
+        "default_graph_empty": true,
+        "reload_equivalent": true
+      },
+      "queries": {
+        "P1": {
+          "attempted": 135,
+          "exact_support": 135,
+          "neo4j_agreement": 135
+        },
+        "P2_P5": {
+          "attempted": 253,
+          "value_match": 253,
+          "support_match": 253,
+          "alternate_match": 253
+        },
+        "P3": {
+          "attempted": 29,
+          "exact": 29
+        },
+        "P4": {
+          "attempted": 9,
+          "exact": 9
+        },
+        "P6": {
+          "expected": 22,
+          "observed": 22,
+          "true_positives": 22,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "precision_defined": true,
+          "recall_defined": true,
+          "precision_denominator": "true_positives + false_positives",
+          "recall_denominator": "true_positives + false_negatives",
+          "exact_set_equality": true,
+          "missing": [],
+          "unexpected": []
+        },
+        "P7": {
+          "attempted": 139,
+          "exact": 139
+        }
+      },
+      "canonical_validation_conforms": true,
+      "provenance_validation_conforms": true,
+      "diagnostics": {
+        "conforms": true,
+        "issue_count": 0
+      },
+      "sparql_regression": {
+        "Q4": {
+          "attempted": 40,
+          "exact": 40,
+          "errors": []
+        },
+        "Q5": {
+          "attempted": 40,
+          "exact": 40,
+          "errors": []
+        }
+      },
+      "reload_equivalent": true,
+      "serialized_trig_bytes": 6418493,
+      "partition_triple_counts": {
+        "ontology": 256,
+        "assertion_provenance_ontology": 262,
+        "accepted": 13659,
+        "assertion": 5236,
+        "provenance": 57956
+      }
+    }
+  },
+  "adversarial_export_success": true,
+  "authorized_update": {
+    "export_success": true,
+    "query_found": true,
+    "accepted_current_value": "resolved"
+  },
+  "preflight": {
+    "m7_3_immutability_method": "canonical node and relationship counts",
+    "m7_4_supplementary_digest_scope": "The M7.4 digest verification establishes unchanged accepted content during that later verification run. It does not retrospectively prove that M7.3 execution itself performed content-digest comparison.",
+    "initial_m7_4_semantic_profile_observations": {
+      "available": false,
+      "reason": "artifacts/m7_4 contains the corrected evaluation artifacts only. No initial_observed directory or pre-correction semantic-profile reports were preserved. Historical observations were not reconstructed from the corrected implementation."
+    },
+    "approved_accepted_digests": {
+      "m1": "1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81",
+      "m5-development": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4"
+    },
+    "sparql_regression": {
+      "m1": {
+        "Q4": {
+          "attempted": 4,
+          "exact": 4,
+          "errors": []
+        },
+        "Q5": {
+          "attempted": 4,
+          "exact": 4,
+          "errors": []
+        }
+      },
+      "m5-development": {
+        "Q4": {
+          "attempted": 40,
+          "exact": 40,
+          "errors": []
+        },
+        "Q5": {
+          "attempted": 40,
+          "exact": 40,
+          "errors": []
+        }
+      }
+    }
+  },
+  "timings": {
+    "m1_extraction_s": 0.020629167000151938,
+    "m1_mapping_and_assembly_s": 0.524001457999475,
+    "m5_extraction_s": 0.2949505419983325,
+    "m5_mapping_and_assembly_s": 19.614313875001244,
+    "m5_serialization_s": 1.1749828749998414,
+    "m5_representative_p1_s": 0.02210291700066591,
+    "m5_provenance_validation_s": 2.067877540999689
+  }
+}

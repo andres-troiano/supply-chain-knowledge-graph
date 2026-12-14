@@ -13,14 +13,17 @@ from importlib.resources import files
 from rdflib import Graph, URIRef
 
 from supply_chain_kg.ontology.namespaces import (
+    AP,
     CLAIM_NS,
     ONTOLOGY_IRI,
+    PROV,
     SC,
 )
 
 
 class SemanticGraphPartition(StrEnum):
     ONTOLOGY = "ontology"
+    ASSERTION_PROVENANCE_ONTOLOGY = "assertion_provenance_ontology"
     ACCEPTED = "accepted"
     ASSERTION = "assertion"
     PROVENANCE = "provenance"
@@ -30,6 +33,9 @@ class SemanticGraphPartition(StrEnum):
 PARTITION_GRAPH_IRIS: dict[SemanticGraphPartition, URIRef] = {
     SemanticGraphPartition.ONTOLOGY: URIRef(
         "https://supply-chain-kg.invalid/graph/ontology"
+    ),
+    SemanticGraphPartition.ASSERTION_PROVENANCE_ONTOLOGY: URIRef(
+        "https://supply-chain-kg.invalid/graph/assertion-provenance-ontology"
     ),
     SemanticGraphPartition.ACCEPTED: URIRef(
         "https://supply-chain-kg.invalid/graph/accepted"
@@ -44,6 +50,18 @@ PARTITION_GRAPH_IRIS: dict[SemanticGraphPartition, URIRef] = {
         "https://supply-chain-kg.invalid/graph/inferred"
     ),
 }
+
+EMPTY_DEFAULT_GRAPH_IRI = URIRef("urn:x-rdflib:default")
+
+
+def assertion_provenance_ontology_path():
+    return files("supply_chain_kg.ontology").joinpath("vocab/assertion_provenance.ttl")
+
+
+def load_assertion_provenance_ontology() -> Graph:
+    graph = Graph()
+    graph.parse(assertion_provenance_ontology_path(), format="turtle")
+    return graph
 
 
 def ontology_path():
@@ -85,6 +103,8 @@ def build_reasoning_input(ontology: Graph, accepted: Graph) -> Graph:
 def bind_common_prefixes(graph: Graph) -> Graph:
     graph.bind("sc", SC)
     graph.bind("claim", CLAIM_NS)
+    graph.bind("ap", AP)
+    graph.bind("prov", PROV)
     graph.bind("owl", "http://www.w3.org/2002/07/owl#")
     return graph
 

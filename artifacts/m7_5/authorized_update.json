@@ -1,0 +1,36 @@
+{
+  "decision_uid": "DEC-UPD-INC-UPD-status-open-resolved-DOCUPD1:U1-AUTH-UPD-1",
+  "applied": true,
+  "export_success": true,
+  "query": {
+    "found": true,
+    "decision_uid": "DEC-UPD-INC-UPD-status-open-resolved-DOCUPD1:U1-AUTH-UPD-1",
+    "incident_id": "INC-UPD",
+    "update_attribute": "status",
+    "previous_value": "open",
+    "requested_value": "resolved",
+    "accepted_current_value": "resolved",
+    "authorization_id": "AUTH-UPD-1",
+    "authorized_by": "ops-controller",
+    "authorization_reason": "controller confirmed",
+    "policy_version": "m4.3-incident-status-1.0.0",
+    "disposition": "authorized_attribute_update",
+    "evidence": [
+      {
+        "quote": "Incident INC-UPD is resolved.",
+        "start": "0",
+        "end": "29"
+      }
+    ]
+  },
+  "resource_counts": {
+    "documents": 1,
+    "assertions": 1,
+    "decisions": 1,
+    "propositions": 0,
+    "attribute_facts": 1,
+    "source_records": 0,
+    "relationships": 3
+  },
+  "fidelity_exact": true
+}

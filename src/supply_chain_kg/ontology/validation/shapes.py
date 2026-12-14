@@ -14,11 +14,13 @@ SHAPES_IRI = "https://supply-chain-kg.invalid/shapes/1.0.0"
 class ValidationProfile(StrEnum):
     CANONICAL_EXPORT = "canonical_export"
     SEMANTIC = "semantic"
+    PROVENANCE = "provenance"
 
 
 PROFILE_FILES = {
     ValidationProfile.CANONICAL_EXPORT: ("shared.ttl", "canonical_export.ttl"),
     ValidationProfile.SEMANTIC: ("shared.ttl", "semantic.ttl"),
+    ValidationProfile.PROVENANCE: ("provenance.ttl",),
 }
 
 

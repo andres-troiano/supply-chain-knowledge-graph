@@ -1,0 +1,33 @@
+{
+  "mapping_version": "1.0.0",
+  "namespace": "https://supply-chain-kg.invalid/assertion-provenance#",
+  "identity_pattern": "https://supply-chain-kg.invalid/world/{world_id}/{kind}/{persistent_id}",
+  "resources": {
+    "ProvDocument": {"class": "ap:Document", "graph": "assertion", "identity": "document_id"},
+    "ProvAssertion": {"class": "ap:DocumentaryAssertion", "graph": "assertion", "identity": "assertion_uid"},
+    "ProvDecision": {"class": "ap:ConstructionDecision", "graph": "provenance", "identity": "decision_uid"},
+    "authorized_attribute_update": {"additional_class": "ap:AuthorizedUpdateRecord"},
+    "CanonicalFact": {"class": "ap:CanonicalProposition", "graph": "provenance", "identity": "fact_id"},
+    "AttributeFact": {"class": "ap:AttributeProposition", "graph": "provenance", "identity": "attr_fact_id"},
+    "ProvSourceRecord": {"class": "ap:SourceRecord", "graph": "provenance", "identity": "record_uid"},
+    "EvidenceSpan": {"class": "ap:EvidenceSpan", "identity": "{owner}:{role}:{index}"}
+  },
+  "non_asserting_proposition_representation": {
+    "properties": ["ap:propositionSubject", "ap:propositionObject", "ap:propositionPredicate"],
+    "does_not_emit": "accepted domain predicate triples"
+  },
+  "acceptance": {
+    "property": "ap:acceptedInSnapshot",
+    "scope": "snapshot resource",
+    "source": "accepted canonical snapshot membership, not decision disposition"
+  },
+  "support_roles": {
+    "PROV_SUPPORTS_FACT": "ap:supportsFact",
+    "PROV_RELATES_TO_FACT": "ap:relatesToFact",
+    "PROV_NEGATES_FACT": "ap:negatesFact",
+    "PROV_SUPPORTS_ATTRIBUTE": "ap:supportsAttribute",
+    "PROV_HAS_ATTRIBUTE": "ap:hasAttributeProposition"
+  },
+  "json_payloads": "Original JSON strings are preserved alongside selected parsed fields.",
+  "unresolved_endpoints": "Canonical endpoint IRIs are emitted only when a canonical id is recorded and resolution status is not unresolved or ambiguous."
+}

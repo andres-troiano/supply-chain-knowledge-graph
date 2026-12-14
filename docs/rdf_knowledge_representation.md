@@ -132,7 +132,7 @@ Extraction timestamps are volatile. The accepted-content digest hashes a sorted 
 
 ## Graph organization
 
-The ontology remains separately identifiable from instance data. The accepted export contains explicit accepted knowledge only. Inferred triples are produced later by the isolated reasoner and are not written into the accepted graph. Assertion and provenance graphs remain deferred. Named graphs, when used, are partitions rather than a belief model.
+The ontology remains separately identifiable from instance data. The accepted export contains explicit accepted knowledge only. Inferred triples are produced later by the isolated reasoner and are not written into the accepted graph. A complementary provenance export may add assertion and provenance named graphs without changing accepted RDF content. Named graphs are partitions rather than a belief model. Details are in `docs/semantic_provenance.md`.
 
 The default serialization is Turtle plus a JSON manifest. TriG is available as an optional dataset serialization and is not required for ordinary export.
 
@@ -205,7 +205,7 @@ The equivalent CLI command is `supply-chain-kg export-rdf` with the same argumen
 
 ## Limitations
 
-- Provenance, assertions, and decisions are not exported.
+- Accepted export remains independent of the complementary provenance overlay documented in `docs/semantic_provenance.md`.
 - Offline SHACL validation of accepted RDF is documented in `docs/semantic_validation.md`. It is not part of export or the Neo4j write path.
 - Semantic reasoning and SPARQL competency evaluation are documented in `docs/semantic_reasoning_evaluation.md`.
 - `xsd:date` is preserved despite the OWL 2 RL datatype limitation.

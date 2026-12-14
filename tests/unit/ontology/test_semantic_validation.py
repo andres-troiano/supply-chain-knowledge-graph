@@ -24,8 +24,12 @@ def test_shapes_load_and_meta_validation() -> None:
         outcome = validate_shapes_syntax(shapes)
         assert outcome.status == "conforming"
         names = {str(value) for value in shapes.objects(None, SH.name)}
-        assert "ENT-ORDER-STATUS" in names
-        assert "BOM-ACYCLIC" in names
+        if profile is ValidationProfile.PROVENANCE:
+            assert "PROV-ASSERTION-ID" in names
+            assert "PROV-DOCUMENT-ID" in names
+        else:
+            assert "ENT-ORDER-STATUS" in names
+            assert "BOM-ACYCLIC" in names
 
 
 def test_valid_and_partial_graphs_conform() -> None:

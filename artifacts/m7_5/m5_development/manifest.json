@@ -1,0 +1,91 @@
+{
+  "world_id": "m5-development",
+  "snapshot_id": "m5-development-m7-5",
+  "accepted_digest": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4",
+  "domain_ontology_version": "1.1.0",
+  "assertion_provenance_ontology_version": "1.0.0",
+  "accepted_mapping_version": "1.0.0",
+  "provenance_mapping_version": "1.0.0",
+  "assertion_provenance_ontology_digest": "664f29825d33f2c1cce7ff1e4c6f80b92792fa6509a1b469d18e61bddef1d588",
+  "partition_digests": {
+    "ontology": "831b4ff361dd1c1174a449d633a8de6c09a76c8cb8aa55b8917b291112b77b97",
+    "assertion_provenance_ontology": "664f29825d33f2c1cce7ff1e4c6f80b92792fa6509a1b469d18e61bddef1d588",
+    "accepted": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4",
+    "assertion": "773b0ed0326f8158f640e35faf6e0661edbeb4bc42781df117b1643d21f3d4d0",
+    "provenance": "41775572d13e6e36994b108a50ce4ed39ebd72bfae6c9318287ebfa0b53905b4",
+    "inferred": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "dataset_digest": "164067886e4d0324e8e27bf8ccd4766328b7dda9b93498c9b137eeb8a49f203b",
+  "default_graph_empty": true,
+  "resource_counts": {
+    "documents": 100,
+    "assertions": 139,
+    "decisions": 139,
+    "propositions": 1620,
+    "attribute_facts": 1243,
+    "source_records": 1578,
+    "relationships": 4383
+  },
+  "relationship_counts": {
+    "PROV_SUPPORTS_ATTRIBUTE": 1298,
+    "PROV_SUPPORTS_FACT": 1647,
+    "PROV_RELATES_TO_FACT": 22,
+    "PROV_NEGATES_FACT": 9,
+    "PROV_HAS_ASSERTION": 139,
+    "PROV_HAS_DECISION": 139,
+    "PROV_HAS_ATTRIBUTE": 1129
+  },
+  "qualifier_counts": {
+    "polarity": {
+      "positive": 130,
+      "negative": 9
+    },
+    "modality": {
+      "asserted": 127,
+      "planned": 5,
+      "conditional": 3,
+      "possible": 4
+    },
+    "temporal_scope": {
+      "historical": 27,
+      "current_at_publication": 101,
+      "future": 11
+    },
+    "source_stance": {
+      "endorsed": 137,
+      "rejected": 2
+    },
+    "disposition": {
+      "negative_assertion": 9,
+      "eligible_attribute_corroboration": 31,
+      "eligible_relationship_corroboration": 26,
+      "eligible_novel_fact": 45,
+      "planned_or_conditional": 8,
+      "unresolved_entity": 5,
+      "attribute_conflict": 8,
+      "ambiguous_entity": 1,
+      "possible_only": 3,
+      "rejected_or_unendorsed": 2,
+      "historical_not_current": 1
+    },
+    "support_role": {
+      "negative": 9,
+      "supports": 102,
+      "relates_non_supporting": 22,
+      "unresolved": 6
+    }
+  },
+  "accepted_linked_propositions": 1598,
+  "unaccepted_propositions": 22,
+  "accepted_relationships_without_fact_id": 0,
+  "unsupported": [],
+  "unavailable": [],
+  "inferred_domain_count": 8157,
+  "reasoning_incompatible": false,
+  "limitations": [
+    "Accepted RDF content is independent of the provenance overlay.",
+    "Named graphs partition content; they are not a belief model.",
+    "The default graph is intentionally empty.",
+    "PROV-O alignment is not a PROV constraint-compliance claim."
+  ]
+}
