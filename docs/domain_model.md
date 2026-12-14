@@ -6,6 +6,8 @@ This milestone models a fictional industrial equipment manufacturer and its mult
 
 Out of scope for M1: entity resolution, document extraction, formal OWL ontologies, provenance systems, GraphRAG, and LLMs.
 
+**Current-status note.** This document describes the canonical domain model introduced for the operational graph. Later complementary RDF/OWL representation of that accepted model is documented in [`formal_ontology.md`](formal_ontology.md) and [`rdf_knowledge_representation.md`](rdf_knowledge_representation.md). Those later layers do not change the operational meaning of unknown versus known-zero lead time, optional incident attributes, or structural exposure as distinct from confirmed operational impact.
+
 ## Entity definitions
 
 | Label | Identity | Properties | Notes |

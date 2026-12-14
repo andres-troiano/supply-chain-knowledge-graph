@@ -238,4 +238,6 @@ No Git commit by agent.
 - Default traversal depth vs 11-hop exposure coverage
 - GraphRAG not implemented
 
+**Current-status note.** GraphRAG was implemented in later retrieval work. This closure report remains the record of the development-dataset milestone.
+
 **M5.1:** Design retrieval/context packing over this frozen combined graph + provenance; do not expand the dataset or reopen M1–M4.

@@ -35,24 +35,47 @@ ap:AssertionIdentityShape
         sh:minCount 1 ;
         sh:datatype xsd:string ;
         sh:name "PROV-POLARITY" ;
+        sh:in (
+            "positive"^^xsd:string
+            "negative"^^xsd:string
+        ) ;
     ] ;
     sh:property [
         sh:path ap:modality ;
         sh:minCount 1 ;
         sh:datatype xsd:string ;
         sh:name "PROV-MODALITY" ;
+        sh:in (
+            "asserted"^^xsd:string
+            "possible"^^xsd:string
+            "planned"^^xsd:string
+            "conditional"^^xsd:string
+            "unknown"^^xsd:string
+        ) ;
     ] ;
     sh:property [
         sh:path ap:temporalScope ;
         sh:minCount 1 ;
         sh:datatype xsd:string ;
         sh:name "PROV-TEMPORAL-SCOPE" ;
+        sh:in (
+            "current_at_publication"^^xsd:string
+            "historical"^^xsd:string
+            "future"^^xsd:string
+            "unspecified"^^xsd:string
+        ) ;
     ] ;
     sh:property [
         sh:path ap:sourceStance ;
         sh:minCount 1 ;
         sh:datatype xsd:string ;
         sh:name "PROV-SOURCE-STANCE" ;
+        sh:in (
+            "endorsed"^^xsd:string
+            "reported"^^xsd:string
+            "rejected"^^xsd:string
+            "unclear"^^xsd:string
+        ) ;
     ] .
 
 ap:DecisionShape

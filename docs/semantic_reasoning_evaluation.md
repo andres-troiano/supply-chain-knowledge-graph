@@ -241,7 +241,8 @@ Illustrative amortization uses `materialization_cost + n × materialized_query_c
 - Q7 distinct counting is a normalization over SPARQL production rows.
 - RDFLib evaluation is in-process. Cypher evaluation includes database, driver, and transport effects.
 - Extraction assumes an identified quiescent graph under Neo4j read-committed isolation.
-- Assertion export and a provenance ontology remain unimplemented. Offline SHACL validation is documented in `docs/semantic_validation.md`.
+- **Current-status note.** This evaluation did not implement assertion export or a provenance ontology. Those complementary representations were added later and are documented in `docs/semantic_provenance.md`. The reasoning and SPARQL results above remain the record of this evaluation. Offline SHACL validation is documented in `docs/semantic_validation.md`.
+- Historical immutability verification for this evaluation compared canonical node and relationship counts. Later digest checks do not rewrite that method.
 - Timing observations are not required to be identical across runs. Semantic digests and set comparisons are the reproducibility criteria for answers.
 
 ## Architectural implications

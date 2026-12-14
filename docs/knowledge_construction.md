@@ -70,6 +70,8 @@ The earlier “normalized accuracy 2/16” figure under-counted null-gold / null
 
 Preserves original value, normalized value, rule id, and abstention reason. Does not invent default statuses. Missing status blocks novel incident materialization and keeps the candidate.
 
+**Current-status note.** The sentence above records the frozen construction behavior evaluated with this document. Live construction now uses `M4_1_PROMOTION_CONTROLS`: missing incident status is optional when the other semantic gates pass. Historical evaluation continues to pass `FROZEN_PROMOTION_CONTROLS` explicitly. See the promotion-policy table below and [`m4_1_closure_report.md`](m4_1_closure_report.md).
+
 ## Document-local grouping
 
 Version: `m3.3-local-grouping-1.0.0` (retained).

@@ -2,7 +2,7 @@
 
 This document describes the complementary RDF representation of documentary assertions, construction decisions, structured source records, and provenance already stored beside the accepted supply-chain graph. Neo4j remains the operational knowledge graph. The RDF overlay is offline and read-only. It does not promote claims, resolve entities, revise beliefs, or write inferred triples.
 
-The domain ontology version remains `1.1.0`. The assertion and provenance ontology is versioned separately as `1.0.0`. Accepted RDF export mapping remains `1.0.0`. The provenance mapping is `1.0.0`.
+The domain ontology version remains `1.1.0`. The assertion and provenance ontology is versioned separately as `1.0.0`. Accepted RDF export mapping remains `1.0.0`. The provenance mapping is `1.0.0`. Canonical and semantic SHACL profiles retain version `1.0.0`. The provenance SHACL profile is versioned separately as `1.0.1` after restoring typed qualifier vocabulary checks.
 
 ## Motivation
 
@@ -102,7 +102,7 @@ The query module selects assertion and provenance graphs explicitly.
 | P1 | Which documentary and structured sources support an accepted relationship? |
 | P2 | Which evidence supports the currently accepted attribute value? |
 | P3 | Which assertions were withheld, negative, or otherwise non-supporting, and for what recorded reasons? |
-| P4 | Which negative claims refer to a currently accepted proposition? |
+| P4 | Which negative claims refer to a currently accepted proposition? P4 returns negative claims only when the proposition is accepted in the evaluated snapshot. |
 | P5 | Which alternate attribute values were claimed, and what evidence accompanies them? |
 | P6 | Which propositions have provenance but no accepted domain relationship? |
 | P7 | Which policy, disposition, and reason codes are recorded for a decision? |
@@ -118,6 +118,12 @@ On the M5 development overlay, resource identity sets, supported attributes, and
 
 The M1 graph remains a negative control: accepted RDF is unchanged, provenance resources are absent, and provenance queries return empty results.
 
+Query evaluation on M5 development was exact for the attempted instances: P1 135/135, P2/P5 253/253, P3 29/29, P4 9/9, P6 22/22, and P7 139/139.
+
+The P4 figure requires a precise denominator. The nine evaluated P4 instances are the nine negative provenance links in the M5 development overlay. For every one of those instances, the corresponding proposition was not accepted in the snapshot, and P4 returned an empty negative-claim list. Those nine links are therefore correctly handled empty results. They are not nine contradicted accepted relationships. The preserved query rows record `accepted_in_snapshot: false` and `negative_count: 0` for each instance.
+
+A positive coexistence case, in which an accepted proposition also has a negative claim and P4 returns that claim, is demonstrated on the adversarial fixture. That fixture is independent of the nine M5 negative links.
+
 ## Epistemic isolation
 
 Adding assertion and provenance graphs did not change accepted RDF content, accepted-content digests, or projected domain inference sets on M1 or M5 development. Documentary claims were not exported as accepted domain triples. Negative claims did not retract accepted relationships. Alternate attribute values did not overwrite current accepted values.
@@ -126,7 +132,7 @@ Operational domain queries continue to use the accepted graph scope. Provenance 
 
 ## Integrity diagnostics
 
-Canonical SHACL validation continues to run on G-explicit only. A complementary provenance profile checks identity, document reference, decision-to-assertion reference, and evidence-span structure. Qualifier vocabularies, content hashes, and quote slicing remain procedural checks. Validation conformance does not establish truth or support. Unresolved assertions are not required to have canonical endpoints. Not every proposition must be accepted. Not every accepted fact must have provenance.
+Canonical SHACL validation continues to run on G-explicit only. A complementary provenance profile checks identity, document reference, decision-to-assertion reference, evidence-span structure, and qualifier vocabularies. The earlier `sh:in` mismatch occurred because the provenance export stores qualifier values as `xsd:string` literals. Untyped Turtle strings in an `sh:in` list do not match those typed literals. The restored constraints use the same typed-literal convention as the canonical shapes, for example `"positive"^^xsd:string`. Procedural diagnostics remain complementary safeguards for qualifier values, content hashes, and quote slicing. Validation conformance does not establish truth or support. Unresolved assertions are not required to have canonical endpoints. Not every proposition must be accepted. Not every accepted fact must have provenance.
 
 ## Computational characterization
 
@@ -138,7 +144,9 @@ On the isolated evaluation run, M5 provenance extraction took 0.295 s, mapping a
 - Evidence identity is derived because the source model does not store span identifiers.
 - `mapping_method` is absent on the captured M5 source records.
 - Authorized updates are evaluated on a dedicated fixture because the M5 development overlay contains none.
-- Initial semantic-profile observations from the first validation evaluation were not preserved and were not reconstructed.
+- Initial semantic-profile observations from the first validation evaluation were not preserved and were not reconstructed. The corrected evaluation artifacts are the preserved scientific record.
+- The first provenance SPARQL implementation used a UNION that could misclassify source records as decisions. The preserved evaluation artifacts are from the corrected query implementation. Debugging observations from the uncorrected queries are not treated as scientific results.
+- Historical immutability verification during the reasoning evaluation compared canonical node and relationship counts. Later digest checks establish unchanged accepted content during those later runs. They do not retrospectively change the earlier method.
 - Inferred structural exposure may depend on accepted facts without independent documentary evidence. Axiom-level proof provenance is out of scope.
 - Extraction isolation is read-committed and assumes a quiescent source graph.
 

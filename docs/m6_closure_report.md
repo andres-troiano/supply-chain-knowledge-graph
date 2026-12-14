@@ -287,6 +287,8 @@ The appropriate reading is conditional: constructed graph knowledge and structur
 
 Proposed future work, separate from these findings, includes bounded semantic-ontology exploration in M7. M6 does not implement that work.
 
+**Current-status note.** A complementary offline semantic layer was implemented after this comparative evaluation. That later work does not change the M6 findings, scores, or experimental controls recorded here. Ontology-guided construction remains unimplemented.
+
 ## Artifact index
 
 | Record | Path |

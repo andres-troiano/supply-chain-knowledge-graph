@@ -55,6 +55,8 @@ For M4, retain the existing controlled categories for compatibility, allow an un
 
 A hierarchical or faceted ontology and explicit causal event relations are promising extensions, but are not required for current exposure queries. Do not infer causation from co-occurrence. Do not expand the taxonomy merely to match observed held-out examples. Explore formal semantic modeling separately in M7.
 
+**Current-status note.** A complementary offline domain ontology and semantic inspection layer were implemented later. Hierarchical event types and causal event relations remain unimplemented. The M3 findings in this retrospective are unchanged.
+
 ### 3.3. Separate source assertions from accepted knowledge
 
 Use a pragmatic hybrid representation:

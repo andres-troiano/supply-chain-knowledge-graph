@@ -9,8 +9,12 @@ from supply_chain_kg.ontology.namespaces import SC
 from supply_chain_kg.ontology.reasoning import reason_accepted_graph
 from supply_chain_kg.ontology.sparql.graphs import build_semantic_graphs
 from supply_chain_kg.ontology.validation import (
+    EVALUATED_INTEGRITY_SHAPES_DIGEST,
     ValidationProfile,
+    evaluated_integrity_shapes_digest,
     load_shapes,
+    profile_digest,
+    profile_version,
     validate_graph,
     validate_shapes_syntax,
 )
@@ -27,9 +31,25 @@ def test_shapes_load_and_meta_validation() -> None:
         if profile is ValidationProfile.PROVENANCE:
             assert "PROV-ASSERTION-ID" in names
             assert "PROV-DOCUMENT-ID" in names
+            assert "PROV-POLARITY" in names
+            assert profile_version(profile) == "1.0.1"
         else:
             assert "ENT-ORDER-STATUS" in names
             assert "BOM-ACYCLIC" in names
+            assert profile_version(profile) == "1.0.0"
+
+
+def test_profile_versions_and_frozen_integrity_digest() -> None:
+    assert profile_version(ValidationProfile.CANONICAL_EXPORT) == "1.0.0"
+    assert profile_version(ValidationProfile.SEMANTIC) == "1.0.0"
+    assert profile_version(ValidationProfile.PROVENANCE) == "1.0.1"
+    assert evaluated_integrity_shapes_digest() == EVALUATED_INTEGRITY_SHAPES_DIGEST
+    assert profile_digest(ValidationProfile.CANONICAL_EXPORT)
+    assert profile_digest(ValidationProfile.SEMANTIC)
+    assert profile_digest(ValidationProfile.PROVENANCE)
+    assert profile_digest(ValidationProfile.CANONICAL_EXPORT) != profile_digest(
+        ValidationProfile.SEMANTIC
+    )
 
 
 def test_valid_and_partial_graphs_conform() -> None:

@@ -98,3 +98,5 @@ Details: [`knowledge_extraction.md`](knowledge_extraction.md), [`assertion_model
 ## Explicitly deferred (still)
 
 Owner human semantic review of frozen M3 packs; entailment judges; general credibility/authority engines; OCR/PDF; multi-provider comparisons; cross-document incident identity; full event-sourced reconstruction. GraphRAG → **M5**. Comparative baselines → **M6**. Bounded RDF/OWL/SHACL/SPARQL/PROV-O exploration → **M7** (not wholesale migration). See [`architecture_retrospective_m3.md`](architecture_retrospective_m3.md) §6.
+
+**Current-status note.** The deferred list above is the M3 design record. GraphRAG, comparative evaluation, and a complementary offline RDF/OWL/SPARQL/SHACL/PROV-O layer were implemented later. Ontology-guided construction remains unimplemented. The extraction and construction findings in this document are unchanged.

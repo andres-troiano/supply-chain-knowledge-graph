@@ -8,6 +8,8 @@ M4.2 adds a hybrid provenance layer on top of the existing canonical Neo4j graph
 
 M4.3 adds a **narrowly scoped authorized incident-status update** on top of that layer (enrichment and revision), distinct from ordinary Dataset upserts.
 
+**Current-status note.** The operational provenance overlay remains Neo4j-based. A later complementary RDF representation of the same persisted assertions, decisions, and provenance is documented in [`semantic_provenance.md`](semantic_provenance.md). That overlay is offline and does not replace this architecture.
+
 ---
 
 ## 1. Hybrid representation
@@ -30,6 +32,8 @@ Provenance overlay (Prov* / CanonicalFact / AttributeFact)
 - **`CanonicalFact`** reifies a relational proposition `(subject, predicate, object)` for evidence attachment.
 - **`AttributeFact`** reifies a typed value on an entity or relational fact so relationship-level support is not confused with attribute-level support.
 - Provenance relationship types use the `PROV_` prefix and are excluded from domain query patterns.
+
+The ASCII sketch is schematic. The implemented write path attaches construction decisions to assertions (`ProvAssertion -[:PROV_HAS_DECISION]-> ProvDecision`). Documents remain the source of assertions (`ProvDocument -[:PROV_HAS_ASSERTION]-> ProvAssertion`).
 
 ---
 

@@ -1,9 +1,16 @@
 from __future__ import annotations
 
-from rdflib.namespace import OWL, RDF
-
 from dataclasses import replace
 
+from rdflib import Literal
+from rdflib.namespace import OWL, RDF, SH, XSD
+
+from supply_chain_kg.knowledge_extraction.models import (
+    Modality,
+    Polarity,
+    SourceStance,
+    TemporalScope,
+)
 from supply_chain_kg.ontology.export.digest import content_digest
 from supply_chain_kg.ontology.export.mapping import map_snapshot
 from supply_chain_kg.ontology.graphs import (
@@ -13,12 +20,14 @@ from supply_chain_kg.ontology.graphs import (
 )
 from supply_chain_kg.ontology.iri import provenance_iri
 from supply_chain_kg.ontology.namespaces import AP, AP_ONTOLOGY_VERSION, SC
-from supply_chain_kg.ontology.provenance.dataset import default_graph_empty, partition_graph
-from supply_chain_kg.ontology.provenance.pipeline import export_provenance_dataset, reload_equivalent
 from supply_chain_kg.ontology.provenance import queries as pq
+from supply_chain_kg.ontology.provenance.dataset import default_graph_empty, partition_graph
+from supply_chain_kg.ontology.provenance.diagnostics import ALLOWED, diagnose_provenance_graphs
+from supply_chain_kg.ontology.provenance.pipeline import export_provenance_dataset, reload_equivalent
 from supply_chain_kg.ontology.reasoning import reason_accepted_graph
 from supply_chain_kg.ontology.sparql.graphs import build_semantic_graphs
-from supply_chain_kg.ontology.validation import ValidationProfile, validate_graph
+from supply_chain_kg.ontology.validation import ValidationProfile, load_shapes, validate_graph
+from supply_chain_kg.ontology.validation.shapes import profile_version
 from tests.unit.ontology.provenance_fixtures import (
     WORLD,
     empty_overlay,
@@ -158,3 +167,71 @@ def test_negative_claim_is_not_owl_negative_property_assertion() -> None:
     facility = individual_iri(WORLD, "facility", "FAC-A")
     item = individual_iri(WORLD, "item", "ITM-A")
     assert (facility, SC.produces, item) in result.accepted_graph
+
+
+def _overlay_graph(result):
+    return partition_graph(result.dataset, SemanticGraphPartition.ASSERTION) + partition_graph(
+        result.dataset, SemanticGraphPartition.PROVENANCE
+    )
+
+
+def test_qualifier_vocabularies_match_canonical_enums() -> None:
+    shapes = load_shapes(ValidationProfile.PROVENANCE)
+    members: set[str] = set()
+    for head in shapes.objects(None, SH["in"]):
+        node = head
+        while node and node != RDF.nil:
+            members.add(str(shapes.value(node, RDF.first)))
+            node = shapes.value(node, RDF.rest)
+    assert {item.value for item in Polarity} <= members
+    assert {item.value for item in Modality} <= members
+    assert {item.value for item in TemporalScope} <= members
+    assert {item.value for item in SourceStance} <= members
+    assert ALLOWED["polarity"] == {item.value for item in Polarity}
+    assert ALLOWED["modality"] == {item.value for item in Modality}
+    assert ALLOWED["temporalScope"] == {item.value for item in TemporalScope}
+    assert ALLOWED["sourceStance"] == {item.value for item in SourceStance}
+    assert "widget" not in members
+    assert profile_version(ValidationProfile.PROVENANCE) == "1.0.1"
+
+
+def test_valid_exported_qualifiers_pass_declarative_and_procedural_checks() -> None:
+    _, _, result = _exported()
+    overlay = _overlay_graph(result)
+    outcome = validate_graph(overlay, profile=ValidationProfile.PROVENANCE)
+    assert outcome.status == "conforming"
+    assert outcome.shapes_version == "1.0.1"
+    diagnostics = diagnose_provenance_graphs(result.assertion_graph, result.provenance_graph)
+    assert diagnostics["conforms"] is True
+    assertion = provenance_iri(WORLD, "assertion", "DOC-1:A1")
+    polarity = result.assertion_graph.value(assertion, AP.polarity)
+    assert polarity.datatype == XSD.string
+
+
+def test_invalid_qualifier_fails_declarative_and_procedural_checks() -> None:
+    _, _, result = _exported()
+    overlay = _overlay_graph(result)
+    assertion = provenance_iri(WORLD, "assertion", "DOC-1:A1")
+    overlay.remove((assertion, AP.polarity, None))
+    overlay.add((assertion, AP.polarity, Literal("maybe", datatype=XSD.string)))
+    outcome = validate_graph(overlay, profile=ValidationProfile.PROVENANCE)
+    assert outcome.status == "nonconforming"
+    assert "PROV-POLARITY" in outcome.constraint_ids()
+    diagnostics = diagnose_provenance_graphs(overlay, result.provenance_graph)
+    assert diagnostics["conforms"] is False
+    assert any(item["constraint"] == "QUAL-polarity" for item in diagnostics["issues"])
+
+
+def test_p4_returns_negative_claims_only_when_proposition_is_accepted() -> None:
+    _, _, result = _exported()
+    accepted_payload = pq.p4_negative_claims_for_accepted(
+        result.dataset, WORLD, "FACT-FAC-A-ITM-A-PRODUCES"
+    )
+    assert accepted_payload["accepted_in_snapshot"] is True
+    assert {item["assertion_uid"] for item in accepted_payload["negative_claims"]} == {"DOC-3:A1"}
+
+    unaccepted = pq.p4_negative_claims_for_accepted(
+        result.dataset, WORLD, "FACT-FAC-A-ITM-B-PRODUCES"
+    )
+    assert unaccepted["accepted_in_snapshot"] is False
+    assert unaccepted["negative_claims"] == []

@@ -15,6 +15,7 @@ from supply_chain_kg.ontology.validation.shapes import (
     SHAPES_VERSION,
     ValidationProfile,
     load_shapes,
+    profile_version,
 )
 
 
@@ -149,7 +150,7 @@ def validate_graph(
             status="invalid_shapes",
             conforms=None,
             profile=selected.value,
-            shapes_version=SHAPES_VERSION,
+            shapes_version=profile_version(selected),
             inference=inference,
             error=str(exc),
         )
@@ -158,7 +159,7 @@ def validate_graph(
             status="execution_failure",
             conforms=None,
             profile=selected.value,
-            shapes_version=SHAPES_VERSION,
+            shapes_version=profile_version(selected),
             inference=inference,
             error=str(exc),
         )
@@ -167,7 +168,7 @@ def validate_graph(
             status="execution_failure",
             conforms=None,
             profile=selected.value,
-            shapes_version=SHAPES_VERSION,
+            shapes_version=profile_version(selected),
             inference=inference,
             error="validator mutated the data graph",
         )
@@ -176,7 +177,7 @@ def validate_graph(
             status="execution_failure",
             conforms=None,
             profile=selected.value,
-            shapes_version=SHAPES_VERSION,
+            shapes_version=profile_version(selected),
             inference=inference,
             error="validator mutated the shapes graph",
         )
@@ -185,7 +186,7 @@ def validate_graph(
         status="conforming" if conforms else "nonconforming",
         conforms=bool(conforms),
         profile=selected.value,
-        shapes_version=SHAPES_VERSION,
+        shapes_version=profile_version(selected),
         inference=inference,
         diagnostics=diagnostics,
         report_graph=report_graph,

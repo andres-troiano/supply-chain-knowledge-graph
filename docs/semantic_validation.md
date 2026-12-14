@@ -2,7 +2,7 @@
 
 This document evaluates declarative integrity validation of accepted RDF knowledge. Neo4j remains the operational knowledge graph. SHACL is used as an offline inspection layer. Validation does not write to Neo4j, repair graphs, promote knowledge, or resolve entities.
 
-The evaluation uses the versioned ontology `1.1.0`, export mapping `1.0.0`, and SHACL shapes `1.0.0`. It covers a tiny accepted fixture, independently specified valid and invalid cases, and the accepted M1 and M5 development graphs. A later complementary provenance profile validates assertion and provenance graphs and is documented in `docs/semantic_provenance.md`. Canonical export validation continues to target G-explicit only.
+The evaluation uses the versioned ontology `1.1.0`, export mapping `1.0.0`, and the canonical and semantic SHACL profiles at version `1.0.0`. It covers a tiny accepted fixture, independently specified valid and invalid cases, and the accepted M1 and M5 development graphs. A later complementary provenance profile validates assertion and provenance graphs and is documented in `docs/semantic_provenance.md`. That provenance profile is now versioned separately as `1.0.1`. Canonical export validation continues to target G-explicit only.
 
 ## Motivation
 
@@ -29,7 +29,7 @@ Two suppliers operating one facility violate the accepted-graph cardinality cont
 
 ## Validation architecture
 
-The isolated component lives under `src/supply_chain_kg/ontology/validation/`. It loads one of two versioned shape profiles, validates a clone of the input graph, and returns a structured outcome.
+The isolated component lives under `src/supply_chain_kg/ontology/validation/`. It loads one of three versioned shape profiles, validates a clone of the input graph, and returns a structured outcome.
 
 Each outcome records execution status, conformance, profile, shapes version, inference setting, normalized diagnostics, and the complete SHACL report graph. Diagnostics include constraint identifier, focus node, result path, constraint component, source shape, severity, offending value, and message. Constraint identifiers are stable shape names. Engine-generated messages are retained, not used as the sole correctness criterion.
 
@@ -41,7 +41,17 @@ Shapes are stored as Turtle:
 - `src/supply_chain_kg/ontology/shapes/canonical_export.ttl`
 - `src/supply_chain_kg/ontology/shapes/semantic.ttl`
 
-The shapes IRI is `https://supply-chain-kg.invalid/shapes/1.0.0`. The evaluated shapes digest is `ce7a1a4f3bc43dda86ba9ffd3d6555c7416d948bee92761c4458d584e3c67f6d`.
+The shapes IRI is `https://supply-chain-kg.invalid/shapes/1.0.0`. The previously evaluated integrity shapes digest remains `ce7a1a4f3bc43dda86ba9ffd3d6555c7416d948bee92761c4458d584e3c67f6d`. That historical digest hashes `shared.ttl`, `canonical_export.ttl`, and `semantic.ttl`. It is preserved as the identity of the evaluated canonical and semantic profiles.
+
+Current profile identities:
+
+| Profile | Version | Loaded files | Current content digest |
+|---|---|---|---|
+| Canonical export | `1.0.0` | `shared.ttl`, `canonical_export.ttl` | `22f7591ba680ba2ca2983823eb4bd8c91860041a5a4184c2815ca0fb924a54dd` |
+| Semantic | `1.0.0` | `shared.ttl`, `semantic.ttl` | `b8112c5c7b57212bd5531f6f6dc14cc8d6b6f870804a9f0fee5aa5a58decef83` |
+| Provenance | `1.0.1` | `provenance.ttl` | `ca034315b93e7ee54ec5bf6f5db6d52a9e6a36b918281ceeeeb9ba5cac471c0d` |
+
+The frozen evaluation manifests under `artifacts/m7_4/` retain the historical combined integrity digest. They are not rewritten to the later per-profile digests.
 
 ## Constraint inventory and scope
 
@@ -215,6 +225,8 @@ Conforming worlds produced zero validation results. Timing includes report const
 Overlapping checks are useful as defense in depth only when each layer keeps its own contract. Procedural models reject values that cannot be constructed. SHACL inspects the RDF representation, including graphs that never passed through those constructors. OWL classifies and reports selected incompatibilities. Neo4j remains the operational store and write boundary.
 
 SHACL could later inspect candidate facts or construction deltas before promotion. That use is an assessment only. It is not implemented, and it would still require procedural authority, authorization, and promotion policy.
+
+Initial semantic-profile observations from the first validation evaluation were not preserved. They were not reconstructed. The frozen artifacts record the corrected evaluation. Later digest checks of accepted graphs are supplementary evidence for those later runs. They do not rewrite the count-based historical immutability check used during the earlier reasoning evaluation.
 
 ## Limitations
 

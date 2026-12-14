@@ -1,102 +1,111 @@
 # Supply Chain Knowledge Graph
 
-*An experimental study of knowledge construction, provenance, graph-based retrieval, and question answering over heterogeneous supply-chain data.*
+*A research system for constructing, retrieving, and formally inspecting supply-chain knowledge from heterogeneous structured records and documentary evidence.*
 
-This repository investigates when explicit knowledge representation and structural computation improve question answering. It does not assume that graph-based architectures are universally superior. The implementation is a research system evaluated on synthetic worlds, not a production deployment.
+The repository studies how explicit knowledge representation and structural computation affect question answering. It does not assume that graph-based architectures are universally superior. Evaluation uses synthetic worlds. The implementation is not a production deployment.
 
-## 1. Overview and research objectives
+## 1. Project overview
 
-Supply-chain information is distributed across structured records, narrative documents, and product catalogs. The same supplier, facility, or incident may appear under different identifiers and formulations. Documentary claims may be asserted, conditional, negative, historical, or incomplete. Downstream questions often require multi-hop structure: which pending orders are exposed by a facility disruption, which customers are reachable through bill-of-materials dependencies, and which claims remain uncertain.
+Supply-chain questions often depend on identities, dependencies, and evidence that no single source stores completely. This project builds a canonical knowledge graph from structured records and documents, preserves the distinction between source claims and accepted facts, answers questions through several retrieval strategies, and inspects the accepted graph with a complementary RDF/OWL/SPARQL/SHACL layer.
 
-The project studies four related questions:
+The distinguishing contributions are:
 
-1. How should heterogeneous structured sources and documentary claims be represented without collapsing source claims into accepted facts?
-2. When does knowledge construction improve question answering, and when does it lose information that raw documents retain?
-3. When do structured retrieval, validated Text-to-Cypher, or semantic retrieval with graph expansion outperform text retrieval of constructed knowledge?
-4. Which failures arise in construction, retrieval, computation, generation, or validation?
+- Integration of structured and unstructured knowledge without collapsing source claims into accepted facts.
+- Entity resolution and controlled knowledge construction.
+- Provenance-aware representation of facts, attributes, assertions, and decisions.
+- Graph-based question answering and comparative evaluation.
+- Formal semantic representation with declarative reasoning and validation.
+- Preservation of epistemic boundaries among claims, decisions, accepted knowledge, and inferred consequences.
 
-The work is diagnostic. Negative results are treated as valid outcomes.
+## 2. Problem and motivation
 
-## 2. System architecture
+ERP, procurement, and risk records use different identifiers and schemas. Documents assert production, incidents, and lead times with polarity, modality, temporal scope, and source stance. Some values are unknown rather than zero. Downstream questions require multi-hop structure: pending-order exposure, customer reachability, and transitive bill-of-materials dependence.
 
-The implemented system is a labeled property graph with a provenance overlay and several retrieval strategies. Comparative evaluation used one generation model and a shared evaluation protocol, but two generation pipelines. The text-retrieval baselines share a conventional RAG answer pipeline. The three graph strategies share grounded graph-QA generation, citation validation, and deterministic rendering. Those pipelines do not use the same generation prompt or the same validation implementation.
+A useful system has to integrate those sources, refuse silent merges, retain non-accepted claims, and distinguish structural exposure from confirmed operational impact. Storing only currently accepted relationships is not enough.
+
+## 3. Key capabilities
+
+- Heterogeneous source integration and entity resolution.
+- Documentary extraction into grounded mentions and qualified assertions.
+- Controlled promotion of accepted canonical facts, including partial knowledge.
+- Fact-level and attribute-level provenance, including authorized incident-status updates.
+- Structured graph retrieval, validated Text-to-Cypher, and Semantic GraphRAG.
+- Offline RDF export of accepted knowledge and of assertion/provenance history.
+- OWL reasoning, SPARQL competency queries, and SHACL integrity validation.
+- Selective PROV-O alignment of persisted provenance entities.
+
+The system does not perform ontology-guided extraction, ontology-guided entity linking, or pre-promotion semantic validation.
+
+## 4. System architecture
+
+Neo4j Community is the operational knowledge graph. The Python application is packaged with `uv`. The semantic layer is offline and read-only. Inferred triples are not written back to Neo4j.
 
 ```mermaid
 flowchart TD
-  sources[Heterogeneous structured sources]
-  docs[Narrative documents and catalog]
-  er[Entity resolution and canonical reconstruction]
-  extract[Document extraction and grounding]
-  construct[Controlled construction and promotion]
-  graph[Canonical graph plus provenance overlay]
-  ragA[Raw-source RAG]
-  ragB[Canonical-knowledge RAG]
-  c1[Structured graph retrieval]
-  c2[Validated Text-to-Cypher]
-  c3[Semantic retrieval and typed expansion]
-  ragQa[Shared A/B RAG generation]
-  graphQa[Shared C1/C2/C3 graph QA generation and validation]
+  sources[Structured sources and documents]
+  construct[Integration, extraction, resolution, and promotion]
+  neo4j[Neo4j accepted graph and provenance overlay]
+  qa[Retrieval and question answering]
+  rdf[Offline RDF export]
+  semantic[OWL, SPARQL, and SHACL inspection]
 
-  sources --> er
-  sources --> ragA
-  docs --> extract
-  docs --> ragA
-  er --> construct
-  extract --> construct
-  construct --> graph
-  graph --> ragB
-  graph --> c1
-  graph --> c2
-  graph --> c3
-  ragA --> ragQa
-  ragB --> ragQa
-  c1 --> graphQa
-  c2 --> graphQa
-  c3 --> graphQa
+  sources --> construct
+  construct --> neo4j
+  neo4j --> qa
+  neo4j --> rdf
+  rdf --> semantic
 ```
 
-Neo4j Community stores the graph. The Python application is packaged with `uv`. Comparative evaluation used five architectures:
+| Surface | Responsibility |
+|---|---|
+| Operational Neo4j graph | Accepted entities, direct relationships, and provenance overlay. |
+| Construction and acceptance | Mapping, resolution, extraction, promotion, and authorized updates. |
+| Retrieval and QA | Raw-source RAG, canonical-knowledge RAG, structured GraphRAG, Text-to-Cypher, and Semantic GraphRAG. |
+| Offline semantic layer | RDF representation, OWL consequences, SPARQL queries, SHACL checks, and selective PROV-O alignment. |
+| Evaluation infrastructure | Frozen worlds, independent references, and isolated test-database materialization. |
 
-| Architecture | Knowledge available at runtime | Retrieval and computation |
-|---|---|---|
-| Raw-source RAG | Original records, documents, and catalog | Single-stage text retrieval |
-| Canonical-knowledge RAG | Constructed entities, facts, assertions, and provenance | The same text-retrieval policy |
-| Structured GraphRAG | Constructed knowledge graph | Allowlisted typed operations |
-| Text-to-Cypher | Constructed knowledge graph | Validated read-only dynamic queries |
-| Semantic GraphRAG | Constructed graph and semantic index | Semantic seed retrieval, epistemic filtering, and typed expansion |
+Retrieval strategy is explicit. The system does not automatically route questions across strategies or fall back from one strategy to another. A fuller description is in [architecture overview](docs/architecture_overview.md).
 
-Retrieval strategy is explicit. The system does not automatically route questions across strategies or fall back from one strategy to another.
-
-## 3. Knowledge representation and construction
-
-The canonical model represents suppliers, facilities, items, customers, orders, incidents, production relationships, bill-of-materials dependencies, and structural exposure. Competency queries include identity and attribute lookup, transitive dependencies, alternative producers, and pending-order or customer exposure. Structural exposure is not treated as confirmed delay.
+## 5. Knowledge construction and epistemic model
 
 Construction proceeds in layers:
 
-- **Structured integration.** ERP, procurement, and risk records are mapped to a common schema. Opaque external identifiers are retained. Supplier and facility identities are resolved with exact, fuzzy, multi-attribute, and relationship-aware matchers. Ambiguous or conflicting records are quarantined rather than silently merged.
-- **Documentary extraction.** Documents are extracted into grounded mentions, events, and assertions. An extracted assertion is a document proposition, not a graph fact. Evidence quotes are aligned to document text; invalid components are rejected and preserved for inspection.
-- **Assertion semantics.** Polarity, modality, temporal scope, and source stance are separate dimensions. Conditional, negative, historical, rejected, and alternate claims are not automatically promoted to positive canonical edges.
-- **Controlled promotion.** Accepted canonical facts are created only after identity resolution and promotion checks. Partial knowledge is represented without fabricating missing descriptive values. Unknown is not zero.
-- **Provenance.** Direct relationships remain the traversal surface. Selectively reified facts, attribute facts, documentary assertions, construction decisions, and structured source records preserve evidence, conflicts, and non-accepted claims.
-- **Authorized updates.** A narrow incident-status update supports enrichment and revision under explicit identity, evidence, authorization, and expected-status preconditions. Ordinary ingest rejects incompatible known-to-known overwrites.
+- **Structured integration.** Records are mapped to a common schema. Opaque external identifiers are retained. Ambiguous or conflicting records are quarantined rather than silently merged.
+- **Documentary extraction.** Documents become grounded mentions, events, and assertions. An assertion is a document proposition, not a graph fact.
+- **Assertion semantics.** Polarity, modality, temporal scope, and source stance remain independent. Conditional, negative, historical, rejected, and alternate claims are not automatically promoted.
+- **Controlled promotion.** Accepted facts are created only after identity resolution and promotion checks. Partial knowledge is represented without fabricating missing descriptive values. Unknown is not zero.
+- **Provenance.** Direct relationships remain the traversal surface. Reified facts, attribute facts, assertions, decisions, and source records preserve evidence and non-accepted claims.
+- **Authorized updates.** A narrow incident-status update supports enrichment and revision under explicit preconditions.
 
-The canonical graph is the currently accepted interpretation under explicit policies. It is not independent evidence for the assertions that produced it. The system does not implement a formal RDF/OWL ontology or general-purpose logical inference.
+The canonical graph is the currently accepted interpretation under explicit policies. It is not independent evidence for the assertions that produced it. A reified proposition is not itself an accepted domain triple. A favorable historical decision is not current acceptance.
 
-## 4. Retrieval and question answering
+## 6. Retrieval and question answering
 
 Three graph retrieval strategies operate over the constructed knowledge:
 
-- **Structured retrieval** executes deterministic, allowlisted operations and returns a typed retrieval result. Answer computation is independent of later context bounding.
+- **Structured retrieval** executes deterministic, allowlisted operations and returns a typed retrieval result.
 - **Text-to-Cypher** generates read-only Cypher, validates a restricted query subset, and can abstain when entities are unresolved or the request is unsupported.
 - **Semantic GraphRAG** indexes entities and assertions, selects seeds from natural-language questions, applies epistemic filtering, and expands selected seeds through typed graph operations.
 
-Graph question answering then assembles bounded context, generates a grounded answer, and validates citations and required qualifications before rendering the delivered response. The text-retrieval baselines use a separate shared RAG generation path: they generate an answer from retrieved units and record that generated text as the delivered answer. Evaluation scores the delivered answer text for all five architectures. Hidden computation that is omitted from that text is not credited.
+Graph question answering assembles bounded context, generates a grounded answer, and validates citations and required qualifications. Two text-retrieval baselines use a separate shared RAG generation path: raw-source RAG over original records and documents, and canonical-knowledge RAG over constructed knowledge cards.
 
-Two text-retrieval baselines use the same single-stage retrieval policy. The raw-source baseline must integrate information from retrieved original records. The canonical-knowledge baseline retrieves constructed knowledge cards, including non-accepted assertions and their epistemic status.
+Operational SPARQL queries reproduce selected competency-query semantics for evaluation. They do not replace the Neo4j retrieval and QA architecture.
 
-## 5. Experimental evaluation
+## 7. Formal semantic layer
 
-Evaluation used synthetic worlds. Entity resolution was measured on a held-out integration benchmark. Document extraction and construction were measured on a frozen held-out corpus. Comparative question answering used a separately generated evaluation world and a frozen 40-question benchmark.
+The semantic layer is complementary:
+
+- **RDF** represents accepted knowledge and, in separate named graphs, documentary assertions and provenance.
+- **OWL** declares the domain vocabulary and selected logical consequences, including classification, inverses, unbounded transitive dependence, and structural exposure.
+- **SPARQL** queries accepted RDF, ontology-level formulations, and provenance history.
+- **SHACL** inspects accepted RDF and assertion/provenance graphs offline.
+- **PROV-O** is aligned only where persisted semantics support the mapping. Documents, assertions, decisions, propositions, source records, and evidence spans can be treated as `prov:Entity` resources. Extraction activities and resolved agents are not invented.
+
+Reasoning consumes the domain ontology and accepted knowledge only. Named-graph names do not establish truth or belief. Canonical export validation, inference-compatible semantic validation, and provenance validation are distinct profiles. SHACL conformance does not establish real-world truth.
+
+## 8. Selected experimental findings
+
+Results below are taken from frozen reports and artifacts. Development results and held-out results are distinguished. Unrelated metrics are not combined into one score.
 
 ### Entity resolution
 
@@ -110,17 +119,15 @@ Held-out Python metrics, with matcher configurations selected on development dat
 | Multi-attribute | 0.985 | 0.919 | 0.950 | 0.864 | 0.998 | 1.000 | 1.000 | 1.000 |
 | Relationship-aware | 0.989 | 0.914 | 0.950 | 0.857 | 0.998 | 0.994 | 0.990 | 0.995 |
 
-The original multi-attribute and relationship-aware comparison uses independently optimized pipelines. It is not a pure context ablation. Synthetic scores do not establish production accuracy. Details: [entity-resolution benchmark](docs/m2_benchmark.md).
+The multi-attribute and relationship-aware comparison uses independently optimized pipelines. Synthetic scores do not establish production accuracy. Details: [entity-resolution benchmark](docs/m2_benchmark.md).
 
 ### Extraction and construction
 
-On the held-out document corpus, the few-shot LLM extractor recovered mentions well and recovered qualified assertions less well. Grounded mention F1 was 0.942; grounded qualified-assertion F1 was 0.527. Construction of novel canonical facts was incomplete: the primary deployable pipeline recovered 16 of 37 held-out novel facts, with no false positives against the primary reference, for F1 0.604. The rule baseline promoted no novel facts. Downstream exposure queries improved relative to the structured-only baseline, but a substantial gap remained. Qualified-assertion performance also fell from development to held-out evaluation. Details: [end-to-end construction evaluation](docs/m3_end_to_end_evaluation.md) and [architecture retrospective](docs/architecture_retrospective_m3.md).
+On the held-out document corpus, grounded mention F1 was 0.942 and grounded qualified-assertion F1 was 0.527. The primary deployable construction pipeline recovered 16 of 37 held-out novel facts, with no false positives against the primary reference, for F1 0.604. The rule baseline promoted no novel facts. Qualified-assertion performance fell from development to held-out evaluation. Details: [end-to-end construction evaluation](docs/m3_end_to_end_evaluation.md).
 
 ### Comparative question answering
 
-The primary benchmark contains 40 deliberately selected questions: 8 lookup, 12 structural, 8 semantic, 6 evidence/epistemic, and 6 narrative or unanswerable. Each architecture produced one captured answer per question. Strict task success requires a correct and sufficiently complete delivered answer, with required qualifications and no material unsupported claims. Appropriate abstention can succeed on genuinely unanswerable questions. All 200 primary outcomes remain in the denominator.
-
-Frozen comparative controls include the same generation model, `gpt-5.4-mini-2026-03-17`, a 2048-token generation limit, and a comparable 3500-token context budget estimated as characters divided by four. All systems start from the same frozen original sources. The raw-source baseline uses prompt `m6.2-rag-answer-v1`. The three graph strategies use prompt `m5.4-answer-gen-v1` and the existing graph validation and rendering path. The text baselines share retrieval settings, including `text-embedding-3-small`, exact cosine similarity, top-k 12, and an exact-ID lexical boost. Graph strategies may compute over the full graph before context bounding. These controls make the comparison diagnostic rather than a perfectly isolated causal contrast. Configurations: `artifacts/m6_2_run/config/ab_frozen_config.json` and `artifacts/m6_2_run/config/c_systems_config.json`.
+The primary benchmark contains 40 deliberately selected questions. Strict task success requires a correct and sufficiently complete delivered answer, with required qualifications and no material unsupported claims. All 200 primary outcomes remain in the denominator.
 
 | Architecture | Strict task success |
 |---|---:|
@@ -130,60 +137,27 @@ Frozen comparative controls include the same generation model, `gpt-5.4-mini-202
 | Text-to-Cypher | 17/40 (42.5%) |
 | Semantic GraphRAG | 22/40 (55.0%) |
 
-Per-family strict success:
-
-| Family | n | Raw-source RAG | Canonical RAG | Structured GraphRAG | Text-to-Cypher | Semantic GraphRAG |
-|---|---:|---:|---:|---:|---:|---:|
-| Lookup | 8 | 6 | 5 | 3 | 6 | 6 |
-| Structural | 12 | 0 | 2 | 4 | 7 | 4 |
-| Semantic | 8 | 4 | 3 | 0 | 2 | 5 |
-| Evidence / epistemic | 6 | 4 | 4 | 0 | 0 | 4 |
-| Narrative / unanswerable | 6 | 5 | 3 | 1 | 2 | 3 |
-
-Structured GraphRAG left 28 of 40 questions unsupported. Text-to-Cypher was the strongest structural system at 7/12. Semantic GraphRAG led the semantic family at 5/8 and tied both text-retrieval baselines on evidence/epistemic questions at 4/6. Semantic GraphRAG also produced a non-abstaining delivered status on 39 of 40 questions while achieving only 22 strict successes. High answer coverage is not supported correctness.
-
-These totals describe this diagnostic benchmark. They are not a universal architecture ranking, and they do not establish graph-database-engine superiority.
+Structured GraphRAG left 28 of 40 questions unsupported. Text-to-Cypher was the strongest structural system at 7/12. Semantic GraphRAG led the semantic family at 5/8 and produced a non-abstaining delivered status on 39 of 40 questions while achieving only 22 strict successes. These totals describe this diagnostic benchmark. Details: [comparative evaluation closure](docs/m6_closure_report.md).
 
 ### Controlled graph expansion
 
-A ten-question subset compared full Semantic GraphRAG with a seed-local condition that reused the same interpretation, seeds, and epistemic filtering, then supplied local entity cards, one-hop facts, and qualified claims. The seed-local condition omitted multi-hop expansion and global computed aggregates. It is not a strict subset of every full claim-retrieval context, because it adds approved one-hop facts.
+On a selected ten-question subset, seed-local Semantic GraphRAG achieved 2/10 strict successes and the full condition achieved 8/10. The observed difference is not a pure graph-traversal effect. Details: [comparative evaluation closure](docs/m6_closure_report.md) and `artifacts/m6_3_expansion/final/`.
 
-| Quantity | Result |
-|---|---:|
-| Seed-local strict successes | 2/10 |
-| Full Semantic GraphRAG strict successes | 8/10 |
-| Full wins | 6 |
-| Seed-local wins | 0 |
-| Both succeed | 2 |
-| Both fail | 2 |
+### RDF export, inference, SPARQL, and validation
 
-The observed difference is not a pure graph-traversal effect. Full answers are reused primary outcomes; seed-local answers are separate single generations. The clearest structural-computation benefits were multi-hop information needs whose required orders, customers, or transitive parents were unavailable locally and recovered by the full condition. An additional structural-computation benefit was establishing a correct empty pending-order set rather than abstaining. Other full-condition wins came from generation and validation differences rather than multi-hop discovery: one answer omitted a documentary value that was already present locally, and another lost document identifiers after citation validation rejected a generation that cited non-accepted claims. Local knowledge was sufficient for indirect product-and-facility identification and for a documentary production-and-lead-time lookup. A shared upstream facility-identification error caused both conditions to fail on one narrative identification question. Detailed question identifiers and mechanism notes remain in the [comparative evaluation closure](docs/m6_closure_report.md). The subset was deliberately selected and is not a general question population.
+Accepted RDF export matched the live Neo4j graphs exactly on the synthetic M1 world and the captured M5 development world. Accepted-content digests are `1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81` and `7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4`. Details: [RDF knowledge representation](docs/rdf_knowledge_representation.md) and `artifacts/m7_2/`.
 
-Authoritative records: [comparative evaluation closure](docs/m6_closure_report.md), `artifacts/m6_3_evaluation/final_1_3_0/`, and `artifacts/m6_3_expansion/final/`.
+Newly inferred domain triples matched an independent reference exactly: 131/131 on M1 and 8157/8157 on M5 development. After the documented zero-hop identity correction, operational SPARQL and Cypher matched that independent operational reference on every attempted instance. Ontology-level explicit and materialized formulations also matched. Details: [semantic reasoning and SPARQL evaluation](docs/semantic_reasoning_evaluation.md) and `artifacts/m7_3/`.
 
-## 6. Key findings
+SHACL matched the independent expected outcome on all 41 validation cases. On the 26 cases with a procedural counterpart, 25 agreed. The remaining case is a non-finite quantity accepted by the procedural model and rejected by SHACL. Both accepted worlds conformed. Details: [semantic integrity validation](docs/semantic_validation.md) and `artifacts/m7_4/`.
 
-- **Knowledge construction can introduce both benefits and information loss.** Canonical identities and integrated facts help some lookup and identity tasks. Construction also dropped narrative detail that raw documents retained, as when the raw-source system quoted a customer-facing reassurance sentence that the canonical assertion representation no longer contained.
-- **Correctly constructed knowledge is not necessarily retrieved.** Operating-facility facts for one supplier existed in the canonical corpus and were not retrieved in the top-ranked units. The canonical-knowledge system then abstained.
-- **Correct retrieval does not guarantee correct generation.** One baseline retrieved the required Austin lead time and still answered with a different facility's value.
-- **Structural computation helps particular multi-hop information needs.** Graph computation recovered exposure sets, customer paths, and transitive parents that local text retrieval did not deliver. Large set questions can still fail completeness even when the delivered set is high-precision.
-- **Retrieval strategies have complementary strengths and failure modes.** Allowlisted structured operations fail when a question falls outside the catalog. Text-to-Cypher can compute structural answers and also abstains often. Semantic retrieval helps indirect identification and some mixed semantic-structural questions, while still producing many answered but incorrect responses.
-- **Generation faithfulness does not imply source-level correctness.** One documentary production claim was extracted with incorrect planned/future modality and then repeated faithfully by systems that consumed the constructed assertion.
+### Semantic provenance
 
-## 7. Limitations
+On the M5 development overlay, RDF representation matched the extracted provenance snapshot exactly. Bundle identity and relationship sets also matched, including 100 documents, 139 assertions, 139 decisions, 1620 canonical propositions, 1243 attribute facts, and 1578 source records. Adding assertion and provenance graphs did not change accepted RDF content or projected domain inference sets.
 
-- Evaluation worlds are synthetic, and the comparative questions were deliberately selected.
-- Structured GraphRAG has incomplete operation coverage on this benchmark.
-- Deterministic scoring is heuristic. Semantic judgments are single-reviewer and assistant-supported. There is no LLM judge.
-- Each primary question-system pair has one captured run. Generation variability is not independently estimated.
-- Errors occur in construction, retrieval, computation, generation, and validation. A delivered answer can fail for more than one reason.
-- The expansion comparison measures the full Semantic GraphRAG condition as implemented. It does not isolate a pure causal effect of graph traversal.
-- The system is upsert-oriented, uses conservative quarantine for ownership conflicts, and treats match scores as uncalibrated.
-- Results do not establish production accuracy, operational readiness, or superiority of a graph database engine.
+Provenance query evaluation on M5 development was exact for the attempted instances: P1 135/135, P2/P5 253/253, P3 29/29, P4 9/9, P6 22/22, and P7 139/139. The P4 denominator is the nine negative provenance links present in that overlay. None of those nine propositions was accepted in the snapshot, so P4 correctly returned empty negative-claim lists. The M5 development graph does not contain nine contradicted accepted relationships. Positive coexistence of an accepted proposition and a negative claim is demonstrated on the adversarial fixture, not on those nine M5 links. Details: [semantic provenance and assertions](docs/semantic_provenance.md) and `artifacts/m7_5/`.
 
-Documented protocol deviations, scoring corrections, reference errata, and integrity checks are recorded in the [comparative evaluation closure](docs/m6_closure_report.md), [comparative execution record](docs/m6_2_comparative_execution_report.md), and [integrity remediation report](docs/m5_integrity_remediation_closure.md).
-
-## 8. Getting started and reproducibility
+## 9. Reproducible usage
 
 ### Prerequisites
 
@@ -207,43 +181,30 @@ uv run --locked supply-chain-kg ping
 These commands do not require a model API key.
 
 ```bash
-# Canonical dataset ingest and competency queries
 uv run --locked supply-chain-kg ingest
 uv run --locked supply-chain-kg query q4 --incident-id INC-001
 uv run --locked supply-chain-kg relational --incident-id INC-001
 
-# Heterogeneous fixture integration
 uv run --locked supply-chain-kg integrate-fixture --method E1
 uv run --locked supply-chain-kg evaluate-oracle-fixture
 
-# Document corpus inspection
 uv run --locked supply-chain-kg corpus validate
 uv run --locked supply-chain-kg corpus stats
 uv run --locked supply-chain-kg corpus verify-hashes
 
-# Offline extraction checks
 uv run --locked supply-chain-kg-extract verify-integrity
 uv run --locked supply-chain-kg-extract run --extractor oracle --partition fixture --run-name oracle_fixture
 uv run --locked supply-chain-kg-extract run --extractor rules --partition development --run-name rules_development
 
-# Tests
 uv run --locked pytest tests/unit -q
 docker compose --profile test up -d neo4j-test
 uv run --locked pytest tests/integration -q
 docker compose stop neo4j-test
 ```
 
-Integration tests run against the isolated Neo4j test graph and may clear or modify that graph. A previously materialized experimental graph on the test instance should not be assumed to survive integration-test execution. Re-materialize after those tests if the experimental graph is needed again.
+RDF export from the isolated test database is documented in [RDF knowledge representation](docs/rdf_knowledge_representation.md). Semantic evaluation programs write to gitignored or milestone artifact directories. Do not overwrite frozen artifacts when inspecting published results.
 
-Offline reconstruction of the unified development graph from frozen extraction archives is documented in [offline materialization](docs/m5_0_offline_materialization.md):
-
-```bash
-docker compose --profile test up -d neo4j-test
-uv run --locked python -m supply_chain_kg.evaluation.m5_world.closure --verify-archive-replay
-uv run --locked python -m supply_chain_kg.evaluation.m5_world.closure --all --skip-extract
-```
-
-Materialize experimental graphs only on the isolated test database. Do not clear the development database. Destructive test cleanup uses the fail-closed helper `supply_chain_kg.safety.clear_test_graph`. Do not run `docker compose --profile test down -v`.
+Integration tests run against the isolated Neo4j test graph and may clear or modify that graph. Materialize experimental graphs only on the isolated test database. Do not clear the development database. Destructive test cleanup uses `supply_chain_kg.safety.clear_test_graph`. Do not run `docker compose --profile test down -v`.
 
 ### Workflows that require paid model access
 
@@ -253,38 +214,25 @@ Paid extraction and generation require `OPENAI_API_KEY` and an explicit authoriz
 uv run --locked supply-chain-kg-extract estimate --prompt L1-zero-shot-v1 --partition development
 ```
 
-Do not re-run frozen comparative experiments merely to inspect published results. Captured outcomes and scores are stored under `artifacts/`.
+Do not re-run frozen comparative or semantic experiments merely to inspect published results.
 
-Machine-readable benchmark outputs are written to gitignored directories such as `benchmark_output/` and `extraction_output/`. Do not overwrite frozen configurations or original held-out artifacts when running diagnostics.
+## 10. Documentation and scientific reports
 
-## 9. Documentation
+### Architecture
 
-### Architecture and knowledge representation
-
+- [Architecture overview](docs/architecture_overview.md)
 - [Domain model](docs/domain_model.md)
-- [Synthetic evaluation dataset](docs/synthetic_dataset.md)
 - [Document and assertion architecture](docs/m3_design.md)
 - [Assertion model](docs/assertion_model.md)
-- [Document corpus](docs/document_corpus.md)
+- [Provenance architecture](docs/provenance.md)
 
-### Data integration and entity resolution
+### Construction
 
 - [Heterogeneous source integration](docs/data_integration.md)
 - [Entity resolution](docs/entity_resolution.md)
-- [Entity-resolution benchmark](docs/m2_benchmark.md)
-
-### Knowledge extraction and construction
-
 - [Knowledge extraction](docs/knowledge_extraction.md)
 - [Knowledge construction](docs/knowledge_construction.md)
 - [Partial knowledge representation](docs/m4_1_closure_report.md)
-- [Unified development dataset](docs/m5_0_dataset.md)
-
-### Provenance and maintenance
-
-- [Provenance architecture](docs/provenance.md)
-- [Persistent assertions and provenance](docs/m4_2_closure_report.md)
-- [Authorized knowledge updates](docs/m4_3_closure_report.md)
 
 ### Retrieval and question answering
 
@@ -293,30 +241,34 @@ Machine-readable benchmark outputs are written to gitignored directories such as
 - [Semantic retrieval and graph expansion](docs/m5_3_semantic_graphrag.md)
 - [Grounded question answering](docs/m5_4_question_answering.md)
 
+### Formal semantic layer
+
+- [Formal domain ontology](docs/formal_ontology.md)
+- [RDF knowledge representation](docs/rdf_knowledge_representation.md)
+- [Semantic reasoning and SPARQL evaluation](docs/semantic_reasoning_evaluation.md)
+- [Semantic integrity validation](docs/semantic_validation.md)
+- [Semantic provenance and assertions](docs/semantic_provenance.md)
+
 ### Experimental methodology and results
 
-- [Comparative experimental design](docs/m6_experimental_design.md)
-- [Comparative execution record](docs/m6_2_comparative_execution_report.md)
-- [Comparative evaluation closure](docs/m6_closure_report.md)
+- [Entity-resolution benchmark](docs/m2_benchmark.md)
 - [End-to-end construction evaluation](docs/m3_end_to_end_evaluation.md)
-
-### Scientific audits and methodological retrospectives
-
-- [Independent evaluation audit and remediation](m3_5a_remediation/M3_5a_REMEDIATION_CLOSURE_REPORT.md)
-- [Architecture retrospective](docs/architecture_retrospective_m3.md)
-- [Integrity remediation report](docs/m5_integrity_remediation_closure.md)
-- [Evaluation-world construction](docs/m6_1_stage_a_report.md) and [evaluation-world extraction and materialization](docs/m6_1_stage_b_report.md)
-- [Benchmark review](docs/m6_1_benchmark_review.md) and [benchmark review corrections](docs/m6_1_benchmark_review_delta.md)
-
-### Setup and reproducibility
-
+- [Comparative experimental design](docs/m6_experimental_design.md)
+- [Comparative evaluation closure](docs/m6_closure_report.md)
 - [Offline materialization](docs/m5_0_offline_materialization.md)
-- [Development-dataset closure](docs/m5_0_closure_report.md)
-- [Structured retrieval closure](docs/m5_1_closure_report.md)
-- [Text-to-Cypher closure](docs/m5_2_closure_report.md)
-- [Semantic retrieval closure](docs/m5_3_closure_report.md)
-- [Question-answering closure](docs/m5_4_closure_report.md)
 
-## 10. Future work
+Historical reports retain the findings and terminology of the experiments they document. Later semantic capabilities are described in the current architecture and semantic-layer documents.
 
-The next planned research direction is formal semantic modeling. That work is not implemented here. Potential topics include RDF, RDFS, OWL, SPARQL, SHACL, formal inference, and standardized provenance. The current system remains a labeled property graph with explicit assertion semantics and provenance, not a deployed ontology service.
+## 11. Limitations and future work
+
+- Evaluation worlds are synthetic, and the comparative questions were deliberately selected.
+- Construction, retrieval, generation, and validation can each fail independently.
+- Structural exposure is not confirmed operational impact.
+- Bounded operational traversal is distinct from unbounded ontology semantics.
+- OWL reasoning in this system is OWL RL-style and is not a claim of complete OWL reasoning.
+- SHACL and ontology conformance do not establish truth.
+- PROV-O alignment is selective and is not full PROV constraint compliance.
+- Semantic validation timings describe this implementation and these graphs.
+- Results do not establish production accuracy or operational readiness.
+
+Optional research directions, not pending deliverables, include ontology-guided extraction and entity linking, context-aware candidate validation, incremental SHACL validation, more expressive temporal reasoning, inference proof provenance, and additional PROV-O activity and agent representation. Those directions are deferred.

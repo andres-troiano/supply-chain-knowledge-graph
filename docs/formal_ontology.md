@@ -22,13 +22,14 @@ The semantic layer is complementary:
 
 Conceptual partitions for the semantic layer:
 
-1. Ontology graph
-2. Accepted knowledge graph
-3. Assertion graph
-4. Provenance graph
-5. Inferred knowledge graph
+1. Domain ontology graph
+2. Assertion and provenance ontology graph
+3. Accepted knowledge graph
+4. Assertion graph
+5. Provenance graph
+6. Inferred knowledge graph
 
-Ontology loading, accepted-graph construction from fixtures or export, isolated reasoning, inferred-triple separation, SPARQL evaluation over accepted graphs, and a complementary assertion and provenance representation are implemented. The assertion and provenance ontology is a separate module. Details are in `docs/semantic_provenance.md`.
+Ontology loading, accepted-graph construction from fixtures or export, isolated reasoning, inferred-triple separation, SPARQL evaluation over accepted graphs, SHACL integrity validation, and a complementary assertion and provenance representation are implemented. The assertion and provenance ontology is a separate module. Details are in `docs/semantic_provenance.md`. The implemented named graphs also include a distinct assertion-and-provenance ontology partition.
 
 Documentary claims must remain claim resources. They must not be encoded as accepted domain predicate triples merely because their endpoints are resolved.
 
@@ -55,7 +56,7 @@ Independent worlds are distinct identity scopes. Snapshots of the same world sho
 
 Different IRIs are not logically distinct individuals solely because their names differ. OWL does not generally assume unique names. Shared `canonicalId` values do not cause automatic `owl:sameAs`. External source-record identifiers are not converted into canonical entity IRIs.
 
-Source records, mentions, assertions, decisions, and canonical fact resources will occupy separate identity spaces when those graphs are implemented.
+Source records, mentions, assertions, decisions, and canonical fact resources occupy separate identity spaces from accepted domain individuals. The complementary provenance representation now mints world-scoped IRIs for documents, assertions, decisions, propositions, attribute propositions, and source records. Mentions and events are not persisted as overlay nodes and are not reconstructed. Details are in `docs/semantic_provenance.md`.
 
 ## Domain vocabulary
 
@@ -232,7 +233,7 @@ These additions do not introduce domain/range, inverse, chain, or transitivity a
 
 - Accepted RDF export is documented separately and does not write inferred triples to Neo4j.
 - Offline SHACL validation is documented in `docs/semantic_validation.md` and is not part of the ontology axioms.
-- No assertion or PROV-O ontology.
+- The assertion and provenance ontology is a complementary module, not part of the domain OWL axioms. PROV-O alignment is selective and is documented in `docs/semantic_provenance.md`.
 - No complete consistency checking.
 - OWL 2 RL profile compliance is targeted, not formally verified.
 - `xsd:date` is outside the OWL 2 RL datatype list.
