@@ -1,0 +1,8 @@
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+
+# Supplier individual is the subject of produces; domain inference classifies it as Facility.
+<https://supply-chain-kg.invalid/world/alpha/supplier/SUP-NORTH>
+    a sc:Supplier ;
+    sc:produces <https://supply-chain-kg.invalid/world/alpha/item/ITM-A> .
+
+<https://supply-chain-kg.invalid/world/alpha/item/ITM-A> a sc:Item .

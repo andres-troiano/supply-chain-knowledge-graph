@@ -1,0 +1,26 @@
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://supply-chain-kg.invalid/world/alpha/incident/INC-FIRE>
+    a sc:Incident ;
+    sc:affects <https://supply-chain-kg.invalid/world/alpha/facility/FAC-A> .
+
+<https://supply-chain-kg.invalid/world/alpha/facility/FAC-A>
+    a sc:Facility ;
+    sc:produces <https://supply-chain-kg.invalid/world/alpha/item/ITM-SENSOR> .
+
+<https://supply-chain-kg.invalid/world/alpha/item/ITM-SENSOR>
+    a sc:Item ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/alpha/item/ITM-BOARD> .
+
+<https://supply-chain-kg.invalid/world/alpha/item/ITM-BOARD>
+    a sc:Item ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/alpha/item/ITM-PUMP> .
+
+<https://supply-chain-kg.invalid/world/alpha/item/ITM-PUMP>
+    a sc:Item ;
+    sc:requiredBy <https://supply-chain-kg.invalid/world/alpha/order/ORD-INDIRECT> .
+
+<https://supply-chain-kg.invalid/world/alpha/order/ORD-INDIRECT>
+    a sc:Order ;
+    sc:orderStatus "pending"^^xsd:string .

@@ -1,0 +1,13 @@
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+
+<https://supply-chain-kg.invalid/world/alpha/supplier/SUP-NORTH>
+    a sc:Supplier ;
+    sc:operates <https://supply-chain-kg.invalid/world/alpha/facility/FAC-A> ;
+    sc:operates <https://supply-chain-kg.invalid/world/alpha/facility/FAC-B> .
+
+<https://supply-chain-kg.invalid/world/alpha/facility/FAC-A> a sc:Facility .
+<https://supply-chain-kg.invalid/world/alpha/facility/FAC-B> a sc:Facility .
+
+<https://supply-chain-kg.invalid/world/alpha/incident/INC-FIRE>
+    a sc:Incident ;
+    sc:affects <https://supply-chain-kg.invalid/world/alpha/facility/FAC-A> .

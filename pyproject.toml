@@ -8,9 +8,11 @@ dependencies = [
     "neo4j>=5.27.0,<6",
     "numpy>=2.0,<3",
     "openai>=1.68.0,<3",
+    "owlrl>=7.0,<8",
     "pydantic>=2.10.0,<3",
     "pydantic-settings>=2.7.0,<3",
     "rapidfuzz>=3.10.0,<4",
+    "rdflib>=7.0,<8",
 ]
 
 [dependency-groups]
@@ -36,6 +38,9 @@ packages = ["src/supply_chain_kg"]
 
 [tool.hatch.build.targets.wheel.sources]
 "src/supply_chain_kg" = "supply_chain_kg"
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/supply_chain_kg/ontology/vocab/supply_chain.ttl" = "supply_chain_kg/ontology/vocab/supply_chain.ttl"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

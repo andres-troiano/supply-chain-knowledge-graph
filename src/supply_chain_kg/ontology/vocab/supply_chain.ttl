@@ -1,0 +1,277 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+
+<https://supply-chain-kg.invalid/ontology>
+    a owl:Ontology ;
+    owl:versionIRI <https://supply-chain-kg.invalid/ontology/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "Supply-chain domain ontology" ;
+    rdfs:comment """Complementary formal vocabulary for the supply-chain knowledge graph.
+This ontology is designed to target the OWL 2 RL profile. It is not a formally
+verified profile-compliance certificate. Domain and range axioms support type
+inference; they are not endpoint-integrity validators. Integrity validation is
+deferred to SHACL. Neo4j remains the operational store.""" .
+
+#################################################################
+# Classes
+#################################################################
+
+sc:Organization
+    a owl:Class ;
+    rdfs:label "Organization" ;
+    rdfs:comment """Conceptual superclass for organizations. An organization may
+play the Supplier role, the Customer role, or both. Organization is disjoint
+from Facility.""" .
+
+sc:Supplier
+    a owl:Class ;
+    rdfs:subClassOf sc:Organization ;
+    rdfs:label "Supplier" ;
+    rdfs:comment "Organization that may operate production facilities." .
+
+sc:Customer
+    a owl:Class ;
+    rdfs:subClassOf sc:Organization ;
+    rdfs:label "Customer" ;
+    rdfs:comment "Organization that may place orders." .
+
+sc:Facility
+    a owl:Class ;
+    owl:disjointWith sc:Organization ;
+    rdfs:label "Facility" ;
+    rdfs:comment """Physical production site. Incidents are facility-scoped and
+do not propagate to sibling facilities of the same supplier.""" .
+
+sc:Item
+    a owl:Class ;
+    rdfs:label "Item" ;
+    rdfs:comment """Unified item class. Category is an attribute, not a subclass.
+An item may participate in a BOM and also be ordered.""" .
+
+sc:Order
+    a owl:Class ;
+    rdfs:label "Order" ;
+    rdfs:comment "First-class order individual with status and due date." .
+
+sc:Incident
+    a owl:Class ;
+    rdfs:label "Incident" ;
+    rdfs:comment "First-class disruption event. Status is optional." .
+
+#################################################################
+# Direct object properties
+#################################################################
+
+sc:operates
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Supplier ;
+    rdfs:range sc:Facility ;
+    rdfs:label "operates" ;
+    rdfs:comment """Supplier operates a facility. Domain and range support type
+inference. They do not replace integrity checks that a facility has an operator.""" .
+
+sc:produces
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Facility ;
+    rdfs:range sc:Item ;
+    owl:inverseOf sc:producedBy ;
+    rdfs:label "produces" ;
+    rdfs:comment """Known production association between a facility and an item.
+This is not available capacity, qualification, or allocation. Lead time, when
+known, qualifies the relationship and is not a Facility or Item attribute.""" .
+
+sc:producedBy
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Item ;
+    rdfs:range sc:Facility ;
+    owl:inverseOf sc:produces ;
+    rdfs:label "producedBy" ;
+    rdfs:comment "Inverse of produces." .
+
+sc:usedIn
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf sc:usedInTransitively ;
+    rdfs:domain sc:Item ;
+    rdfs:range sc:Item ;
+    owl:inverseOf sc:hasConstituent ;
+    rdfs:label "usedIn" ;
+    rdfs:comment """Direct BOM participation from a constituent item to a parent
+item. This property is not transitive. Direct quantities qualify the direct
+relationship and are not inferred for indirect dependence.""" .
+
+sc:hasConstituent
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Item ;
+    rdfs:range sc:Item ;
+    owl:inverseOf sc:usedIn ;
+    rdfs:label "hasConstituent" ;
+    rdfs:comment "Inverse of usedIn." .
+
+sc:usedInTransitively
+    a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain sc:Item ;
+    rdfs:range sc:Item ;
+    rdfs:label "usedInTransitively" ;
+    rdfs:comment """Direct-or-indirect BOM participation through one or more
+usedIn steps. Not reflexive. Unbounded in the ontology. Operational Q3 queries
+intentionally impose a maximum traversal depth; those semantics are related
+but not identical.""" .
+
+sc:requiredBy
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Item ;
+    rdfs:range sc:Order ;
+    rdfs:label "requiredBy" ;
+    rdfs:comment """Direct order-line demand. Distinct from transitive BOM
+requirement. Quantity qualifies the relationship.""" .
+
+sc:places
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Customer ;
+    rdfs:range sc:Order ;
+    owl:inverseOf sc:placedBy ;
+    rdfs:label "places" ;
+    rdfs:comment "Customer placed the order." .
+
+sc:placedBy
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Order ;
+    rdfs:range sc:Customer ;
+    owl:inverseOf sc:places ;
+    rdfs:label "placedBy" ;
+    rdfs:comment "Inverse of places." .
+
+sc:affects
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Incident ;
+    rdfs:range sc:Facility ;
+    rdfs:label "affects" ;
+    rdfs:comment """Incident affects a facility. Facility-scoped. Does not
+propagate to sibling facilities. Historical affects links are retained even
+when incident status is resolved.""" .
+
+#################################################################
+# Derived object properties
+#################################################################
+
+sc:hasProductionAssociation
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Supplier ;
+    rdfs:range sc:Item ;
+    owl:propertyChainAxiom ( sc:operates sc:produces ) ;
+    rdfs:label "hasProductionAssociation" ;
+    rdfs:comment """Supplier operates a facility that produces the item.
+Does not imply independent organization-level production, capacity,
+allocation, or exclusive sourcing.""" .
+
+sc:structurallyExposesOrder
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Incident ;
+    rdfs:range sc:Order ;
+    owl:propertyChainAxiom ( sc:affects sc:produces sc:requiredBy ) ;
+    owl:propertyChainAxiom ( sc:affects sc:produces sc:usedInTransitively sc:requiredBy ) ;
+    rdfs:label "structurallyExposesOrder" ;
+    rdfs:comment """Structural exposure of an order through known production and
+BOM relationships. Not confirmed delay, disruption, inventory shortage, or
+order failure. Independent of order status and of operational traversal bounds.
+A completed order may be structurally exposed while remaining outside the
+operational pending-order query.""" .
+
+sc:structurallyExposesCustomer
+    a owl:ObjectProperty ;
+    rdfs:domain sc:Incident ;
+    rdfs:range sc:Customer ;
+    owl:propertyChainAxiom ( sc:structurallyExposesOrder sc:placedBy ) ;
+    rdfs:label "structurallyExposesCustomer" ;
+    rdfs:comment """Structural exposure of a customer through an exposed order.
+Not confirmed customer impact.""" .
+
+#################################################################
+# Datatype properties
+# Representation of values is separate from integrity constraints.
+# xsd:date is the canonical calendar-date type. It is outside the OWL 2 RL
+# supported datatype list; no OWL 2 RL datatype reasoning is claimed for dates.
+#################################################################
+
+sc:canonicalId
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "canonicalId" ;
+    rdfs:comment """Canonical identifier of a domain individual. Distinct IRIs
+are not logically unequal merely because these values differ or coincide.""" .
+
+sc:name
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "name" ;
+    rdfs:comment "Display name of a domain individual." .
+
+sc:country
+    a owl:DatatypeProperty ;
+    rdfs:domain sc:Facility ;
+    rdfs:range xsd:string ;
+    rdfs:label "country" ;
+    rdfs:comment "Facility country as stored on the canonical facility record." .
+
+sc:city
+    a owl:DatatypeProperty ;
+    rdfs:domain sc:Facility ;
+    rdfs:range xsd:string ;
+    rdfs:label "city" ;
+    rdfs:comment "Facility city as stored on the canonical facility record." .
+
+sc:category
+    a owl:DatatypeProperty ;
+    rdfs:domain sc:Item ;
+    rdfs:range xsd:string ;
+    rdfs:label "category" ;
+    rdfs:comment """Item category vocabulary value: component, subassembly,
+finished_product, or raw_material. Category is not an OWL subclass. Controlled
+vocabulary validation is deferred to SHACL.""" .
+
+sc:orderStatus
+    a owl:DatatypeProperty ;
+    rdfs:domain sc:Order ;
+    rdfs:range xsd:string ;
+    rdfs:label "orderStatus" ;
+    rdfs:comment "Order status vocabulary value: pending, completed, or cancelled." .
+
+sc:dueDate
+    a owl:DatatypeProperty ;
+    rdfs:domain sc:Order ;
+    rdfs:range xsd:date ;
+    rdfs:label "dueDate" ;
+    rdfs:comment "Order due date. Calendar date matching the canonical model." .
+
+sc:incidentType
+    a owl:DatatypeProperty ;
+    rdfs:domain sc:Incident ;
+    rdfs:range xsd:string ;
+    rdfs:label "incidentType" ;
+    rdfs:comment """Optional incident type. Absence means unknown, not a default
+type. Vocabulary: outage, quality_issue, natural_disaster, labor_strike.""" .
+
+sc:incidentStatus
+    a owl:DatatypeProperty ;
+    rdfs:domain sc:Incident ;
+    rdfs:range xsd:string ;
+    rdfs:label "incidentStatus" ;
+    rdfs:comment """Optional incident status. Absence means unknown, not open or
+resolved. Vocabulary: open, resolved, mitigated.""" .
+
+sc:startDate
+    a owl:DatatypeProperty ;
+    rdfs:domain sc:Incident ;
+    rdfs:range xsd:date ;
+    rdfs:label "startDate" ;
+    rdfs:comment "Optional incident start date. Absence means unknown." .
+
+sc:description
+    a owl:DatatypeProperty ;
+    rdfs:domain sc:Incident ;
+    rdfs:range xsd:string ;
+    rdfs:label "description" ;
+    rdfs:comment "Optional original incident description." .

@@ -1,0 +1,12 @@
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://supply-chain-kg.invalid/world/alpha/supplier/SUP-NORTH>
+    a sc:Supplier ;
+    sc:canonicalId "SUP-NORTH"^^xsd:string ;
+    sc:name "Northwind Components"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/alpha/customer/CUS-EAST>
+    a sc:Customer ;
+    sc:canonicalId "CUS-EAST"^^xsd:string ;
+    sc:name "Eastport Assembly"^^xsd:string .

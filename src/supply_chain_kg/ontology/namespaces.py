@@ -1,0 +1,61 @@
+"""Project-specific experimental namespaces for the complementary ontology.
+
+The `.invalid` host is reserved by RFC 2606. These IRIs are local experimental
+identifiers. They do not claim ownership of a public namespace.
+"""
+
+from __future__ import annotations
+
+from rdflib import Namespace, URIRef
+
+ONTOLOGY_IRI = URIRef("https://supply-chain-kg.invalid/ontology")
+ONTOLOGY_VERSION_IRI = URIRef("https://supply-chain-kg.invalid/ontology/1.0.0")
+ONTOLOGY_VERSION = "1.0.0"
+
+SC = Namespace("https://supply-chain-kg.invalid/ontology#")
+INSTANCE_BASE = "https://supply-chain-kg.invalid/"
+CLAIM_NS = Namespace("https://supply-chain-kg.invalid/claim#")
+
+DOMAIN_CLASS_NAMES: tuple[str, ...] = (
+    "Organization",
+    "Supplier",
+    "Facility",
+    "Item",
+    "Customer",
+    "Order",
+    "Incident",
+)
+
+DOMAIN_OBJECT_PROPERTY_NAMES: tuple[str, ...] = (
+    "operates",
+    "produces",
+    "producedBy",
+    "usedIn",
+    "hasConstituent",
+    "usedInTransitively",
+    "requiredBy",
+    "places",
+    "placedBy",
+    "affects",
+    "hasProductionAssociation",
+    "structurallyExposesOrder",
+    "structurallyExposesCustomer",
+)
+
+DOMAIN_DATATYPE_PROPERTY_NAMES: tuple[str, ...] = (
+    "canonicalId",
+    "name",
+    "country",
+    "city",
+    "category",
+    "orderStatus",
+    "dueDate",
+    "incidentType",
+    "incidentStatus",
+    "startDate",
+    "description",
+)
+
+INSTANCE_ENTITY_TYPES: frozenset[str] = frozenset(
+    {"supplier", "facility", "item", "customer", "order", "incident"}
+)

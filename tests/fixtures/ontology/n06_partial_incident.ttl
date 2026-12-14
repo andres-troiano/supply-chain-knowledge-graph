@@ -1,0 +1,9 @@
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+
+<https://supply-chain-kg.invalid/world/alpha/incident/INC-PARTIAL>
+    a sc:Incident ;
+    sc:canonicalId "INC-PARTIAL" ;
+    sc:description "Leak reported without classified status." ;
+    sc:affects <https://supply-chain-kg.invalid/world/alpha/facility/FAC-A> .
+
+<https://supply-chain-kg.invalid/world/alpha/facility/FAC-A> a sc:Facility .

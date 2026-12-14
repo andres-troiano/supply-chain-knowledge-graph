@@ -1,0 +1,14 @@
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+
+# Same canonical identifier string on different individuals. No owl:sameAs.
+<https://supply-chain-kg.invalid/world/alpha/supplier/SHARED>
+    a sc:Supplier ;
+    sc:canonicalId "SHARED" .
+
+<https://supply-chain-kg.invalid/world/alpha/customer/SHARED>
+    a sc:Customer ;
+    sc:canonicalId "SHARED" .
+
+<https://supply-chain-kg.invalid/world/beta/supplier/SHARED>
+    a sc:Supplier ;
+    sc:canonicalId "SHARED" .
