@@ -1,0 +1,26 @@
+{
+  "world_id": "fixture-tiny",
+  "snapshot_id": "fixture-tiny-1",
+  "entities": {
+    "Supplier": [{"id": "SUP-A", "name": "Northwind"}],
+    "Facility": [{"id": "FAC-A", "name": "Plant A", "country": "DE", "city": "Berlin"}],
+    "Item": [
+      {"id": "ITM-A", "name": "Sensor", "category": "component"},
+      {"id": "ITM-B", "name": "Pump", "category": "finished_product"}
+    ],
+    "Customer": [{"id": "CUS-A", "name": "Buyer"}],
+    "Order": [{"id": "ORD-A", "status": "pending", "due_date": "2026-04-15"}],
+    "Incident": [{"id": "INC-A", "description": "Line stoppage"}]
+  },
+  "relationships": {
+    "OPERATES": [{"subject": "SUP-A", "object": "FAC-A"}],
+    "PRODUCES": [
+      {"subject": "FAC-A", "object": "ITM-A", "lead_time_days": 0},
+      {"subject": "FAC-A", "object": "ITM-B"}
+    ],
+    "USED_IN": [{"subject": "ITM-A", "object": "ITM-B", "quantity": 4.0}],
+    "REQUIRED_BY": [{"subject": "ITM-B", "object": "ORD-A", "quantity": 2.0}],
+    "PLACES": [{"subject": "CUS-A", "object": "ORD-A"}],
+    "AFFECTS": [{"subject": "INC-A", "object": "FAC-A"}]
+  }
+}

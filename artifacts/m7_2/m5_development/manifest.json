@@ -1,0 +1,117 @@
+{
+  "world_id": "m5-development",
+  "snapshot_id": "m5-development-accepted-1",
+  "source_description": "M5 development combined accepted graph",
+  "extraction_timestamp": "2026-12-14T20:44:37.714678+00:00",
+  "ontology_iri": "https://supply-chain-kg.invalid/ontology",
+  "ontology_version": "1.1.0",
+  "ontology_version_iri": "https://supply-chain-kg.invalid/ontology/1.1.0",
+  "export_mapping_version": "1.0.0",
+  "construction_policy_version": "m4.1-promotion-1.0.0",
+  "source_provenance_present": true,
+  "entity_counts": {
+    "Supplier": 40,
+    "Facility": 62,
+    "Item": 200,
+    "Customer": 40,
+    "Order": 350,
+    "Incident": 39
+  },
+  "direct_relationship_counts": {
+    "OPERATES": 62,
+    "PRODUCES": 234,
+    "USED_IN": 207,
+    "REQUIRED_BY": 696,
+    "PLACES": 350,
+    "AFFECTS": 49
+  },
+  "qualified_relationship_counts": {
+    "OPERATES": 62,
+    "PRODUCES": 234,
+    "USED_IN": 207,
+    "REQUIRED_BY": 696,
+    "PLACES": 350,
+    "AFFECTS": 49
+  },
+  "attribute_counts": {
+    "Order.status": 350,
+    "Order.due_date": 350,
+    "Incident.status": 27,
+    "Incident.start_date": 38,
+    "Incident.type": 32,
+    "Incident.description": 17,
+    "Supplier.name": 40,
+    "Facility.city": 62,
+    "Facility.country": 62,
+    "Facility.name": 62,
+    "Item.category": 200,
+    "Item.name": 200,
+    "Customer.name": 40,
+    "PRODUCES.lead_time_days": 226,
+    "relationship.fact_id": 1598,
+    "REQUIRED_BY.quantity": 696,
+    "USED_IN.quantity": 207
+  },
+  "missing_optional_attribute_counts": {
+    "incident_type": 7,
+    "incident_status": 12,
+    "incident_start_date": 1,
+    "incident_description": 22,
+    "produces_lead_time_days": 8
+  },
+  "accepted_triple_count": 13659,
+  "content_digest": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4",
+  "warnings": [],
+  "limitations": [
+    "Accepted RDF is not a lossless representation of the entire Neo4j database.",
+    "Documentary assertions, decisions, and evidence are deferred.",
+    "Inferred ontology consequences are not part of the accepted export.",
+    "Named extraction uses a read transaction, not a stronger snapshot store.",
+    "xsd:date is preserved and is outside the OWL 2 RL datatype list."
+  ],
+  "extraction_assumptions": [
+    "Extraction uses allowlisted MATCH queries inside one execute_read transaction.",
+    "Neo4j Community provides a transaction-scoped consistent read, not a named database snapshot.",
+    "The source graph is assumed quiescent for the duration of the read transaction.",
+    "Provenance overlay nodes and PROV_* relationships are observed only as presence flags and are not exported.",
+    "No retrieval APIs, APOC procedures, or generated Cypher are used."
+  ],
+  "stable_semantic_fields": [
+    "world_id",
+    "snapshot_id",
+    "ontology_iri",
+    "ontology_version",
+    "export_mapping_version",
+    "entity_counts",
+    "direct_relationship_counts",
+    "qualified_relationship_counts",
+    "attribute_counts",
+    "missing_optional_attribute_counts",
+    "accepted_triple_count",
+    "content_digest"
+  ],
+  "volatile_fields": [
+    "extraction_timestamp"
+  ],
+  "optional_node_properties": {
+    "Supplier": [],
+    "Facility": [],
+    "Item": [],
+    "Customer": [],
+    "Order": [],
+    "Incident": [
+      "description",
+      "start_date",
+      "status",
+      "type"
+    ]
+  },
+  "domain_classes_exported": [
+    "https://supply-chain-kg.invalid/ontology#Supplier",
+    "https://supply-chain-kg.invalid/ontology#Facility",
+    "https://supply-chain-kg.invalid/ontology#Item",
+    "https://supply-chain-kg.invalid/ontology#Customer",
+    "https://supply-chain-kg.invalid/ontology#Order",
+    "https://supply-chain-kg.invalid/ontology#Incident"
+  ]
+}

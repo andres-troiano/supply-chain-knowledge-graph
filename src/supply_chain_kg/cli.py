@@ -400,6 +400,20 @@ def build_parser() -> argparse.ArgumentParser:
                 help="Permit inspecting held-out documents (discouraged before M3.4)",
             )
 
+    export = sub.add_parser(
+        "export-rdf",
+        help="Read-only RDF export of an accepted canonical snapshot",
+    )
+    export.add_argument("--world", required=True, choices=["m1", "m5-development"])
+    export.add_argument("--uri", required=True)
+    export.add_argument("--user", default="neo4j")
+    export.add_argument("--password", required=True)
+    export.add_argument("--database", default="neo4j")
+    export.add_argument("--snapshot-id", default=None)
+    export.add_argument("--out", required=True)
+    export.add_argument("--smoke", action="store_true")
+    export.add_argument("--allow-development-read", action="store_true")
+
     return parser
 
 
@@ -429,6 +443,30 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_evaluate_oracle_fixture(settings, args)
         if args.command == "corpus":
             return cmd_corpus(args)
+        if args.command == "export-rdf":
+            from supply_chain_kg.ontology.export.__main__ import main as export_main
+
+            forwarded = [
+                "--world",
+                args.world,
+                "--uri",
+                args.uri,
+                "--user",
+                args.user,
+                "--password",
+                args.password,
+                "--database",
+                args.database,
+                "--out",
+                args.out,
+            ]
+            if args.snapshot_id:
+                forwarded.extend(["--snapshot-id", args.snapshot_id])
+            if args.smoke:
+                forwarded.append("--smoke")
+            if args.allow_development_read:
+                forwarded.append("--allow-development-read")
+            return export_main(forwarded)
     except Exception as exc:  # noqa: BLE001 - CLI boundary
         print(f"error: {exc}", file=sys.stderr)
         return 1

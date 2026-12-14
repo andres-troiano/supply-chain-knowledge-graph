@@ -1,0 +1,634 @@
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/affects/incident/INC-001/facility/FAC-001> a sc:AcceptedRelation,
+        sc:AffectsRelation ;
+    sc:affectedFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-001> ;
+    sc:affectingIncident <https://supply-chain-kg.invalid/world/m1/incident/INC-001> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/affects/incident/INC-002/facility/FAC-005> a sc:AcceptedRelation,
+        sc:AffectsRelation ;
+    sc:affectedFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-005> ;
+    sc:affectingIncident <https://supply-chain-kg.invalid/world/m1/incident/INC-002> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/affects/incident/INC-003/facility/FAC-001> a sc:AcceptedRelation,
+        sc:AffectsRelation ;
+    sc:affectedFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-001> ;
+    sc:affectingIncident <https://supply-chain-kg.invalid/world/m1/incident/INC-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/affects/incident/INC-003/facility/FAC-002> a sc:AcceptedRelation,
+        sc:AffectsRelation ;
+    sc:affectedFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-002> ;
+    sc:affectingIncident <https://supply-chain-kg.invalid/world/m1/incident/INC-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/operates/supplier/SUP-001/facility/FAC-001> a sc:AcceptedRelation,
+        sc:OperatesRelation ;
+    sc:operatedFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-001> ;
+    sc:operatesSupplier <https://supply-chain-kg.invalid/world/m1/supplier/SUP-001> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/operates/supplier/SUP-001/facility/FAC-002> a sc:AcceptedRelation,
+        sc:OperatesRelation ;
+    sc:operatedFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-002> ;
+    sc:operatesSupplier <https://supply-chain-kg.invalid/world/m1/supplier/SUP-001> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/operates/supplier/SUP-002/facility/FAC-003> a sc:AcceptedRelation,
+        sc:OperatesRelation ;
+    sc:operatedFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-003> ;
+    sc:operatesSupplier <https://supply-chain-kg.invalid/world/m1/supplier/SUP-002> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/operates/supplier/SUP-003/facility/FAC-004> a sc:AcceptedRelation,
+        sc:OperatesRelation ;
+    sc:operatedFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-004> ;
+    sc:operatesSupplier <https://supply-chain-kg.invalid/world/m1/supplier/SUP-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/operates/supplier/SUP-004/facility/FAC-005> a sc:AcceptedRelation,
+        sc:OperatesRelation ;
+    sc:operatedFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-005> ;
+    sc:operatesSupplier <https://supply-chain-kg.invalid/world/m1/supplier/SUP-004> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-001/order/ORD-001> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-001> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-001> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-001/order/ORD-002> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-002> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-001> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-002/order/ORD-003> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-003> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-002> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-002/order/ORD-007> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-007> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-002> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-003/order/ORD-004> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-004> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-003/order/ORD-008> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-008> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-004/order/ORD-005> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-005> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-004> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-004/order/ORD-009> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-009> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-004> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-005/order/ORD-006> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-006> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-005> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/places/customer/CUS-005/order/ORD-010> a sc:AcceptedRelation,
+        sc:PlacesRelation ;
+    sc:placedOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-010> ;
+    sc:placingCustomer <https://supply-chain-kg.invalid/world/m1/customer/CUS-005> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-001/item/ITM-001> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 14 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-001> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-001> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-001/item/ITM-002> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 10 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-002> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-001> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-001/item/ITM-007> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 9 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-007> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-001> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-001/item/ITM-009> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 16 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-009> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-001> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-002/item/ITM-002> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 12 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-002> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-002> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-003/item/ITM-005> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 7 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-005> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-003/item/ITM-006> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 18 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-006> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-003/item/ITM-010> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 20 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-010> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-003/item/ITM-012> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 28 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-012> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-003/item/ITM-014> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 25 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-014> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-003> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-004/item/ITM-003> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 21 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-003> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-004> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-004/item/ITM-013> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 22 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-013> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-004> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-005/item/ITM-004> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 7 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-004> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-005> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-005/item/ITM-008> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 11 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-008> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-005> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-005/item/ITM-011> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 13 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-011> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-005> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/produces/facility/FAC-005/item/ITM-015> a sc:AcceptedRelation,
+        sc:ProductionRelation ;
+    sc:leadTimeDays 10 ;
+    sc:producedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-015> ;
+    sc:productionFacility <https://supply-chain-kg.invalid/world/m1/facility/FAC-005> .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-007/order/ORD-010> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-007> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-010> ;
+    sc:quantity 2e+01 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-010/order/ORD-007> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-010> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-007> ;
+    sc:quantity 8e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-011/order/ORD-003> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-011> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-003> ;
+    sc:quantity 6e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-012/order/ORD-001> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-012> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-001> ;
+    sc:quantity 4e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-012/order/ORD-003> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-012> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-003> ;
+    sc:quantity 2e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-012/order/ORD-004> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-012> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-004> ;
+    sc:quantity 3e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-012/order/ORD-008> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-012> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-008> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-013/order/ORD-002> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-013> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-002> ;
+    sc:quantity 1e+01 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-013/order/ORD-009> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-013> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-009> ;
+    sc:quantity 4e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-014/order/ORD-005> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-014> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-005> ;
+    sc:quantity 5e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/required_by/item/ITM-015/order/ORD-006> a sc:AcceptedRelation,
+        sc:OrderLineRelation ;
+    sc:orderedItem <https://supply-chain-kg.invalid/world/m1/item/ITM-015> ;
+    sc:orderingOrder <https://supply-chain-kg.invalid/world/m1/order/ORD-006> ;
+    sc:quantity 1.2e+01 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-001/item/ITM-009> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-001> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-009> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-002/item/ITM-009> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-002> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-009> ;
+    sc:quantity 2e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-003/item/ITM-009> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-003> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-009> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-004/item/ITM-008> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-004> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-008> ;
+    sc:quantity 2e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-004/item/ITM-013> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-004> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-013> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-004/item/ITM-015> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-004> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-015> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-005/item/ITM-008> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-005> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-008> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-005/item/ITM-011> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-005> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-011> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-005/item/ITM-015> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-005> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-015> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-006/item/ITM-010> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-006> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-010> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-006/item/ITM-014> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-006> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-014> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-007/item/ITM-013> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-007> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-013> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-008/item/ITM-011> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-008> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-011> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-008/item/ITM-014> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-008> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-014> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-009/item/ITM-012> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-009> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-012> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-010/item/ITM-012> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-010> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-012> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/relation/used_in/item/ITM-011/item/ITM-012> a sc:AcceptedRelation,
+        sc:BOMRelation ;
+    sc:constituent <https://supply-chain-kg.invalid/world/m1/item/ITM-011> ;
+    sc:parentItem <https://supply-chain-kg.invalid/world/m1/item/ITM-012> ;
+    sc:quantity 1e+00 .
+
+<https://supply-chain-kg.invalid/world/m1/incident/INC-001> a sc:Incident ;
+    sc:affects <https://supply-chain-kg.invalid/world/m1/facility/FAC-001> ;
+    sc:canonicalId "INC-001"^^xsd:string ;
+    sc:incidentStatus "open"^^xsd:string ;
+    sc:incidentType "outage"^^xsd:string ;
+    sc:startDate "2026-03-01"^^xsd:date .
+
+<https://supply-chain-kg.invalid/world/m1/incident/INC-002> a sc:Incident ;
+    sc:affects <https://supply-chain-kg.invalid/world/m1/facility/FAC-005> ;
+    sc:canonicalId "INC-002"^^xsd:string ;
+    sc:incidentStatus "open"^^xsd:string ;
+    sc:incidentType "quality_issue"^^xsd:string ;
+    sc:startDate "2026-03-05"^^xsd:date .
+
+<https://supply-chain-kg.invalid/world/m1/supplier/SUP-002> a sc:Supplier ;
+    sc:canonicalId "SUP-002"^^xsd:string ;
+    sc:name "Pacific Precision Parts Inc."^^xsd:string ;
+    sc:operates <https://supply-chain-kg.invalid/world/m1/facility/FAC-003> .
+
+<https://supply-chain-kg.invalid/world/m1/supplier/SUP-003> a sc:Supplier ;
+    sc:canonicalId "SUP-003"^^xsd:string ;
+    sc:name "Nordic Casting AB"^^xsd:string ;
+    sc:operates <https://supply-chain-kg.invalid/world/m1/facility/FAC-004> .
+
+<https://supply-chain-kg.invalid/world/m1/supplier/SUP-004> a sc:Supplier ;
+    sc:canonicalId "SUP-004"^^xsd:string ;
+    sc:name "Atlas Electronics Ltd."^^xsd:string ;
+    sc:operates <https://supply-chain-kg.invalid/world/m1/facility/FAC-005> .
+
+<https://supply-chain-kg.invalid/world/m1/customer/CUS-001> a sc:Customer ;
+    sc:canonicalId "CUS-001"^^xsd:string ;
+    sc:name "Rheinland Petrochemicals AG"^^xsd:string ;
+    sc:places <https://supply-chain-kg.invalid/world/m1/order/ORD-001>,
+        <https://supply-chain-kg.invalid/world/m1/order/ORD-002> .
+
+<https://supply-chain-kg.invalid/world/m1/customer/CUS-002> a sc:Customer ;
+    sc:canonicalId "CUS-002"^^xsd:string ;
+    sc:name "Gulfstream Water Utilities"^^xsd:string ;
+    sc:places <https://supply-chain-kg.invalid/world/m1/order/ORD-003>,
+        <https://supply-chain-kg.invalid/world/m1/order/ORD-007> .
+
+<https://supply-chain-kg.invalid/world/m1/customer/CUS-003> a sc:Customer ;
+    sc:canonicalId "CUS-003"^^xsd:string ;
+    sc:name "Andes Mining Corp"^^xsd:string ;
+    sc:places <https://supply-chain-kg.invalid/world/m1/order/ORD-004>,
+        <https://supply-chain-kg.invalid/world/m1/order/ORD-008> .
+
+<https://supply-chain-kg.invalid/world/m1/customer/CUS-004> a sc:Customer ;
+    sc:canonicalId "CUS-004"^^xsd:string ;
+    sc:name "Baltic Power Systems"^^xsd:string ;
+    sc:places <https://supply-chain-kg.invalid/world/m1/order/ORD-005>,
+        <https://supply-chain-kg.invalid/world/m1/order/ORD-009> .
+
+<https://supply-chain-kg.invalid/world/m1/customer/CUS-005> a sc:Customer ;
+    sc:canonicalId "CUS-005"^^xsd:string ;
+    sc:name "Sahara Desalination Ltd"^^xsd:string ;
+    sc:places <https://supply-chain-kg.invalid/world/m1/order/ORD-006>,
+        <https://supply-chain-kg.invalid/world/m1/order/ORD-010> .
+
+<https://supply-chain-kg.invalid/world/m1/incident/INC-003> a sc:Incident ;
+    sc:affects <https://supply-chain-kg.invalid/world/m1/facility/FAC-001>,
+        <https://supply-chain-kg.invalid/world/m1/facility/FAC-002> ;
+    sc:canonicalId "INC-003"^^xsd:string ;
+    sc:incidentStatus "open"^^xsd:string ;
+    sc:incidentType "labor_strike"^^xsd:string ;
+    sc:startDate "2026-03-10"^^xsd:date .
+
+<https://supply-chain-kg.invalid/world/m1/supplier/SUP-001> a sc:Supplier ;
+    sc:canonicalId "SUP-001"^^xsd:string ;
+    sc:name "Meridian Components GmbH"^^xsd:string ;
+    sc:operates <https://supply-chain-kg.invalid/world/m1/facility/FAC-001>,
+        <https://supply-chain-kg.invalid/world/m1/facility/FAC-002> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-001> a sc:Item ;
+    sc:canonicalId "ITM-001"^^xsd:string ;
+    sc:category "component"^^xsd:string ;
+    sc:name "Bearing Housing"^^xsd:string ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-009> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-003> a sc:Item ;
+    sc:canonicalId "ITM-003"^^xsd:string ;
+    sc:category "component"^^xsd:string ;
+    sc:name "Impeller Casting"^^xsd:string ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-009> .
+
+<https://supply-chain-kg.invalid/world/m1/facility/FAC-004> a sc:Facility ;
+    sc:canonicalId "FAC-004"^^xsd:string ;
+    sc:city "Gothenburg"^^xsd:string ;
+    sc:country "Sweden"^^xsd:string ;
+    sc:name "Nordic Gothenburg Foundry"^^xsd:string ;
+    sc:produces <https://supply-chain-kg.invalid/world/m1/item/ITM-003>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-013> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-006> a sc:Item ;
+    sc:canonicalId "ITM-006"^^xsd:string ;
+    sc:category "component"^^xsd:string ;
+    sc:name "Motor Stator"^^xsd:string ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-010>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-014> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-007> a sc:Item ;
+    sc:canonicalId "ITM-007"^^xsd:string ;
+    sc:category "component"^^xsd:string ;
+    sc:name "Valve Seat"^^xsd:string ;
+    sc:requiredBy <https://supply-chain-kg.invalid/world/m1/order/ORD-010> ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-013> .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-001> a sc:Order ;
+    sc:canonicalId "ORD-001"^^xsd:string ;
+    sc:dueDate "2026-04-15"^^xsd:date ;
+    sc:orderStatus "pending"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-002> a sc:Order ;
+    sc:canonicalId "ORD-002"^^xsd:string ;
+    sc:dueDate "2026-05-01"^^xsd:date ;
+    sc:orderStatus "pending"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-004> a sc:Order ;
+    sc:canonicalId "ORD-004"^^xsd:string ;
+    sc:dueDate "2025-11-10"^^xsd:date ;
+    sc:orderStatus "completed"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-005> a sc:Order ;
+    sc:canonicalId "ORD-005"^^xsd:string ;
+    sc:dueDate "2026-06-15"^^xsd:date ;
+    sc:orderStatus "pending"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-006> a sc:Order ;
+    sc:canonicalId "ORD-006"^^xsd:string ;
+    sc:dueDate "2026-05-20"^^xsd:date ;
+    sc:orderStatus "pending"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-007> a sc:Order ;
+    sc:canonicalId "ORD-007"^^xsd:string ;
+    sc:dueDate "2026-07-01"^^xsd:date ;
+    sc:orderStatus "pending"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-008> a sc:Order ;
+    sc:canonicalId "ORD-008"^^xsd:string ;
+    sc:dueDate "2026-04-22"^^xsd:date ;
+    sc:orderStatus "pending"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-009> a sc:Order ;
+    sc:canonicalId "ORD-009"^^xsd:string ;
+    sc:dueDate "2025-12-01"^^xsd:date ;
+    sc:orderStatus "completed"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-010> a sc:Order ;
+    sc:canonicalId "ORD-010"^^xsd:string ;
+    sc:dueDate "2026-03-30"^^xsd:date ;
+    sc:orderStatus "pending"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/facility/FAC-002> a sc:Facility ;
+    sc:canonicalId "FAC-002"^^xsd:string ;
+    sc:city "Dresden"^^xsd:string ;
+    sc:country "Germany"^^xsd:string ;
+    sc:name "Meridian Dresden Plant"^^xsd:string ;
+    sc:produces <https://supply-chain-kg.invalid/world/m1/item/ITM-002> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-002> a sc:Item ;
+    sc:canonicalId "ITM-002"^^xsd:string ;
+    sc:category "component"^^xsd:string ;
+    sc:name "Shaft Seal Kit"^^xsd:string ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-009> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-004> a sc:Item ;
+    sc:canonicalId "ITM-004"^^xsd:string ;
+    sc:category "component"^^xsd:string ;
+    sc:name "Pressure Sensor"^^xsd:string ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-008>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-013>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-015> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-005> a sc:Item ;
+    sc:canonicalId "ITM-005"^^xsd:string ;
+    sc:category "component"^^xsd:string ;
+    sc:name "Temperature Sensor"^^xsd:string ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-008>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-011>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-015> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-010> a sc:Item ;
+    sc:canonicalId "ITM-010"^^xsd:string ;
+    sc:category "subassembly"^^xsd:string ;
+    sc:name "Drive Motor"^^xsd:string ;
+    sc:requiredBy <https://supply-chain-kg.invalid/world/m1/order/ORD-007> ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-012> .
+
+<https://supply-chain-kg.invalid/world/m1/order/ORD-003> a sc:Order ;
+    sc:canonicalId "ORD-003"^^xsd:string ;
+    sc:dueDate "2026-04-30"^^xsd:date ;
+    sc:orderStatus "pending"^^xsd:string .
+
+<https://supply-chain-kg.invalid/world/m1/facility/FAC-003> a sc:Facility ;
+    sc:canonicalId "FAC-003"^^xsd:string ;
+    sc:city "Osaka"^^xsd:string ;
+    sc:country "Japan"^^xsd:string ;
+    sc:name "Pacific Osaka Works"^^xsd:string ;
+    sc:produces <https://supply-chain-kg.invalid/world/m1/item/ITM-005>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-006>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-010>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-012>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-014> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-014> a sc:Item ;
+    sc:canonicalId "ITM-014"^^xsd:string ;
+    sc:category "finished_product"^^xsd:string ;
+    sc:name "Motor Controller Unit"^^xsd:string ;
+    sc:requiredBy <https://supply-chain-kg.invalid/world/m1/order/ORD-005> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-015> a sc:Item ;
+    sc:canonicalId "ITM-015"^^xsd:string ;
+    sc:category "finished_product"^^xsd:string ;
+    sc:name "Compact Sensor Module"^^xsd:string ;
+    sc:requiredBy <https://supply-chain-kg.invalid/world/m1/order/ORD-006> .
+
+<https://supply-chain-kg.invalid/world/m1/facility/FAC-005> a sc:Facility ;
+    sc:canonicalId "FAC-005"^^xsd:string ;
+    sc:city "Manchester"^^xsd:string ;
+    sc:country "United Kingdom"^^xsd:string ;
+    sc:name "Atlas Manchester Works"^^xsd:string ;
+    sc:produces <https://supply-chain-kg.invalid/world/m1/item/ITM-004>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-008>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-011>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-015> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-008> a sc:Item ;
+    sc:canonicalId "ITM-008"^^xsd:string ;
+    sc:category "subassembly"^^xsd:string ;
+    sc:name "Control Board"^^xsd:string ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-011>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-014> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-011> a sc:Item ;
+    sc:canonicalId "ITM-011"^^xsd:string ;
+    sc:category "subassembly"^^xsd:string ;
+    sc:name "Flow Controller"^^xsd:string ;
+    sc:requiredBy <https://supply-chain-kg.invalid/world/m1/order/ORD-003> ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-012> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-013> a sc:Item ;
+    sc:canonicalId "ITM-013"^^xsd:string ;
+    sc:category "finished_product"^^xsd:string ;
+    sc:name "Gate Valve Assembly"^^xsd:string ;
+    sc:requiredBy <https://supply-chain-kg.invalid/world/m1/order/ORD-002>,
+        <https://supply-chain-kg.invalid/world/m1/order/ORD-009> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-009> a sc:Item ;
+    sc:canonicalId "ITM-009"^^xsd:string ;
+    sc:category "subassembly"^^xsd:string ;
+    sc:name "Pump Cartridge"^^xsd:string ;
+    sc:usedIn <https://supply-chain-kg.invalid/world/m1/item/ITM-012> .
+
+<https://supply-chain-kg.invalid/world/m1/facility/FAC-001> a sc:Facility ;
+    sc:canonicalId "FAC-001"^^xsd:string ;
+    sc:city "Stuttgart"^^xsd:string ;
+    sc:country "Germany"^^xsd:string ;
+    sc:name "Meridian Stuttgart Plant"^^xsd:string ;
+    sc:produces <https://supply-chain-kg.invalid/world/m1/item/ITM-001>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-002>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-007>,
+        <https://supply-chain-kg.invalid/world/m1/item/ITM-009> .
+
+<https://supply-chain-kg.invalid/world/m1/item/ITM-012> a sc:Item ;
+    sc:canonicalId "ITM-012"^^xsd:string ;
+    sc:category "finished_product"^^xsd:string ;
+    sc:name "Industrial Centrifugal Pump"^^xsd:string ;
+    sc:requiredBy <https://supply-chain-kg.invalid/world/m1/order/ORD-001>,
+        <https://supply-chain-kg.invalid/world/m1/order/ORD-003>,
+        <https://supply-chain-kg.invalid/world/m1/order/ORD-004>,
+        <https://supply-chain-kg.invalid/world/m1/order/ORD-008> .
+

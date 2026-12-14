@@ -28,7 +28,7 @@ Conceptual partitions for the semantic layer:
 4. Provenance graph
 5. Inferred knowledge graph
 
-Only ontology loading, explicit accepted fixture knowledge, isolated reasoning, and inferred-triple separation are implemented here. Assertion and provenance schemas are deferred.
+Ontology loading, accepted-graph construction from fixtures or export, isolated reasoning, and inferred-triple separation are implemented. Assertion and provenance schemas remain deferred.
 
 Documentary claims must remain claim resources. They must not be encoded as accepted domain predicate triples merely because their endpoints are resolved.
 
@@ -37,7 +37,8 @@ Documentary claims must remain claim resources. They must not be encoded as acce
 Schema vocabulary:
 
 - Ontology IRI: `https://supply-chain-kg.invalid/ontology`
-- Version IRI: `https://supply-chain-kg.invalid/ontology/1.0.0`
+- Version IRI: `https://supply-chain-kg.invalid/ontology/1.1.0`
+- Version: `1.1.0`
 - Term namespace: `https://supply-chain-kg.invalid/ontology#`
 
 The `.invalid` host is reserved by RFC 2606. These identifiers are project-specific experimental names. They do not claim ownership of a public namespace.
@@ -101,7 +102,7 @@ Domain and range axioms support type inference. They are not equivalent to endpo
 
 `usedIn` is a subproperty of `usedInTransitively`. `usedInTransitively` is transitive, with domain and range `Item`. It means direct-or-indirect BOM participation through one or more steps. It is not reflexive. `usedIn` itself is not transitive.
 
-Direct relationship quantities are not inferred for indirect dependence. Qualified relationship resources for quantity and lead time are deferred. Those values qualify relationships; they are not Facility or Item attributes.
+Direct relationship quantities are not inferred for indirect dependence. Quantity and lead time qualify relationships; they are not Facility or Item attributes. Qualified relationship resources are defined below and are used by the accepted RDF export.
 
 The ontology defines unbounded transitive dependence. Operational transitive-dependency queries intentionally impose a maximum traversal depth. The two semantics are related but not identical. Standard SPARQL 1.1 property paths do not provide Cypher-style bounded repetition such as `*1..10`.
 
@@ -210,18 +211,26 @@ These exclusions keep OWL reasoning from being presented as closed-world data va
 
 The operational system continues to answer bounded structural questions in Neo4j. The ontology can infer a broader, unbounded structural exposure relation that ignores order status. Those results are complementary and must not be silently substituted for operational query answers.
 
-A future export will map accepted Neo4j facts into the accepted knowledge graph. Qualified relationship resources are the approved future pattern for attributes:
+Accepted Neo4j facts can be mapped into the accepted knowledge graph. The mapping is documented in `docs/rdf_knowledge_representation.md`.
+
+Qualified relationship resources use this hybrid pattern:
 
 - Direct domain predicate for traversal and reasoning
-- Separate qualified relationship resource for attributes
-- Stable relationship identity
-- Explicit connection to accepted facts and provenance
+- Separate qualified relationship resource for identity and attributes
+- Stable relationship identity independent of current attribute values
+- Optional source `fact_id` copied only when the domain edge already stores one
 
-That export model is not implemented here.
+Version `1.1.0` adds representation vocabulary only:
+
+- Classes: `AcceptedRelation`, `OperatesRelation`, `ProductionRelation`, `BOMRelation`, `OrderLineRelation`, `PlacesRelation`, `AffectsRelation`
+- Endpoint properties for those resources
+- Datatype properties: `leadTimeDays` (`xsd:integer`), `quantity` (`xsd:double`), `canonicalFactId` (`xsd:string`)
+
+These additions do not introduce domain/range, inverse, chain, or transitivity axioms. Direct-property inference from version `1.0.0` is unchanged. Existing competency fixtures remain valid because they do not use the new terms. No SHACL shapes and no provenance ontology are added.
 
 ## Limitations
 
-- No Neo4j RDF exporter.
+- Accepted RDF export is documented separately and does not write inferred triples to Neo4j.
 - No SHACL validation.
 - No assertion or PROV-O ontology.
 - No complete consistency checking.
@@ -238,5 +247,6 @@ That export model is not implemented here.
 - Reasoning: `src/supply_chain_kg/ontology/reasoning.py`
 - Tests: `tests/unit/ontology/`
 - Fixtures: `tests/fixtures/ontology/`
+- Accepted RDF export: `src/supply_chain_kg/ontology/export/`
 
 Technical references: [OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/), [OWL 2 RDF-Based Semantics](https://www.w3.org/TR/owl2-rdf-based-semantics/), [RDFLib](https://rdflib.readthedocs.io/), [OWL-RL](https://owl-rl.readthedocs.io/).

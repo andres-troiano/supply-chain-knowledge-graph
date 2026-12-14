@@ -6,8 +6,8 @@
 
 <https://supply-chain-kg.invalid/ontology>
     a owl:Ontology ;
-    owl:versionIRI <https://supply-chain-kg.invalid/ontology/1.0.0> ;
-    owl:versionInfo "1.0.0" ;
+    owl:versionIRI <https://supply-chain-kg.invalid/ontology/1.1.0> ;
+    owl:versionInfo "1.1.0" ;
     rdfs:label "Supply-chain domain ontology" ;
     rdfs:comment """Complementary formal vocabulary for the supply-chain knowledge graph.
 This ontology is designed to target the OWL 2 RL profile. It is not a formally
@@ -275,3 +275,138 @@ sc:description
     rdfs:range xsd:string ;
     rdfs:label "description" ;
     rdfs:comment "Optional original incident description." .
+
+#################################################################
+# Qualified accepted-relationship resources
+# Representation only. These classes and properties do not add
+# domain/range, inverse, chain, or transitivity axioms. They must
+# not generate canonical domain edges from claim resources.
+# Version 1.1.0 is an additive vocabulary extension. Direct-property
+# inference semantics from 1.0.0 are unchanged.
+#################################################################
+
+sc:AcceptedRelation
+    a owl:Class ;
+    rdfs:label "AcceptedRelation" ;
+    rdfs:comment """Stable resource for one accepted canonical relationship.
+Identity is independent of current attribute values. This class is not a
+documentary claim and does not entail a domain edge by itself.""" .
+
+sc:OperatesRelation
+    a owl:Class ;
+    rdfs:subClassOf sc:AcceptedRelation ;
+    rdfs:label "OperatesRelation" ;
+    rdfs:comment "Qualified resource for an accepted OPERATES relationship." .
+
+sc:ProductionRelation
+    a owl:Class ;
+    rdfs:subClassOf sc:AcceptedRelation ;
+    rdfs:label "ProductionRelation" ;
+    rdfs:comment """Qualified resource for an accepted PRODUCES relationship.
+Created even when lead time is unknown.""" .
+
+sc:BOMRelation
+    a owl:Class ;
+    rdfs:subClassOf sc:AcceptedRelation ;
+    rdfs:label "BOMRelation" ;
+    rdfs:comment "Qualified resource for an accepted direct USED_IN relationship." .
+
+sc:OrderLineRelation
+    a owl:Class ;
+    rdfs:subClassOf sc:AcceptedRelation ;
+    rdfs:label "OrderLineRelation" ;
+    rdfs:comment "Qualified resource for an accepted REQUIRED_BY order-line demand." .
+
+sc:PlacesRelation
+    a owl:Class ;
+    rdfs:subClassOf sc:AcceptedRelation ;
+    rdfs:label "PlacesRelation" ;
+    rdfs:comment "Qualified resource for an accepted PLACES relationship." .
+
+sc:AffectsRelation
+    a owl:Class ;
+    rdfs:subClassOf sc:AcceptedRelation ;
+    rdfs:label "AffectsRelation" ;
+    rdfs:comment "Qualified resource for an accepted AFFECTS relationship." .
+
+sc:operatesSupplier
+    a owl:ObjectProperty ;
+    rdfs:label "operatesSupplier" ;
+    rdfs:comment "Supplier endpoint of an OperatesRelation. No domain/range axioms." .
+
+sc:operatedFacility
+    a owl:ObjectProperty ;
+    rdfs:label "operatedFacility" ;
+    rdfs:comment "Facility endpoint of an OperatesRelation. No domain/range axioms." .
+
+sc:productionFacility
+    a owl:ObjectProperty ;
+    rdfs:label "productionFacility" ;
+    rdfs:comment "Facility endpoint of a ProductionRelation. No domain/range axioms." .
+
+sc:producedItem
+    a owl:ObjectProperty ;
+    rdfs:label "producedItem" ;
+    rdfs:comment "Item endpoint of a ProductionRelation. No domain/range axioms." .
+
+sc:constituent
+    a owl:ObjectProperty ;
+    rdfs:label "constituent" ;
+    rdfs:comment "Constituent item endpoint of a BOMRelation. No domain/range axioms." .
+
+sc:parentItem
+    a owl:ObjectProperty ;
+    rdfs:label "parentItem" ;
+    rdfs:comment "Parent item endpoint of a BOMRelation. No domain/range axioms." .
+
+sc:orderedItem
+    a owl:ObjectProperty ;
+    rdfs:label "orderedItem" ;
+    rdfs:comment "Item endpoint of an OrderLineRelation. No domain/range axioms." .
+
+sc:orderingOrder
+    a owl:ObjectProperty ;
+    rdfs:label "orderingOrder" ;
+    rdfs:comment "Order endpoint of an OrderLineRelation. No domain/range axioms." .
+
+sc:placingCustomer
+    a owl:ObjectProperty ;
+    rdfs:label "placingCustomer" ;
+    rdfs:comment "Customer endpoint of a PlacesRelation. No domain/range axioms." .
+
+sc:placedOrder
+    a owl:ObjectProperty ;
+    rdfs:label "placedOrder" ;
+    rdfs:comment "Order endpoint of a PlacesRelation. No domain/range axioms." .
+
+sc:affectingIncident
+    a owl:ObjectProperty ;
+    rdfs:label "affectingIncident" ;
+    rdfs:comment "Incident endpoint of an AffectsRelation. No domain/range axioms." .
+
+sc:affectedFacility
+    a owl:ObjectProperty ;
+    rdfs:label "affectedFacility" ;
+    rdfs:comment "Facility endpoint of an AffectsRelation. No domain/range axioms." .
+
+sc:leadTimeDays
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "leadTimeDays" ;
+    rdfs:comment """Optional production lead time in days. Absence means unknown,
+not zero. Integer representation matches the canonical model.""" .
+
+sc:quantity
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "quantity" ;
+    rdfs:comment """Required positive quantity on BOM and order-line relationships.
+Stored as xsd:double to preserve canonical floating-point quantity semantics.""" .
+
+sc:canonicalFactId
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "canonicalFactId" ;
+    rdfs:comment """Source fact_id copied from an accepted domain edge when present.
+Absence means the source graph did not store a fact_id. This is a source
+reference, not invented provenance.""" .

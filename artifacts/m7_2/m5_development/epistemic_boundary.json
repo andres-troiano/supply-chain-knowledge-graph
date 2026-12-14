@@ -1,0 +1,20 @@
+{
+  "world_id": "m5-development",
+  "source_uri": "bolt://127.0.0.1:7688",
+  "canonical_fact_nodes": 1620,
+  "accepted_domain_edges": 1598,
+  "canonical_facts_without_matching_domain_edge": 22,
+  "unbound_facts_exported_as_domain_triples": 0,
+  "prov_negates_fact_links": 9,
+  "negated_facts_that_also_have_accepted_domain_edges": 0,
+  "accepted_produces_edges_exported": 234,
+  "missing_lead_times_remaining_absent": 8,
+  "known_zero_lead_times": 0,
+  "relationship_fact_ids_preserved": 1598,
+  "notes": [
+    "Accepted RDF was generated from domain nodes and domain edges only.",
+    "CanonicalFact nodes without a corresponding accepted domain edge did not create accepted RDF relationships.",
+    "The live M5 graph contains negative provenance links, but none of those negated propositions currently also exist as accepted domain edges. Preservation of an accepted edge alongside a negative claim was exercised on the isolated test fixture in tests/integration/test_rdf_export.py.",
+    "Alternate AttributeFact values were not used as current accepted attribute values."
+  ]
+}

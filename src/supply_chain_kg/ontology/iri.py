@@ -36,6 +36,40 @@ def schema_term(local_name: str) -> URIRef:
     return SC[local_name]
 
 
+RELATION_PREDICATE_TOKENS: frozenset[str] = frozenset(
+    {"operates", "produces", "used_in", "required_by", "places", "affects"}
+)
+
+
+def relationship_iri(
+    world_id: str,
+    predicate: str,
+    subject_type: str,
+    subject_id: str,
+    object_type: str,
+    object_id: str,
+) -> URIRef:
+    """Mint a stable accepted-relationship IRI.
+
+    Identity depends on world, canonical predicate, and typed endpoint
+    identities. It does not depend on Neo4j internal IDs, attribute values,
+    export timestamps, or snapshot identifiers.
+    """
+    predicate_token = predicate.strip().lower().replace("-", "_")
+    if predicate_token not in RELATION_PREDICATE_TOKENS:
+        raise IriConstructionError(f"unsupported relationship predicate: {predicate!r}")
+    subject = individual_iri(world_id, subject_type, subject_id)
+    obj = individual_iri(world_id, object_type, object_id)
+    world = encode_iri_component(world_id)
+    return URIRef(
+        f"{INSTANCE_BASE}world/{world}/relation/{predicate_token}/"
+        f"{subject_type.strip().lower()}/{encode_iri_component(subject_id)}/"
+        f"{object_type.strip().lower()}/{encode_iri_component(object_id)}"
+    )
+    # subject/obj construction validates typed endpoint identities.
+    _ = (subject, obj)
+
+
 def individual_iri(world_id: str, entity_type: str, canonical_id: str) -> URIRef:
     """Mint a domain individual IRI.
 

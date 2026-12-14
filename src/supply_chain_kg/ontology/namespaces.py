@@ -9,8 +9,8 @@ from __future__ import annotations
 from rdflib import Namespace, URIRef
 
 ONTOLOGY_IRI = URIRef("https://supply-chain-kg.invalid/ontology")
-ONTOLOGY_VERSION_IRI = URIRef("https://supply-chain-kg.invalid/ontology/1.0.0")
-ONTOLOGY_VERSION = "1.0.0"
+ONTOLOGY_VERSION_IRI = URIRef("https://supply-chain-kg.invalid/ontology/1.1.0")
+ONTOLOGY_VERSION = "1.1.0"
 
 SC = Namespace("https://supply-chain-kg.invalid/ontology#")
 INSTANCE_BASE = "https://supply-chain-kg.invalid/"
@@ -24,6 +24,13 @@ DOMAIN_CLASS_NAMES: tuple[str, ...] = (
     "Customer",
     "Order",
     "Incident",
+    "AcceptedRelation",
+    "OperatesRelation",
+    "ProductionRelation",
+    "BOMRelation",
+    "OrderLineRelation",
+    "PlacesRelation",
+    "AffectsRelation",
 )
 
 DOMAIN_OBJECT_PROPERTY_NAMES: tuple[str, ...] = (
@@ -40,6 +47,18 @@ DOMAIN_OBJECT_PROPERTY_NAMES: tuple[str, ...] = (
     "hasProductionAssociation",
     "structurallyExposesOrder",
     "structurallyExposesCustomer",
+    "operatesSupplier",
+    "operatedFacility",
+    "productionFacility",
+    "producedItem",
+    "constituent",
+    "parentItem",
+    "orderedItem",
+    "orderingOrder",
+    "placingCustomer",
+    "placedOrder",
+    "affectingIncident",
+    "affectedFacility",
 )
 
 DOMAIN_DATATYPE_PROPERTY_NAMES: tuple[str, ...] = (
@@ -54,7 +73,12 @@ DOMAIN_DATATYPE_PROPERTY_NAMES: tuple[str, ...] = (
     "incidentStatus",
     "startDate",
     "description",
+    "leadTimeDays",
+    "quantity",
+    "canonicalFactId",
 )
+
+EXPORT_MAPPING_VERSION = "1.0.0"
 
 INSTANCE_ENTITY_TYPES: frozenset[str] = frozenset(
     {"supplier", "facility", "item", "customer", "order", "incident"}

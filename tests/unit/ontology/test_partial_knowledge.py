@@ -33,5 +33,11 @@ def test_known_dates_and_categories_are_preserved() -> None:
 
 def test_lead_time_and_quantity_are_not_facility_or_item_attributes() -> None:
     graph = load_ontology_graph()
-    assert (SC.leadTimeDays, None, None) not in graph
-    assert (SC.quantity, None, None) not in graph
+    from rdflib.namespace import RDFS
+
+    assert (SC.leadTimeDays, RDFS.domain, SC.Facility) not in graph
+    assert (SC.leadTimeDays, RDFS.domain, SC.Item) not in graph
+    assert (SC.quantity, RDFS.domain, SC.Facility) not in graph
+    assert (SC.quantity, RDFS.domain, SC.Item) not in graph
+    assert (SC.leadTimeDays, RDFS.range, None) in graph
+    assert (SC.quantity, RDFS.range, None) in graph

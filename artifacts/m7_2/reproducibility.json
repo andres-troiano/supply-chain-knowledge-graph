@@ -1,0 +1,30 @@
+{
+  "m1": {
+    "first_snapshot_id": "m1-accepted-1",
+    "second_snapshot_id": "m1-accepted-2",
+    "content_digest": "1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81",
+    "accepted_triple_count": 526,
+    "digest_stable_across_repeated_export": true,
+    "serialization_reload_equivalent": true,
+    "notes": "Snapshot identifiers differed. Entity and relationship IRIs and the accepted-content digest remained stable."
+  },
+  "m5_development": {
+    "first_snapshot_id": "m5-development-accepted-1",
+    "second_snapshot_id": "m5-development-accepted-2",
+    "content_digest": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4",
+    "accepted_triple_count": 13659,
+    "digest_stable_across_repeated_export": true,
+    "serialization_reload_equivalent": true,
+    "notes": "Repeated extraction from the unchanged isolated test graph produced the same accepted-content digest."
+  },
+  "guarantees_tested": [
+    "semantic graph content digest",
+    "serialization and reload equivalence",
+    "repeated extraction from an unchanged quiescent test graph"
+  ],
+  "guarantees_not_claimed": [
+    "byte-identical Turtle files",
+    "stronger snapshot isolation than a Neo4j read transaction",
+    "reproducible extraction while concurrent writers mutate the source graph"
+  ]
+}
