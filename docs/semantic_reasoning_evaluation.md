@@ -105,6 +105,8 @@ The operational SPARQL module implements Q1–Q7 with validated parameter bindin
 
 Zero-hop identity is expressed as a `canonicalId` join. In RDFLib 7.6.0, `BIND` or `FILTER` equality did not reliably constrain an endpoint that later patterns also bind. That engine behavior was observed during evaluation and corrected in the query construction. The initial M1 operational discrepancy is preserved under `artifacts/m7_3/initial_observed/`.
 
+A later review found that the `canonicalId` join alone could select another resource with the same identifier string. Canonical identifiers are unique per type within a world, not globally. The current query keeps the join and additionally requires `FILTER(sameTerm(start, end))`. Operational queries remain single-world scoped by `world_id`. The M7.3 artifacts were not rewritten. The correction and its regression tests are recorded with the later integrity-validation work.
+
 Comparison contracts distinguish core identities, associated attributes, aggregate counts, and witness paths. Q3 and Q5 enumerate explicit path witnesses. A set of reachable endpoints is not treated as equivalent to a set of paths.
 
 After the zero-hop correction, every attempted instance matched the independent reference for core answers and the evaluated attributes or paths.
@@ -239,7 +241,7 @@ Illustrative amortization uses `materialization_cost + n × materialized_query_c
 - Q7 distinct counting is a normalization over SPARQL production rows.
 - RDFLib evaluation is in-process. Cypher evaluation includes database, driver, and transport effects.
 - Extraction assumes an identified quiescent graph under Neo4j read-committed isolation.
-- SHACL validation, assertion export, and provenance ontology remain unimplemented.
+- Assertion export and a provenance ontology remain unimplemented. Offline SHACL validation is documented in `docs/semantic_validation.md`.
 - Timing observations are not required to be identical across runs. Semantic digests and set comparisons are the reproducibility criteria for answers.
 
 ## Architectural implications
@@ -248,4 +250,4 @@ The accepted RDF export can support exact domain inference and operational SPARQ
 
 Neo4j should remain the operational store. Offline reasoning and SPARQL are complementary inspection and evaluation surfaces. Detected incompatibilities must continue to fail closed before inferred knowledge is treated as validated.
 
-The next semantic step, if approved, is integrity validation of accepted graphs rather than further expansion of the operational query architecture.
+Integrity validation of accepted graphs is documented in `docs/semantic_validation.md`. Further operational query-architecture changes are not required by the reasoning evaluation.

@@ -1,0 +1,45 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+@prefix scsh: <https://supply-chain-kg.invalid/shapes/1.0.0#> .
+
+# Semantic integrity profile.
+# May be evaluated over G-explicit or over G-explicit plus domain inferences.
+# Inferred Organization membership, inverse properties, and transitive
+# dependence are permitted. Qualified-resource and closed-export checks are
+# intentionally absent because they describe the explicit export representation.
+
+scsh:SemanticOrganizationShape
+    a sh:NodeShape ;
+    sh:name "SEM-ORGANIZATION" ;
+    sh:targetClass sc:Organization ;
+    sh:not [ sh:class sc:Facility ] .
+
+scsh:SemanticLeadTimePlacementShape
+    a sh:NodeShape ;
+    sh:name "SEM-LEAD-PLACEMENT" ;
+    sh:targetSubjectsOf sc:leadTimeDays ;
+    sh:class sc:ProductionRelation ;
+    sh:property [
+        sh:path sc:leadTimeDays ;
+        sh:maxCount 1 ;
+        sh:datatype <http://www.w3.org/2001/XMLSchema#integer> ;
+        sh:minInclusive 0 ;
+    ] .
+
+scsh:SemanticQuantityPlacementShape
+    a sh:NodeShape ;
+    sh:name "SEM-QUANTITY-PLACEMENT" ;
+    sh:targetSubjectsOf sc:quantity ;
+    sh:or (
+        [ sh:class sc:BOMRelation ]
+        [ sh:class sc:OrderLineRelation ]
+    ) ;
+    sh:property [
+        sh:name "NUM-SEMANTIC-QUANTITY" ;
+        sh:path sc:quantity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype <http://www.w3.org/2001/XMLSchema#double> ;
+        sh:minExclusive 0 ;
+    ] .

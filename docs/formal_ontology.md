@@ -8,7 +8,7 @@ The ontology is designed to target the OWL 2 RL profile. That statement records 
 
 The operational graph already distinguishes accepted domain facts from documentary claims, computes structural exposure, and treats missing descriptive values as unknown. Those commitments were previously encoded in application models, Cypher, and promotion policy. A formal ontology makes a selected subset of the domain vocabulary and its logical consequences explicit, so that classification, inverse access, transitive dependence, and property-chain exposure can be inspected independently of Neo4j traversal.
 
-OWL is used for declarative domain semantics and selected logical consequences. Integrity validation of accepted graphs is reserved for a later SHACL layer. Application logic remains responsible for entity resolution, knowledge promotion, source authority, authorization, mutable operational state, closed-world counts and negation, bounded structural queries, and answer validation.
+OWL is used for declarative domain semantics and selected logical consequences. Integrity validation of accepted graphs is documented separately in `docs/semantic_validation.md`. Application logic remains responsible for entity resolution, knowledge promotion, source authority, authorization, mutable operational state, closed-world counts and negation, bounded structural queries, and answer validation.
 
 ## Architecture
 
@@ -226,12 +226,12 @@ Version `1.1.0` adds representation vocabulary only:
 - Endpoint properties for those resources
 - Datatype properties: `leadTimeDays` (`xsd:integer`), `quantity` (`xsd:double`), `canonicalFactId` (`xsd:string`)
 
-These additions do not introduce domain/range, inverse, chain, or transitivity axioms. Direct-property inference from version `1.0.0` is unchanged. Existing competency fixtures remain valid because they do not use the new terms. No SHACL shapes and no provenance ontology are added.
+These additions do not introduce domain/range, inverse, chain, or transitivity axioms. Direct-property inference from version `1.0.0` is unchanged. Existing competency fixtures remain valid because they do not use the new terms. Ontology version `1.1.0` does not itself add SHACL shapes or a provenance ontology. Offline SHACL shapes are maintained separately.
 
 ## Limitations
 
 - Accepted RDF export is documented separately and does not write inferred triples to Neo4j.
-- No SHACL validation.
+- Offline SHACL validation is documented in `docs/semantic_validation.md` and is not part of the ontology axioms.
 - No assertion or PROV-O ontology.
 - No complete consistency checking.
 - OWL 2 RL profile compliance is targeted, not formally verified.

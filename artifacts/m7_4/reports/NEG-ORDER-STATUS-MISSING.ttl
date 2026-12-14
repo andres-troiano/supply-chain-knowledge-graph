@@ -1,0 +1,20 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A> ;
+            sh:resultMessage "Less than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A>->sc:orderStatus" ;
+            sh:resultPath sc:orderStatus ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:datatype xsd:string ;
+                    sh:in ( "pending"^^xsd:string "completed"^^xsd:string "cancelled"^^xsd:string ) ;
+                    sh:maxCount 1 ;
+                    sh:minCount 1 ;
+                    sh:name "ENT-ORDER-STATUS" ;
+                    sh:path sc:orderStatus ] ] .
+

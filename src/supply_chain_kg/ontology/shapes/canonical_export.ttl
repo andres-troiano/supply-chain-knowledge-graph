@@ -1,0 +1,411 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+@prefix scsh: <https://supply-chain-kg.invalid/shapes/1.0.0#> .
+
+# Canonical export integrity profile.
+# Target: G-explicit before reasoning.
+# Closed shapes are scoped to this profile only.
+
+scsh:CanonicalSupplierShape
+    a sh:NodeShape ;
+    sh:name "EXPORT-SUPPLIER-TYPE" ;
+    sh:targetClass sc:Supplier ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Supplier ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:canonicalId ] ;
+    sh:property [ sh:path sc:name ] ;
+    sh:property [ sh:path sc:operates ] .
+
+scsh:CanonicalCustomerShape
+    a sh:NodeShape ;
+    sh:name "EXPORT-CUSTOMER-TYPE" ;
+    sh:targetClass sc:Customer ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Customer ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:canonicalId ] ;
+    sh:property [ sh:path sc:name ] ;
+    sh:property [ sh:path sc:places ] .
+
+scsh:CanonicalFacilityShape
+    a sh:NodeShape ;
+    sh:name "EXPORT-FACILITY-TYPE" ;
+    sh:targetClass sc:Facility ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Facility ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:canonicalId ] ;
+    sh:property [ sh:path sc:name ] ;
+    sh:property [ sh:path sc:country ] ;
+    sh:property [ sh:path sc:city ] ;
+    sh:property [ sh:path sc:produces ] .
+
+scsh:CanonicalItemShape
+    a sh:NodeShape ;
+    sh:name "EXPORT-ITEM-TYPE" ;
+    sh:targetClass sc:Item ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Item ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:canonicalId ] ;
+    sh:property [ sh:path sc:name ] ;
+    sh:property [ sh:path sc:category ] ;
+    sh:property [ sh:path sc:usedIn ] ;
+    sh:property [ sh:path sc:requiredBy ] .
+
+scsh:CanonicalOrderShape
+    a sh:NodeShape ;
+    sh:name "EXPORT-ORDER-TYPE" ;
+    sh:targetClass sc:Order ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Order ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:canonicalId ] ;
+    sh:property [ sh:path sc:orderStatus ] ;
+    sh:property [ sh:path sc:dueDate ] .
+
+scsh:CanonicalIncidentShape
+    a sh:NodeShape ;
+    sh:name "EXPORT-INCIDENT-TYPE" ;
+    sh:targetClass sc:Incident ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Incident ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:canonicalId ] ;
+    sh:property [ sh:path sc:incidentType ] ;
+    sh:property [ sh:path sc:incidentStatus ] ;
+    sh:property [ sh:path sc:startDate ] ;
+    sh:property [ sh:path sc:description ] ;
+    sh:property [ sh:path sc:affects ] .
+
+scsh:ExplicitOperatesSubjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetSubjectsOf sc:operates ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Supplier ; sh:minCount 1 ] .
+
+scsh:ExplicitOperatesObjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetObjectsOf sc:operates ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Facility ; sh:minCount 1 ] .
+
+scsh:ExplicitProducesSubjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetSubjectsOf sc:produces ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Facility ; sh:minCount 1 ] .
+
+scsh:ExplicitProducesObjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetObjectsOf sc:produces ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Item ; sh:minCount 1 ] .
+
+scsh:ExplicitUsedInSubjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetSubjectsOf sc:usedIn ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Item ; sh:minCount 1 ] .
+
+scsh:ExplicitUsedInObjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetObjectsOf sc:usedIn ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Item ; sh:minCount 1 ] .
+
+scsh:ExplicitRequiredBySubjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetSubjectsOf sc:requiredBy ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Item ; sh:minCount 1 ] .
+
+scsh:ExplicitRequiredByObjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetObjectsOf sc:requiredBy ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Order ; sh:minCount 1 ] .
+
+scsh:ExplicitPlacesSubjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetSubjectsOf sc:places ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Customer ; sh:minCount 1 ] .
+
+scsh:ExplicitPlacesObjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetObjectsOf sc:places ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Order ; sh:minCount 1 ] .
+
+scsh:ExplicitAffectsSubjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetSubjectsOf sc:affects ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Incident ; sh:minCount 1 ] .
+
+scsh:ExplicitAffectsObjectType
+    a sh:NodeShape ;
+    sh:name "EXPORT-EXPLICIT-TYPE" ;
+    sh:targetObjectsOf sc:affects ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:Facility ; sh:minCount 1 ] .
+
+scsh:NoDerivedExportShape
+    a sh:NodeShape ;
+    sh:name "EXPORT-NO-DERIVED" ;
+    sh:targetSubjectsOf rdf:type ;
+    sh:sparql [
+        sh:name "EXPORT-NO-DERIVED" ;
+        sh:message "Canonical export must not contain derived ontology predicates or Organization types." ;
+        sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            SELECT $this WHERE {
+              {
+                $this a sc:Organization .
+              } UNION {
+                $this sc:producedBy ?o .
+              } UNION {
+                $this sc:hasConstituent ?o .
+              } UNION {
+                $this sc:placedBy ?o .
+              } UNION {
+                $this sc:usedInTransitively ?o .
+              } UNION {
+                $this sc:hasProductionAssociation ?o .
+              } UNION {
+                $this sc:structurallyExposesOrder ?o .
+              } UNION {
+                $this sc:structurallyExposesCustomer ?o .
+              }
+            }
+        """ ;
+    ] .
+
+scsh:ProductionRelationShape
+    a sh:NodeShape ;
+    sh:name "QUAL-PRODUCTION" ;
+    sh:targetClass sc:ProductionRelation ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:AcceptedRelation ] ;
+    sh:property [
+        sh:path sc:productionFacility ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Facility ; sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path sc:producedItem ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Item ; sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:name "NUM-LEAD-TIME" ;
+        sh:path sc:leadTimeDays ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+    ] ;
+    sh:property [ sh:path sc:canonicalFactId ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:productionFacility ] ;
+    sh:property [ sh:path sc:producedItem ] ;
+    sh:property [ sh:path sc:leadTimeDays ] ;
+    sh:property [ sh:path sc:canonicalFactId ] .
+
+scsh:BOMRelationShape
+    a sh:NodeShape ;
+    sh:name "QUAL-BOM" ;
+    sh:targetClass sc:BOMRelation ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:AcceptedRelation ] ;
+    sh:property [ sh:path sc:constituent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Item ] ;
+    sh:property [ sh:path sc:parentItem ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Item ] ;
+    sh:property [
+        sh:name "NUM-BOM-QUANTITY" ;
+        sh:path sc:quantity ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:double ;
+        sh:minExclusive 0 ;
+    ] ;
+    sh:property [ sh:path sc:canonicalFactId ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:constituent ] ;
+    sh:property [ sh:path sc:parentItem ] ;
+    sh:property [ sh:path sc:quantity ] ;
+    sh:property [ sh:path sc:canonicalFactId ] .
+
+scsh:OrderLineRelationShape
+    a sh:NodeShape ;
+    sh:name "QUAL-ORDER-LINE" ;
+    sh:targetClass sc:OrderLineRelation ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:AcceptedRelation ] ;
+    sh:property [ sh:path sc:orderedItem ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Item ] ;
+    sh:property [ sh:path sc:orderingOrder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Order ] ;
+    sh:property [
+        sh:name "NUM-ORDER-QUANTITY" ;
+        sh:path sc:quantity ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:double ;
+        sh:minExclusive 0 ;
+    ] ;
+    sh:property [ sh:path sc:canonicalFactId ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:orderedItem ] ;
+    sh:property [ sh:path sc:orderingOrder ] ;
+    sh:property [ sh:path sc:quantity ] ;
+    sh:property [ sh:path sc:canonicalFactId ] .
+
+scsh:OperatesRelationShape
+    a sh:NodeShape ;
+    sh:name "QUAL-OPERATES" ;
+    sh:targetClass sc:OperatesRelation ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:AcceptedRelation ] ;
+    sh:property [ sh:path sc:operatesSupplier ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Supplier ] ;
+    sh:property [ sh:path sc:operatedFacility ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Facility ] ;
+    sh:property [ sh:path sc:canonicalFactId ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:operatesSupplier ] ;
+    sh:property [ sh:path sc:operatedFacility ] ;
+    sh:property [ sh:path sc:canonicalFactId ] .
+
+scsh:PlacesRelationShape
+    a sh:NodeShape ;
+    sh:name "QUAL-PLACES" ;
+    sh:targetClass sc:PlacesRelation ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:AcceptedRelation ] ;
+    sh:property [ sh:path sc:placingCustomer ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Customer ] ;
+    sh:property [ sh:path sc:placedOrder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Order ] ;
+    sh:property [ sh:path sc:canonicalFactId ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:placingCustomer ] ;
+    sh:property [ sh:path sc:placedOrder ] ;
+    sh:property [ sh:path sc:canonicalFactId ] .
+
+scsh:AffectsRelationShape
+    a sh:NodeShape ;
+    sh:name "QUAL-AFFECTS" ;
+    sh:targetClass sc:AffectsRelation ;
+    sh:property [ sh:path rdf:type ; sh:hasValue sc:AcceptedRelation ] ;
+    sh:property [ sh:path sc:affectingIncident ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Incident ] ;
+    sh:property [ sh:path sc:affectedFacility ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sc:Facility ] ;
+    sh:property [ sh:path sc:canonicalFactId ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path sc:affectingIncident ] ;
+    sh:property [ sh:path sc:affectedFacility ] ;
+    sh:property [ sh:path sc:canonicalFactId ] .
+
+scsh:DirectQualifiedCorrespondenceShape
+    a sh:NodeShape ;
+    sh:name "QUAL-CORRESPONDENCE" ;
+    sh:targetSubjectsOf rdf:type ;
+    sh:sparql [
+        sh:name "QUAL-CORRESPONDENCE" ;
+        sh:message "Direct canonical relationship and qualified resource disagree or are incomplete." ;
+        sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            SELECT $this WHERE {
+              {
+                $this sc:operates ?facility .
+                FILTER NOT EXISTS {
+                  ?rel a sc:OperatesRelation ;
+                       sc:operatesSupplier $this ;
+                       sc:operatedFacility ?facility .
+                }
+              } UNION {
+                $this sc:produces ?item .
+                FILTER NOT EXISTS {
+                  ?rel a sc:ProductionRelation ;
+                       sc:productionFacility $this ;
+                       sc:producedItem ?item .
+                }
+              } UNION {
+                $this sc:usedIn ?parent .
+                FILTER NOT EXISTS {
+                  ?rel a sc:BOMRelation ;
+                       sc:constituent $this ;
+                       sc:parentItem ?parent .
+                }
+              } UNION {
+                $this sc:requiredBy ?order .
+                FILTER NOT EXISTS {
+                  ?rel a sc:OrderLineRelation ;
+                       sc:orderedItem $this ;
+                       sc:orderingOrder ?order .
+                }
+              } UNION {
+                $this sc:places ?order .
+                FILTER NOT EXISTS {
+                  ?rel a sc:PlacesRelation ;
+                       sc:placingCustomer $this ;
+                       sc:placedOrder ?order .
+                }
+              } UNION {
+                $this sc:affects ?facility .
+                FILTER NOT EXISTS {
+                  ?rel a sc:AffectsRelation ;
+                       sc:affectingIncident $this ;
+                       sc:affectedFacility ?facility .
+                }
+              } UNION {
+                $this a sc:OperatesRelation ;
+                      sc:operatesSupplier ?supplier ;
+                      sc:operatedFacility ?facility .
+                FILTER NOT EXISTS { ?supplier sc:operates ?facility }
+              } UNION {
+                $this a sc:ProductionRelation ;
+                      sc:productionFacility ?facility ;
+                      sc:producedItem ?item .
+                FILTER NOT EXISTS { ?facility sc:produces ?item }
+              } UNION {
+                $this a sc:BOMRelation ;
+                      sc:constituent ?item ;
+                      sc:parentItem ?parent .
+                FILTER NOT EXISTS { ?item sc:usedIn ?parent }
+              } UNION {
+                $this a sc:OrderLineRelation ;
+                      sc:orderedItem ?item ;
+                      sc:orderingOrder ?order .
+                FILTER NOT EXISTS { ?item sc:requiredBy ?order }
+              } UNION {
+                $this a sc:PlacesRelation ;
+                      sc:placingCustomer ?customer ;
+                      sc:placedOrder ?order .
+                FILTER NOT EXISTS { ?customer sc:places ?order }
+              } UNION {
+                $this a sc:AffectsRelation ;
+                      sc:affectingIncident ?incident ;
+                      sc:affectedFacility ?facility .
+                FILTER NOT EXISTS { ?incident sc:affects ?facility }
+              } UNION {
+                $this a sc:ProductionRelation ;
+                      sc:productionFacility ?facility ;
+                      sc:producedItem ?item .
+                ?other a sc:ProductionRelation ;
+                       sc:productionFacility ?facility ;
+                       sc:producedItem ?item .
+                FILTER(?this != ?other)
+              }
+            }
+        """ ;
+    ] .
+
+scsh:AttributePlacementShape
+    a sh:NodeShape ;
+    sh:name "QUAL-ATTRIBUTE-PLACEMENT" ;
+    sh:targetSubjectsOf sc:leadTimeDays ;
+    sh:class sc:ProductionRelation .
+
+scsh:QuantityPlacementShape
+    a sh:NodeShape ;
+    sh:name "QUAL-QUANTITY-PLACEMENT" ;
+    sh:targetSubjectsOf sc:quantity ;
+    sh:or (
+        [ sh:class sc:BOMRelation ]
+        [ sh:class sc:OrderLineRelation ]
+    ) .

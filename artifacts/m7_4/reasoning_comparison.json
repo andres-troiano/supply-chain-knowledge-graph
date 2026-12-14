@@ -1,0 +1,910 @@
+{
+  "missing_required_status": {
+    "shacl_before": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "ENT-ORDER-STATUS"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "ENT-ORDER-STATUS",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A",
+          "result_path": "https://supply-chain-kg.invalid/ontology#orderStatus",
+          "constraint_component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "source_shape": "n8a40cc3bfc664a76a3fc1245b4fa154bb15",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "Less than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A>->sc:orderStatus"
+        }
+      ],
+      "error": null
+    },
+    "canonical_export": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "canonical_export",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "ENT-ORDER-STATUS"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "ENT-ORDER-STATUS",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A",
+          "result_path": "https://supply-chain-kg.invalid/ontology#orderStatus",
+          "constraint_component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "source_shape": "nd1db0f6ed3b64a74858a2f7ef8eb2b8eb15",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "Less than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A>->sc:orderStatus"
+        }
+      ],
+      "error": null
+    },
+    "reasoning_incompatible": false,
+    "diagnostic_messages": [],
+    "inferred_domain_count": 11,
+    "inferred_contains_order_status": false,
+    "inferred_contains_lead_time": false,
+    "inferred_facility_type": false,
+    "inferred_self_transitive": false,
+    "post_reasoning_blocked": false,
+    "shacl_after": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "ENT-ORDER-STATUS"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "ENT-ORDER-STATUS",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A",
+          "result_path": "https://supply-chain-kg.invalid/ontology#orderStatus",
+          "constraint_component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "source_shape": "nd261db929ed846ccae09822b9578b515b15",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "Less than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A>->sc:orderStatus"
+        }
+      ],
+      "error": null
+    },
+    "focus_before": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A"
+    ],
+    "focus_after": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/order/ORD-A"
+    ],
+    "expected_incompatible": false,
+    "explicit_unchanged": true,
+    "condition_d": "executed"
+  },
+  "inferable_endpoint_type": {
+    "shacl_before": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "CARD-INCIDENT-FACILITIES",
+        "TYPE-AFFECTS-OBJECT",
+        "TYPE-OPERATES-OBJECT",
+        "TYPE-PRODUCES-SUBJECT"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/incident/INC-A"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "CARD-INCIDENT-FACILITIES",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/incident/INC-A",
+          "result_path": "https://supply-chain-kg.invalid/ontology#affects",
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "nd66037565bb44db7a0e9e8576712869ab35",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "TYPE-AFFECTS-OBJECT",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#AffectsObjectShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "TYPE-OPERATES-OBJECT",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#OperatesObjectShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "TYPE-PRODUCES-SUBJECT",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#ProducesSubjectShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        }
+      ],
+      "error": null
+    },
+    "canonical_export": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "canonical_export",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "CARD-INCIDENT-FACILITIES",
+        "EXPORT-EXPLICIT-TYPE",
+        "QUAL-AFFECTS",
+        "QUAL-OPERATES",
+        "QUAL-PRODUCTION",
+        "TYPE-AFFECTS-OBJECT",
+        "TYPE-OPERATES-OBJECT",
+        "TYPE-PRODUCES-SUBJECT"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/incident/INC-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/relation/affects/incident/INC-A/facility/FAC-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/relation/operates/supplier/SUP-A/facility/FAC-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/relation/produces/facility/FAC-A/item/ITM-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/relation/produces/facility/FAC-A/item/ITM-B"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "CARD-INCIDENT-FACILITIES",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/incident/INC-A",
+          "result_path": "https://supply-chain-kg.invalid/ontology#affects",
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "n0846527b930847ad86af2dffdf222aa7b35",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "EXPORT-EXPLICIT-TYPE",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "constraint_component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b49",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "Less than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A>->rdf:type"
+        },
+        {
+          "constraint_id": "EXPORT-EXPLICIT-TYPE",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "constraint_component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b39",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "Less than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A>->rdf:type"
+        },
+        {
+          "constraint_id": "EXPORT-EXPLICIT-TYPE",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "constraint_component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b40",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "Less than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A>->rdf:type"
+        },
+        {
+          "constraint_id": "EXPORT-EXPLICIT-TYPE",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "constraint_component": "http://www.w3.org/ns/shacl#HasValueConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b49",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "Node <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A>->rdf:type does not contain a value in the set: ['sc:Facility']"
+        },
+        {
+          "constraint_id": "EXPORT-EXPLICIT-TYPE",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "constraint_component": "http://www.w3.org/ns/shacl#HasValueConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b39",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "Node <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A>->rdf:type does not contain a value in the set: ['sc:Facility']"
+        },
+        {
+          "constraint_id": "EXPORT-EXPLICIT-TYPE",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "constraint_component": "http://www.w3.org/ns/shacl#HasValueConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b40",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "Node <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A>->rdf:type does not contain a value in the set: ['sc:Facility']"
+        },
+        {
+          "constraint_id": "QUAL-AFFECTS",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/relation/affects/incident/INC-A/facility/FAC-A",
+          "result_path": "https://supply-chain-kg.invalid/ontology#affectedFacility",
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b99",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "QUAL-OPERATES",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/relation/operates/supplier/SUP-A/facility/FAC-A",
+          "result_path": "https://supply-chain-kg.invalid/ontology#operatedFacility",
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b83",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "QUAL-PRODUCTION",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/relation/produces/facility/FAC-A/item/ITM-A",
+          "result_path": "https://supply-chain-kg.invalid/ontology#productionFacility",
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b52",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "QUAL-PRODUCTION",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/relation/produces/facility/FAC-A/item/ITM-B",
+          "result_path": "https://supply-chain-kg.invalid/ontology#productionFacility",
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "nff9ad260dd7d48c2b884d7301349f1f2b52",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "TYPE-AFFECTS-OBJECT",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#AffectsObjectShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "TYPE-OPERATES-OBJECT",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#OperatesObjectShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        },
+        {
+          "constraint_id": "TYPE-PRODUCES-SUBJECT",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#ClassConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#ProducesSubjectShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Value does not have class sc:Facility"
+        }
+      ],
+      "error": null
+    },
+    "reasoning_incompatible": false,
+    "diagnostic_messages": [],
+    "inferred_domain_count": 12,
+    "inferred_contains_order_status": false,
+    "inferred_contains_lead_time": false,
+    "inferred_facility_type": true,
+    "inferred_self_transitive": false,
+    "post_reasoning_blocked": false,
+    "shacl_after": {
+      "status": "conforming",
+      "conforms": true,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [],
+      "focus_nodes": [],
+      "diagnostics": [],
+      "error": null
+    },
+    "focus_before": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+      "https://supply-chain-kg.invalid/world/fixture-tiny/incident/INC-A"
+    ],
+    "focus_after": [],
+    "expected_incompatible": false,
+    "explicit_unchanged": true,
+    "condition_d": "executed"
+  },
+  "organization_facility_disjoint": {
+    "shacl_before": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "LOGIC-ORG-FACILITY-DISJOINT",
+        "SEM-ORGANIZATION"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "LOGIC-ORG-FACILITY-DISJOINT",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#NotConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#DisjointOrganizationFacilityShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Node <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A> must not conform to shape [ sh:class sc:Organization ]"
+        },
+        {
+          "constraint_id": "SEM-ORGANIZATION",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#NotConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#SemanticOrganizationShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Node <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A> must not conform to shape [ sh:class sc:Facility ]"
+        }
+      ],
+      "error": null
+    },
+    "canonical_export": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "canonical_export",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "EXPORT-NO-DERIVED",
+        "LOGIC-ORG-FACILITY-DISJOINT"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "EXPORT-NO-DERIVED",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#NoDerivedExportShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Canonical export must not contain derived ontology predicates or Organization types."
+        },
+        {
+          "constraint_id": "LOGIC-ORG-FACILITY-DISJOINT",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#NotConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#DisjointOrganizationFacilityShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "message": "Node <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A> must not conform to shape [ sh:class sc:Organization ]"
+        }
+      ],
+      "error": null
+    },
+    "reasoning_incompatible": true,
+    "diagnostic_messages": [
+      "Disjoint classes https://supply-chain-kg.invalid/ontology#Facility and https://supply-chain-kg.invalid/ontology#Organization have a common individual https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A"
+    ],
+    "inferred_domain_count": 11,
+    "inferred_contains_order_status": false,
+    "inferred_contains_lead_time": false,
+    "inferred_facility_type": false,
+    "inferred_self_transitive": false,
+    "post_reasoning_blocked": true,
+    "shacl_after": null,
+    "focus_before": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A"
+    ],
+    "focus_after": null,
+    "expected_incompatible": true,
+    "explicit_unchanged": true,
+    "condition_d": "blocked_by_incompatibility"
+  },
+  "multiple_operators": {
+    "shacl_before": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "CARD-FACILITY-OPERATOR"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "CARD-FACILITY-OPERATOR",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": "n484888e641bb4543a077395679775652b8",
+          "constraint_component": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent",
+          "source_shape": "n484888e641bb4543a077395679775652b7",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "More than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A>->[ sh:inversePath sc:operates ]"
+        }
+      ],
+      "error": null
+    },
+    "canonical_export": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "canonical_export",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "CARD-FACILITY-OPERATOR",
+        "QUAL-CORRESPONDENCE"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/supplier/SUP-B"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "CARD-FACILITY-OPERATOR",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": "n7437501247d947739437b3e0cefda700b8",
+          "constraint_component": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent",
+          "source_shape": "n7437501247d947739437b3e0cefda700b7",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "More than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A>->[ sh:inversePath sc:operates ]"
+        },
+        {
+          "constraint_id": "QUAL-CORRESPONDENCE",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/supplier/SUP-B",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#DirectQualifiedCorrespondenceShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/supplier/SUP-B",
+          "message": "Direct canonical relationship and qualified resource disagree or are incomplete."
+        }
+      ],
+      "error": null
+    },
+    "reasoning_incompatible": false,
+    "diagnostic_messages": [],
+    "inferred_domain_count": 14,
+    "inferred_contains_order_status": false,
+    "inferred_contains_lead_time": false,
+    "inferred_facility_type": false,
+    "inferred_self_transitive": false,
+    "post_reasoning_blocked": false,
+    "shacl_after": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "CARD-FACILITY-OPERATOR"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "CARD-FACILITY-OPERATOR",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A",
+          "result_path": "nc7c379b164a8405ca489b69fe62c071eb8",
+          "constraint_component": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent",
+          "source_shape": "nc7c379b164a8405ca489b69fe62c071eb7",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": null,
+          "message": "More than 1 values on <https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A>->[ sh:inversePath sc:operates ]"
+        }
+      ],
+      "error": null
+    },
+    "focus_before": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A"
+    ],
+    "focus_after": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/facility/FAC-A"
+    ],
+    "expected_incompatible": false,
+    "explicit_unchanged": true,
+    "condition_d": "executed"
+  },
+  "partial_lead_time": {
+    "shacl_before": {
+      "status": "conforming",
+      "conforms": true,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [],
+      "focus_nodes": [],
+      "diagnostics": [],
+      "error": null
+    },
+    "canonical_export": {
+      "status": "conforming",
+      "conforms": true,
+      "profile": "canonical_export",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [],
+      "focus_nodes": [],
+      "diagnostics": [],
+      "error": null
+    },
+    "reasoning_incompatible": false,
+    "diagnostic_messages": [],
+    "inferred_domain_count": 11,
+    "inferred_contains_order_status": false,
+    "inferred_contains_lead_time": false,
+    "inferred_facility_type": false,
+    "inferred_self_transitive": false,
+    "post_reasoning_blocked": false,
+    "shacl_after": {
+      "status": "conforming",
+      "conforms": true,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [],
+      "focus_nodes": [],
+      "diagnostics": [],
+      "error": null
+    },
+    "focus_before": [],
+    "focus_after": [],
+    "expected_incompatible": false,
+    "explicit_unchanged": true,
+    "condition_d": "executed"
+  },
+  "cyclic_bom": {
+    "shacl_before": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "BOM-ACYCLIC"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "BOM-ACYCLIC",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#BomCycleShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+          "message": "Direct usedIn graph contains a cycle."
+        },
+        {
+          "constraint_id": "BOM-ACYCLIC",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#BomCycleShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B",
+          "message": "Direct usedIn graph contains a cycle."
+        }
+      ],
+      "error": null
+    },
+    "canonical_export": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "canonical_export",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "BOM-ACYCLIC",
+        "QUAL-CORRESPONDENCE"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "BOM-ACYCLIC",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#BomCycleShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+          "message": "Direct usedIn graph contains a cycle."
+        },
+        {
+          "constraint_id": "BOM-ACYCLIC",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#BomCycleShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B",
+          "message": "Direct usedIn graph contains a cycle."
+        },
+        {
+          "constraint_id": "QUAL-CORRESPONDENCE",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#DirectQualifiedCorrespondenceShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B",
+          "message": "Direct canonical relationship and qualified resource disagree or are incomplete."
+        }
+      ],
+      "error": null
+    },
+    "reasoning_incompatible": false,
+    "diagnostic_messages": [],
+    "inferred_domain_count": 15,
+    "inferred_contains_order_status": false,
+    "inferred_contains_lead_time": false,
+    "inferred_facility_type": false,
+    "inferred_self_transitive": true,
+    "post_reasoning_blocked": false,
+    "shacl_after": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "BOM-ACYCLIC"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+        "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "BOM-ACYCLIC",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#BomCycleShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+          "message": "Direct usedIn graph contains a cycle."
+        },
+        {
+          "constraint_id": "BOM-ACYCLIC",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#BomCycleShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B",
+          "message": "Direct usedIn graph contains a cycle."
+        }
+      ],
+      "error": null
+    },
+    "focus_before": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+      "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B"
+    ],
+    "focus_after": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A",
+      "https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B"
+    ],
+    "expected_incompatible": false,
+    "explicit_unchanged": true,
+    "condition_d": "executed"
+  },
+  "negative_quantity": {
+    "shacl_before": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "NUM-SEMANTIC-QUANTITY"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/relation/used_in/item/ITM-A/item/ITM-B"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "NUM-SEMANTIC-QUANTITY",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/relation/used_in/item/ITM-A/item/ITM-B",
+          "result_path": "https://supply-chain-kg.invalid/ontology#quantity",
+          "constraint_component": "http://www.w3.org/ns/shacl#MinExclusiveConstraintComponent",
+          "source_shape": "nd6bb8c9132f94142987b4a3288ba1b62b7",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "-2.0",
+          "message": "Value is not > Literal(\"0\", datatype=xsd:integer)"
+        }
+      ],
+      "error": null
+    },
+    "canonical_export": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "canonical_export",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "NUM-BOM-QUANTITY"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/relation/used_in/item/ITM-A/item/ITM-B"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "NUM-BOM-QUANTITY",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/relation/used_in/item/ITM-A/item/ITM-B",
+          "result_path": "https://supply-chain-kg.invalid/ontology#quantity",
+          "constraint_component": "http://www.w3.org/ns/shacl#MinExclusiveConstraintComponent",
+          "source_shape": "n1d79a5fb17aa4c39b60038516252def3b64",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "-2.0",
+          "message": "Value is not > Literal(\"0\", datatype=xsd:integer)"
+        }
+      ],
+      "error": null
+    },
+    "reasoning_incompatible": false,
+    "diagnostic_messages": [],
+    "inferred_domain_count": 11,
+    "inferred_contains_order_status": false,
+    "inferred_contains_lead_time": false,
+    "inferred_facility_type": false,
+    "inferred_self_transitive": false,
+    "post_reasoning_blocked": false,
+    "shacl_after": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "NUM-SEMANTIC-QUANTITY"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/relation/used_in/item/ITM-A/item/ITM-B"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "NUM-SEMANTIC-QUANTITY",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/relation/used_in/item/ITM-A/item/ITM-B",
+          "result_path": "https://supply-chain-kg.invalid/ontology#quantity",
+          "constraint_component": "http://www.w3.org/ns/shacl#MinExclusiveConstraintComponent",
+          "source_shape": "n21c60ba693c749f6ae39af7fb051e368b7",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "-2.0",
+          "message": "Value is not > Literal(\"0\", datatype=xsd:integer)"
+        }
+      ],
+      "error": null
+    },
+    "focus_before": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/relation/used_in/item/ITM-A/item/ITM-B"
+    ],
+    "focus_after": [
+      "https://supply-chain-kg.invalid/world/fixture-tiny/relation/used_in/item/ITM-A/item/ITM-B"
+    ],
+    "expected_incompatible": false,
+    "explicit_unchanged": true,
+    "condition_d": "executed"
+  },
+  "broken_qualified_representation": {
+    "shacl_before": {
+      "status": "conforming",
+      "conforms": true,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [],
+      "focus_nodes": [],
+      "diagnostics": [],
+      "error": null
+    },
+    "canonical_export": {
+      "status": "nonconforming",
+      "conforms": false,
+      "profile": "canonical_export",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [
+        "QUAL-CORRESPONDENCE"
+      ],
+      "focus_nodes": [
+        "https://supply-chain-kg.invalid/world/fixture-tiny/relation/produces/facility/FAC-A/item/ITM-A"
+      ],
+      "diagnostics": [
+        {
+          "constraint_id": "QUAL-CORRESPONDENCE",
+          "focus_node": "https://supply-chain-kg.invalid/world/fixture-tiny/relation/produces/facility/FAC-A/item/ITM-A",
+          "result_path": null,
+          "constraint_component": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+          "source_shape": "https://supply-chain-kg.invalid/shapes/1.0.0#DirectQualifiedCorrespondenceShape",
+          "severity": "http://www.w3.org/ns/shacl#Violation",
+          "value": "https://supply-chain-kg.invalid/world/fixture-tiny/relation/produces/facility/FAC-A/item/ITM-A",
+          "message": "Direct canonical relationship and qualified resource disagree or are incomplete."
+        }
+      ],
+      "error": null
+    },
+    "reasoning_incompatible": false,
+    "diagnostic_messages": [],
+    "inferred_domain_count": 9,
+    "inferred_contains_order_status": false,
+    "inferred_contains_lead_time": false,
+    "inferred_facility_type": false,
+    "inferred_self_transitive": false,
+    "post_reasoning_blocked": false,
+    "shacl_after": {
+      "status": "conforming",
+      "conforms": true,
+      "profile": "semantic",
+      "shapes_version": "1.0.0",
+      "inference": "none",
+      "constraint_ids": [],
+      "focus_nodes": [],
+      "diagnostics": [],
+      "error": null
+    },
+    "focus_before": [],
+    "focus_after": [],
+    "expected_incompatible": false,
+    "explicit_unchanged": true,
+    "condition_d": "executed"
+  }
+}

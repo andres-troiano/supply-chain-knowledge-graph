@@ -1,0 +1,31 @@
+@prefix scsh: <https://supply-chain-kg.invalid/shapes/1.0.0#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <https://supply-chain-kg.invalid/world/fixture-tiny/relation/used_in/item/ITM-A/item/ITM-B> ;
+            sh:resultMessage "Quantity must be a finite numeric value." ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "Quantity must be a finite numeric value." ;
+                    sh:name "NUM-QUANTITY-FINITE" ;
+                    sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            SELECT $this ?value WHERE {
+              $this sc:quantity ?value .
+              FILTER(
+                !isLiteral(?value) ||
+                datatype(?value) != xsd:double ||
+                !isNumeric(?value) ||
+                ?value != ?value ||
+                ?value > 1.0e308 ||
+                ?value < -1.0e308
+              )
+            }
+        """ ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape scsh:FiniteQuantityShape ;
+            sh:value "INF"^^xsd:double ] .
+

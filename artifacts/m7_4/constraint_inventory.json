@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ENT-ORDER-STATUS",
+    "interpretation": "Order status is required and controlled",
+    "implementation": "OrderRecord.status",
+    "scope": "record and dataset load",
+    "shacl": "Core sh:in",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "Neo4j does not continuously enforce this"
+  },
+  {
+    "id": "VOCAB-ITEM-CATEGORY",
+    "interpretation": "Item category vocabulary",
+    "implementation": "ItemCategory",
+    "scope": "record validation",
+    "shacl": "Core sh:in",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "vocabulary duplicated unless drift test holds"
+  },
+  {
+    "id": "NUM-BOM-QUANTITY",
+    "interpretation": "Positive BOM quantity",
+    "implementation": "UsedInRecord.quantity gt=0",
+    "scope": "record validation",
+    "shacl": "Core datatype and minExclusive",
+    "profile": "canonical",
+    "missing": "invalid",
+    "limitation": "Pydantic does not document a finite-value check"
+  },
+  {
+    "id": "NUM-LEAD-TIME",
+    "interpretation": "Known lead time is a non-negative integer",
+    "implementation": "ProducesRecord.lead_time_days",
+    "scope": "record validation",
+    "shacl": "Core datatype and minInclusive",
+    "profile": "canonical",
+    "missing": "valid unknown",
+    "limitation": "zero remains valid"
+  },
+  {
+    "id": "NUM-QUANTITY-FINITE",
+    "interpretation": "Quantity must be finite",
+    "implementation": "not explicitly enforced by Pydantic Field(gt=0)",
+    "scope": "not continuously enforced",
+    "shacl": "SPARQL",
+    "profile": "shared",
+    "missing": "invalid if non-finite present",
+    "limitation": "procedural validator currently accepts infinity"
+  },
+  {
+    "id": "TYPE-PRODUCES-SUBJECT",
+    "interpretation": "produces subject is a Facility",
+    "implementation": "ingestion labels",
+    "scope": "ingest",
+    "shacl": "targetSubjectsOf and sh:class",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "OWL domain infers type rather than validating explicit export type"
+  },
+  {
+    "id": "CARD-FACILITY-OPERATOR",
+    "interpretation": "Facility has exactly one operator",
+    "implementation": "FacilityRecord.supplier_id and ingest ownership guard",
+    "scope": "incoming dataset and ingest conflict check",
+    "shacl": "inverse path cardinality",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "not an OWL functional property"
+  },
+  {
+    "id": "CARD-ORDER-CUSTOMER",
+    "interpretation": "Order has exactly one customer",
+    "implementation": "OrderRecord.customer_id",
+    "scope": "record model",
+    "shacl": "inverse places cardinality",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "graph write path separately rejects ownership conflicts"
+  },
+  {
+    "id": "CARD-ORDER-ITEMS",
+    "interpretation": "Order has at least one item",
+    "implementation": "validate_dataset order_without_items",
+    "scope": "incoming dataset",
+    "shacl": "inverse requiredBy minCount",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "not continuously enforced in Neo4j"
+  },
+  {
+    "id": "CARD-INCIDENT-FACILITIES",
+    "interpretation": "Incident affects at least one facility",
+    "implementation": "validate_dataset incident_without_facility",
+    "scope": "incoming dataset",
+    "shacl": "affects minCount",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "accepted incidents only"
+  },
+  {
+    "id": "BOM-ACYCLIC",
+    "interpretation": "Direct BOM is acyclic",
+    "implementation": "validate_dataset cycle detection",
+    "scope": "incoming dataset",
+    "shacl": "SPARQL usedIn+",
+    "profile": "shared",
+    "missing": "invalid if cycle present",
+    "limitation": "OWL transitivity does not reject cycles"
+  },
+  {
+    "id": "ID-SCOPED-UNIQUENESS",
+    "interpretation": "Canonical id unique per type and world",
+    "implementation": "validate_dataset and Neo4j uniqueness",
+    "scope": "dataset and database",
+    "shacl": "SPARQL",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "same id across types or worlds is allowed"
+  },
+  {
+    "id": "ID-SINGLE-WORLD",
+    "interpretation": "Validation graph contains one world",
+    "implementation": "export world_id",
+    "scope": "export contract",
+    "shacl": "SPARQL",
+    "profile": "shared",
+    "missing": "invalid if mixed",
+    "limitation": "operational SPARQL queries are single-world scoped"
+  },
+  {
+    "id": "QUAL-CORRESPONDENCE",
+    "interpretation": "Direct triples and qualified resources agree",
+    "implementation": "RDF export mapping",
+    "scope": "export",
+    "shacl": "SPARQL",
+    "profile": "canonical",
+    "missing": "invalid",
+    "limitation": "RDF-specific; inferred inverses do not require resources"
+  },
+  {
+    "id": "EXPORT-NO-DERIVED",
+    "interpretation": "G-explicit excludes derived predicates",
+    "implementation": "mapping fidelity checks",
+    "scope": "export",
+    "shacl": "SPARQL",
+    "profile": "canonical",
+    "missing": "invalid if present",
+    "limitation": "semantic profile permits inferred triples"
+  },
+  {
+    "id": "LOGIC-ORG-FACILITY-DISJOINT",
+    "interpretation": "Facility is not an Organization",
+    "implementation": "ontology disjointness",
+    "scope": "OWL reasoning diagnostic",
+    "shacl": "sh:not sh:class",
+    "profile": "shared",
+    "missing": "not an incompatibility unless asserted",
+    "limitation": "SHACL detects only the represented constraint"
+  },
+  {
+    "id": "IRI-MINTING",
+    "interpretation": "Entity IRIs follow the export convention",
+    "implementation": "iri.py and export mapping",
+    "scope": "procedural export",
+    "shacl": "not fully encoded",
+    "profile": "procedural",
+    "missing": "n/a",
+    "limitation": "percent-encoding and world minting remain procedural"
+  },
+  {
+    "id": "Q7-SINGLE-SOURCE",
+    "interpretation": "Known single sourcing is a graph count",
+    "implementation": "queries.py",
+    "scope": "query computation",
+    "shacl": "not a validation constraint",
+    "profile": "procedural",
+    "missing": "n/a",
+    "limitation": "not an integrity failure"
+  },
+  {
+    "id": "ENT-REQUIRED-NAMES",
+    "interpretation": "Canonical entities require names and facility location attributes",
+    "implementation": "SupplierRecord, FacilityRecord, ItemRecord, CustomerRecord",
+    "scope": "record validation",
+    "shacl": "Core minCount and datatype",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "blank strings are rejected by pattern"
+  },
+  {
+    "id": "ENT-INCIDENT-OPTIONAL",
+    "interpretation": "Incident type, status, start date, and description may be absent",
+    "implementation": "IncidentRecord optional fields",
+    "scope": "record validation",
+    "shacl": "Core maxCount without minCount",
+    "profile": "shared",
+    "missing": "valid unknown",
+    "limitation": "present values still use controlled vocabularies and xsd:date"
+  },
+  {
+    "id": "VOCAB-ORDER-STATUS",
+    "interpretation": "Order status vocabulary",
+    "implementation": "OrderStatus",
+    "scope": "record validation",
+    "shacl": "Core sh:in",
+    "profile": "shared",
+    "missing": "invalid",
+    "limitation": "same values as Python enum"
+  },
+  {
+    "id": "VOCAB-INCIDENT",
+    "interpretation": "Incident type and status vocabularies",
+    "implementation": "IncidentType and IncidentStatus",
+    "scope": "record validation",
+    "shacl": "Core sh:in",
+    "profile": "shared",
+    "missing": "valid unknown",
+    "limitation": "absent optional values remain valid"
+  },
+  {
+    "id": "NUM-ORDER-QUANTITY",
+    "interpretation": "Positive order-line quantity",
+    "implementation": "OrderItemRecord.quantity gt=0",
+    "scope": "record validation",
+    "shacl": "Core datatype and minExclusive",
+    "profile": "canonical",
+    "missing": "invalid",
+    "limitation": "Pydantic accepts infinity for quantity"
+  },
+  {
+    "id": "EXPORT-EXPLICIT-TYPE",
+    "interpretation": "Canonical export requires the explicit canonical rdf:type",
+    "implementation": "RDF mapping",
+    "scope": "export",
+    "shacl": "sh:hasValue on rdf:type",
+    "profile": "canonical",
+    "missing": "invalid",
+    "limitation": "sh:class alone is not treated as an explicit type assertion"
+  },
+  {
+    "id": "EXPORT-CLOSED",
+    "interpretation": "Unexpected properties are rejected only on the explicit export profile",
+    "implementation": "mapping fidelity",
+    "scope": "export",
+    "shacl": "closed shapes",
+    "profile": "canonical",
+    "missing": "invalid if unexpected property present",
+    "limitation": "semantic profile does not use closed export shapes"
+  },
+  {
+    "id": "QUAL-RESOURCE",
+    "interpretation": "Qualified relationship resources have required endpoints and classes",
+    "implementation": "RDF mapping",
+    "scope": "export",
+    "shacl": "Core property shapes",
+    "profile": "canonical",
+    "missing": "invalid",
+    "limitation": "inferred inverses do not require qualified resources"
+  },
+  {
+    "id": "SEM-PLACEMENT",
+    "interpretation": "Lead time and quantity remain on the appropriate relation resources after reasoning",
+    "implementation": "qualified export contract",
+    "scope": "semantic profile",
+    "shacl": "Core placement shapes",
+    "profile": "semantic",
+    "missing": "valid unknown lead time",
+    "limitation": "does not require qualified correspondence"
+  },
+  {
+    "id": "PROMOTION-AUTHORITY",
+    "interpretation": "Knowledge promotion, source authority, and authorization",
+    "implementation": "ingestion and review workflow",
+    "scope": "operational pipeline",
+    "shacl": "not represented",
+    "profile": "procedural",
+    "missing": "n/a",
+    "limitation": "outside accepted-graph integrity validation"
+  },
+  {
+    "id": "ENTITY-RESOLUTION",
+    "interpretation": "Entity resolution and identity promotion",
+    "implementation": "resolution pipeline",
+    "scope": "construction",
+    "shacl": "not represented",
+    "profile": "procedural",
+    "missing": "n/a",
+    "limitation": "SHACL does not merge or resolve identities"
+  },
+  {
+    "id": "NEO4J-WRITE-GUARD",
+    "interpretation": "Transactional write protection and uniqueness constraints",
+    "implementation": "Neo4j constraints and ingestion guards",
+    "scope": "operational writes",
+    "shacl": "not integrated",
+    "profile": "procedural",
+    "missing": "n/a",
+    "limitation": "SHACL is not on the write path"
+  }
+]

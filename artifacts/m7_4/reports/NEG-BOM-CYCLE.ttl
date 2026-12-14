@@ -1,0 +1,129 @@
+@prefix scsh: <https://supply-chain-kg.invalid/shapes/1.0.0#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A> ;
+            sh:resultMessage "Direct usedIn graph contains a cycle." ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint _:n91dcb7d6b63e427aa773fcdaec34ad8ab37 ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape scsh:BomCycleShape ;
+            sh:value <https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-A> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B> ;
+            sh:resultMessage "Direct usedIn graph contains a cycle." ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint _:n91dcb7d6b63e427aa773fcdaec34ad8ab37 ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape scsh:BomCycleShape ;
+            sh:value <https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B> ;
+            sh:resultMessage "Direct canonical relationship and qualified resource disagree or are incomplete." ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "Direct canonical relationship and qualified resource disagree or are incomplete." ;
+                    sh:name "QUAL-CORRESPONDENCE" ;
+                    sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            SELECT $this WHERE {
+              {
+                $this sc:operates ?facility .
+                FILTER NOT EXISTS {
+                  ?rel a sc:OperatesRelation ;
+                       sc:operatesSupplier $this ;
+                       sc:operatedFacility ?facility .
+                }
+              } UNION {
+                $this sc:produces ?item .
+                FILTER NOT EXISTS {
+                  ?rel a sc:ProductionRelation ;
+                       sc:productionFacility $this ;
+                       sc:producedItem ?item .
+                }
+              } UNION {
+                $this sc:usedIn ?parent .
+                FILTER NOT EXISTS {
+                  ?rel a sc:BOMRelation ;
+                       sc:constituent $this ;
+                       sc:parentItem ?parent .
+                }
+              } UNION {
+                $this sc:requiredBy ?order .
+                FILTER NOT EXISTS {
+                  ?rel a sc:OrderLineRelation ;
+                       sc:orderedItem $this ;
+                       sc:orderingOrder ?order .
+                }
+              } UNION {
+                $this sc:places ?order .
+                FILTER NOT EXISTS {
+                  ?rel a sc:PlacesRelation ;
+                       sc:placingCustomer $this ;
+                       sc:placedOrder ?order .
+                }
+              } UNION {
+                $this sc:affects ?facility .
+                FILTER NOT EXISTS {
+                  ?rel a sc:AffectsRelation ;
+                       sc:affectingIncident $this ;
+                       sc:affectedFacility ?facility .
+                }
+              } UNION {
+                $this a sc:OperatesRelation ;
+                      sc:operatesSupplier ?supplier ;
+                      sc:operatedFacility ?facility .
+                FILTER NOT EXISTS { ?supplier sc:operates ?facility }
+              } UNION {
+                $this a sc:ProductionRelation ;
+                      sc:productionFacility ?facility ;
+                      sc:producedItem ?item .
+                FILTER NOT EXISTS { ?facility sc:produces ?item }
+              } UNION {
+                $this a sc:BOMRelation ;
+                      sc:constituent ?item ;
+                      sc:parentItem ?parent .
+                FILTER NOT EXISTS { ?item sc:usedIn ?parent }
+              } UNION {
+                $this a sc:OrderLineRelation ;
+                      sc:orderedItem ?item ;
+                      sc:orderingOrder ?order .
+                FILTER NOT EXISTS { ?item sc:requiredBy ?order }
+              } UNION {
+                $this a sc:PlacesRelation ;
+                      sc:placingCustomer ?customer ;
+                      sc:placedOrder ?order .
+                FILTER NOT EXISTS { ?customer sc:places ?order }
+              } UNION {
+                $this a sc:AffectsRelation ;
+                      sc:affectingIncident ?incident ;
+                      sc:affectedFacility ?facility .
+                FILTER NOT EXISTS { ?incident sc:affects ?facility }
+              } UNION {
+                $this a sc:ProductionRelation ;
+                      sc:productionFacility ?facility ;
+                      sc:producedItem ?item .
+                ?other a sc:ProductionRelation ;
+                       sc:productionFacility ?facility ;
+                       sc:producedItem ?item .
+                FILTER(?this != ?other)
+              }
+            }
+        """ ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape scsh:DirectQualifiedCorrespondenceShape ;
+            sh:value <https://supply-chain-kg.invalid/world/fixture-tiny/item/ITM-B> ] .
+
+_:n91dcb7d6b63e427aa773fcdaec34ad8ab37 sh:message "Direct usedIn graph contains a cycle." ;
+    sh:name "BOM-ACYCLIC" ;
+    sh:prefixes scsh:SharedShapesGraph ;
+    sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            SELECT $this WHERE {
+              $this sc:usedIn+ $this .
+            }
+        """ .
+

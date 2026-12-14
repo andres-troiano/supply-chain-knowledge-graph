@@ -290,6 +290,49 @@ def test_missing_entities_and_empty_metrics() -> None:
     assert empty["exact_set_equality"] is True
 
 
+def test_zero_hop_identity_requires_same_iri_not_only_canonical_id() -> None:
+    """Zero-hop traversal must not join distinct resources that share an id string."""
+    from rdflib.namespace import XSD
+
+    dataset = _chain_dataset(depth=2)
+    explicit, _ = _graphs(dataset)
+    affected = individual_iri("boundary", "item", "ITM-00")
+    facility_collision = individual_iri("boundary", "facility", "ITM-00")
+    other_world_item = individual_iri("other-world", "item", "ITM-00")
+    explicit.add((facility_collision, RDF.type, SC.Facility))
+    explicit.add((facility_collision, SC.canonicalId, Literal("ITM-00", datatype=XSD.string)))
+    explicit.add((other_world_item, RDF.type, SC.Item))
+    explicit.add((other_world_item, SC.canonicalId, Literal("ITM-00", datatype=XSD.string)))
+    # A colliding identifier on another type or world must not become a zero-hop endpoint.
+    orders = q4_order_exposure(explicit, "boundary", "INC-R", max_depth=10)
+    assert normalize_q4(orders)["core"] == ["ORD-P"]
+    union = __import__(
+        "supply_chain_kg.ontology.sparql.queries", fromlist=["_used_in_union"]
+    )._used_in_union(0, 0, "?start", "?end")
+    rows = list(
+        explicit.query(
+            f"""
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            SELECT ?end WHERE {{
+              BIND(<{affected}> AS ?start)
+              {union}
+            }}
+            """
+        )
+    )
+    assert [str(row.end) for row in rows] == [str(affected)]
+
+
+def test_operational_sparql_queries_are_single_world_scoped() -> None:
+    dataset = _chain_dataset(depth=2)
+    explicit, _ = _graphs(dataset)
+    # The supported query contract binds individuals with one world_id.
+    result = q4_order_exposure(explicit, "boundary", "INC-R", max_depth=0)
+    assert normalize_q4(result)["core"] == ["ORD-P"]
+    missing_other_world = q4_order_exposure(explicit, "other-world", "INC-R", max_depth=0)
+    assert missing_other_world["found"] is False
+
+
 def test_m1_reference_q3_paths_are_independently_specified(dataset) -> None:
     result = q3_reference(dataset, "ITM-004", max_depth=10)
     ids = [row["item_id"] for row in result["dependents"]]

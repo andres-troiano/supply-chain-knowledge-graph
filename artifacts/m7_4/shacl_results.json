@@ -1,0 +1,510 @@
+[
+  {
+    "case_id": "POS-COMPLETE",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-INCIDENT-NO-TYPE",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-INCIDENT-NO-STATUS",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-INCIDENT-NO-START",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-LEAD-UNKNOWN",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-LEAD-ZERO",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-FRACTIONAL-QTY",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-MULTI-PRODUCER",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-NO-PRODUCER",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-BRANCHING-BOM",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-CROSS-TYPE-ID",
+    "profile": "canonical_export",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "POS-SUPPLIER-CUSTOMER",
+    "profile": "semantic",
+    "shacl_status": "conforming",
+    "shacl_conforms": true,
+    "observed_constraints": [],
+    "expected_constraints": [],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-MIXED-WORLD",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "ID-SINGLE-WORLD"
+    ],
+    "expected_constraints": [
+      "ID-SINGLE-WORLD"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-ORG-FACILITY",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "EXPORT-NO-DERIVED",
+      "LOGIC-ORG-FACILITY-DISJOINT"
+    ],
+    "expected_constraints": [
+      "LOGIC-ORG-FACILITY-DISJOINT"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-ORDER-STATUS-MISSING",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "ENT-ORDER-STATUS"
+    ],
+    "expected_constraints": [
+      "ENT-ORDER-STATUS"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-ORDER-STATUS-CONFLICT",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "ENT-ORDER-STATUS"
+    ],
+    "expected_constraints": [
+      "ENT-ORDER-STATUS"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-CATEGORY-VOCAB",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "VOCAB-ITEM-CATEGORY"
+    ],
+    "expected_constraints": [
+      "VOCAB-ITEM-CATEGORY"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUANTITY-DATATYPE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "NUM-BOM-QUANTITY",
+      "NUM-QUANTITY-FINITE"
+    ],
+    "expected_constraints": [
+      "NUM-BOM-QUANTITY"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUANTITY-ZERO",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "NUM-BOM-QUANTITY"
+    ],
+    "expected_constraints": [
+      "NUM-BOM-QUANTITY"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUANTITY-NEGATIVE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "NUM-BOM-QUANTITY"
+    ],
+    "expected_constraints": [
+      "NUM-BOM-QUANTITY"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-LEAD-NEGATIVE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "NUM-LEAD-TIME"
+    ],
+    "expected_constraints": [
+      "NUM-LEAD-TIME"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUANTITY-NONFINITE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "NUM-QUANTITY-FINITE"
+    ],
+    "expected_constraints": [
+      "NUM-QUANTITY-FINITE"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUANTITY-MALFORMED",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "NUM-BOM-QUANTITY",
+      "NUM-QUANTITY-FINITE"
+    ],
+    "expected_constraints": [
+      "NUM-BOM-QUANTITY"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-DATE-INVALID",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "ENT-ORDER-DUE-DATE"
+    ],
+    "expected_constraints": [
+      "ENT-ORDER-DUE-DATE"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-PRODUCES-SUBJECT-TYPE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "EXPORT-EXPLICIT-TYPE",
+      "EXPORT-ITEM-TYPE",
+      "QUAL-CORRESPONDENCE",
+      "TYPE-PRODUCES-SUBJECT"
+    ],
+    "expected_constraints": [
+      "TYPE-PRODUCES-SUBJECT"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-MISSING-ENDPOINT-TYPE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "CARD-INCIDENT-FACILITIES",
+      "EXPORT-EXPLICIT-TYPE",
+      "QUAL-AFFECTS",
+      "QUAL-OPERATES",
+      "QUAL-PRODUCTION",
+      "TYPE-AFFECTS-OBJECT",
+      "TYPE-OPERATES-OBJECT",
+      "TYPE-PRODUCES-SUBJECT"
+    ],
+    "expected_constraints": [
+      "TYPE-PRODUCES-SUBJECT"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-DANGLING-ENDPOINT",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "EXPORT-EXPLICIT-TYPE",
+      "QUAL-CORRESPONDENCE",
+      "TYPE-PRODUCES-OBJECT"
+    ],
+    "expected_constraints": [
+      "TYPE-PRODUCES-OBJECT"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-DUPLICATE-ID",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "ID-SCOPED-UNIQUENESS"
+    ],
+    "expected_constraints": [
+      "ID-SCOPED-UNIQUENESS"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-SECOND-OPERATOR",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "CARD-FACILITY-OPERATOR",
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "CARD-FACILITY-OPERATOR"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-SECOND-CUSTOMER",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "CARD-ORDER-CUSTOMER",
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "CARD-ORDER-CUSTOMER"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-ORDER-NO-ITEMS",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "CARD-ORDER-ITEMS",
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "CARD-ORDER-ITEMS"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-INCIDENT-NO-FACILITY",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "CARD-INCIDENT-FACILITIES",
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "CARD-INCIDENT-FACILITIES"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-BOM-SELF-LOOP",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "BOM-ACYCLIC",
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "BOM-ACYCLIC"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-BOM-CYCLE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "BOM-ACYCLIC",
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "BOM-ACYCLIC"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUAL-MISSING-RESOURCE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "QUAL-CORRESPONDENCE"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUAL-MISSING-DIRECT",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "QUAL-CORRESPONDENCE"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUAL-ENDPOINT",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "QUAL-CORRESPONDENCE"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUAL-QUANTITY-MISSING",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "NUM-BOM-QUANTITY"
+    ],
+    "expected_constraints": [
+      "NUM-BOM-QUANTITY"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-QUAL-DUPLICATE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "QUAL-CORRESPONDENCE"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-LEAD-ON-FACILITY",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "EXPORT-FACILITY-TYPE",
+      "QUAL-ATTRIBUTE-PLACEMENT"
+    ],
+    "expected_constraints": [
+      "QUAL-ATTRIBUTE-PLACEMENT"
+    ],
+    "constraint_subset_match": true
+  },
+  {
+    "case_id": "NEG-LONGER-CYCLE",
+    "profile": "canonical_export",
+    "shacl_status": "nonconforming",
+    "shacl_conforms": false,
+    "observed_constraints": [
+      "BOM-ACYCLIC",
+      "QUAL-CORRESPONDENCE"
+    ],
+    "expected_constraints": [
+      "BOM-ACYCLIC"
+    ],
+    "constraint_subset_match": true
+  }
+]

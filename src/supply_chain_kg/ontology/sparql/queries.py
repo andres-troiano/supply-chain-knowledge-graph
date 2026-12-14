@@ -42,10 +42,13 @@ def _used_in_union(min_hops: int, max_hops: int, start: str, end: str, path_vars
     if min_hops == 0:
         # RDFLib 7.6 does not reliably constrain an unbound endpoint with
         # BIND or FILTER equality once later patterns bind that variable.
-        # A canonicalId join is a standard BGP identity pattern.
+        # Bind both sides through canonicalId, then require IRI identity.
+        # Canonical identifier strings are unique per type within one world,
+        # not globally across resources or worlds.
         identity = (
             f"{start} sc:canonicalId ?zeroHopId . "
-            f"{end} sc:canonicalId ?zeroHopId ."
+            f"{end} sc:canonicalId ?zeroHopId . "
+            f"FILTER(sameTerm({start}, {end}))"
         )
         if path_vars:
             clauses.append(

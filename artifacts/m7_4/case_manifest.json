@@ -1,0 +1,433 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "case_id": "POS-COMPLETE",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "Complete valid canonical export."
+    },
+    {
+      "case_id": "POS-INCIDENT-NO-TYPE",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "Missing optional incident type is valid."
+    },
+    {
+      "case_id": "POS-INCIDENT-NO-STATUS",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "Missing optional incident status is valid."
+    },
+    {
+      "case_id": "POS-INCIDENT-NO-START",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "Missing optional incident start date is valid."
+    },
+    {
+      "case_id": "POS-LEAD-UNKNOWN",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "Unknown lead time remains valid."
+    },
+    {
+      "case_id": "POS-LEAD-ZERO",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "Known zero lead time remains valid."
+    },
+    {
+      "case_id": "POS-FRACTIONAL-QTY",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "Positive fractional quantity is valid."
+    },
+    {
+      "case_id": "POS-MULTI-PRODUCER",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "Multiple producers are valid."
+    },
+    {
+      "case_id": "POS-NO-PRODUCER",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "An item with no known producer is valid."
+    },
+    {
+      "case_id": "POS-BRANCHING-BOM",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "A branching DAG is valid."
+    },
+    {
+      "case_id": "POS-CROSS-TYPE-ID",
+      "family": "positive",
+      "expected_conforms": true,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "The same identifier string may occur on different canonical types."
+    },
+    {
+      "case_id": "POS-SUPPLIER-CUSTOMER",
+      "family": "positive",
+      "profile": "semantic",
+      "expected_conforms": true,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [],
+      "rationale": "Semantic validation may accept co-membership in Supplier and Customer. The canonical Dataset model does not represent that dual typing."
+    },
+    {
+      "case_id": "NEG-MIXED-WORLD",
+      "family": "identity",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "ID-SINGLE-WORLD"
+      ],
+      "rationale": "Accepted validation graphs are single-world scoped. The same identifier in another world is not itself a uniqueness violation."
+    },
+    {
+      "case_id": "NEG-ORG-FACILITY",
+      "family": "logical",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "LOGIC-ORG-FACILITY-DISJOINT"
+      ],
+      "rationale": "Facility and Organization co-membership is incompatible with the represented disjointness constraint."
+    },
+    {
+      "case_id": "NEG-ORDER-STATUS-MISSING",
+      "family": "required_attributes",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "ENT-ORDER-STATUS"
+      ],
+      "rationale": "Order status is required."
+    },
+    {
+      "case_id": "NEG-ORDER-STATUS-CONFLICT",
+      "family": "cardinality",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "ENT-ORDER-STATUS"
+      ],
+      "rationale": "Two status values are not representable as one Pydantic scalar."
+    },
+    {
+      "case_id": "NEG-CATEGORY-VOCAB",
+      "family": "vocabulary",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "VOCAB-ITEM-CATEGORY"
+      ],
+      "rationale": "Unsupported item category."
+    },
+    {
+      "case_id": "NEG-QUANTITY-DATATYPE",
+      "family": "datatype",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "NUM-BOM-QUANTITY"
+      ],
+      "rationale": "Quantity datatype is an RDF representation constraint."
+    },
+    {
+      "case_id": "NEG-QUANTITY-ZERO",
+      "family": "numeric",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "NUM-BOM-QUANTITY"
+      ],
+      "rationale": "BOM quantity must be positive."
+    },
+    {
+      "case_id": "NEG-QUANTITY-NEGATIVE",
+      "family": "numeric",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "NUM-BOM-QUANTITY"
+      ],
+      "rationale": "Negative quantity is invalid."
+    },
+    {
+      "case_id": "NEG-LEAD-NEGATIVE",
+      "family": "numeric",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "NUM-LEAD-TIME"
+      ],
+      "rationale": "Negative lead time is invalid."
+    },
+    {
+      "case_id": "NEG-QUANTITY-NONFINITE",
+      "family": "numeric",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "NUM-QUANTITY-FINITE"
+      ],
+      "rationale": "Non-finite quantity is invalid. Procedural finite enforcement is audited separately."
+    },
+    {
+      "case_id": "NEG-QUANTITY-MALFORMED",
+      "family": "numeric",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "NUM-BOM-QUANTITY"
+      ],
+      "rationale": "Malformed numeric lexical form is RDF-specific."
+    },
+    {
+      "case_id": "NEG-DATE-INVALID",
+      "family": "date",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "ENT-ORDER-DUE-DATE"
+      ],
+      "rationale": "Invalid calendar date."
+    },
+    {
+      "case_id": "NEG-PRODUCES-SUBJECT-TYPE",
+      "family": "endpoint",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "TYPE-PRODUCES-SUBJECT"
+      ],
+      "rationale": "Item used as produces subject."
+    },
+    {
+      "case_id": "NEG-MISSING-ENDPOINT-TYPE",
+      "family": "endpoint",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "TYPE-PRODUCES-SUBJECT"
+      ],
+      "rationale": "Untyped produces subject."
+    },
+    {
+      "case_id": "NEG-DANGLING-ENDPOINT",
+      "family": "referential",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "TYPE-PRODUCES-OBJECT"
+      ],
+      "rationale": "Relationship object is not a represented Item."
+    },
+    {
+      "case_id": "NEG-DUPLICATE-ID",
+      "family": "identity",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "ID-SCOPED-UNIQUENESS"
+      ],
+      "rationale": "Duplicate Item identifier in one world."
+    },
+    {
+      "case_id": "NEG-SECOND-OPERATOR",
+      "family": "ownership",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "CARD-FACILITY-OPERATOR"
+      ],
+      "rationale": "Dataset model stores one supplier_id; a second OPERATES edge is a graph-level mutation."
+    },
+    {
+      "case_id": "NEG-SECOND-CUSTOMER",
+      "family": "ownership",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "CARD-ORDER-CUSTOMER"
+      ],
+      "rationale": "A second places edge is a graph-level mutation."
+    },
+    {
+      "case_id": "NEG-ORDER-NO-ITEMS",
+      "family": "completeness",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "CARD-ORDER-ITEMS"
+      ],
+      "rationale": "Order must have at least one required item."
+    },
+    {
+      "case_id": "NEG-INCIDENT-NO-FACILITY",
+      "family": "completeness",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "CARD-INCIDENT-FACILITIES"
+      ],
+      "rationale": "Incident must affect at least one facility."
+    },
+    {
+      "case_id": "NEG-BOM-SELF-LOOP",
+      "family": "bom",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "BOM-ACYCLIC"
+      ],
+      "rationale": "Self-referential BOM edge."
+    },
+    {
+      "case_id": "NEG-BOM-CYCLE",
+      "family": "bom",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "BOM-ACYCLIC"
+      ],
+      "rationale": "Two-node BOM cycle."
+    },
+    {
+      "case_id": "NEG-QUAL-MISSING-RESOURCE",
+      "family": "qualified",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "QUAL-CORRESPONDENCE"
+      ],
+      "rationale": "Direct triple without qualified resource."
+    },
+    {
+      "case_id": "NEG-QUAL-MISSING-DIRECT",
+      "family": "qualified",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "QUAL-CORRESPONDENCE"
+      ],
+      "rationale": "Qualified resource without direct triple."
+    },
+    {
+      "case_id": "NEG-QUAL-ENDPOINT",
+      "family": "qualified",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "QUAL-CORRESPONDENCE"
+      ],
+      "rationale": "Qualified endpoint disagrees with direct triple."
+    },
+    {
+      "case_id": "NEG-QUAL-QUANTITY-MISSING",
+      "family": "qualified",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "NUM-BOM-QUANTITY"
+      ],
+      "rationale": "BOM quantity is required on the qualified resource."
+    },
+    {
+      "case_id": "NEG-QUAL-DUPLICATE",
+      "family": "qualified",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "QUAL-CORRESPONDENCE"
+      ],
+      "rationale": "Duplicate qualified resources for one relationship."
+    },
+    {
+      "case_id": "NEG-LEAD-ON-FACILITY",
+      "family": "attribute_placement",
+      "expected_conforms": false,
+      "procedural": "not_applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "QUAL-ATTRIBUTE-PLACEMENT"
+      ],
+      "rationale": "Lead time is not a Facility attribute."
+    },
+    {
+      "case_id": "NEG-LONGER-CYCLE",
+      "family": "bom",
+      "expected_conforms": false,
+      "procedural": "applicable",
+      "shacl": "applicable",
+      "expected_constraints": [
+        "BOM-ACYCLIC"
+      ],
+      "rationale": "Longer cycle including a disconnected cyclic component check uses the same constraint."
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+[
+  {
+    "case_id": "POS-COMPLETE",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-INCIDENT-NO-TYPE",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-INCIDENT-NO-STATUS",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-INCIDENT-NO-START",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-LEAD-UNKNOWN",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-LEAD-ZERO",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-FRACTIONAL-QTY",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-MULTI-PRODUCER",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-NO-PRODUCER",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-BRANCHING-BOM",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-CROSS-TYPE-ID",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "POS-SUPPLIER-CUSTOMER",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-MIXED-WORLD",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-ORG-FACILITY",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-ORDER-STATUS-MISSING",
+    "applicable": true,
+    "stage": "model_construction",
+    "conforms": false,
+    "codes": [
+      "model_validation"
+    ],
+    "error": "1 validation error for OrderRecord\nstatus\n  Input should be 'pending', 'completed' or 'cancelled' [type=enum, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/enum"
+  },
+  {
+    "case_id": "NEG-ORDER-STATUS-CONFLICT",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-CATEGORY-VOCAB",
+    "applicable": true,
+    "stage": "model_construction",
+    "conforms": false,
+    "codes": [
+      "model_validation"
+    ],
+    "error": "1 validation error for ItemRecord\ncategory\n  Input should be 'component', 'subassembly', 'finished_product' or 'raw_material' [type=enum, input_value='widget', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/enum"
+  },
+  {
+    "case_id": "NEG-QUANTITY-DATATYPE",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-QUANTITY-ZERO",
+    "applicable": true,
+    "stage": "model_construction",
+    "conforms": false,
+    "codes": [
+      "model_validation"
+    ],
+    "error": "1 validation error for UsedInRecord\nquantity\n  Input should be greater than 0 [type=greater_than, input_value=0, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than"
+  },
+  {
+    "case_id": "NEG-QUANTITY-NEGATIVE",
+    "applicable": true,
+    "stage": "model_construction",
+    "conforms": false,
+    "codes": [
+      "model_validation"
+    ],
+    "error": "1 validation error for UsedInRecord\nquantity\n  Input should be greater than 0 [type=greater_than, input_value=-1, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than"
+  },
+  {
+    "case_id": "NEG-LEAD-NEGATIVE",
+    "applicable": true,
+    "stage": "model_construction",
+    "conforms": false,
+    "codes": [
+      "model_validation"
+    ],
+    "error": "1 validation error for ProducesRecord\nlead_time_days\n  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-1, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal"
+  },
+  {
+    "case_id": "NEG-QUANTITY-NONFINITE",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": true,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-QUANTITY-MALFORMED",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-DATE-INVALID",
+    "applicable": true,
+    "stage": "model_construction",
+    "conforms": false,
+    "codes": [
+      "model_validation"
+    ],
+    "error": "1 validation error for OrderRecord\ndue_date\n  Input should be a valid date or datetime, month value is outside expected range of 1-12 [type=date_from_datetime_parsing, input_value='2026-13-40', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/date_from_datetime_parsing"
+  },
+  {
+    "case_id": "NEG-PRODUCES-SUBJECT-TYPE",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-MISSING-ENDPOINT-TYPE",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-DANGLING-ENDPOINT",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": false,
+    "codes": [
+      "missing_reference"
+    ]
+  },
+  {
+    "case_id": "NEG-DUPLICATE-ID",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": false,
+    "codes": [
+      "duplicate_id"
+    ]
+  },
+  {
+    "case_id": "NEG-SECOND-OPERATOR",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-SECOND-CUSTOMER",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-ORDER-NO-ITEMS",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": false,
+    "codes": [
+      "order_without_items"
+    ]
+  },
+  {
+    "case_id": "NEG-INCIDENT-NO-FACILITY",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": false,
+    "codes": [
+      "incident_without_facility"
+    ]
+  },
+  {
+    "case_id": "NEG-BOM-SELF-LOOP",
+    "applicable": true,
+    "stage": "model_construction",
+    "conforms": false,
+    "codes": [
+      "model_validation"
+    ],
+    "error": "1 validation error for UsedInRecord\nparent_item_id\n  Value error, self-referential USED_IN relationships are not allowed [type=value_error, input_value='ITM-A', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+  },
+  {
+    "case_id": "NEG-BOM-CYCLE",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": false,
+    "codes": [
+      "cyclic_bom"
+    ]
+  },
+  {
+    "case_id": "NEG-QUAL-MISSING-RESOURCE",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-QUAL-MISSING-DIRECT",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-QUAL-ENDPOINT",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-QUAL-QUANTITY-MISSING",
+    "applicable": true,
+    "stage": "model_construction",
+    "conforms": false,
+    "codes": [
+      "model_validation"
+    ],
+    "error": "1 validation error for UsedInRecord\nquantity\n  Input should be a valid number [type=float_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/float_type"
+  },
+  {
+    "case_id": "NEG-QUAL-DUPLICATE",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-LEAD-ON-FACILITY",
+    "applicable": false,
+    "conforms": null,
+    "codes": []
+  },
+  {
+    "case_id": "NEG-LONGER-CYCLE",
+    "applicable": true,
+    "stage": "dataset_validation",
+    "conforms": false,
+    "codes": [
+      "cyclic_bom"
+    ]
+  }
+]

@@ -206,7 +206,7 @@ The equivalent CLI command is `supply-chain-kg export-rdf` with the same argumen
 ## Limitations
 
 - Provenance, assertions, and decisions are not exported.
-- SHACL validation is not implemented.
+- Offline SHACL validation of accepted RDF is documented in `docs/semantic_validation.md`. It is not part of export or the Neo4j write path.
 - Semantic reasoning and SPARQL competency evaluation are documented in `docs/semantic_reasoning_evaluation.md`.
 - `xsd:date` is preserved despite the OWL 2 RL datatype limitation.
 - Extraction isolation is read-committed and assumes a quiescent source graph.

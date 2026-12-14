@@ -1,0 +1,390 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sc: <https://supply-chain-kg.invalid/ontology#> .
+@prefix scsh: <https://supply-chain-kg.invalid/shapes/1.0.0#> .
+
+# Shared inference-compatible integrity constraints.
+# These shapes may be evaluated before or after domain inference.
+# They do not require qualified relationship resources and they do not
+# treat inferred inverse or transitive triples as direct BOM edges.
+
+scsh:SharedShapesGraph
+    a owl:Ontology ;
+    sh:declare [
+        sh:prefix "sc" ;
+        sh:namespace "https://supply-chain-kg.invalid/ontology#"^^xsd:anyURI ;
+    ] .
+
+scsh:SupplierShape
+    a sh:NodeShape ;
+    sh:name "ENT-SUPPLIER" ;
+    sh:targetClass sc:Supplier ;
+    sh:property scsh:CanonicalIdProperty ;
+    sh:property [
+        sh:name "ENT-SUPPLIER-NAME" ;
+        sh:path sc:name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:pattern "^\\S(.*\\S)?$" ;
+    ] .
+
+scsh:CustomerShape
+    a sh:NodeShape ;
+    sh:name "ENT-CUSTOMER" ;
+    sh:targetClass sc:Customer ;
+    sh:property scsh:CanonicalIdProperty ;
+    sh:property [
+        sh:name "ENT-CUSTOMER-NAME" ;
+        sh:path sc:name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:pattern "^\\S(.*\\S)?$" ;
+    ] .
+
+scsh:FacilityShape
+    a sh:NodeShape ;
+    sh:name "ENT-FACILITY" ;
+    sh:targetClass sc:Facility ;
+    sh:property scsh:CanonicalIdProperty ;
+    sh:property [
+        sh:name "ENT-FACILITY-NAME" ;
+        sh:path sc:name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S(.*\\S)?$" ;
+    ] ;
+    sh:property [
+        sh:name "ENT-FACILITY-COUNTRY" ;
+        sh:path sc:country ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S(.*\\S)?$" ;
+    ] ;
+    sh:property [
+        sh:name "ENT-FACILITY-CITY" ;
+        sh:path sc:city ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S(.*\\S)?$" ;
+    ] ;
+    sh:property [
+        sh:name "CARD-FACILITY-OPERATOR" ;
+        sh:path [ sh:inversePath sc:operates ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class sc:Supplier ;
+    ] .
+
+scsh:ItemShape
+    a sh:NodeShape ;
+    sh:name "ENT-ITEM" ;
+    sh:targetClass sc:Item ;
+    sh:property scsh:CanonicalIdProperty ;
+    sh:property [
+        sh:name "ENT-ITEM-NAME" ;
+        sh:path sc:name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\S(.*\\S)?$" ;
+    ] ;
+    sh:property [
+        sh:name "VOCAB-ITEM-CATEGORY" ;
+        sh:path sc:category ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "component"^^xsd:string
+            "subassembly"^^xsd:string
+            "finished_product"^^xsd:string
+            "raw_material"^^xsd:string
+        ) ;
+    ] .
+
+scsh:OrderShape
+    a sh:NodeShape ;
+    sh:name "ENT-ORDER" ;
+    sh:targetClass sc:Order ;
+    sh:property scsh:CanonicalIdProperty ;
+    sh:property [
+        sh:name "ENT-ORDER-STATUS" ;
+        sh:path sc:orderStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "pending"^^xsd:string
+            "completed"^^xsd:string
+            "cancelled"^^xsd:string
+        ) ;
+    ] ;
+    sh:property [
+        sh:name "ENT-ORDER-DUE-DATE" ;
+        sh:path sc:dueDate ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+    ] ;
+    sh:property [
+        sh:name "CARD-ORDER-CUSTOMER" ;
+        sh:path [ sh:inversePath sc:places ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class sc:Customer ;
+    ] ;
+    sh:property [
+        sh:name "CARD-ORDER-ITEMS" ;
+        sh:path [ sh:inversePath sc:requiredBy ] ;
+        sh:minCount 1 ;
+        sh:class sc:Item ;
+    ] .
+
+scsh:IncidentShape
+    a sh:NodeShape ;
+    sh:name "ENT-INCIDENT" ;
+    sh:targetClass sc:Incident ;
+    sh:property scsh:CanonicalIdProperty ;
+    sh:property [
+        sh:name "ENT-INCIDENT-TYPE" ;
+        sh:path sc:incidentType ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "outage"^^xsd:string
+            "quality_issue"^^xsd:string
+            "natural_disaster"^^xsd:string
+            "labor_strike"^^xsd:string
+        ) ;
+    ] ;
+    sh:property [
+        sh:name "ENT-INCIDENT-STATUS" ;
+        sh:path sc:incidentStatus ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "open"^^xsd:string
+            "resolved"^^xsd:string
+            "mitigated"^^xsd:string
+        ) ;
+    ] ;
+    sh:property [
+        sh:name "ENT-INCIDENT-START-DATE" ;
+        sh:path sc:startDate ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+    ] ;
+    sh:property [
+        sh:name "ENT-INCIDENT-DESCRIPTION" ;
+        sh:path sc:description ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+    ] ;
+    sh:property [
+        sh:name "CARD-INCIDENT-FACILITIES" ;
+        sh:path sc:affects ;
+        sh:minCount 1 ;
+        sh:class sc:Facility ;
+    ] .
+
+scsh:CanonicalIdProperty
+    a sh:PropertyShape ;
+    sh:name "ID-CANONICAL-ID" ;
+    sh:path sc:canonicalId ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 ;
+    sh:pattern "^\\S(.*\\S)?$" .
+
+scsh:OperatesEndpointShape
+    a sh:NodeShape ;
+    sh:name "TYPE-OPERATES-SUBJECT" ;
+    sh:targetSubjectsOf sc:operates ;
+    sh:class sc:Supplier .
+
+scsh:OperatesObjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-OPERATES-OBJECT" ;
+    sh:targetObjectsOf sc:operates ;
+    sh:class sc:Facility .
+
+scsh:ProducesSubjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-PRODUCES-SUBJECT" ;
+    sh:targetSubjectsOf sc:produces ;
+    sh:class sc:Facility .
+
+scsh:ProducesObjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-PRODUCES-OBJECT" ;
+    sh:targetObjectsOf sc:produces ;
+    sh:class sc:Item .
+
+scsh:UsedInSubjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-USEDIN-SUBJECT" ;
+    sh:targetSubjectsOf sc:usedIn ;
+    sh:class sc:Item .
+
+scsh:UsedInObjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-USEDIN-OBJECT" ;
+    sh:targetObjectsOf sc:usedIn ;
+    sh:class sc:Item .
+
+scsh:RequiredBySubjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-REQUIREDBY-SUBJECT" ;
+    sh:targetSubjectsOf sc:requiredBy ;
+    sh:class sc:Item .
+
+scsh:RequiredByObjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-REQUIREDBY-OBJECT" ;
+    sh:targetObjectsOf sc:requiredBy ;
+    sh:class sc:Order .
+
+scsh:PlacesSubjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-PLACES-SUBJECT" ;
+    sh:targetSubjectsOf sc:places ;
+    sh:class sc:Customer .
+
+scsh:PlacesObjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-PLACES-OBJECT" ;
+    sh:targetObjectsOf sc:places ;
+    sh:class sc:Order .
+
+scsh:AffectsSubjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-AFFECTS-SUBJECT" ;
+    sh:targetSubjectsOf sc:affects ;
+    sh:class sc:Incident .
+
+scsh:AffectsObjectShape
+    a sh:NodeShape ;
+    sh:name "TYPE-AFFECTS-OBJECT" ;
+    sh:targetObjectsOf sc:affects ;
+    sh:class sc:Facility .
+
+scsh:DisjointOrganizationFacilityShape
+    a sh:NodeShape ;
+    sh:name "LOGIC-ORG-FACILITY-DISJOINT" ;
+    sh:targetClass sc:Facility ;
+    sh:not [ sh:class sc:Organization ] .
+
+scsh:BomCycleShape
+    a sh:NodeShape ;
+    sh:name "BOM-ACYCLIC" ;
+    sh:targetSubjectsOf sc:usedIn ;
+    sh:sparql [
+        sh:name "BOM-ACYCLIC" ;
+        sh:message "Direct usedIn graph contains a cycle." ;
+        sh:prefixes scsh:SharedShapesGraph ;
+        sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            SELECT $this WHERE {
+              $this sc:usedIn+ $this .
+            }
+        """ ;
+    ] .
+
+scsh:ScopedIdentityShape
+    a sh:NodeShape ;
+    sh:name "ID-SCOPED-UNIQUENESS" ;
+    sh:targetSubjectsOf sc:canonicalId ;
+    sh:sparql [
+        sh:name "ID-SCOPED-UNIQUENESS" ;
+        sh:message "Canonical identifier is not unique within type and world." ;
+        sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            SELECT $this ?value WHERE {
+              $this sc:canonicalId ?value ;
+                    a ?type .
+              FILTER(?type IN (sc:Supplier, sc:Facility, sc:Item, sc:Customer, sc:Order, sc:Incident))
+              ?other a ?type ;
+                     sc:canonicalId ?value .
+              FILTER(?this != ?other)
+              BIND(REPLACE(STR($this), "^.*/world/([^/]+)/.*$", "$1") AS ?world)
+              BIND(REPLACE(STR(?other), "^.*/world/([^/]+)/.*$", "$1") AS ?otherWorld)
+              FILTER(?world = ?otherWorld)
+            }
+        """ ;
+    ] .
+
+scsh:SingleWorldShape
+    a sh:NodeShape ;
+    sh:name "ID-SINGLE-WORLD" ;
+    sh:targetSubjectsOf sc:canonicalId ;
+    sh:sparql [
+        sh:name "ID-SINGLE-WORLD" ;
+        sh:message "Accepted validation graph contains more than one world scope." ;
+        sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            SELECT $this WHERE {
+              $this sc:canonicalId ?id .
+              BIND(REPLACE(STR($this), "^.*/world/([^/]+)/.*$", "$1") AS ?world)
+              ?other sc:canonicalId ?otherId .
+              BIND(REPLACE(STR(?other), "^.*/world/([^/]+)/.*$", "$1") AS ?otherWorld)
+              FILTER(?world != ?otherWorld)
+            }
+        """ ;
+    ] .
+
+scsh:FiniteQuantityShape
+    a sh:NodeShape ;
+    sh:name "NUM-QUANTITY-FINITE" ;
+    sh:targetSubjectsOf sc:quantity ;
+    sh:sparql [
+        sh:name "NUM-QUANTITY-FINITE" ;
+        sh:message "Quantity must be a finite numeric value." ;
+        sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            SELECT $this ?value WHERE {
+              $this sc:quantity ?value .
+              FILTER(
+                !isLiteral(?value) ||
+                datatype(?value) != xsd:double ||
+                !isNumeric(?value) ||
+                ?value != ?value ||
+                ?value > 1.0e308 ||
+                ?value < -1.0e308
+              )
+            }
+        """ ;
+    ] .
+
+scsh:FiniteLeadTimeShape
+    a sh:NodeShape ;
+    sh:name "NUM-LEAD-FINITE" ;
+    sh:targetSubjectsOf sc:leadTimeDays ;
+    sh:sparql [
+        sh:name "NUM-LEAD-FINITE" ;
+        sh:message "Known lead time must be a finite integer." ;
+        sh:select """
+            PREFIX sc: <https://supply-chain-kg.invalid/ontology#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            SELECT $this ?value WHERE {
+              $this sc:leadTimeDays ?value .
+              FILTER(
+                !isLiteral(?value) ||
+                datatype(?value) != xsd:integer ||
+                !isNumeric(?value)
+              )
+            }
+        """ ;
+    ] .

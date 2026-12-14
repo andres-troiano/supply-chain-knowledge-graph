@@ -1,0 +1,71 @@
+{
+  "m1": {
+    "world": "m1",
+    "missing_order_status": {
+      "conforms": false,
+      "constraints": [
+        "ENT-ORDER-STATUS"
+      ]
+    },
+    "introduced_cycle": {
+      "conforms": false,
+      "constraints": [
+        "BOM-ACYCLIC",
+        "QUAL-CORRESPONDENCE"
+      ]
+    },
+    "unsupported_category": {
+      "conforms": false,
+      "constraints": [
+        "VOCAB-ITEM-CATEGORY"
+      ]
+    },
+    "negative_quantity": {
+      "conforms": false,
+      "constraints": [
+        "NUM-BOM-QUANTITY"
+      ]
+    },
+    "duplicated_item_identifier": {
+      "conforms": false,
+      "constraints": [
+        "ID-SCOPED-UNIQUENESS",
+        "QUAL-CORRESPONDENCE"
+      ]
+    }
+  },
+  "m5-development": {
+    "world": "m5-development",
+    "missing_order_status": {
+      "conforms": false,
+      "constraints": [
+        "ENT-ORDER-STATUS"
+      ]
+    },
+    "introduced_cycle": {
+      "conforms": false,
+      "constraints": [
+        "BOM-ACYCLIC",
+        "QUAL-CORRESPONDENCE"
+      ]
+    },
+    "unsupported_category": {
+      "conforms": false,
+      "constraints": [
+        "VOCAB-ITEM-CATEGORY"
+      ]
+    },
+    "negative_quantity": {
+      "conforms": false,
+      "constraints": [
+        "NUM-BOM-QUANTITY"
+      ]
+    },
+    "duplicated_item_identifier": {
+      "conforms": false,
+      "constraints": [
+        "ID-SCOPED-UNIQUENESS"
+      ]
+    }
+  }
+}

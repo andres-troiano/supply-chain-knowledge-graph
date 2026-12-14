@@ -1,0 +1,25 @@
+{
+  "m7_3_immutability_method": "canonical node and relationship counts",
+  "m7_3_before_after_compared": [
+    "node counts by label",
+    "relationship counts by type"
+  ],
+  "m7_3_content_digest_compared_before_and_after": false,
+  "supplementary_check": "re-export accepted RDF after validation and compare content digests",
+  "worlds": {
+    "m1": {
+      "digest_before": "1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81",
+      "digest_after": "1d9ff245b8170216cbc9666259a0701e69036666312780f39b74e106e62ddc81",
+      "digest_unchanged": true,
+      "counts_unchanged": true
+    },
+    "m5-development": {
+      "digest_before": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4",
+      "digest_after": "7b25f01a97d8120be8c1c2ce60410d02c7c15a23f7ce59fc6b4b20ee8231cfb4",
+      "digest_unchanged": true,
+      "counts_unchanged": true
+    }
+  },
+  "zero_hop_correction": "canonicalId join now also requires FILTER(sameTerm(start, end))",
+  "query_graph_contract": "operational SPARQL queries bind individuals inside one world_id"
+}

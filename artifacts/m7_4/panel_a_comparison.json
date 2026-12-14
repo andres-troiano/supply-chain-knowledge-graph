@@ -1,0 +1,20 @@
+{
+  "procedural_applicable": 26,
+  "procedural_not_applicable": 15,
+  "three_way_agreement_with_expected": 25,
+  "procedural_disagreements_with_expected": [
+    {
+      "case_id": "NEG-QUANTITY-NONFINITE",
+      "expected_conforms": false,
+      "procedural_conforms": true,
+      "shacl_conforms": false,
+      "diagnosis": "Pydantic PositiveQuantity uses gt=0 and accepts infinity. The independent integrity contract treats a non-finite quantity as invalid. SHACL detects the value. Procedural validation was not changed."
+    }
+  ],
+  "shacl_disagreements_with_expected": [],
+  "notes": [
+    "Procedural validation is not treated as ground truth.",
+    "RDF-specific cases have no manufactured Dataset counterpart.",
+    "Model construction failures are recorded separately from dataset validation."
+  ]
+}
